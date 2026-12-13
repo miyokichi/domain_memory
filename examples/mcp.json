@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "domain": {
+      "command": "python",
+      "args": ["-u", "domain_memory/server.py", "--db", "domain_memory/workspace.sqlite3", "serve"]
+    }
+  }
+}

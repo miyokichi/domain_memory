@@ -1,0 +1,27 @@
+{
+  "product": "P1",
+  "stage": "etch",
+  "item": "via_diameter",
+  "line": "STD",
+  "report": "寸法評価",
+  "layout": "L1",
+  "date": "2026-07-01",
+  "cells": [
+    {
+      "source": "lot-A.xlsx",
+      "revision": "L1",
+      "location": "評価!D8",
+      "header": "設計 / CD",
+      "value": "240",
+      "unit": "nm"
+    },
+    {
+      "source": "lot-A.xlsx",
+      "revision": "L1",
+      "location": "評価!G8",
+      "header": "測定結果 / CD",
+      "value": "205",
+      "unit": "nm"
+    }
+  ]
+}

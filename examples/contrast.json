@@ -1,0 +1,24 @@
+{
+  "samples": [
+    {
+      "design": 240,
+      "measured": 180,
+      "result": "NG"
+    },
+    {
+      "design": 230,
+      "measured": 210,
+      "result": "OK"
+    }
+  ],
+  "probes": [
+    {
+      "design": 240,
+      "measured": 200
+    },
+    {
+      "design": 210,
+      "measured": 190
+    }
+  ]
+}

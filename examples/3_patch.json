@@ -1,0 +1,13 @@
+{
+  "product": "P1",
+  "stage": "etch",
+  "item": "via_diameter",
+  "line": "STD",
+  "kind": "rule",
+  "source": "GDR.pdf",
+  "revision": "B",
+  "location": "§3",
+  "start": "2026-06-01",
+  "min_nm": 210,
+  "finding_id": "demo3:1"
+}
