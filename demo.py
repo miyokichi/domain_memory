@@ -79,6 +79,9 @@ def run(mem, export=None):
             patch = rule(1, 200, "2026-01-01", "A") if n == 1 else rule(3, 210, "2026-06-01", "B")
         cases = [test("no measurement mapped", query(None, "2026-05-31"), "UNKNOWN", "A", "missing_measurement")] if n == 1 else suite(n == 3)
         draft = mem.propose(patch)["draft"]
+        if n == 2:
+            candidate = mem.review_binding(draft)
+            mem.confirm_binding(draft, "demo-only", candidate["candidate_hash"])
         report = mem.evaluate(draft, cases)
         release = mem.approve(draft, cases, "demo-only")
         answer = mem.check(q)

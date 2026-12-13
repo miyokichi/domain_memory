@@ -1,13 +1,29 @@
 """Bounded inference, without any model credentials."""
-from memory import require, number, match, SCOPE
+from memory import require, fields, number, match, header_issue, SCOPE
 
 
-def learn_header(memory, finding_id, corrected, location):
-    """Derive a scoped header mapping from a confirmed example, never a threshold."""
+def learn_header(memory, finding_id, corrected=None, location=None, source=None, revision=None):
+    """Propose one scoped mapping from cited cells. Confirmation is a separate operation."""
     f = memory.finding(finding_id)
-    cells = [c for c in corrected["cells"] if c["location"] == location]
-    require(len(cells) == 1, "need one corrected cell")
+    require((source is None) == (revision is None), "specify both source and revision")
+    if corrected is None:
+        links = memory.review_links(finding_id) or {}
+        observations = links.get("observations", [])
+        require(len(observations) == 1, "provide corrected input for the cited cell and scope")
+        corrected = observations[0]
+    cells = corrected["cells"]
+    if source is not None:
+        cells = [c for c in cells if c["source"] == source and c["revision"] == revision]
+    if location is None:
+        cells = [c for c in cells if any(match(d, c, "source revision location")
+                                         for d in f["documents"])]
+    else:
+        cells = [c for c in cells if c["location"] == location]
+    require(len(cells) == 1, "need one cited cell; specify source, revision and location")
     c = cells[0]
+    fields(c, "header source revision location unit")
+    issue = header_issue(c["header"])
+    require(not issue and c.get("role", "measured") == "measured", issue or "not measured")
     require(any(match(d, c, "source revision location") for d in f["documents"]),
             "the finding must cite the corrected cell")
     number(c["value"], c["unit"])

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "review_id": "demo4",
+  "session_id": "synthetic",
+  "focus": "実測欄の訂正",
+  "new_from": 2,
+  "log": [
+    {
+      "id": "synthetic:1",
+      "role": "tool",
+      "sequence": 1,
+      "tool": "mcp__domain__check",
+      "succeeded": true,
+      "arguments": {
+        "product": "P1",
+        "stage": "etch",
+        "item": "via_diameter",
+        "line": "STD",
+        "report": "寸法評価",
+        "layout": "L2",
+        "date": "2026-05-31",
+        "cells": [
+          {
+            "source": "new.xlsx",
+            "revision": "L2",
+            "location": "評価!D8",
+            "header": "設計 / CD",
+            "value": "240",
+            "unit": "nm"
+          },
+          {
+            "source": "new.xlsx",
+            "revision": "L2",
+            "location": "評価!G8",
+            "header": "測定結果 / CD",
+            "value": "205",
+            "unit": "nm"
+          }
+        ]
+      },
+      "text": "UNKNOWN / missing_measurement"
+    },
+    {
+      "id": "synthetic:2",
+      "role": "user",
+      "sequence": 2,
+      "text": "new.xlsx L2 評価!G8 の「測定結果 / CD」が実測です。設計欄は使いません。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "demo4:1",
+      "kind": "correction",
+      "title": "実測欄の確認",
+      "status": "ready",
+      "pending_reason": null,
+      "statement": "測定結果 / CD が実測",
+      "scope": "P1 etch STD L2",
+      "reuse": "同じ書式の別ロット",
+      "documents": [
+        {
+          "source": "new.xlsx",
+          "revision": "L2",
+          "location": "評価!G8",
+          "log_ids": [
+            "synthetic:1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "log_id": "synthetic:2",
+          "quote": "new.xlsx L2 評価!G8 の「測定結果 / CD」が実測です。"
+        }
+      ]
+    }
+  ]
+}

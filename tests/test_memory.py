@@ -116,7 +116,8 @@ class Tests(unittest.TestCase):
         raw = subprocess.check_output([sys.executable,str(EX.parent/"server.py"),"--db",":memory:","serve"],
                                       input="".join(json.dumps(r)+"\n" for r in messages),encoding="utf-8",timeout=10)
         res = [json.loads(l)["result"] for l in raw.splitlines()]
-        self.assertEqual(len(res[1]["tools"]),4)
+        self.assertEqual({t["name"] for t in res[1]["tools"]},
+                         {"context", "check", "contrast", "suggest_header", "diagnose"})
         self.assertTrue(res[2]["isError"])
 
     def test_cannot_omit_previous_cases(self):

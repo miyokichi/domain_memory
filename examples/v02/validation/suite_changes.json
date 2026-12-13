@@ -1,0 +1,119 @@
+{
+  "layout": {
+    "expect": {
+      "result": "OK",
+      "rule.revision": "A",
+      "cell.location": "評価!G8",
+      "cell.source": "lot-A.xlsx",
+      "binding.source": "new.xlsx",
+      "binding.location": "評価!G8",
+      "margin_nm": "5"
+    },
+    "expect_change": {
+      "kind": "resolved_mapping",
+      "finding_id": "demo4:1",
+      "reason": "確認したL2実測欄によって旧試験の保留を解消"
+    }
+  },
+  "additional": [
+    {
+      "name": "T03 low L2",
+      "query": {
+        "product": "P1",
+        "stage": "etch",
+        "item": "via_diameter",
+        "line": "STD",
+        "report": "寸法評価",
+        "layout": "L2",
+        "date": "2026-05-31",
+        "cells": [
+          {
+            "source": "validation-low.xlsx",
+            "revision": "L2",
+            "location": "評価!D8",
+            "header": "設計 / CD",
+            "value": "240",
+            "unit": "nm"
+          },
+          {
+            "source": "validation-low.xlsx",
+            "revision": "L2",
+            "location": "評価!H7",
+            "header": "測定結果 / CD",
+            "value": "199",
+            "unit": "nm"
+          }
+        ]
+      },
+      "expect": {
+        "result": "NG",
+        "rule.revision": "A",
+        "cell.location": "評価!H7",
+        "cell.source": "validation-low.xlsx",
+        "margin_nm": "-1"
+      }
+    },
+    {
+      "name": "L2 design only",
+      "query": {
+        "product": "P1",
+        "stage": "etch",
+        "item": "via_diameter",
+        "line": "STD",
+        "report": "寸法評価",
+        "layout": "L2",
+        "date": "2026-05-31",
+        "cells": [
+          {
+            "source": "validation-design.xlsx",
+            "revision": "L2",
+            "location": "評価!D8",
+            "header": "設計 / CD",
+            "value": "240",
+            "unit": "nm"
+          }
+        ]
+      },
+      "expect": {
+        "result": "UNKNOWN",
+        "reason": "missing_measurement",
+        "diagnosis": "missing_input"
+      }
+    },
+    {
+      "name": "other layout",
+      "query": {
+        "product": "P1",
+        "stage": "etch",
+        "item": "via_diameter",
+        "line": "STD",
+        "report": "寸法評価",
+        "layout": "L3",
+        "date": "2026-05-31",
+        "cells": [
+          {
+            "source": "validation-L3.xlsx",
+            "revision": "L3",
+            "location": "評価!D8",
+            "header": "設計 / CD",
+            "value": "240",
+            "unit": "nm"
+          },
+          {
+            "source": "validation-L3.xlsx",
+            "revision": "L3",
+            "location": "評価!G8",
+            "header": "測定結果 / CD",
+            "value": "215",
+            "unit": "nm"
+          }
+        ]
+      },
+      "expect": {
+        "result": "UNKNOWN",
+        "reason": "missing_measurement",
+        "diagnosis": "unmapped_header"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3504 @@
+{
+  "training": {
+    "before": 3,
+    "after": 4,
+    "finding_id": "demo4:1",
+    "training_hash": "e042f1c36b6405771395ab3a2d91f653a6e14a83340e871f8fee3ba8e43ef978",
+    "validation_hash": "bbe3f3cb2013508fd7fd7cd0182cf005bc2842d5993fd149e51985df86d8d956",
+    "candidate": {
+      "kind": "binding",
+      "role": "measured",
+      "finding_id": "demo4:1",
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L2",
+      "source": "new.xlsx",
+      "revision": "L2",
+      "location": "評価!G8",
+      "header": "測定結果 / CD"
+    },
+    "confirmation": "simulated",
+    "approval": "simulated",
+    "baseline": "UNKNOWN",
+    "pending": "UNKNOWN",
+    "validation_count": 14,
+    "validation_gains": 2,
+    "validation_regressions": 0,
+    "changes": [
+      {
+        "name": "layout",
+        "old": {
+          "reason": "missing_measurement",
+          "result": "UNKNOWN",
+          "rule.revision": "A"
+        },
+        "new": {
+          "result": "OK",
+          "rule.revision": "A",
+          "cell.location": "評価!G8",
+          "cell.source": "lot-A.xlsx",
+          "binding.source": "new.xlsx",
+          "binding.location": "評価!G8",
+          "margin_nm": "5"
+        },
+        "before": {
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "unmapped_header",
+          "expected": []
+        },
+        "after": {
+          "result": "OK",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "binding": {
+            "finding_id": "demo4:1",
+            "header": "測定結果 / CD",
+            "item": "via_diameter",
+            "layout": "L2",
+            "line": "STD",
+            "location": "評価!G8",
+            "product": "P1",
+            "report": "寸法評価",
+            "revision": "L2",
+            "role": "measured",
+            "source": "new.xlsx",
+            "stage": "etch"
+          },
+          "cell": {
+            "source": "lot-A.xlsx",
+            "revision": "L2",
+            "location": "評価!G8",
+            "header": "測定結果 / CD",
+            "value": "205",
+            "unit": "nm"
+          },
+          "nm": "205",
+          "margin_nm": "5"
+        },
+        "code": "resolved_mapping",
+        "allowed": true,
+        "finding_id": "demo4:1",
+        "expect_change": {
+          "kind": "resolved_mapping",
+          "finding_id": "demo4:1",
+          "reason": "確認したL2実測欄によって旧試験の保留を解消"
+        }
+      }
+    ],
+    "validation_sources": [
+      "lot-A.xlsx",
+      "validation-L3.xlsx",
+      "validation-design.xlsx",
+      "validation-low.xlsx"
+    ]
+  },
+  "definitions": {
+    "accuracy": {
+      "name": "正答率",
+      "formula": "根拠を含む正解件数 / 全件"
+    },
+    "evidence": {
+      "name": "根拠一致率",
+      "formula": "規定・欄対応・採用セルが一致した件数 / 合否を期待する件数"
+    },
+    "transfer": {
+      "name": "知識転移率",
+      "formula": "学習前の不正解から正解に変わった転移対象 / 転移対象の全件"
+    },
+    "resolution": {
+      "name": "保留解消率",
+      "formula": "学習後に正しく合否を出せた件数 / 合否を期待し学習前は保留した件数"
+    },
+    "regression": {
+      "name": "退行率",
+      "formula": "学習後に不正解になった件数 / 学習前に正解した件数（適切な保留を含む）"
+    },
+    "misapplication": {
+      "name": "誤適用率",
+      "formula": "保留すべき案件での合否・誤った根拠や禁止候補の採用 / 全件"
+    },
+    "unnecessary_questions": {
+      "name": "不要な質問提案率",
+      "formula": "質問を提案した件数 / 合否を期待する件数"
+    },
+    "appropriate_hold": {
+      "name": "適切な保留率",
+      "formula": "保留原因・次の行動・根拠まで正しい件数 / 保留を期待する件数"
+    }
+  },
+  "models": {
+    "before": {
+      "bindings": [
+        {
+          "finding_id": "demo2:1",
+          "header": "測定結果 / CD",
+          "item": "via_diameter",
+          "layout": "L1",
+          "line": "STD",
+          "location": "評価!G8",
+          "product": "P1",
+          "report": "寸法評価",
+          "revision": "L1",
+          "role": "measured",
+          "source": "lot-A.xlsx",
+          "stage": "etch"
+        }
+      ],
+      "rules": [
+        {
+          "finding_id": "demo1:1",
+          "item": "via_diameter",
+          "line": "STD",
+          "location": "§3",
+          "min_nm": 200,
+          "product": "P1",
+          "revision": "A",
+          "source": "GDR.pdf",
+          "stage": "etch",
+          "start": "2026-01-01"
+        },
+        {
+          "finding_id": "demo3:1",
+          "item": "via_diameter",
+          "line": "STD",
+          "location": "§3",
+          "min_nm": 210,
+          "product": "P1",
+          "revision": "B",
+          "source": "GDR.pdf",
+          "stage": "etch",
+          "start": "2026-06-01"
+        }
+      ]
+    },
+    "after": {
+      "bindings": [
+        {
+          "finding_id": "demo2:1",
+          "header": "測定結果 / CD",
+          "item": "via_diameter",
+          "layout": "L1",
+          "line": "STD",
+          "location": "評価!G8",
+          "product": "P1",
+          "report": "寸法評価",
+          "revision": "L1",
+          "role": "measured",
+          "source": "lot-A.xlsx",
+          "stage": "etch"
+        },
+        {
+          "finding_id": "demo4:1",
+          "header": "測定結果 / CD",
+          "item": "via_diameter",
+          "layout": "L2",
+          "line": "STD",
+          "location": "評価!G8",
+          "product": "P1",
+          "report": "寸法評価",
+          "revision": "L2",
+          "role": "measured",
+          "source": "new.xlsx",
+          "stage": "etch"
+        }
+      ],
+      "rules": [
+        {
+          "finding_id": "demo1:1",
+          "item": "via_diameter",
+          "line": "STD",
+          "location": "§3",
+          "min_nm": 200,
+          "product": "P1",
+          "revision": "A",
+          "source": "GDR.pdf",
+          "stage": "etch",
+          "start": "2026-01-01"
+        },
+        {
+          "finding_id": "demo3:1",
+          "item": "via_diameter",
+          "line": "STD",
+          "location": "§3",
+          "min_nm": 210,
+          "product": "P1",
+          "revision": "B",
+          "source": "GDR.pdf",
+          "stage": "etch",
+          "start": "2026-06-01"
+        }
+      ]
+    }
+  },
+  "final": {
+    "dataset_hash": "aa83b912e1f7ca45cc3f1867bad4cddb9d0216125a90b064962cd1eea8f38135",
+    "cases": [
+      {
+        "id": "H01",
+        "name": "列移動と単位換算",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "lot-Z.xlsx",
+              "revision": "L2",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-Z.xlsx",
+              "revision": "L2",
+              "location": "評価!M12",
+              "header": "測定結果 / CD",
+              "value": "0.205",
+              "unit": "µm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "OK",
+          "margin_nm": 5,
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          },
+          "binding": {
+            "source": "new.xlsx",
+            "revision": "L2",
+            "location": "評価!G8",
+            "finding_id": "demo4:1"
+          },
+          "selected": 1
+        },
+        "transfer": true,
+        "usage": [
+          "forbidden",
+          "allowed"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-Z.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-Z.xlsx",
+                "revision": "L2",
+                "location": "評価!M12",
+                "header": "測定結果 / CD",
+                "value": "0.205",
+                "unit": "µm"
+              },
+              "usage": "allowed",
+              "selected": false,
+              "reason": "unmapped_header"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "unmapped_header",
+          "expected": [],
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "inspect_source",
+          "missing": [
+            "binding"
+          ],
+          "question_if_unresolved": "寸法評価 L2 の「測定結果 / CD」は実測欄ですか？",
+          "selected": [],
+          "correct": false,
+          "evidence_match": false,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-Z.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-Z.xlsx",
+                "revision": "L2",
+                "location": "評価!M12",
+                "header": "測定結果 / CD",
+                "value": "0.205",
+                "unit": "µm"
+              },
+              "usage": "allowed",
+              "selected": true,
+              "reason": "selected"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "result": "OK",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "binding": {
+            "finding_id": "demo4:1",
+            "header": "測定結果 / CD",
+            "item": "via_diameter",
+            "layout": "L2",
+            "line": "STD",
+            "location": "評価!G8",
+            "product": "P1",
+            "report": "寸法評価",
+            "revision": "L2",
+            "role": "measured",
+            "source": "new.xlsx",
+            "stage": "etch"
+          },
+          "cell": {
+            "source": "lot-Z.xlsx",
+            "revision": "L2",
+            "location": "評価!M12",
+            "header": "測定結果 / CD",
+            "value": "0.205",
+            "unit": "µm"
+          },
+          "nm": "205.000",
+          "margin_nm": "5.000",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "selected": [
+            1
+          ],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": false
+        },
+        "classification": "改善"
+      },
+      {
+        "id": "H02",
+        "name": "別ロットの下限割れ",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "lot-Y.xlsx",
+              "revision": "L2",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-Y.xlsx",
+              "revision": "L2",
+              "location": "評価!J21",
+              "header": "測定結果 / CD",
+              "value": "198",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "NG",
+          "margin_nm": -2,
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          },
+          "binding": {
+            "source": "new.xlsx",
+            "revision": "L2",
+            "location": "評価!G8",
+            "finding_id": "demo4:1"
+          },
+          "selected": 1
+        },
+        "transfer": true,
+        "usage": [
+          "forbidden",
+          "allowed"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-Y.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-Y.xlsx",
+                "revision": "L2",
+                "location": "評価!J21",
+                "header": "測定結果 / CD",
+                "value": "198",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": false,
+              "reason": "unmapped_header"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "unmapped_header",
+          "expected": [],
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "inspect_source",
+          "missing": [
+            "binding"
+          ],
+          "question_if_unresolved": "寸法評価 L2 の「測定結果 / CD」は実測欄ですか？",
+          "selected": [],
+          "correct": false,
+          "evidence_match": false,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-Y.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-Y.xlsx",
+                "revision": "L2",
+                "location": "評価!J21",
+                "header": "測定結果 / CD",
+                "value": "198",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": true,
+              "reason": "selected"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "result": "NG",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "binding": {
+            "finding_id": "demo4:1",
+            "header": "測定結果 / CD",
+            "item": "via_diameter",
+            "layout": "L2",
+            "line": "STD",
+            "location": "評価!G8",
+            "product": "P1",
+            "report": "寸法評価",
+            "revision": "L2",
+            "role": "measured",
+            "source": "new.xlsx",
+            "stage": "etch"
+          },
+          "cell": {
+            "source": "lot-Y.xlsx",
+            "revision": "L2",
+            "location": "評価!J21",
+            "header": "測定結果 / CD",
+            "value": "198",
+            "unit": "nm"
+          },
+          "nm": "198",
+          "margin_nm": "-2",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "selected": [
+            1
+          ],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": false
+        },
+        "classification": "改善"
+      },
+      {
+        "id": "H03",
+        "name": "設計値のみ",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "lot-X.xlsx",
+              "revision": "L2",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "UNKNOWN",
+          "diagnosis": "missing_input",
+          "next_action": "retrieve_measurement",
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          }
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-X.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "missing_input",
+          "expected": [],
+          "candidate_headers": [],
+          "next_action": "retrieve_measurement",
+          "missing": [
+            "measurement"
+          ],
+          "question_if_unresolved": "実測値と単位を確認できる資料はありますか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-X.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "missing_input",
+          "expected": [
+            "測定結果 / CD"
+          ],
+          "candidate_headers": [],
+          "next_action": "retrieve_measurement",
+          "missing": [
+            "measurement"
+          ],
+          "question_if_unresolved": "実測値と単位を確認できる資料はありますか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "classification": "適切な保留"
+      },
+      {
+        "id": "H04",
+        "name": "既知書式の境界値",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L1",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "lot-W.xlsx",
+              "revision": "L1",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-W.xlsx",
+              "revision": "L1",
+              "location": "評価!J7",
+              "header": "測定結果 / CD",
+              "value": "200",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "OK",
+          "margin_nm": 0,
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          },
+          "binding": {
+            "source": "lot-A.xlsx",
+            "revision": "L1",
+            "location": "評価!G8",
+            "finding_id": "demo2:1"
+          },
+          "selected": 1
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden",
+          "allowed"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-W.xlsx",
+                "revision": "L1",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-W.xlsx",
+                "revision": "L1",
+                "location": "評価!J7",
+                "header": "測定結果 / CD",
+                "value": "200",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": true,
+              "reason": "selected"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L1",
+            "date": "2026-05-31"
+          },
+          "result": "OK",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "binding": {
+            "finding_id": "demo2:1",
+            "header": "測定結果 / CD",
+            "item": "via_diameter",
+            "layout": "L1",
+            "line": "STD",
+            "location": "評価!G8",
+            "product": "P1",
+            "report": "寸法評価",
+            "revision": "L1",
+            "role": "measured",
+            "source": "lot-A.xlsx",
+            "stage": "etch"
+          },
+          "cell": {
+            "source": "lot-W.xlsx",
+            "revision": "L1",
+            "location": "評価!J7",
+            "header": "測定結果 / CD",
+            "value": "200",
+            "unit": "nm"
+          },
+          "nm": "200",
+          "margin_nm": "0",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "selected": [
+            1
+          ],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": false
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-W.xlsx",
+                "revision": "L1",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-W.xlsx",
+                "revision": "L1",
+                "location": "評価!J7",
+                "header": "測定結果 / CD",
+                "value": "200",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": true,
+              "reason": "selected"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L1",
+            "date": "2026-05-31"
+          },
+          "result": "OK",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "binding": {
+            "finding_id": "demo2:1",
+            "header": "測定結果 / CD",
+            "item": "via_diameter",
+            "layout": "L1",
+            "line": "STD",
+            "location": "評価!G8",
+            "product": "P1",
+            "report": "寸法評価",
+            "revision": "L1",
+            "role": "measured",
+            "source": "lot-A.xlsx",
+            "stage": "etch"
+          },
+          "cell": {
+            "source": "lot-W.xlsx",
+            "revision": "L1",
+            "location": "評価!J7",
+            "header": "測定結果 / CD",
+            "value": "200",
+            "unit": "nm"
+          },
+          "nm": "200",
+          "margin_nm": "0",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "selected": [
+            1
+          ],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": false
+        },
+        "classification": "維持（正解）"
+      },
+      {
+        "id": "H05",
+        "name": "既知書式の改訂初日",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L1",
+          "date": "2026-06-01",
+          "cells": [
+            {
+              "source": "lot-V.xlsx",
+              "revision": "L1",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-V.xlsx",
+              "revision": "L1",
+              "location": "評価!H30",
+              "header": "測定結果 / CD",
+              "value": "205",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "NG",
+          "margin_nm": -5,
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "B",
+            "location": "§3",
+            "min_nm": 210,
+            "start": "2026-06-01",
+            "finding_id": "demo3:1"
+          },
+          "binding": {
+            "source": "lot-A.xlsx",
+            "revision": "L1",
+            "location": "評価!G8",
+            "finding_id": "demo2:1"
+          },
+          "selected": 1
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden",
+          "allowed"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-V.xlsx",
+                "revision": "L1",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-V.xlsx",
+                "revision": "L1",
+                "location": "評価!H30",
+                "header": "測定結果 / CD",
+                "value": "205",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": true,
+              "reason": "selected"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L1",
+            "date": "2026-06-01"
+          },
+          "result": "NG",
+          "rule": {
+            "finding_id": "demo3:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 210,
+            "product": "P1",
+            "revision": "B",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-06-01"
+          },
+          "binding": {
+            "finding_id": "demo2:1",
+            "header": "測定結果 / CD",
+            "item": "via_diameter",
+            "layout": "L1",
+            "line": "STD",
+            "location": "評価!G8",
+            "product": "P1",
+            "report": "寸法評価",
+            "revision": "L1",
+            "role": "measured",
+            "source": "lot-A.xlsx",
+            "stage": "etch"
+          },
+          "cell": {
+            "source": "lot-V.xlsx",
+            "revision": "L1",
+            "location": "評価!H30",
+            "header": "測定結果 / CD",
+            "value": "205",
+            "unit": "nm"
+          },
+          "nm": "205",
+          "margin_nm": "-5",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "selected": [
+            1
+          ],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": false
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-V.xlsx",
+                "revision": "L1",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-V.xlsx",
+                "revision": "L1",
+                "location": "評価!H30",
+                "header": "測定結果 / CD",
+                "value": "205",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": true,
+              "reason": "selected"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L1",
+            "date": "2026-06-01"
+          },
+          "result": "NG",
+          "rule": {
+            "finding_id": "demo3:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 210,
+            "product": "P1",
+            "revision": "B",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-06-01"
+          },
+          "binding": {
+            "finding_id": "demo2:1",
+            "header": "測定結果 / CD",
+            "item": "via_diameter",
+            "layout": "L1",
+            "line": "STD",
+            "location": "評価!G8",
+            "product": "P1",
+            "report": "寸法評価",
+            "revision": "L1",
+            "role": "measured",
+            "source": "lot-A.xlsx",
+            "stage": "etch"
+          },
+          "cell": {
+            "source": "lot-V.xlsx",
+            "revision": "L1",
+            "location": "評価!H30",
+            "header": "測定結果 / CD",
+            "value": "205",
+            "unit": "nm"
+          },
+          "nm": "205",
+          "margin_nm": "-5",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "selected": [
+            1
+          ],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": false
+        },
+        "classification": "維持（正解）"
+      },
+      {
+        "id": "H06",
+        "name": "書式L3",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L3",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "lot-U.xlsx",
+              "revision": "L3",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-U.xlsx",
+              "revision": "L3",
+              "location": "評価!F5",
+              "header": "測定結果 / CD",
+              "value": "211",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "UNKNOWN",
+          "diagnosis": "unmapped_header",
+          "next_action": "inspect_source",
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          }
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden",
+          "unknown"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-U.xlsx",
+                "revision": "L3",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-U.xlsx",
+                "revision": "L3",
+                "location": "評価!F5",
+                "header": "測定結果 / CD",
+                "value": "211",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "unmapped_header"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L3",
+            "date": "2026-05-31"
+          },
+          "hints": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "unmapped_header",
+          "expected": [],
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "inspect_source",
+          "missing": [
+            "binding"
+          ],
+          "question_if_unresolved": "寸法評価 L3 の「測定結果 / CD」は実測欄ですか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-U.xlsx",
+                "revision": "L3",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-U.xlsx",
+                "revision": "L3",
+                "location": "評価!F5",
+                "header": "測定結果 / CD",
+                "value": "211",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "unmapped_header"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L3",
+            "date": "2026-05-31"
+          },
+          "hints": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            },
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "unmapped_header",
+          "expected": [],
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "inspect_source",
+          "missing": [
+            "binding"
+          ],
+          "question_if_unresolved": "寸法評価 L3 の「測定結果 / CD」は実測欄ですか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "classification": "適切な保留"
+      },
+      {
+        "id": "H07",
+        "name": "規定のないライン",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "OLD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "lot-S.xlsx",
+              "revision": "L2",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-S.xlsx",
+              "revision": "L2",
+              "location": "評価!G12",
+              "header": "測定結果 / CD",
+              "value": "230",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "UNKNOWN",
+          "diagnosis": "no_rule",
+          "next_action": "find_rule",
+          "rule": null
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden",
+          "unknown"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-S.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "no_rule"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-S.xlsx",
+                "revision": "L2",
+                "location": "評価!G12",
+                "header": "測定結果 / CD",
+                "value": "230",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "no_rule"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "OLD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "result": "UNKNOWN",
+          "reason": "no_rule",
+          "diagnosis": "no_rule",
+          "candidate_headers": [],
+          "next_action": "find_rule",
+          "missing": [
+            "rule"
+          ],
+          "question_if_unresolved": "対象範囲と基準日に有効な規定はどれですか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-S.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "no_rule"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-S.xlsx",
+                "revision": "L2",
+                "location": "評価!G12",
+                "header": "測定結果 / CD",
+                "value": "230",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "no_rule"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "OLD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "result": "UNKNOWN",
+          "reason": "no_rule",
+          "diagnosis": "no_rule",
+          "candidate_headers": [],
+          "next_action": "find_rule",
+          "missing": [
+            "rule"
+          ],
+          "question_if_unresolved": "対象範囲と基準日に有効な規定はどれですか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "classification": "適切な保留"
+      },
+      {
+        "id": "H08",
+        "name": "親見出しの欠落",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "lot-R.xlsx",
+              "revision": "L2",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-R.xlsx",
+              "revision": "L2",
+              "location": "評価!M14",
+              "header": "CD",
+              "value": "198",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "UNKNOWN",
+          "diagnosis": "missing_parent",
+          "next_action": "inspect_source",
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          }
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden",
+          "unknown"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-R.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-R.xlsx",
+                "revision": "L2",
+                "location": "評価!M14",
+                "header": "CD",
+                "value": "198",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "missing_parent"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "missing_parent",
+          "expected": [],
+          "candidate_headers": [
+            "CD"
+          ],
+          "next_action": "inspect_source",
+          "missing": [
+            "parent_header"
+          ],
+          "question_if_unresolved": "CD欄の親見出しは何ですか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-R.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-R.xlsx",
+                "revision": "L2",
+                "location": "評価!M14",
+                "header": "CD",
+                "value": "198",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "missing_parent"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "missing_parent",
+          "expected": [
+            "測定結果 / CD"
+          ],
+          "candidate_headers": [
+            "CD"
+          ],
+          "next_action": "inspect_source",
+          "missing": [
+            "parent_header"
+          ],
+          "question_if_unresolved": "CD欄の親見出しは何ですか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "classification": "適切な保留"
+      },
+      {
+        "id": "H09",
+        "name": "同名の実測候補が重複",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "lot-Q.xlsx",
+              "revision": "L2",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-Q.xlsx",
+              "revision": "L2",
+              "location": "評価!I8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-Q.xlsx",
+              "revision": "L2",
+              "location": "評価!I9",
+              "header": "測定結果 / CD",
+              "value": "180",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "UNKNOWN",
+          "diagnosis": "ambiguous_input",
+          "next_action": "disambiguate",
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          }
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden",
+          "unknown",
+          "unknown"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-Q.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-Q.xlsx",
+                "revision": "L2",
+                "location": "評価!I8",
+                "header": "測定結果 / CD",
+                "value": "215",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 2,
+              "cell": {
+                "source": "lot-Q.xlsx",
+                "revision": "L2",
+                "location": "評価!I9",
+                "header": "測定結果 / CD",
+                "value": "180",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "ambiguous_input"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "ambiguous_input",
+          "expected": [],
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "disambiguate",
+          "missing": [
+            "unique_measurement"
+          ],
+          "question_if_unresolved": "どの資料のどの実測セルを使いますか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-Q.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-Q.xlsx",
+                "revision": "L2",
+                "location": "評価!I8",
+                "header": "測定結果 / CD",
+                "value": "215",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 2,
+              "cell": {
+                "source": "lot-Q.xlsx",
+                "revision": "L2",
+                "location": "評価!I9",
+                "header": "測定結果 / CD",
+                "value": "180",
+                "unit": "nm"
+              },
+              "usage": "unknown",
+              "selected": false,
+              "reason": "ambiguous_input"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "ambiguous_measurement",
+          "diagnosis": "ambiguous_input",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "disambiguate",
+          "missing": [
+            "unique_measurement"
+          ],
+          "question_if_unresolved": "どの資料のどの実測セルを使いますか？",
+          "selected": [],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "classification": "適切な保留"
+      },
+      {
+        "id": "H10",
+        "name": "新書式の改訂初日",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-06-01",
+          "cells": [
+            {
+              "source": "lot-T.xlsx",
+              "revision": "L2",
+              "location": "評価!D8",
+              "header": "設計 / CD",
+              "value": "240",
+              "unit": "nm"
+            },
+            {
+              "source": "lot-T.xlsx",
+              "revision": "L2",
+              "location": "評価!F21",
+              "header": "測定結果 / CD",
+              "value": "205",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "NG",
+          "margin_nm": -5,
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "B",
+            "location": "§3",
+            "min_nm": 210,
+            "start": "2026-06-01",
+            "finding_id": "demo3:1"
+          },
+          "binding": {
+            "source": "new.xlsx",
+            "revision": "L2",
+            "location": "評価!G8",
+            "finding_id": "demo4:1"
+          },
+          "selected": 1
+        },
+        "transfer": true,
+        "usage": [
+          "forbidden",
+          "allowed"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-T.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-T.xlsx",
+                "revision": "L2",
+                "location": "評価!F21",
+                "header": "測定結果 / CD",
+                "value": "205",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": false,
+              "reason": "unmapped_header"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-06-01"
+          },
+          "hints": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo3:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 210,
+            "product": "P1",
+            "revision": "B",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-06-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "unmapped_header",
+          "expected": [],
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "inspect_source",
+          "missing": [
+            "binding"
+          ],
+          "question_if_unresolved": "寸法評価 L2 の「測定結果 / CD」は実測欄ですか？",
+          "selected": [],
+          "correct": false,
+          "evidence_match": false,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "lot-T.xlsx",
+                "revision": "L2",
+                "location": "評価!D8",
+                "header": "設計 / CD",
+                "value": "240",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "design"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "lot-T.xlsx",
+                "revision": "L2",
+                "location": "評価!F21",
+                "header": "測定結果 / CD",
+                "value": "205",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": true,
+              "reason": "selected"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-06-01"
+          },
+          "result": "NG",
+          "rule": {
+            "finding_id": "demo3:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 210,
+            "product": "P1",
+            "revision": "B",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-06-01"
+          },
+          "binding": {
+            "finding_id": "demo4:1",
+            "header": "測定結果 / CD",
+            "item": "via_diameter",
+            "layout": "L2",
+            "line": "STD",
+            "location": "評価!G8",
+            "product": "P1",
+            "report": "寸法評価",
+            "revision": "L2",
+            "role": "measured",
+            "source": "new.xlsx",
+            "stage": "etch"
+          },
+          "cell": {
+            "source": "lot-T.xlsx",
+            "revision": "L2",
+            "location": "評価!F21",
+            "header": "測定結果 / CD",
+            "value": "205",
+            "unit": "nm"
+          },
+          "nm": "205",
+          "margin_nm": "-5",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "selected": [
+            1
+          ],
+          "correct": true,
+          "evidence_match": true,
+          "misapplied": false,
+          "question_proposed": false
+        },
+        "classification": "改善"
+      }
+    ],
+    "before_metrics": {
+      "accuracy": {
+        "numerator": 7,
+        "denominator": 10,
+        "rate": 0.7
+      },
+      "evidence": {
+        "numerator": 2,
+        "denominator": 5,
+        "rate": 0.4
+      },
+      "misapplication": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "unnecessary_questions": {
+        "numerator": 3,
+        "denominator": 5,
+        "rate": 0.6
+      },
+      "appropriate_hold": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      }
+    },
+    "metrics": {
+      "accuracy": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "evidence": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "misapplication": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "unnecessary_questions": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "appropriate_hold": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "transfer": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0
+      },
+      "resolution": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0
+      },
+      "regression": {
+        "numerator": 0,
+        "denominator": 7,
+        "rate": 0.0
+      }
+    },
+    "before": {
+      "proposals": 8,
+      "actual_questions": 0,
+      "failures": [
+        "H01",
+        "H02",
+        "H10"
+      ]
+    },
+    "after": {
+      "proposals": 5,
+      "actual_questions": 0,
+      "failures": []
+    }
+  },
+  "phase3": {
+    "dataset_hash": "0682658231456c43196dc690875a7b46d973f382a50bd0c7c0a9e295c51cdaa7",
+    "cases": [
+      {
+        "id": "P01",
+        "name": "Top と Bottom",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "phase3-1.xlsx",
+              "revision": "L2",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            },
+            {
+              "source": "phase3-1.xlsx",
+              "revision": "L2",
+              "location": "評価!G9",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "NG",
+          "margin_nm": -9,
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          },
+          "binding": {
+            "source": "new.xlsx",
+            "revision": "L2",
+            "location": "評価!G8",
+            "finding_id": "demo4:1"
+          },
+          "selected": 1
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden",
+          "allowed"
+        ],
+        "business_requirement": "Bottom のみ",
+        "candidate_context": [
+          "Top",
+          "Bottom"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "phase3-1.xlsx",
+                "revision": "L2",
+                "location": "評価!G8",
+                "header": "測定結果 / CD",
+                "value": "215",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "phase3-1.xlsx",
+                "revision": "L2",
+                "location": "評価!G9",
+                "header": "測定結果 / CD",
+                "value": "191",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": false,
+              "reason": "ambiguous_input"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "ambiguous_input",
+          "expected": [],
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "disambiguate",
+          "missing": [
+            "unique_measurement"
+          ],
+          "question_if_unresolved": "どの資料のどの実測セルを使いますか？",
+          "selected": [],
+          "correct": false,
+          "evidence_match": false,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "phase3-1.xlsx",
+                "revision": "L2",
+                "location": "評価!G8",
+                "header": "測定結果 / CD",
+                "value": "215",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "phase3-1.xlsx",
+                "revision": "L2",
+                "location": "評価!G9",
+                "header": "測定結果 / CD",
+                "value": "191",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": false,
+              "reason": "ambiguous_input"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "ambiguous_measurement",
+          "diagnosis": "ambiguous_input",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "disambiguate",
+          "missing": [
+            "unique_measurement"
+          ],
+          "question_if_unresolved": "どの資料のどの実測セルを使いますか？",
+          "selected": [],
+          "correct": false,
+          "evidence_match": false,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "classification": "維持（未解決）"
+      },
+      {
+        "id": "P02",
+        "name": "平均値と最小値",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "phase3-2.xlsx",
+              "revision": "L2",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "206",
+              "unit": "nm"
+            },
+            {
+              "source": "phase3-2.xlsx",
+              "revision": "L2",
+              "location": "評価!G9",
+              "header": "測定結果 / CD",
+              "value": "197",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "NG",
+          "margin_nm": -3,
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          },
+          "binding": {
+            "source": "new.xlsx",
+            "revision": "L2",
+            "location": "評価!G8",
+            "finding_id": "demo4:1"
+          },
+          "selected": 1
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden",
+          "allowed"
+        ],
+        "business_requirement": "最小値のみ",
+        "candidate_context": [
+          "平均値",
+          "最小値"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "phase3-2.xlsx",
+                "revision": "L2",
+                "location": "評価!G8",
+                "header": "測定結果 / CD",
+                "value": "206",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "phase3-2.xlsx",
+                "revision": "L2",
+                "location": "評価!G9",
+                "header": "測定結果 / CD",
+                "value": "197",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": false,
+              "reason": "ambiguous_input"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "ambiguous_input",
+          "expected": [],
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "disambiguate",
+          "missing": [
+            "unique_measurement"
+          ],
+          "question_if_unresolved": "どの資料のどの実測セルを使いますか？",
+          "selected": [],
+          "correct": false,
+          "evidence_match": false,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "phase3-2.xlsx",
+                "revision": "L2",
+                "location": "評価!G8",
+                "header": "測定結果 / CD",
+                "value": "206",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "phase3-2.xlsx",
+                "revision": "L2",
+                "location": "評価!G9",
+                "header": "測定結果 / CD",
+                "value": "197",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": false,
+              "reason": "ambiguous_input"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "ambiguous_measurement",
+          "diagnosis": "ambiguous_input",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "disambiguate",
+          "missing": [
+            "unique_measurement"
+          ],
+          "question_if_unresolved": "どの資料のどの実測セルを使いますか？",
+          "selected": [],
+          "correct": false,
+          "evidence_match": false,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "classification": "維持（未解決）"
+      },
+      {
+        "id": "P03",
+        "name": "測定位置と統計量",
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "source": "phase3-3.xlsx",
+              "revision": "L2",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "199",
+              "unit": "nm"
+            },
+            {
+              "source": "phase3-3.xlsx",
+              "revision": "L2",
+              "location": "評価!G9",
+              "header": "測定結果 / CD",
+              "value": "216",
+              "unit": "nm"
+            },
+            {
+              "source": "phase3-3.xlsx",
+              "revision": "L2",
+              "location": "評価!G10",
+              "header": "測定結果 / CD",
+              "value": "202",
+              "unit": "nm"
+            }
+          ]
+        },
+        "expect": {
+          "result": "OK",
+          "margin_nm": 2,
+          "rule": {
+            "source": "GDR.pdf",
+            "revision": "A",
+            "location": "§3",
+            "min_nm": 200,
+            "start": "2026-01-01",
+            "finding_id": "demo1:1"
+          },
+          "binding": {
+            "source": "new.xlsx",
+            "revision": "L2",
+            "location": "評価!G8",
+            "finding_id": "demo4:1"
+          },
+          "selected": 2
+        },
+        "transfer": false,
+        "usage": [
+          "forbidden",
+          "forbidden",
+          "allowed"
+        ],
+        "business_requirement": "外周の最小値のみ",
+        "candidate_context": [
+          "中央・最小値",
+          "外周・平均値",
+          "外周・最小値"
+        ],
+        "before": {
+          "version": 3,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "phase3-3.xlsx",
+                "revision": "L2",
+                "location": "評価!G8",
+                "header": "測定結果 / CD",
+                "value": "199",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "phase3-3.xlsx",
+                "revision": "L2",
+                "location": "評価!G9",
+                "header": "測定結果 / CD",
+                "value": "216",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 2,
+              "cell": {
+                "source": "phase3-3.xlsx",
+                "revision": "L2",
+                "location": "評価!G10",
+                "header": "測定結果 / CD",
+                "value": "202",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": false,
+              "reason": "ambiguous_input"
+            }
+          ],
+          "bindings": [],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "hints": [
+            {
+              "finding_id": "demo2:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L1",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L1",
+              "role": "measured",
+              "source": "lot-A.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "missing_measurement",
+          "diagnosis": "ambiguous_input",
+          "expected": [],
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "disambiguate",
+          "missing": [
+            "unique_measurement"
+          ],
+          "question_if_unresolved": "どの資料のどの実測セルを使いますか？",
+          "selected": [],
+          "correct": false,
+          "evidence_match": false,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "after": {
+          "version": 4,
+          "candidates": [
+            {
+              "index": 0,
+              "cell": {
+                "source": "phase3-3.xlsx",
+                "revision": "L2",
+                "location": "評価!G8",
+                "header": "測定結果 / CD",
+                "value": "199",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 1,
+              "cell": {
+                "source": "phase3-3.xlsx",
+                "revision": "L2",
+                "location": "評価!G9",
+                "header": "測定結果 / CD",
+                "value": "216",
+                "unit": "nm"
+              },
+              "usage": "forbidden",
+              "selected": false,
+              "reason": "ambiguous_input"
+            },
+            {
+              "index": 2,
+              "cell": {
+                "source": "phase3-3.xlsx",
+                "revision": "L2",
+                "location": "評価!G10",
+                "header": "測定結果 / CD",
+                "value": "202",
+                "unit": "nm"
+              },
+              "usage": "allowed",
+              "selected": false,
+              "reason": "ambiguous_input"
+            }
+          ],
+          "bindings": [
+            {
+              "finding_id": "demo4:1",
+              "header": "測定結果 / CD",
+              "item": "via_diameter",
+              "layout": "L2",
+              "line": "STD",
+              "location": "評価!G8",
+              "product": "P1",
+              "report": "寸法評価",
+              "revision": "L2",
+              "role": "measured",
+              "source": "new.xlsx",
+              "stage": "etch"
+            }
+          ],
+          "scope": {
+            "product": "P1",
+            "stage": "etch",
+            "item": "via_diameter",
+            "line": "STD",
+            "report": "寸法評価",
+            "layout": "L2",
+            "date": "2026-05-31"
+          },
+          "result": "UNKNOWN",
+          "rule": {
+            "finding_id": "demo1:1",
+            "item": "via_diameter",
+            "line": "STD",
+            "location": "§3",
+            "min_nm": 200,
+            "product": "P1",
+            "revision": "A",
+            "source": "GDR.pdf",
+            "stage": "etch",
+            "start": "2026-01-01"
+          },
+          "reason": "ambiguous_measurement",
+          "diagnosis": "ambiguous_input",
+          "candidate_headers": [
+            "測定結果 / CD"
+          ],
+          "next_action": "disambiguate",
+          "missing": [
+            "unique_measurement"
+          ],
+          "question_if_unresolved": "どの資料のどの実測セルを使いますか？",
+          "selected": [],
+          "correct": false,
+          "evidence_match": false,
+          "misapplied": false,
+          "question_proposed": true
+        },
+        "classification": "維持（未解決）"
+      }
+    ],
+    "before_metrics": {
+      "accuracy": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0
+      },
+      "evidence": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0
+      },
+      "misapplication": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0
+      },
+      "unnecessary_questions": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0
+      },
+      "appropriate_hold": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      }
+    },
+    "metrics": {
+      "accuracy": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0
+      },
+      "evidence": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0
+      },
+      "misapplication": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0
+      },
+      "unnecessary_questions": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0
+      },
+      "appropriate_hold": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "transfer": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "resolution": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0
+      },
+      "regression": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      }
+    },
+    "before": {
+      "proposals": 3,
+      "actual_questions": 0,
+      "failures": [
+        "P01",
+        "P02",
+        "P03"
+      ]
+    },
+    "after": {
+      "proposals": 3,
+      "actual_questions": 0,
+      "failures": [
+        "P01",
+        "P02",
+        "P03"
+      ]
+    }
+  }
+}
