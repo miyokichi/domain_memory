@@ -1,0 +1,129 @@
+{
+  "batch": "lab-D",
+  "sources": {
+    "f": {
+      "observation_id": "o09",
+      "document_id": "D05",
+      "revision": "L2",
+      "sheet": "評価",
+      "cell": "G8",
+      "source_cell": "F8",
+      "kind": "note",
+      "quote": "断面の底部で測定し、最小値を記録した。"
+    },
+    "g": {
+      "observation_id": "o10",
+      "document_id": "D05",
+      "revision": "L2",
+      "sheet": "評価",
+      "cell": "H8",
+      "source_cell": "F9",
+      "kind": "note",
+      "quote": "断面の上部で測定し、平均値を記録した。"
+    }
+  },
+  "proposals": [
+    {
+      "temporary_id": "X1",
+      "kind": "observation_attribute",
+      "subject": "測定観測",
+      "proposed_name": "断面内の測定位置",
+      "definition": "断面のうち、対象の測定を行った部位。",
+      "exclude": [
+        "表の上下",
+        "ウェハ面内の位置",
+        "装置の位置"
+      ],
+      "extract_when": "対象の測定と断面の部位に明示的な対応がある場合。",
+      "existing_relation": "unresolved",
+      "values": [
+        {
+          "obs": "p",
+          "ref": "f",
+          "span": [
+            3,
+            5,
+            "底部"
+          ],
+          "value": "底部",
+          "difference": [
+            3,
+            4,
+            "底"
+          ]
+        },
+        {
+          "obs": "q",
+          "ref": "g",
+          "span": [
+            3,
+            5,
+            "上部"
+          ],
+          "value": "上部",
+          "difference": [
+            3,
+            4,
+            "上"
+          ]
+        }
+      ],
+      "missing_value_policy": "unknown",
+      "status": "proposed",
+      "candidate_id": "lab-D:1"
+    },
+    {
+      "temporary_id": "X2",
+      "kind": "aggregation_method",
+      "subject": "記録された測定結果",
+      "proposed_name": "記録値の統計量",
+      "definition": "その測定について記録した値の集計方法。",
+      "exclude": [
+        "規定の下限",
+        "別の参考測定の統計量",
+        "候補中で一番小さい数値"
+      ],
+      "extract_when": "対象の測定結果として記録された統計量が明記されている場合。",
+      "existing_relation": "unresolved",
+      "values": [
+        {
+          "obs": "p",
+          "ref": "f",
+          "span": [
+            10,
+            13,
+            "最小値"
+          ],
+          "value": "最小値",
+          "difference": [
+            10,
+            12,
+            "最小"
+          ]
+        },
+        {
+          "obs": "q",
+          "ref": "g",
+          "span": [
+            10,
+            13,
+            "平均値"
+          ],
+          "value": "平均値",
+          "difference": [
+            10,
+            12,
+            "平均"
+          ]
+        }
+      ],
+      "missing_value_policy": "unknown",
+      "status": "proposed",
+      "candidate_id": "lab-D:2",
+      "unverified": [
+        "population",
+        "aggregation_scope"
+      ]
+    }
+  ]
+}

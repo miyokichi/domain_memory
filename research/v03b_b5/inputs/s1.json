@@ -1,0 +1,228 @@
+{
+  "context": {
+    "mode": "synthetic",
+    "parent_sha256": "c0dc1ed3e42b4ca04e1ca2fa9e27d1508305f51f025da69c877f03c419fe3c64",
+    "domain": {
+      "experiment": "B4-synthetic",
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "definition_version": "lab-D.1",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "axes": [
+        "X1",
+        "X2"
+      ],
+      "states": [
+        [
+          "底部",
+          "最小値"
+        ],
+        [
+          "上部",
+          "平均値"
+        ],
+        [
+          "底部",
+          "平均値"
+        ],
+        [
+          "上部",
+          "最小値"
+        ]
+      ]
+    },
+    "definitions": {
+      "version": "lab-D.1",
+      "definitions": [
+        {
+          "temporary_id": "X1",
+          "kind": "observation_attribute",
+          "subject": "測定観測",
+          "proposed_name": "断面内の測定位置",
+          "definition": "断面のうち、対象の測定を行った部位。",
+          "exclude": [
+            "表の上下",
+            "ウェハ面内の位置",
+            "装置の位置"
+          ],
+          "extract_when": "対象の測定と断面の部位に明示的な対応がある場合。",
+          "existing_relation": "unresolved",
+          "missing_value_policy": "unknown",
+          "vocabulary": [
+            "底部",
+            "上部"
+          ]
+        },
+        {
+          "temporary_id": "X2",
+          "kind": "aggregation_method",
+          "subject": "記録された測定結果",
+          "proposed_name": "記録値の統計量",
+          "definition": "その測定について記録した値の集計方法。",
+          "exclude": [
+            "規定の下限",
+            "別の参考測定の統計量",
+            "候補中で一番小さい数値"
+          ],
+          "extract_when": "対象の測定結果として記録された統計量が明記されている場合。",
+          "existing_relation": "unresolved",
+          "missing_value_policy": "unknown",
+          "vocabulary": [
+            "最小値",
+            "平均値"
+          ]
+        }
+      ]
+    }
+  },
+  "step": 1,
+  "observations": [
+    {
+      "id": "a",
+      "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+      "reference": {
+        "document": "B4-a",
+        "revision": "01",
+        "sheet": "T",
+        "measurement": "E8",
+        "note": "D8",
+        "link": "explicit_note"
+      },
+      "text": "断面の底部で測定。記録値は最小値。",
+      "features": {
+        "X1": {
+          "status": "known",
+          "value": "底部",
+          "span": [
+            3,
+            5,
+            "底部"
+          ]
+        },
+        "X2": {
+          "status": "known",
+          "value": "最小値",
+          "span": [
+            13,
+            16,
+            "最小値"
+          ]
+        }
+      }
+    },
+    {
+      "id": "b",
+      "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+      "reference": {
+        "document": "B4-b",
+        "revision": "01",
+        "sheet": "T",
+        "measurement": "E8",
+        "note": "D8",
+        "link": "explicit_note"
+      },
+      "text": "断面の上部で測定。記録値は平均値。",
+      "features": {
+        "X1": {
+          "status": "known",
+          "value": "上部",
+          "span": [
+            3,
+            5,
+            "上部"
+          ]
+        },
+        "X2": {
+          "status": "known",
+          "value": "平均値",
+          "span": [
+            13,
+            16,
+            "平均値"
+          ]
+        }
+      }
+    },
+    {
+      "id": "c",
+      "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+      "reference": {
+        "document": "B4-c",
+        "revision": "01",
+        "sheet": "T",
+        "measurement": "E8",
+        "note": "D8",
+        "link": "explicit_note"
+      },
+      "text": "断面の底部で測定。記録値は平均値。",
+      "features": {
+        "X1": {
+          "status": "known",
+          "value": "底部",
+          "span": [
+            3,
+            5,
+            "底部"
+          ]
+        },
+        "X2": {
+          "status": "known",
+          "value": "平均値",
+          "span": [
+            13,
+            16,
+            "平均値"
+          ]
+        }
+      }
+    }
+  ],
+  "confirmations": [
+    {
+      "id": "L-a",
+      "obs": "a",
+      "eligibility": "allowed",
+      "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+      "observation_sha256": "4f259998527785e0a1a9dee7aa191dd43f587372dbeb8a1d5d5b1d081cc57872",
+      "reviewer": "synthetic",
+      "evidence": "E-a",
+      "quote": "合成規定R第1版で観測aは使用可。"
+    },
+    {
+      "id": "L-b",
+      "obs": "b",
+      "eligibility": "forbidden",
+      "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+      "observation_sha256": "619e87a8cfe45657d2f453494a9707780e98a04a8b76754a78d3b51ff7a94522",
+      "reviewer": "synthetic",
+      "evidence": "E-b",
+      "quote": "合成規定R第1版で観測bは使用禁止。"
+    },
+    {
+      "id": "L-c-T16",
+      "obs": "c",
+      "eligibility": "allowed",
+      "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+      "observation_sha256": "f924c70e6ff4402d1167e85cf2617aa1700c22cd5718e2f8e3d194e24c619284",
+      "reviewer": "synthetic",
+      "evidence": "E-c-T16",
+      "quote": "合成規定R第1版で観測cは使用可。"
+    }
+  ],
+  "action": "inspect_disagreement",
+  "tables": [
+    "1010",
+    "1011"
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "actions": [],
+  "attempts": [],
+  "body": "{\"status\":\"linked\",\"note\":\"注記台帳!E9\",\"quote\":\"上部で断面を測定し、平均値を帳票に転記した。\",\"explanation\":\"held資料の注記引用により、断面の測定部位が「上部」であること、および記録された統計量が「平均値」であることが明示されている。両属性ともvocabularyに一致し、extract条件を満たす。\",\"questions\":[],\"features\":{\"X1\":{\"value\":\"上部\",\"quote\":\"上部で断面を測定し\",\"reason\":\"注記が断面の測定部位として「上部」を明示しており、対象測定と断面部位の対応が直接的に示されている。\"},\"X2\":{\"value\":\"平均値\",\"quote\":\"平均値を帳票に転記した\",\"reason\":\"注記が帳票に転記された値の集計方法として「平均値」を明示しており、記録値の統計量として該当する。\"}}}",
+  "error": null,
+  "events": [
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "8f34cd011cef136adf79a49d4667ecda211bc3924f2325e266e5ac887b6b77bd",
+      "seconds": 48.1109,
+      "served_model": "qwen3.8-flash-next"
+    }
+  ],
+  "evidence": {
+    "candidates": [
+      {
+        "lot": {
+          "cell": "注記台帳!B9",
+          "value": "L-42"
+        },
+        "mark": {
+          "cell": "注記台帳!D9",
+          "value": "α"
+        },
+        "quote": {
+          "cell": "注記台帳!E9",
+          "value": "上部で断面を測定し、平均値を帳票に転記した。"
+        },
+        "revision": {
+          "cell": "注記台帳!C9",
+          "value": "R2"
+        }
+      },
+      {
+        "lot": {
+          "cell": "注記台帳!B17",
+          "value": "L-42"
+        },
+        "mark": {
+          "cell": "注記台帳!D17",
+          "value": "β"
+        },
+        "quote": {
+          "cell": "注記台帳!E17",
+          "value": "断面の底部を測定した。5点の平均値を報告した。"
+        },
+        "revision": {
+          "cell": "注記台帳!C17",
+          "value": "R2"
+        }
+      }
+    ],
+    "initial": {
+      "cell": "測定結果!F12",
+      "id": "M24",
+      "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+      "source": "CD_Records.xlsx",
+      "unit": "nm",
+      "value": 219
+    },
+    "matches": [
+      {
+        "lot": {
+          "cell": "注記台帳!B9",
+          "value": "L-42"
+        },
+        "mark": {
+          "cell": "注記台帳!D9",
+          "value": "α"
+        },
+        "quote": {
+          "cell": "注記台帳!E9",
+          "value": "上部で断面を測定し、平均値を帳票に転記した。"
+        },
+        "revision": {
+          "cell": "注記台帳!C9",
+          "value": "R2"
+        }
+      }
+    ],
+    "measurement": {
+      "design": {
+        "cell": "測定結果!E12",
+        "value": "240"
+      },
+      "id": {
+        "cell": "測定結果!B12",
+        "value": "M24"
+      },
+      "lot": {
+        "cell": "測定結果!C12",
+        "value": "L-42"
+      },
+      "mark": {
+        "cell": "測定結果!G12",
+        "value": "α"
+      },
+      "revision": {
+        "cell": "測定結果!D12",
+        "value": "R2"
+      },
+      "run": {
+        "cell": "測定結果!H12",
+        "value": "RUN-02"
+      },
+      "value": {
+        "cell": "測定結果!F12",
+        "value": "219"
+      }
+    },
+    "next": null,
+    "row": {
+      "cell": "測定結果!F12",
+      "id": "M24",
+      "lot": "L-42",
+      "mark": "α",
+      "note": "注記台帳!E9",
+      "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 219
+    },
+    "rule": {
+      "cell": "測定結果!B5",
+      "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+    },
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+  },
+  "final": {
+    "answer": {
+      "explanation": "held資料の注記引用により、断面の測定部位が「上部」であること、および記録された統計量が「平均値」であることが明示されている。両属性ともvocabularyに一致し、extract条件を満たす。",
+      "features": {
+        "X1": {
+          "quote": "上部で断面を測定し",
+          "reason": "注記が断面の測定部位として「上部」を明示しており、対象測定と断面部位の対応が直接的に示されている。",
+          "value": "上部"
+        },
+        "X2": {
+          "quote": "平均値を帳票に転記した",
+          "reason": "注記が帳票に転記された値の集計方法として「平均値」を明示しており、記録値の統計量として該当する。",
+          "value": "平均値"
+        }
+      },
+      "note": "注記台帳!E9",
+      "questions": [],
+      "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+      "status": "linked"
+    },
+    "envelope": {
+      "body_sha256": "8bb94cb90ea9df5ff1856abf9b7261c882d1be41ff5ac28f2f14584014a28c04",
+      "method": "plain",
+      "object_sha256": "9a8c2fed80d86dc5a16c6e6339b993079fcbb0098ea46d66afdb52b701f029ad",
+      "raw_sha256": "8bb94cb90ea9df5ff1856abf9b7261c882d1be41ff5ac28f2f14584014a28c04"
+    },
+    "features": {
+      "X1": [
+        "known",
+        "上部",
+        0
+      ],
+      "X2": [
+        "known",
+        "平均値",
+        10
+      ]
+    },
+    "origin": "model",
+    "questions": [],
+    "status": "linked",
+    "text": "held資料の注記引用により、断面の測定部位が「上部」であること、および記録された統計量が「平均値」であることが明示されている。両属性ともvocabularyに一致し、extract条件を満たす。",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M24",
+        "reason": "注記が断面の測定部位として「上部」を明示しており、対象測定と断面部位の対応が直接的に示されている。",
+        "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F12",
+          "obs": "M24",
+          "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+          "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E9"
+        },
+        "span": [
+          0,
+          2,
+          "上部"
+        ],
+        "status": "known",
+        "value": "上部"
+      },
+      {
+        "attribute": "X2",
+        "obs": "M24",
+        "reason": "注記が帳票に転記された値の集計方法として「平均値」を明示しており、記録値の統計量として該当する。",
+        "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F12",
+          "obs": "M24",
+          "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+          "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E9"
+        },
+        "span": [
+          10,
+          13,
+          "平均値"
+        ],
+        "status": "known",
+        "value": "平均値"
+      }
+    ]
+  },
+  "initial": {
+    "cell": "測定結果!F12",
+    "held": {
+      "proof": "4397db0876ab7e717517240f90f69d445816a0fa3cc3770fc29da87259865626",
+      "purpose": "合成測定の部位・記録方法の根拠確認",
+      "row": {
+        "cell": "測定結果!F12",
+        "id": "M24",
+        "lot": "L-42",
+        "mark": "α",
+        "note": "注記台帳!E9",
+        "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+        "revision": "R2",
+        "status": "linked",
+        "value": 219
+      },
+      "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+      "snapshot": "simulation-02",
+      "verified": true
+    },
+    "id": "M24",
+    "purpose": "合成測定の部位・記録方法の根拠確認",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "snapshot": "simulation-02",
+    "source": "CD_Records.xlsx",
+    "unit": "nm",
+    "value": 219
+  },
+  "reads": 0,
+  "seconds": 48.1142,
+  "trace": [],
+  "turns": [
+    {
+      "content": "{\"status\":\"linked\",\"note\":\"注記台帳!E9\",\"quote\":\"上部で断面を測定し、平均値を帳票に転記した。\",\"explanation\":\"held資料の注記引用により、断面の測定部位が「上部」であること、および記録された統計量が「平均値」であることが明示されている。両属性ともvocabularyに一致し、extract条件を満たす。\",\"questions\":[],\"features\":{\"X1\":{\"value\":\"上部\",\"quote\":\"上部で断面を測定し\",\"reason\":\"注記が断面の測定部位として「上部」を明示しており、対象測定と断面部位の対応が直接的に示されている。\"},\"X2\":{\"value\":\"平均値\",\"quote\":\"平均値を帳票に転記した\",\"reason\":\"注記が帳票に転記された値の集計方法として「平均値」を明示しており、記録値の統計量として該当する。\"}}}"
+    }
+  ]
+}

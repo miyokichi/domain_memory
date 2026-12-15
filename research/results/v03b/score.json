@@ -1,0 +1,16 @@
+{
+  "correct_total": 14,
+  "total": 14,
+  "correct_and_total_by_class": {
+    "contrast": [
+      8,
+      8
+    ],
+    "insufficient_context": [
+      6,
+      6
+    ]
+  },
+  "failed": [],
+  "problems": {}
+}

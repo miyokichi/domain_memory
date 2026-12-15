@@ -1,0 +1,385 @@
+{
+  "version": "lab-D.1",
+  "rows": [
+    {
+      "obs": "u01",
+      "attribute": "X1",
+      "status": "known",
+      "value": "底部",
+      "ref": "r07",
+      "span": [
+        3,
+        5,
+        "底部"
+      ]
+    },
+    {
+      "obs": "u01",
+      "attribute": "X2",
+      "status": "known",
+      "value": "平均値",
+      "ref": "r07",
+      "span": [
+        15,
+        18,
+        "平均値"
+      ]
+    },
+    {
+      "obs": "u02",
+      "attribute": "X1",
+      "status": "known",
+      "value": "上部",
+      "ref": "r14",
+      "span": [
+        16,
+        18,
+        "上部"
+      ]
+    },
+    {
+      "obs": "u02",
+      "attribute": "X2",
+      "status": "known",
+      "value": "最小値",
+      "ref": "r14",
+      "span": [
+        4,
+        7,
+        "最小値"
+      ]
+    },
+    {
+      "obs": "u03",
+      "attribute": "X1",
+      "status": "known",
+      "value": "上部",
+      "ref": "r02",
+      "span": [
+        3,
+        5,
+        "上部"
+      ]
+    },
+    {
+      "obs": "u03",
+      "attribute": "X2",
+      "status": "known",
+      "value": "平均値",
+      "ref": "r02",
+      "span": [
+        12,
+        15,
+        "平均値"
+      ]
+    },
+    {
+      "obs": "u04",
+      "attribute": "X1",
+      "status": "known",
+      "value": "底部",
+      "ref": "r09",
+      "span": [
+        3,
+        5,
+        "底部"
+      ]
+    },
+    {
+      "obs": "u04",
+      "attribute": "X2",
+      "status": "known",
+      "value": "最小値",
+      "ref": "r09",
+      "span": [
+        14,
+        17,
+        "最小値"
+      ]
+    },
+    {
+      "obs": "u05",
+      "attribute": "X1",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u05",
+      "attribute": "X2",
+      "status": "known",
+      "value": "平均値",
+      "ref": "r16",
+      "span": [
+        10,
+        13,
+        "平均値"
+      ]
+    },
+    {
+      "obs": "u06",
+      "attribute": "X1",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u06",
+      "attribute": "X2",
+      "status": "known",
+      "value": "最小値",
+      "ref": "r04",
+      "span": [
+        21,
+        24,
+        "最小値"
+      ]
+    },
+    {
+      "obs": "u07",
+      "attribute": "X1",
+      "status": "known",
+      "value": "底部",
+      "ref": "r11",
+      "span": [
+        3,
+        5,
+        "底部"
+      ]
+    },
+    {
+      "obs": "u07",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u08",
+      "attribute": "X1",
+      "status": "novel",
+      "value": "中央部",
+      "ref": "r18",
+      "span": [
+        3,
+        6,
+        "中央部"
+      ]
+    },
+    {
+      "obs": "u08",
+      "attribute": "X2",
+      "status": "novel",
+      "value": "中央値",
+      "ref": "r18",
+      "span": [
+        14,
+        17,
+        "中央値"
+      ]
+    },
+    {
+      "obs": "u09",
+      "attribute": "X1",
+      "status": "known",
+      "value": "上部",
+      "ref": "r06",
+      "span": [
+        3,
+        5,
+        "上部"
+      ]
+    },
+    {
+      "obs": "u09",
+      "attribute": "X2",
+      "status": "novel",
+      "value": "中央値",
+      "ref": "r06",
+      "span": [
+        17,
+        20,
+        "中央値"
+      ]
+    },
+    {
+      "obs": "u10",
+      "attribute": "X1",
+      "status": "novel",
+      "value": "中央部",
+      "ref": "r13",
+      "span": [
+        3,
+        6,
+        "中央部"
+      ]
+    },
+    {
+      "obs": "u10",
+      "attribute": "X2",
+      "status": "known",
+      "value": "平均値",
+      "ref": "r13",
+      "span": [
+        14,
+        17,
+        "平均値"
+      ]
+    },
+    {
+      "obs": "u11",
+      "attribute": "X1",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u11",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u12",
+      "attribute": "X1",
+      "status": "known",
+      "value": "底部",
+      "ref": "r08",
+      "span": [
+        31,
+        33,
+        "底部"
+      ]
+    },
+    {
+      "obs": "u12",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u13",
+      "attribute": "X1",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u13",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u14",
+      "attribute": "X1",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u14",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u15",
+      "attribute": "X1",
+      "status": "known",
+      "value": "上部",
+      "ref": "r10",
+      "span": [
+        3,
+        5,
+        "上部"
+      ]
+    },
+    {
+      "obs": "u15",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u16",
+      "attribute": "X1",
+      "status": "known",
+      "value": "上部",
+      "ref": "r17",
+      "span": [
+        9,
+        11,
+        "上部"
+      ]
+    },
+    {
+      "obs": "u16",
+      "attribute": "X2",
+      "status": "known",
+      "value": "最小値",
+      "ref": "r17",
+      "span": [
+        22,
+        25,
+        "最小値"
+      ]
+    },
+    {
+      "obs": "u17",
+      "attribute": "X1",
+      "status": "known",
+      "value": "底部",
+      "ref": "r05",
+      "span": [
+        3,
+        5,
+        "底部"
+      ]
+    },
+    {
+      "obs": "u17",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u18",
+      "attribute": "X1",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null
+    },
+    {
+      "obs": "u18",
+      "attribute": "X2",
+      "status": "known",
+      "value": "平均値",
+      "ref": "r12",
+      "span": [
+        12,
+        15,
+        "平均値"
+      ]
+    }
+  ]
+}

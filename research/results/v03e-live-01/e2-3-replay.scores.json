@@ -1,0 +1,37 @@
+{
+  "differences": [],
+  "errors": {},
+  "false_assertions": 0,
+  "known_regressions": 0,
+  "matched_total": {
+    "attributes": [
+      16,
+      16
+    ],
+    "complete_pairs": [
+      8,
+      8
+    ],
+    "hold": [
+      4,
+      4
+    ],
+    "known": [
+      12,
+      12
+    ],
+    "linked": [
+      8,
+      8
+    ],
+    "novel": [
+      2,
+      2
+    ],
+    "unknown": [
+      2,
+      2
+    ]
+  },
+  "mode": "offline_replay"
+}

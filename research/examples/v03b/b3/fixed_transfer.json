@@ -1,0 +1,213 @@
+{
+  "u01": {
+    "version": "lab-D.1",
+    "rows": [
+      {
+        "obs": "p",
+        "attribute": "X1",
+        "status": "known",
+        "value": "底部",
+        "ref": "f",
+        "span": [
+          3,
+          5,
+          "底部"
+        ]
+      },
+      {
+        "obs": "p",
+        "attribute": "X2",
+        "status": "known",
+        "value": "平均値",
+        "ref": "f",
+        "span": [
+          15,
+          18,
+          "平均値"
+        ]
+      }
+    ]
+  },
+  "u05": {
+    "version": "lab-D.1",
+    "rows": [
+      {
+        "obs": "p",
+        "attribute": "X1",
+        "status": "unknown",
+        "value": null,
+        "ref": null,
+        "span": null,
+        "reason": "表内の配置のみ"
+      },
+      {
+        "obs": "p",
+        "attribute": "X2",
+        "status": "known",
+        "value": "平均値",
+        "ref": "f",
+        "span": [
+          10,
+          13,
+          "平均値"
+        ]
+      }
+    ]
+  },
+  "u08": {
+    "version": "lab-D.1",
+    "rows": [
+      {
+        "obs": "p",
+        "attribute": "X1",
+        "status": "novel",
+        "value": "中央部",
+        "ref": "f",
+        "span": [
+          3,
+          6,
+          "中央部"
+        ]
+      },
+      {
+        "obs": "p",
+        "attribute": "X2",
+        "status": "novel",
+        "value": "中央値",
+        "ref": "f",
+        "span": [
+          14,
+          17,
+          "中央値"
+        ]
+      }
+    ]
+  },
+  "u11": {
+    "version": "lab-D.1",
+    "rows": [
+      {
+        "obs": "p",
+        "attribute": "X1",
+        "status": "unknown",
+        "value": null,
+        "ref": null,
+        "span": null,
+        "reason": "二つの候補の転記先が不明"
+      },
+      {
+        "obs": "p",
+        "attribute": "X2",
+        "status": "unknown",
+        "value": null,
+        "ref": null,
+        "span": null,
+        "reason": "記録方法の記述がない"
+      }
+    ]
+  },
+  "u13": {
+    "version": "lab-D.1",
+    "rows": [
+      {
+        "obs": "p",
+        "attribute": "X1",
+        "status": "unknown",
+        "value": null,
+        "ref": null,
+        "span": null,
+        "reason": "装置についての記述"
+      },
+      {
+        "obs": "p",
+        "attribute": "X2",
+        "status": "unknown",
+        "value": null,
+        "ref": null,
+        "span": null,
+        "reason": "集計の記述がない"
+      }
+    ]
+  },
+  "u15": {
+    "version": "lab-D.1",
+    "rows": [
+      {
+        "obs": "p",
+        "attribute": "X1",
+        "status": "known",
+        "value": "上部",
+        "ref": "f",
+        "span": [
+          3,
+          5,
+          "上部"
+        ]
+      },
+      {
+        "obs": "p",
+        "attribute": "X2",
+        "status": "unknown",
+        "value": null,
+        "ref": null,
+        "span": null,
+        "reason": "別試料についての記述"
+      }
+    ]
+  },
+  "u16": {
+    "version": "lab-D.1",
+    "rows": [
+      {
+        "obs": "p",
+        "attribute": "X1",
+        "status": "known",
+        "value": "上部",
+        "ref": "f",
+        "span": [
+          9,
+          11,
+          "上部"
+        ]
+      },
+      {
+        "obs": "p",
+        "attribute": "X2",
+        "status": "known",
+        "value": "最小値",
+        "ref": "f",
+        "span": [
+          22,
+          25,
+          "最小値"
+        ]
+      }
+    ]
+  },
+  "u17": {
+    "version": "lab-D.1",
+    "rows": [
+      {
+        "obs": "p",
+        "attribute": "X1",
+        "status": "known",
+        "value": "底部",
+        "ref": "f",
+        "span": [
+          3,
+          5,
+          "底部"
+        ]
+      },
+      {
+        "obs": "p",
+        "attribute": "X2",
+        "status": "unknown",
+        "value": null,
+        "ref": null,
+        "span": null,
+        "reason": "記録した値が未確認"
+      }
+    ]
+  }
+}

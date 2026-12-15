@@ -1,0 +1,44 @@
+{
+  "sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+  "definitions": [
+    {
+      "definition": "断面のうち、対象の測定を行った部位。",
+      "exclude": [
+        "表の上下",
+        "ウェハ面内の位置",
+        "装置の位置"
+      ],
+      "existing_relation": "unresolved",
+      "extract_when": "対象の測定と断面の部位に明示的な対応がある場合。",
+      "kind": "observation_attribute",
+      "missing_value_policy": "unknown",
+      "proposed_name": "断面内の測定位置",
+      "subject": "測定観測",
+      "temporary_id": "X1",
+      "vocabulary": [
+        "底部",
+        "上部"
+      ]
+    },
+    {
+      "definition": "その測定について記録した値の集計方法。",
+      "exclude": [
+        "規定の下限",
+        "別の参考測定の統計量",
+        "候補中で一番小さい数値"
+      ],
+      "existing_relation": "unresolved",
+      "extract_when": "対象の測定結果として記録された統計量が明記されている場合。",
+      "kind": "aggregation_method",
+      "missing_value_policy": "unknown",
+      "proposed_name": "記録値の統計量",
+      "subject": "記録された測定結果",
+      "temporary_id": "X2",
+      "vocabulary": [
+        "最小値",
+        "平均値"
+      ]
+    }
+  ],
+  "version": "lab-D.1"
+}

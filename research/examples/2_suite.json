@@ -1,0 +1,377 @@
+[
+  {
+    "name": "lower",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-05-31",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!G8",
+          "header": "測定結果 / CD",
+          "value": "199",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "NG",
+      "rule.revision": "A",
+      "cell.location": "評価!G8"
+    }
+  },
+  {
+    "name": "boundary",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-05-31",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!G8",
+          "header": "測定結果 / CD",
+          "value": "200",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "OK",
+      "rule.revision": "A",
+      "cell.location": "評価!G8"
+    }
+  },
+  {
+    "name": "moved",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-05-31",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!M12",
+          "header": "測定結果 / CD",
+          "value": "201",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "OK",
+      "rule.revision": "A",
+      "cell.location": "評価!M12"
+    }
+  },
+  {
+    "name": "units",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-05-31",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!G8",
+          "header": "測定結果 / CD",
+          "value": "0.200",
+          "unit": "µm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "OK",
+      "rule.revision": "A",
+      "cell.location": "評価!G8"
+    }
+  },
+  {
+    "name": "design only",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-05-31",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "UNKNOWN",
+      "rule.revision": "A",
+      "reason": "missing_measurement"
+    }
+  },
+  {
+    "name": "layout",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L2",
+      "date": "2026-05-31",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L2",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L2",
+          "location": "評価!G8",
+          "header": "測定結果 / CD",
+          "value": "205",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "UNKNOWN",
+      "rule.revision": "A",
+      "reason": "missing_measurement"
+    }
+  },
+  {
+    "name": "other line",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "OLD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-07-01",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!G8",
+          "header": "測定結果 / CD",
+          "value": "205",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "UNKNOWN",
+      "reason": "no_rule"
+    }
+  },
+  {
+    "name": "other item",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "width",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-07-01",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!G8",
+          "header": "測定結果 / CD",
+          "value": "205",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "UNKNOWN",
+      "reason": "no_rule"
+    }
+  },
+  {
+    "name": "current",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-07-01",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!G8",
+          "header": "測定結果 / CD",
+          "value": "205",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "OK",
+      "rule.revision": "A",
+      "cell.location": "評価!G8"
+    }
+  },
+  {
+    "name": "effective day",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-06-01",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!G8",
+          "header": "測定結果 / CD",
+          "value": "209",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "OK",
+      "rule.revision": "A",
+      "cell.location": "評価!G8"
+    }
+  },
+  {
+    "name": "new boundary",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-07-01",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        },
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!G8",
+          "header": "測定結果 / CD",
+          "value": "210",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "OK",
+      "rule.revision": "A",
+      "cell.location": "評価!G8"
+    }
+  }
+]

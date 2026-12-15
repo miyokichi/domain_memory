@@ -5,8 +5,9 @@ LLMの重みを固定したまま、業務で得た訂正を検証可能な形�
 
 ## 最初の確認
 - Python 3.10 以上。Windows は py -3 dev.py または python dev.py、Linux は python3 dev.py で環境作成・テスト・デモをまとめて実行できる。標準ライブラリだけを使うため、仮想環境にpipは入れていない。
-- v0.1の基準は既存テスト16件の成功と、実測205 nmのデモで UNKNOWN → OK (+5 nm) → NG (−5 nm)。新規テストは随時増やす。
-- memory.py は判定と承認、learn.py は見出し対応案と仮説、server.py はCLIとMCP、demo.py は架空案件、tests/ は回帰試験。
+- 本体の基準は `tests/` の回帰試験と、実測205 nmのデモで UNKNOWN → OK (+5 nm) → NG (−5 nm)。
+- `src/domain_memory/` の `memory.py` は判定と承認、`learn.py` は見出し対応案と仮説、`server.py` はCLIとMCP、`demo.py` は合成デモ。ルートの `server.py` と `demo.py` はチェックアウトからの起動用。
+- `research/` は過去の実験用ワークスペース。相対パスと検証記録を参照するため、研究コマンドはその中で実行する。全体試験はプロジェクト直下から `python dev.py --research` でも起動できる。
 
 ## 変更時の方針
 - 知識候補の生成、検証、人の承認を分ける。学習候補やWiki登録だけで判定を変更しない。MCPのツールには承認操作を公開しない。

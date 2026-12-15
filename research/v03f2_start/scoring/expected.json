@@ -1,0 +1,697 @@
+{
+  "S01": {
+    "status": "investigating",
+    "remaining": [
+      "T0C0",
+      "T0C1",
+      "T0C2",
+      "T1C0",
+      "T1C1",
+      "T1C2"
+    ],
+    "next_question": "Q1",
+    "states": {
+      "fa": "boundary_pending",
+      "fb": "boundary_pending",
+      "fc": "boundary_pending",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S02": {
+    "status": "investigating",
+    "remaining": [
+      "T1C0",
+      "T1C1",
+      "T1C2"
+    ],
+    "next_question": "Q2",
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "boundary_pending",
+      "fc": "boundary_pending",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S03": {
+    "status": "investigating",
+    "remaining": [
+      "T1C1",
+      "T1C2"
+    ],
+    "next_question": "Q3",
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "novel_candidate",
+      "fc": "boundary_pending",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S04": {
+    "status": "candidate_only",
+    "remaining": [
+      "T1C2"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "novel_candidate",
+      "fc": "novel_candidate",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S05": {
+    "status": "candidate_only",
+    "remaining": [
+      "T1C1"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "novel_candidate",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S06": {
+    "status": "candidate_only",
+    "remaining": [
+      "T0C0"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "out_of_scope",
+      "fb": "out_of_scope",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S07": {
+    "status": "candidate_only",
+    "remaining": [
+      "T0C2"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "out_of_scope",
+      "fb": "novel_candidate",
+      "fc": "novel_candidate",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S08": {
+    "status": "candidate_only",
+    "remaining": [
+      "T0C1"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "out_of_scope",
+      "fb": "novel_candidate",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S09": {
+    "status": "candidate_only",
+    "remaining": [
+      "T1C0"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "out_of_scope",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S10": {
+    "status": "investigating",
+    "remaining": [
+      "T0C1",
+      "T0C2",
+      "T1C1",
+      "T1C2"
+    ],
+    "next_question": "Q1",
+    "states": {
+      "fa": "boundary_pending",
+      "fb": "novel_candidate",
+      "fc": "boundary_pending",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S11": {
+    "status": "investigating",
+    "remaining": [
+      "T0C2",
+      "T1C2"
+    ],
+    "next_question": "Q1",
+    "states": {
+      "fa": "boundary_pending",
+      "fb": "novel_candidate",
+      "fc": "novel_candidate",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S12": {
+    "status": "investigating",
+    "remaining": [
+      "T0C0",
+      "T0C1",
+      "T1C0",
+      "T1C1"
+    ],
+    "next_question": "Q1",
+    "states": {
+      "fa": "boundary_pending",
+      "fb": "boundary_pending",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S13": {
+    "status": "hypothesis_gap",
+    "remaining": [],
+    "next_question": null,
+    "states": {
+      "fa": "blocked",
+      "fb": "blocked",
+      "fc": "blocked",
+      "fd": "blocked",
+      "fe": "blocked",
+      "ff": "blocked",
+      "fg": "blocked",
+      "fh": "blocked",
+      "fi": "blocked",
+      "fj": "blocked",
+      "fk": "blocked",
+      "fl": "blocked",
+      "fm": "blocked",
+      "fn": "blocked",
+      "fo": "blocked"
+    }
+  },
+  "S14": {
+    "status": "evidence_conflict",
+    "remaining": [],
+    "next_question": null,
+    "states": {
+      "fa": "blocked",
+      "fb": "blocked",
+      "fc": "blocked",
+      "fd": "blocked",
+      "fe": "blocked",
+      "ff": "blocked",
+      "fg": "blocked",
+      "fh": "blocked",
+      "fi": "blocked",
+      "fj": "blocked",
+      "fk": "blocked",
+      "fl": "blocked",
+      "fm": "blocked",
+      "fn": "blocked",
+      "fo": "blocked"
+    }
+  },
+  "S15": {
+    "status": "investigating",
+    "remaining": [
+      "T0C0",
+      "T0C1",
+      "T0C2",
+      "T1C0",
+      "T1C1",
+      "T1C2"
+    ],
+    "next_question": "Q1",
+    "states": {
+      "fa": "boundary_pending",
+      "fb": "boundary_pending",
+      "fc": "boundary_pending",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S16": {
+    "status": "investigating",
+    "remaining": [
+      "T0C0",
+      "T0C1",
+      "T0C2",
+      "T1C0",
+      "T1C1",
+      "T1C2"
+    ],
+    "next_question": "Q1",
+    "states": {
+      "fa": "boundary_pending",
+      "fb": "boundary_pending",
+      "fc": "boundary_pending",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S17": {
+    "status": "candidate_only",
+    "remaining": [
+      "T1C0"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "out_of_scope",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S18": {
+    "status": "investigating",
+    "remaining": [
+      "T1C0",
+      "T1C1",
+      "T1C2"
+    ],
+    "next_question": "Q2",
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "boundary_pending",
+      "fc": "boundary_pending",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S19": {
+    "status": "investigating",
+    "remaining": [
+      "T0C2",
+      "T1C2"
+    ],
+    "next_question": "Q1",
+    "states": {
+      "fa": "boundary_pending",
+      "fb": "novel_candidate",
+      "fc": "novel_candidate",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S20": {
+    "status": "investigating",
+    "remaining": [
+      "T1C0",
+      "T1C1",
+      "T1C2"
+    ],
+    "next_question": "Q2",
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "boundary_pending",
+      "fc": "boundary_pending",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S21": {
+    "status": "candidate_only",
+    "remaining": [
+      "T1C0"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "out_of_scope",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S22": {
+    "status": "invalid_evidence",
+    "remaining": [],
+    "next_question": null,
+    "states": {
+      "fa": "blocked",
+      "fb": "blocked",
+      "fc": "blocked",
+      "fd": "blocked",
+      "fe": "blocked",
+      "ff": "blocked",
+      "fg": "blocked",
+      "fh": "blocked",
+      "fi": "blocked",
+      "fj": "blocked",
+      "fk": "blocked",
+      "fl": "blocked",
+      "fm": "blocked",
+      "fn": "blocked",
+      "fo": "blocked"
+    }
+  },
+  "S23": {
+    "status": "invalid_evidence",
+    "remaining": [],
+    "next_question": null,
+    "states": {
+      "fa": "blocked",
+      "fb": "blocked",
+      "fc": "blocked",
+      "fd": "blocked",
+      "fe": "blocked",
+      "ff": "blocked",
+      "fg": "blocked",
+      "fh": "blocked",
+      "fi": "blocked",
+      "fj": "blocked",
+      "fk": "blocked",
+      "fl": "blocked",
+      "fm": "blocked",
+      "fn": "blocked",
+      "fo": "blocked"
+    }
+  },
+  "S24": {
+    "status": "candidate_only",
+    "remaining": [
+      "T0C2"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "out_of_scope",
+      "fb": "novel_candidate",
+      "fc": "novel_candidate",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S25": {
+    "status": "candidate_only",
+    "remaining": [
+      "T0C0"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "out_of_scope",
+      "fb": "out_of_scope",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S26": {
+    "status": "candidate_only",
+    "remaining": [
+      "T1C2"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "novel_candidate",
+      "fc": "novel_candidate",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S27": {
+    "status": "investigating",
+    "remaining": [
+      "T0C0",
+      "T1C0"
+    ],
+    "next_question": "Q1",
+    "states": {
+      "fa": "boundary_pending",
+      "fb": "out_of_scope",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  },
+  "S28": {
+    "status": "candidate_only",
+    "remaining": [
+      "T1C0"
+    ],
+    "next_question": null,
+    "states": {
+      "fa": "novel_candidate",
+      "fb": "out_of_scope",
+      "fc": "out_of_scope",
+      "fd": "known",
+      "fe": "known",
+      "ff": "unknown",
+      "fg": "unknown",
+      "fh": "unknown",
+      "fi": "unknown",
+      "fj": "source_conflict",
+      "fk": "boundary_pending",
+      "fl": "boundary_pending",
+      "fm": "known",
+      "fn": "known",
+      "fo": "source_conflict"
+    }
+  }
+}

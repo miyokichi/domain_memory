@@ -1,0 +1,14 @@
+{
+  "FORMAT.md": "a9509f3cb98e57a3b5ec76529f0a90415e523e5a538cbf0cb684d8e11783ff4c",
+  "inputs/new_cards.json": "d3895571bd9f3bf6378d9c037da9d9c82974d1fa863f49ce1f840f49e829af2c",
+  "inputs/notes.json": "140797d16a02c5169d4811d5903034ba3cb16ffd81ea44226841e47a358bc907",
+  "inputs/probes.json": "f94eb50a76fdd345e685fee95567fa4e7a52fdcb2ea3565c8e9be015707c648b",
+  "inputs/seed.json": "d465692ab755c76e00abfe44513f510f99348465cd82b80c39568960b2a33e0a",
+  "lab/engine.py": "bd2292495eee015532e7f59fe3455d630b52b10a0626f7cf087f1c5d56bde34d",
+  "prompts.py": "e6fe0c463d56aead360d80caee7d97d72f658386f0e9c97f3ed1ad5ae41b26fe",
+  "review/answers.json": "c1a6e5cb4f611e6cc85fd3b76824445605abd2f0bbf2f0c2b7efda7506565a0a",
+  "score.py": "5b0a1b9142ec350b986c6e59fab14dd9af2f4fc8d668e1bcf3d3a052c0b86a0e",
+  "scoring/key.json": "33d118b7b751ae7a97823a0385c8fe86ee9e0304676063e9e5e2df9f49863dec",
+  "selfcheck.py": "71719c7e2a93462a9cbdfe88a9ffcbd222f4125263f2c54b9b3204cc6f849603",
+  "START_3F3.md": "60225e002db11839cc686cc004225b8a06656e9bcb5fe26f328a99674b6d07c4"
+}

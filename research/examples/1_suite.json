@@ -1,0 +1,29 @@
+[
+  {
+    "name": "no measurement mapped",
+    "query": {
+      "product": "P1",
+      "stage": "etch",
+      "item": "via_diameter",
+      "line": "STD",
+      "report": "寸法評価",
+      "layout": "L1",
+      "date": "2026-05-31",
+      "cells": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!D8",
+          "header": "設計 / CD",
+          "value": "240",
+          "unit": "nm"
+        }
+      ]
+    },
+    "expect": {
+      "result": "UNKNOWN",
+      "rule.revision": "A",
+      "reason": "missing_measurement"
+    }
+  }
+]

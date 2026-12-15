@@ -1,0 +1,22 @@
+[
+  {
+    "id": "L-a",
+    "obs": "a",
+    "eligibility": "allowed",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "observation_sha256": "4f259998527785e0a1a9dee7aa191dd43f587372dbeb8a1d5d5b1d081cc57872",
+    "reviewer": "synthetic",
+    "evidence": "E-a",
+    "quote": "合成規定R第1版で観測aは使用可。"
+  },
+  {
+    "id": "L-b",
+    "obs": "b",
+    "eligibility": "forbidden",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "observation_sha256": "619e87a8cfe45657d2f453494a9707780e98a04a8b76754a78d3b51ff7a94522",
+    "reviewer": "synthetic",
+    "evidence": "E-b",
+    "quote": "合成規定R第1版で観測bは使用禁止。"
+  }
+]

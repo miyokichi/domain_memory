@@ -1,0 +1,11 @@
+{
+  "id": "teach-N9-01",
+  "purpose": "N9",
+  "scope": "common/N9",
+  "case_id": "f04",
+  "answer": "include",
+  "source": "DM4C/synthetic-teaching",
+  "kind": "known_counterfactual_teaching_copy",
+  "synthetic": true,
+  "applies_to_track": "N1"
+}

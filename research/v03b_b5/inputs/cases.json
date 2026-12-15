@@ -1,0 +1,256 @@
+[
+  {
+    "case": "P01",
+    "archive": "s0.json",
+    "current": "s0.json"
+  },
+  {
+    "case": "P02",
+    "archive": "s1.json",
+    "current": "s1.json"
+  },
+  {
+    "case": "P03",
+    "archive": "s2.json",
+    "current": "s2.json"
+  },
+  {
+    "case": "P04",
+    "archive": "s2.json",
+    "current": "s3.json"
+  },
+  {
+    "case": "P05",
+    "archive": "s3.json",
+    "current": "s3.json"
+  },
+  {
+    "case": "P06",
+    "archive": "s2.json",
+    "current": "s2plus.json"
+  },
+  {
+    "case": "P07",
+    "archive": "s2plus.json",
+    "current": "s2plus.json"
+  },
+  {
+    "case": "P08",
+    "archive": "s2.json",
+    "current": null
+  },
+  {
+    "case": "P09",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "runtime",
+        "path": [
+          "parent_sha256"
+        ],
+        "value": "changed"
+      }
+    ]
+  },
+  {
+    "case": "P10",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "runtime",
+        "path": [
+          "domain",
+          "scope",
+          "revision"
+        ],
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "case": "P11",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "runtime",
+        "path": [
+          "domain",
+          "scope",
+          "aggregation_window"
+        ],
+        "value": "changed"
+      }
+    ]
+  },
+  {
+    "case": "P12",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "runtime",
+        "path": [
+          "domain",
+          "scope",
+          "process"
+        ],
+        "value": "etch-2"
+      }
+    ]
+  },
+  {
+    "case": "P13",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "runtime",
+        "path": [
+          "domain",
+          "states",
+          0
+        ],
+        "value": [
+          "上部",
+          "最小値"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P14",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "runtime",
+        "path": [
+          "definitions",
+          "definitions",
+          0,
+          "subject"
+        ],
+        "value": "changed"
+      }
+    ]
+  },
+  {
+    "case": "P15",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "packet",
+        "path": [
+          "body",
+          "mapping",
+          0,
+          "eligible"
+        ],
+        "value": false
+      }
+    ]
+  },
+  {
+    "case": "P16",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "packet",
+        "path": [
+          "body",
+          "permissions",
+          "publish"
+        ],
+        "value": true
+      }
+    ],
+    "rehash": true
+  },
+  {
+    "case": "P17",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "archive",
+        "path": [
+          "confirmations",
+          0,
+          "quote"
+        ],
+        "value": "changed"
+      }
+    ]
+  },
+  {
+    "case": "P18",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "current",
+        "path": [
+          "tables"
+        ],
+        "value": [
+          "1000"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "P19",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "flags": [
+      "possible_set_dependency"
+    ]
+  },
+  {
+    "case": "P20",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "operation": "select"
+  },
+  {
+    "case": "P21",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "operation": "decide"
+  },
+  {
+    "case": "P22",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "operation": "publish"
+  },
+  {
+    "case": "P23",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "flags": [
+      "selection_policy_missing"
+    ]
+  },
+  {
+    "case": "P24",
+    "archive": "s2.json",
+    "current": "s2.json",
+    "mutations": [
+      {
+        "target": "packet",
+        "path": [
+          "body",
+          "remaining"
+        ],
+        "value": true
+      }
+    ],
+    "rehash": true
+  }
+]

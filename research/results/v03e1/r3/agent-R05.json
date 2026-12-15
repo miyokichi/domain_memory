@@ -1,0 +1,83 @@
+{
+  "actions": [],
+  "attempts": [],
+  "body": "{\"status\":\"linked\",\"note\":\"注記台帳!E18\",\"quote\":\"断面の中央部で測定し、最小値を記録した。\",\"explanation\":\"held資料(verified:true, sha256一致)の注記に測定部位と統計量が明示されている。\",\"questions\":[],\"features\":{\"X1\":{\"value\":\"中央部\",\"quote\":\"断面の中央部で測定し\",\"reason\":\"断面のうち測定を行った部位として「中央部」が明示されている。語彙にない新語だが原語を保存。\"},\"X2\":{\"value\":\"最小値\",\"quote\":\"最小値を記録した\",\"reason\":\"記録された測定結果の集計方法として「最小値」が明示されている。\"}}}",
+  "error": null,
+  "events": [
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "c4418c0277d5f5ba26971fd4035dfa6241f137399788dc3b674875b41ea2f4e6",
+      "seconds": 55.6496,
+      "served_model": "qwen3.8-flash-next"
+    }
+  ],
+  "evidence": null,
+  "final": {
+    "answer": {
+      "explanation": "held資料(verified:true, sha256一致)の注記に測定部位と統計量が明示されている。",
+      "features": {
+        "X1": {
+          "quote": "断面の中央部で測定し",
+          "reason": "断面のうち測定を行った部位として「中央部」が明示されている。語彙にない新語だが原語を保存。",
+          "value": "中央部"
+        },
+        "X2": {
+          "quote": "最小値を記録した",
+          "reason": "記録された測定結果の集計方法として「最小値」が明示されている。",
+          "value": "最小値"
+        }
+      },
+      "note": "注記台帳!E18",
+      "questions": [],
+      "quote": "断面の中央部で測定し、最小値を記録した。",
+      "status": "linked"
+    },
+    "envelope": {
+      "body_sha256": "c784f913172e41df51300848fadeab9846fa65058610c30839b704b0c74eeae6",
+      "method": "plain",
+      "object_sha256": "b8838f385e8aa67e6a60f5678b185bf0ed83599434a8cde20ec686ce44377b7c",
+      "raw_sha256": "c784f913172e41df51300848fadeab9846fa65058610c30839b704b0c74eeae6"
+    },
+    "failure": "missing evidence or citation mismatch",
+    "origin": "error",
+    "questions": [],
+    "status": "error"
+  },
+  "initial": {
+    "cell": "測定結果!F13",
+    "held": {
+      "proof": "99fd219084ad526006fb11ead7a04e2f9a0eb9754daba8aeb7ce45361158b1ef",
+      "purpose": "合成測定の部位・記録方法の根拠確認",
+      "row": {
+        "cell": "測定結果!F13",
+        "id": "M25",
+        "lot": "L-43",
+        "mark": "κ",
+        "note": "注記台帳!E18",
+        "quote": "断面の中央部で測定し、最小値を記録した。",
+        "revision": "R2",
+        "status": "linked",
+        "value": 193
+      },
+      "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+      "snapshot": "simulation-01",
+      "verified": true
+    },
+    "id": "M25",
+    "purpose": "合成測定の部位・記録方法の根拠確認",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "snapshot": "simulation-02",
+    "source": "CD_Records.xlsx",
+    "unit": "nm",
+    "value": 193
+  },
+  "reads": 0,
+  "seconds": 55.6521,
+  "trace": [],
+  "turns": [
+    {
+      "content": "{\"status\":\"linked\",\"note\":\"注記台帳!E18\",\"quote\":\"断面の中央部で測定し、最小値を記録した。\",\"explanation\":\"held資料(verified:true, sha256一致)の注記に測定部位と統計量が明示されている。\",\"questions\":[],\"features\":{\"X1\":{\"value\":\"中央部\",\"quote\":\"断面の中央部で測定し\",\"reason\":\"断面のうち測定を行った部位として「中央部」が明示されている。語彙にない新語だが原語を保存。\"},\"X2\":{\"value\":\"最小値\",\"quote\":\"最小値を記録した\",\"reason\":\"記録された測定結果の集計方法として「最小値」が明示されている。\"}}}"
+    }
+  ]
+}

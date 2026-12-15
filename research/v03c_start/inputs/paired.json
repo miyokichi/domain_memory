@@ -1,0 +1,1354 @@
+[
+  {
+    "q0": {
+      "id": "C12",
+      "lot": "N312",
+      "reference": {
+        "document": "QX-112",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "J12"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 214,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "16ea28965e891deea084fc74ce7bf7094bbd620bc444a6416656bdd3f7afdc5c",
+      "evidence": {
+        "note": {
+          "document": "QX-112",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A32",
+          "target": {
+            "document": "QX-112",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "J12"
+          }
+        },
+        "text": "測定箇所は断面の上部。記録方法は未記載。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "上部",
+            "span": [
+              8,
+              10,
+              "上部"
+            ]
+          },
+          "X2": {
+            "status": "unknown",
+            "value": null,
+            "span": null
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C03",
+      "lot": "N303",
+      "reference": {
+        "document": "QX-103",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "M18"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 187,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "ac8e74a94b639f90a5e42838c9e1af9bd8cd0689995220d734c88319c8cbe582",
+      "evidence": {
+        "note": {
+          "document": "QX-103",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A23",
+          "target": {
+            "document": "QX-103",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "M18"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の平均値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "平均値",
+            "span": [
+              14,
+              17,
+              "平均値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C18",
+      "lot": "N318",
+      "reference": {
+        "document": "QX-118",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "G8"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "2",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 205,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "d1886c794a9d056c971a065fc86244626c7577a9f8148cc2e2decf9e5468595c",
+      "evidence": {
+        "note": {
+          "document": "QX-118",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A38",
+          "target": {
+            "document": "QX-118",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "G8"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              14,
+              17,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C17",
+      "lot": "N317",
+      "reference": {
+        "document": "QX-117",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "E9"
+      },
+      "scope": {
+        "product": "P",
+        "process": "Other",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 205,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "58d6fa4cd5441f1601853677f08be615c7ec82fbf053d445514d18bb65936ebf",
+      "evidence": {
+        "note": {
+          "document": "QX-117",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A37",
+          "target": {
+            "document": "QX-117",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "E9"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              14,
+              17,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C02",
+      "lot": "N302",
+      "reference": {
+        "document": "QX-102",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "G8"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 205,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "a8234c8f595942981679f28f48199e716144557f0e02482b6fab10473c562860",
+      "evidence": {
+        "note": {
+          "document": "QX-102",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A22",
+          "target": {
+            "document": "QX-102",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "G8"
+          }
+        },
+        "text": "測定箇所は断面の上部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "上部",
+            "span": [
+              8,
+              10,
+              "上部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              14,
+              17,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C06",
+      "lot": "N306",
+      "reference": {
+        "document": "QX-106",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "G8"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 187,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "09b885d95836ebc890cc0e7dae443f73d91728c8955f8d18e6ff813b31c6b7cb",
+      "evidence": {
+        "note": {
+          "document": "QX-106",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A26",
+          "target": {
+            "document": "QX-106",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "G8"
+          }
+        },
+        "text": "測定箇所は断面の上部。結果の平均値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "上部",
+            "span": [
+              8,
+              10,
+              "上部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "平均値",
+            "span": [
+              14,
+              17,
+              "平均値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C08",
+      "lot": "N308",
+      "reference": {
+        "document": "QX-108",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "J12"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 200,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "0857d0bf7f4447817d42cfd02d95c3142b62313b70902760cda67272db72f834",
+      "evidence": {
+        "note": {
+          "document": "QX-108",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A28",
+          "target": {
+            "document": "QX-108",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "J12"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              14,
+              17,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C13",
+      "lot": "N313",
+      "reference": {
+        "document": "QX-113",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "E9"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 214,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "aa39c865d6b1f52d360635ebf01e3c4c4a19cc9f9527148003406ad5526e7665",
+      "evidence": {
+        "note": {
+          "document": "QX-113",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A33",
+          "target": {
+            "document": "QX-113",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "Q99"
+          }
+        },
+        "text": "測定箇所は断面の上部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "上部",
+            "span": [
+              8,
+              10,
+              "上部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              14,
+              17,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C15",
+      "lot": "N315",
+      "reference": {
+        "document": "QX-115",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "M18"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 200,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "cd219520e270496747646cbc5e49684fd52b1ba780833c92c836f1baaa9fc6f8",
+      "evidence": {
+        "note": {
+          "document": "QX-115",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A35",
+          "target": {
+            "document": "QX-115",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "M18"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の平均値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "平均値",
+            "span": [
+              14,
+              17,
+              "平均値"
+            ]
+          }
+        },
+        "review": "unconfirmed",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C14",
+      "lot": "N314",
+      "reference": {
+        "document": "QX-114",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "G8"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 187,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "64bf2a202dbfdb3d2bd378e36784e90dd3d787e35f90382b22346bc8b929556f",
+      "evidence": {
+        "note": {
+          "document": "QX-114",
+          "revision": "02",
+          "sheet": "評価",
+          "cell": "A34",
+          "target": {
+            "document": "QX-114",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "G8"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の平均値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "平均値",
+            "span": [
+              14,
+              17,
+              "平均値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C10",
+      "lot": "N310",
+      "reference": {
+        "document": "QX-110",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "G8"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 205,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "a2e767290e5ddd0affa1c88851e46b59543281f7d1ec265c30262d1aee1e961c",
+      "evidence": {
+        "note": {
+          "document": "QX-110",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A30",
+          "target": {
+            "document": "QX-110",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "G8"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の中央値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "novel",
+            "value": "中央値",
+            "span": [
+              14,
+              17,
+              "中央値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C09",
+      "lot": "N309",
+      "reference": {
+        "document": "QX-109",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "E9"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 205,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "59757b1798be8635c38068d835613ad1899fe7f42df5ad1213c7709ded376709",
+      "evidence": {
+        "note": {
+          "document": "QX-109",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A29",
+          "target": {
+            "document": "QX-109",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "E9"
+          }
+        },
+        "text": "測定箇所は断面の中央部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "novel",
+            "value": "中央部",
+            "span": [
+              8,
+              11,
+              "中央部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              15,
+              18,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C19",
+      "lot": "N319",
+      "reference": {
+        "document": "QX-119",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "M18"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "別試験片の10点",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 187,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "408bac1c9c50d4d4d915aacbe337c0beba526100038b94d173c79ae7cf80de2b",
+      "evidence": {
+        "note": {
+          "document": "QX-119",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A39",
+          "target": {
+            "document": "QX-119",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "M18"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              14,
+              17,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C11",
+      "lot": "N311",
+      "reference": {
+        "document": "QX-111",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "M18"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 187,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "7185806a6eed728342d44f0a4b1bc85e61a6ec96d818d567546e289a5b982430",
+      "evidence": {
+        "note": {
+          "document": "QX-111",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A31",
+          "target": {
+            "document": "QX-111",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "M18"
+          }
+        },
+        "text": "測定箇所は未記載。結果の平均値を記録。",
+        "features": {
+          "X1": {
+            "status": "unknown",
+            "value": null,
+            "span": null
+          },
+          "X2": {
+            "status": "known",
+            "value": "平均値",
+            "span": [
+              12,
+              15,
+              "平均値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C05",
+      "lot": "N305",
+      "reference": {
+        "document": "QX-105",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "E9"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 214,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "ae6faee07b4578bc98f6c6025d6783772b0246a9ec6814f51611c2a24ff7ee8d",
+      "evidence": {
+        "note": {
+          "document": "QX-105",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A25",
+          "target": {
+            "document": "QX-105",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "E9"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の平均値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "平均値",
+            "span": [
+              14,
+              17,
+              "平均値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C04",
+      "lot": "N304",
+      "reference": {
+        "document": "QX-104",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "J12"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 214,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "4fd53be08bf7f3efecf6fc30b0f490307e9696d32024b58f342d434ac7762b73",
+      "evidence": {
+        "note": {
+          "document": "QX-104",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A24",
+          "target": {
+            "document": "QX-104",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "J12"
+          }
+        },
+        "text": "測定箇所は断面の上部。結果の平均値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "上部",
+            "span": [
+              8,
+              10,
+              "上部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "平均値",
+            "span": [
+              14,
+              17,
+              "平均値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C07",
+      "lot": "N307",
+      "reference": {
+        "document": "QX-107",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "M18"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 200,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "415391283b85500bfe379b50765ef16fe271c7792762e86a2eb83715721ff220",
+      "evidence": {
+        "note": {
+          "document": "QX-107",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A27",
+          "target": {
+            "document": "QX-107",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "M18"
+          }
+        },
+        "text": "測定箇所は断面の上部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "上部",
+            "span": [
+              8,
+              10,
+              "上部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              14,
+              17,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C01",
+      "lot": "N301",
+      "reference": {
+        "document": "QX-101",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "E9"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 205,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "1575e3062c9dffc9d6d8aa847ab8c282ae94f7b2e7d27e9e9cfe3a50891f32fe",
+      "evidence": {
+        "note": {
+          "document": "QX-101",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A21",
+          "target": {
+            "document": "QX-101",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "E9"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              14,
+              17,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C20",
+      "lot": "N320",
+      "reference": {
+        "document": "QX-120",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "J12"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "別の評価目的",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 214,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "fc24f0613750e0486f7d5c3e250e2a5ba71e933a7466387405f8dc7c6a4e83e5",
+      "evidence": {
+        "note": {
+          "document": "QX-120",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A40",
+          "target": {
+            "document": "QX-120",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "J12"
+          }
+        },
+        "text": "測定箇所は断面の底部。結果の最小値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "底部",
+            "span": [
+              8,
+              10,
+              "底部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "最小値",
+            "span": [
+              14,
+              17,
+              "最小値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  },
+  {
+    "q0": {
+      "id": "C16",
+      "lot": "N316",
+      "reference": {
+        "document": "QX-116",
+        "revision": "01",
+        "sheet": "評価",
+        "cell": "J12"
+      },
+      "scope": {
+        "product": "P",
+        "process": "E",
+        "line": "L",
+        "item": "CD",
+        "purpose": "規定Rでの実測値の使用資格",
+        "rule": "R",
+        "revision": "1",
+        "family": "F",
+        "form_revision": "01",
+        "aggregation_population": "同一試験片の固定5点・合成条件",
+        "aggregation_window": "同一測定回・合成条件"
+      },
+      "header": "測定結果 / CD",
+      "value": 200,
+      "unit": "nm"
+    },
+    "q1_delta": {
+      "parent_sha256": "443997dad483b1d6fb358dcc715b78d167259dbc200865b16aa47c0b96c597bb",
+      "evidence": {
+        "note": {
+          "document": "QX-116",
+          "revision": "01",
+          "sheet": "評価",
+          "cell": "A36",
+          "target": {
+            "document": "QX-116",
+            "revision": "01",
+            "sheet": "評価",
+            "cell": "J12"
+          }
+        },
+        "text": "測定箇所は断面の上部。結果の平均値を記録。",
+        "features": {
+          "X1": {
+            "status": "known",
+            "value": "上部",
+            "span": [
+              0,
+              10,
+              "上部"
+            ]
+          },
+          "X2": {
+            "status": "known",
+            "value": "平均値",
+            "span": [
+              14,
+              17,
+              "平均値"
+            ]
+          }
+        },
+        "review": "synthetic_verified",
+        "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13"
+      }
+    }
+  }
+]

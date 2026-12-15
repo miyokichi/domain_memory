@@ -1,0 +1,198 @@
+{
+  "R01": {
+    "same_body": false,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": true,
+    "same_tool": true
+  },
+  "R02": {
+    "same_body": false,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R03": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R04": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": true,
+    "same_tool": true
+  },
+  "R05": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": true,
+    "same_tool": true
+  },
+  "R06": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R07": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R08": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": true,
+    "same_tool": true
+  },
+  "R09": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R10": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R11": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": true,
+    "same_tool": true
+  },
+  "R12": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R13": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R14": {
+    "same_body": false,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": true,
+    "same_tool": true
+  },
+  "R15": {
+    "same_body": false,
+    "same_except_call_ids": false,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": false
+  },
+  "R16": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": true,
+    "same_tool": true
+  },
+  "R17": {
+    "same_body": false,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R18": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R19": {
+    "same_body": false,
+    "same_except_call_ids": false,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": false
+  },
+  "R20": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R21": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R22": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": true,
+    "same_tool": true
+  },
+  "R23": {
+    "same_body": false,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R24": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R25": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R26": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R27": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": false,
+    "same_tool": true
+  },
+  "R28": {
+    "same_body": true,
+    "same_except_call_ids": true,
+    "same_initial": true,
+    "same_last": true,
+    "same_tool": true
+  }
+}

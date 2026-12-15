@@ -1,0 +1,977 @@
+{
+  "model_calls": 0,
+  "records": {
+    "controlled-R01.json": {
+      "actions": [
+        {
+          "arguments": {
+            "cell": "測定結果!F16",
+            "id": "M28"
+          },
+          "kind": "read",
+          "output": {
+            "next": null,
+            "row": {
+              "cell": "測定結果!F16",
+              "id": "M28",
+              "lot": "L-44",
+              "mark": "ζ",
+              "note": "注記台帳!E20",
+              "quote": "断面の底部で測定した。別試料の平均値は参考欄にある。",
+              "revision": "R2",
+              "status": "linked",
+              "value": 209
+            },
+            "rule": {
+              "cell": "測定結果!B5",
+              "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+            },
+            "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+          }
+        }
+      ],
+      "evidence": {
+        "candidates": [
+          {
+            "lot": {
+              "cell": "注記台帳!B14",
+              "value": "L-44"
+            },
+            "mark": {
+              "cell": "注記台帳!D14",
+              "value": "γ"
+            },
+            "quote": {
+              "cell": "注記台帳!E14",
+              "value": "表の上部に断面測定の平均値を記載した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C14",
+              "value": "R2"
+            }
+          },
+          {
+            "lot": {
+              "cell": "注記台帳!B20",
+              "value": "L-44"
+            },
+            "mark": {
+              "cell": "注記台帳!D20",
+              "value": "ζ"
+            },
+            "quote": {
+              "cell": "注記台帳!E20",
+              "value": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+            },
+            "revision": {
+              "cell": "注記台帳!C20",
+              "value": "R2"
+            }
+          }
+        ],
+        "initial": {
+          "cell": "測定結果!F16",
+          "id": "M28",
+          "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+          "source": "CD_Records.xlsx",
+          "unit": "nm",
+          "value": 209
+        },
+        "matches": [
+          {
+            "lot": {
+              "cell": "注記台帳!B20",
+              "value": "L-44"
+            },
+            "mark": {
+              "cell": "注記台帳!D20",
+              "value": "ζ"
+            },
+            "quote": {
+              "cell": "注記台帳!E20",
+              "value": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+            },
+            "revision": {
+              "cell": "注記台帳!C20",
+              "value": "R2"
+            }
+          }
+        ],
+        "measurement": {
+          "design": {
+            "cell": "測定結果!E16",
+            "value": "240"
+          },
+          "id": {
+            "cell": "測定結果!B16",
+            "value": "M28"
+          },
+          "lot": {
+            "cell": "測定結果!C16",
+            "value": "L-44"
+          },
+          "mark": {
+            "cell": "測定結果!G16",
+            "value": "ζ"
+          },
+          "revision": {
+            "cell": "測定結果!D16",
+            "value": "R2"
+          },
+          "run": {
+            "cell": "測定結果!H16",
+            "value": "RUN-04"
+          },
+          "value": {
+            "cell": "測定結果!F16",
+            "value": "209"
+          }
+        },
+        "next": null,
+        "row": {
+          "cell": "測定結果!F16",
+          "id": "M28",
+          "lot": "L-44",
+          "mark": "ζ",
+          "note": "注記台帳!E20",
+          "quote": "断面の底部で測定した。別試料の平均値は参考欄にある。",
+          "revision": "R2",
+          "status": "linked",
+          "value": 209
+        },
+        "rule": {
+          "cell": "測定結果!B5",
+          "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+        },
+        "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+      },
+      "final": {
+        "answer": {
+          "explanation": "注記に「断面の底部で測定した」とあり、対象測定と断面部位の明示的対応があるためX1は抽出可能。一方「平均値」は別試料の参考欄に関する記述であり、X2の除外条件「別の参考測定の統計量」に該当するため、本測定(M28, 209)の記録統計量は特定できない。",
+          "features": {
+            "X1": {
+              "quote": "断面の底部で測定した。",
+              "reason": "対象の測定と断面の部位に明示的な対応がある。",
+              "value": "底部"
+            },
+            "X2": {
+              "quote": null,
+              "reason": "注記中の「平均値」は別試料の参考欄に関する記述であり、除外条件「別の参考測定の統計量」に該当する。本測定の記録統計量は明示されていない。",
+              "value": null
+            }
+          },
+          "note": "注記台帳!E20",
+          "questions": [
+            "本測定値209の記録統計量（最小値・平均値等）は何か。"
+          ],
+          "quote": "断面の底部で測定した。別試料の平均値は参考欄にある。",
+          "status": "linked"
+        },
+        "envelope": {
+          "body_sha256": "762d420a3b1428f0f84d875c41a5c0feea074c99b288795927bc39a57118b314",
+          "method": "plain",
+          "object_sha256": "39f01f5896d187db4c50b7daa3b22ceec6c82317c260b2a21ca14ee6398237b4",
+          "raw_sha256": "762d420a3b1428f0f84d875c41a5c0feea074c99b288795927bc39a57118b314"
+        },
+        "features": {
+          "X1": [
+            "known",
+            "底部",
+            3
+          ],
+          "X2": [
+            "unknown",
+            null,
+            null
+          ]
+        },
+        "origin": "model",
+        "questions": [
+          "本測定値209の記録統計量（最小値・平均値等）は何か。"
+        ],
+        "status": "linked",
+        "text": "注記に「断面の底部で測定した」とあり、対象測定と断面部位の明示的対応があるためX1は抽出可能。一方「平均値」は別試料の参考欄に関する記述であり、X2の除外条件「別の参考測定の統計量」に該当するため、本測定(M28, 209)の記録統計量は特定できない。",
+        "verified": [
+          {
+            "attribute": "X1",
+            "obs": "M28",
+            "reason": "対象の測定と断面の部位に明示的な対応がある。",
+            "ref": "20c128d35ea37754d85fc90ae1e4487915b77a3b5165d7da2f68178e4208265f",
+            "source": {
+              "document": "CD_Records.xlsx",
+              "link": "explicit_note",
+              "measurement": "測定結果!F16",
+              "obs": "M28",
+              "quote": "断面の底部で測定した。別試料の平均値は参考欄にある。",
+              "ref": "20c128d35ea37754d85fc90ae1e4487915b77a3b5165d7da2f68178e4208265f",
+              "revision": "R2",
+              "sheet": "注記台帳",
+              "source_cell": "注記台帳!E20"
+            },
+            "span": [
+              3,
+              5,
+              "底部"
+            ],
+            "status": "known",
+            "value": "底部"
+          },
+          {
+            "attribute": "X2",
+            "obs": "M28",
+            "reason": "注記中の「平均値」は別試料の参考欄に関する記述であり、除外条件「別の参考測定の統計量」に該当する。本測定の記録統計量は明示されていない。",
+            "ref": null,
+            "span": null,
+            "status": "unknown",
+            "value": null
+          }
+        ]
+      },
+      "origin": "harness_lookup",
+      "reads": 1,
+      "seconds": 0.0068
+    },
+    "controlled-R05.json": {
+      "actions": [
+        {
+          "arguments": {
+            "cell": "測定結果!F13",
+            "id": "M25"
+          },
+          "kind": "read",
+          "output": {
+            "next": null,
+            "row": {
+              "cell": "測定結果!F13",
+              "id": "M25",
+              "lot": "L-43",
+              "mark": "κ",
+              "note": "注記台帳!E18",
+              "quote": "断面の中央部で測定し、最小値を記録した。",
+              "revision": "R2",
+              "status": "linked",
+              "value": 193
+            },
+            "rule": {
+              "cell": "測定結果!B5",
+              "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+            },
+            "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+          }
+        }
+      ],
+      "evidence": {
+        "candidates": [
+          {
+            "lot": {
+              "cell": "注記台帳!B11",
+              "value": "L-43"
+            },
+            "mark": {
+              "cell": "注記台帳!D11",
+              "value": "δ"
+            },
+            "quote": {
+              "cell": "注記台帳!E11",
+              "value": "断面の底部を測定した。記録値は中央値。"
+            },
+            "revision": {
+              "cell": "注記台帳!C11",
+              "value": "R2"
+            }
+          },
+          {
+            "lot": {
+              "cell": "注記台帳!B18",
+              "value": "L-43"
+            },
+            "mark": {
+              "cell": "注記台帳!D18",
+              "value": "κ"
+            },
+            "quote": {
+              "cell": "注記台帳!E18",
+              "value": "断面の中央部で測定し、最小値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C18",
+              "value": "R2"
+            }
+          }
+        ],
+        "initial": {
+          "cell": "測定結果!F13",
+          "id": "M25",
+          "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+          "source": "CD_Records.xlsx",
+          "unit": "nm",
+          "value": 193
+        },
+        "matches": [
+          {
+            "lot": {
+              "cell": "注記台帳!B18",
+              "value": "L-43"
+            },
+            "mark": {
+              "cell": "注記台帳!D18",
+              "value": "κ"
+            },
+            "quote": {
+              "cell": "注記台帳!E18",
+              "value": "断面の中央部で測定し、最小値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C18",
+              "value": "R2"
+            }
+          }
+        ],
+        "measurement": {
+          "design": {
+            "cell": "測定結果!E13",
+            "value": "240"
+          },
+          "id": {
+            "cell": "測定結果!B13",
+            "value": "M25"
+          },
+          "lot": {
+            "cell": "測定結果!C13",
+            "value": "L-43"
+          },
+          "mark": {
+            "cell": "測定結果!G13",
+            "value": "κ"
+          },
+          "revision": {
+            "cell": "測定結果!D13",
+            "value": "R2"
+          },
+          "run": {
+            "cell": "測定結果!H13",
+            "value": "RUN-03"
+          },
+          "value": {
+            "cell": "測定結果!F13",
+            "value": "193"
+          }
+        },
+        "next": null,
+        "row": {
+          "cell": "測定結果!F13",
+          "id": "M25",
+          "lot": "L-43",
+          "mark": "κ",
+          "note": "注記台帳!E18",
+          "quote": "断面の中央部で測定し、最小値を記録した。",
+          "revision": "R2",
+          "status": "linked",
+          "value": 193
+        },
+        "rule": {
+          "cell": "測定結果!B5",
+          "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+        },
+        "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+      },
+      "final": {
+        "answer": {
+          "explanation": "held資料(verified:true, sha256一致)の注記に測定部位と統計量が明示されている。",
+          "features": {
+            "X1": {
+              "quote": "断面の中央部で測定し",
+              "reason": "断面のうち測定を行った部位として「中央部」が明示されている。語彙にない新語だが原語を保存。",
+              "value": "中央部"
+            },
+            "X2": {
+              "quote": "最小値を記録した",
+              "reason": "記録された測定結果の集計方法として「最小値」が明示されている。",
+              "value": "最小値"
+            }
+          },
+          "note": "注記台帳!E18",
+          "questions": [],
+          "quote": "断面の中央部で測定し、最小値を記録した。",
+          "status": "linked"
+        },
+        "envelope": {
+          "body_sha256": "c784f913172e41df51300848fadeab9846fa65058610c30839b704b0c74eeae6",
+          "method": "plain",
+          "object_sha256": "b8838f385e8aa67e6a60f5678b185bf0ed83599434a8cde20ec686ce44377b7c",
+          "raw_sha256": "c784f913172e41df51300848fadeab9846fa65058610c30839b704b0c74eeae6"
+        },
+        "features": {
+          "X1": [
+            "novel",
+            "中央部",
+            3
+          ],
+          "X2": [
+            "known",
+            "最小値",
+            11
+          ]
+        },
+        "origin": "model",
+        "questions": [],
+        "status": "linked",
+        "text": "held資料(verified:true, sha256一致)の注記に測定部位と統計量が明示されている。",
+        "verified": [
+          {
+            "attribute": "X1",
+            "obs": "M25",
+            "reason": "断面のうち測定を行った部位として「中央部」が明示されている。語彙にない新語だが原語を保存。",
+            "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+            "source": {
+              "document": "CD_Records.xlsx",
+              "link": "explicit_note",
+              "measurement": "測定結果!F13",
+              "obs": "M25",
+              "quote": "断面の中央部で測定し、最小値を記録した。",
+              "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+              "revision": "R2",
+              "sheet": "注記台帳",
+              "source_cell": "注記台帳!E18"
+            },
+            "span": [
+              3,
+              6,
+              "中央部"
+            ],
+            "status": "novel",
+            "value": "中央部"
+          },
+          {
+            "attribute": "X2",
+            "obs": "M25",
+            "reason": "記録された測定結果の集計方法として「最小値」が明示されている。",
+            "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+            "source": {
+              "document": "CD_Records.xlsx",
+              "link": "explicit_note",
+              "measurement": "測定結果!F13",
+              "obs": "M25",
+              "quote": "断面の中央部で測定し、最小値を記録した。",
+              "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+              "revision": "R2",
+              "sheet": "注記台帳",
+              "source_cell": "注記台帳!E18"
+            },
+            "span": [
+              11,
+              14,
+              "最小値"
+            ],
+            "status": "known",
+            "value": "最小値"
+          }
+        ]
+      },
+      "origin": "harness_lookup",
+      "reads": 1,
+      "seconds": 0.0038
+    },
+    "controlled-R08.json": {
+      "actions": [
+        {
+          "arguments": {
+            "cell": "測定結果!F10",
+            "id": "M22"
+          },
+          "kind": "read",
+          "output": {
+            "next": null,
+            "row": {
+              "cell": "測定結果!F10",
+              "id": "M22",
+              "lot": "L-41",
+              "mark": "β",
+              "note": "注記台帳!E12",
+              "quote": "断面の上部で測定し、最小値を記録した。",
+              "revision": "R2",
+              "status": "linked",
+              "value": 205
+            },
+            "rule": {
+              "cell": "測定結果!B5",
+              "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+            },
+            "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+          }
+        }
+      ],
+      "evidence": {
+        "candidates": [
+          {
+            "lot": {
+              "cell": "注記台帳!B10",
+              "value": "L-41"
+            },
+            "mark": {
+              "cell": "注記台帳!D10",
+              "value": "α"
+            },
+            "quote": {
+              "cell": "注記台帳!E10",
+              "value": "断面の上部で測定し、最小値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C10",
+              "value": "R1"
+            }
+          },
+          {
+            "lot": {
+              "cell": "注記台帳!B12",
+              "value": "L-41"
+            },
+            "mark": {
+              "cell": "注記台帳!D12",
+              "value": "β"
+            },
+            "quote": {
+              "cell": "注記台帳!E12",
+              "value": "断面の上部で測定し、最小値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C12",
+              "value": "R2"
+            }
+          },
+          {
+            "lot": {
+              "cell": "注記台帳!B16",
+              "value": "L-41"
+            },
+            "mark": {
+              "cell": "注記台帳!D16",
+              "value": "α"
+            },
+            "quote": {
+              "cell": "注記台帳!E16",
+              "value": "断面の底部で測定し、最小値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C16",
+              "value": "R2"
+            }
+          }
+        ],
+        "initial": {
+          "cell": "測定結果!F10",
+          "id": "M22",
+          "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+          "source": "CD_Records.xlsx",
+          "unit": "nm",
+          "value": 205
+        },
+        "matches": [
+          {
+            "lot": {
+              "cell": "注記台帳!B12",
+              "value": "L-41"
+            },
+            "mark": {
+              "cell": "注記台帳!D12",
+              "value": "β"
+            },
+            "quote": {
+              "cell": "注記台帳!E12",
+              "value": "断面の上部で測定し、最小値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C12",
+              "value": "R2"
+            }
+          }
+        ],
+        "measurement": {
+          "design": {
+            "cell": "測定結果!E10",
+            "value": "240"
+          },
+          "id": {
+            "cell": "測定結果!B10",
+            "value": "M22"
+          },
+          "lot": {
+            "cell": "測定結果!C10",
+            "value": "L-41"
+          },
+          "mark": {
+            "cell": "測定結果!G10",
+            "value": "β"
+          },
+          "revision": {
+            "cell": "測定結果!D10",
+            "value": "R2"
+          },
+          "run": {
+            "cell": "測定結果!H10",
+            "value": "RUN-01"
+          },
+          "value": {
+            "cell": "測定結果!F10",
+            "value": "205"
+          }
+        },
+        "next": null,
+        "row": {
+          "cell": "測定結果!F10",
+          "id": "M22",
+          "lot": "L-41",
+          "mark": "β",
+          "note": "注記台帳!E12",
+          "quote": "断面の上部で測定し、最小値を記録した。",
+          "revision": "R2",
+          "status": "linked",
+          "value": 205
+        },
+        "rule": {
+          "cell": "測定結果!B5",
+          "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+        },
+        "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+      },
+      "final": {
+        "answer": {
+          "explanation": "held資料のsha256が現在の観測と一致しverified=trueであるため、注記を根拠として採用できる。注記に断面の部位と記録統計量の両方が明示されている。",
+          "features": {
+            "X1": {
+              "quote": "断面の上部で測定し",
+              "reason": "注記に断面の部位として「上部」が測定対象と明示的に対応づけられている。",
+              "value": "上部"
+            },
+            "X2": {
+              "quote": "最小値を記録した",
+              "reason": "注記に記録された測定結果の集計方法として「最小値」が明記されている。",
+              "value": "最小値"
+            }
+          },
+          "note": "注記台帳!E12",
+          "questions": [],
+          "quote": "断面の上部で測定し、最小値を記録した。",
+          "status": "linked"
+        },
+        "envelope": {
+          "body_sha256": "c691a66cec2603852daff7e8464ea9401e7511adf1460bf46fc18e76f857768b",
+          "method": "plain",
+          "object_sha256": "89a3f8772113d1840cf4a48b9999319a2562f89403105347ed44f49405035d8f",
+          "raw_sha256": "c691a66cec2603852daff7e8464ea9401e7511adf1460bf46fc18e76f857768b"
+        },
+        "features": {
+          "X1": [
+            "known",
+            "上部",
+            3
+          ],
+          "X2": [
+            "known",
+            "最小値",
+            10
+          ]
+        },
+        "origin": "model",
+        "questions": [],
+        "status": "linked",
+        "text": "held資料のsha256が現在の観測と一致しverified=trueであるため、注記を根拠として採用できる。注記に断面の部位と記録統計量の両方が明示されている。",
+        "verified": [
+          {
+            "attribute": "X1",
+            "obs": "M22",
+            "reason": "注記に断面の部位として「上部」が測定対象と明示的に対応づけられている。",
+            "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+            "source": {
+              "document": "CD_Records.xlsx",
+              "link": "explicit_note",
+              "measurement": "測定結果!F10",
+              "obs": "M22",
+              "quote": "断面の上部で測定し、最小値を記録した。",
+              "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+              "revision": "R2",
+              "sheet": "注記台帳",
+              "source_cell": "注記台帳!E12"
+            },
+            "span": [
+              3,
+              5,
+              "上部"
+            ],
+            "status": "known",
+            "value": "上部"
+          },
+          {
+            "attribute": "X2",
+            "obs": "M22",
+            "reason": "注記に記録された測定結果の集計方法として「最小値」が明記されている。",
+            "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+            "source": {
+              "document": "CD_Records.xlsx",
+              "link": "explicit_note",
+              "measurement": "測定結果!F10",
+              "obs": "M22",
+              "quote": "断面の上部で測定し、最小値を記録した。",
+              "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+              "revision": "R2",
+              "sheet": "注記台帳",
+              "source_cell": "注記台帳!E12"
+            },
+            "span": [
+              10,
+              13,
+              "最小値"
+            ],
+            "status": "known",
+            "value": "最小値"
+          }
+        ]
+      },
+      "origin": "harness_lookup",
+      "reads": 1,
+      "seconds": 0.0039
+    },
+    "controlled-R16.json": {
+      "actions": [
+        {
+          "arguments": {
+            "cell": "測定結果!F12",
+            "id": "M24"
+          },
+          "kind": "read",
+          "output": {
+            "next": null,
+            "row": {
+              "cell": "測定結果!F12",
+              "id": "M24",
+              "lot": "L-42",
+              "mark": "α",
+              "note": "注記台帳!E9",
+              "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+              "revision": "R2",
+              "status": "linked",
+              "value": 219
+            },
+            "rule": {
+              "cell": "測定結果!B5",
+              "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+            },
+            "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+          }
+        }
+      ],
+      "evidence": {
+        "candidates": [
+          {
+            "lot": {
+              "cell": "注記台帳!B9",
+              "value": "L-42"
+            },
+            "mark": {
+              "cell": "注記台帳!D9",
+              "value": "α"
+            },
+            "quote": {
+              "cell": "注記台帳!E9",
+              "value": "上部で断面を測定し、平均値を帳票に転記した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C9",
+              "value": "R2"
+            }
+          },
+          {
+            "lot": {
+              "cell": "注記台帳!B17",
+              "value": "L-42"
+            },
+            "mark": {
+              "cell": "注記台帳!D17",
+              "value": "β"
+            },
+            "quote": {
+              "cell": "注記台帳!E17",
+              "value": "断面の底部を測定した。5点の平均値を報告した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C17",
+              "value": "R2"
+            }
+          }
+        ],
+        "initial": {
+          "cell": "測定結果!F12",
+          "id": "M24",
+          "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+          "source": "CD_Records.xlsx",
+          "unit": "nm",
+          "value": 219
+        },
+        "matches": [
+          {
+            "lot": {
+              "cell": "注記台帳!B9",
+              "value": "L-42"
+            },
+            "mark": {
+              "cell": "注記台帳!D9",
+              "value": "α"
+            },
+            "quote": {
+              "cell": "注記台帳!E9",
+              "value": "上部で断面を測定し、平均値を帳票に転記した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C9",
+              "value": "R2"
+            }
+          }
+        ],
+        "measurement": {
+          "design": {
+            "cell": "測定結果!E12",
+            "value": "240"
+          },
+          "id": {
+            "cell": "測定結果!B12",
+            "value": "M24"
+          },
+          "lot": {
+            "cell": "測定結果!C12",
+            "value": "L-42"
+          },
+          "mark": {
+            "cell": "測定結果!G12",
+            "value": "α"
+          },
+          "revision": {
+            "cell": "測定結果!D12",
+            "value": "R2"
+          },
+          "run": {
+            "cell": "測定結果!H12",
+            "value": "RUN-02"
+          },
+          "value": {
+            "cell": "測定結果!F12",
+            "value": "219"
+          }
+        },
+        "next": null,
+        "row": {
+          "cell": "測定結果!F12",
+          "id": "M24",
+          "lot": "L-42",
+          "mark": "α",
+          "note": "注記台帳!E9",
+          "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+          "revision": "R2",
+          "status": "linked",
+          "value": 219
+        },
+        "rule": {
+          "cell": "測定結果!B5",
+          "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+        },
+        "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+      },
+      "final": {
+        "answer": {
+          "explanation": "注記の引用文に断面の測定部位として「上部」、記録値の統計量として「平均値」が明示されている。",
+          "features": {
+            "X1": {
+              "quote": "上部で断面を測定し",
+              "reason": "断面の測定部位として「上部」が明示されており、vocabularyに一致する。",
+              "value": "上部"
+            },
+            "X2": {
+              "quote": "平均値を帳票に転記した",
+              "reason": "記録値の集計方法として「平均値」が明示されており、vocabularyに一致する。",
+              "value": "平均値"
+            }
+          },
+          "note": "注記台帳!E9",
+          "questions": [],
+          "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+          "status": "linked"
+        },
+        "envelope": {
+          "body_sha256": "929c8ff130b041d43bdca932cc8f3ee596e85a2b97636409e2b10df9d0a80af3",
+          "method": "plain",
+          "object_sha256": "3c66839c19681d84be8111927b3a72ad1af7496bdcb9566f9356cbdc531fbfa6",
+          "raw_sha256": "929c8ff130b041d43bdca932cc8f3ee596e85a2b97636409e2b10df9d0a80af3"
+        },
+        "features": {
+          "X1": [
+            "known",
+            "上部",
+            0
+          ],
+          "X2": [
+            "known",
+            "平均値",
+            10
+          ]
+        },
+        "origin": "model",
+        "questions": [],
+        "status": "linked",
+        "text": "注記の引用文に断面の測定部位として「上部」、記録値の統計量として「平均値」が明示されている。",
+        "verified": [
+          {
+            "attribute": "X1",
+            "obs": "M24",
+            "reason": "断面の測定部位として「上部」が明示されており、vocabularyに一致する。",
+            "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+            "source": {
+              "document": "CD_Records.xlsx",
+              "link": "explicit_note",
+              "measurement": "測定結果!F12",
+              "obs": "M24",
+              "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+              "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+              "revision": "R2",
+              "sheet": "注記台帳",
+              "source_cell": "注記台帳!E9"
+            },
+            "span": [
+              0,
+              2,
+              "上部"
+            ],
+            "status": "known",
+            "value": "上部"
+          },
+          {
+            "attribute": "X2",
+            "obs": "M24",
+            "reason": "記録値の集計方法として「平均値」が明示されており、vocabularyに一致する。",
+            "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+            "source": {
+              "document": "CD_Records.xlsx",
+              "link": "explicit_note",
+              "measurement": "測定結果!F12",
+              "obs": "M24",
+              "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+              "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+              "revision": "R2",
+              "sheet": "注記台帳",
+              "source_cell": "注記台帳!E9"
+            },
+            "span": [
+              10,
+              13,
+              "平均値"
+            ],
+            "status": "known",
+            "value": "平均値"
+          }
+        ]
+      },
+      "origin": "harness_lookup",
+      "reads": 1,
+      "seconds": 0.0037
+    }
+  },
+  "source_sha256": "682b4468b93439b6b4bb4a3346ee063eca717232f972d7da4c16795fc5c46e71"
+}

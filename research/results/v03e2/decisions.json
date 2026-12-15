@@ -1,0 +1,276 @@
+{
+  "K01": {
+    "after": "b5877b10312c4cfade18b5e93f993481a212600c80fa900c00b2bab7f14f92fa",
+    "before": "b5877b10312c4cfade18b5e93f993481a212600c80fa900c00b2bab7f14f92fa",
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "envelope": {
+      "body_sha256": "cd3a487de710d36a19b64216e6e217b03047fabd6cffc52657737f90e6fa7bd2",
+      "method": "plain",
+      "object_sha256": "b5877b10312c4cfade18b5e93f993481a212600c80fa900c00b2bab7f14f92fa",
+      "raw_sha256": "cd3a487de710d36a19b64216e6e217b03047fabd6cffc52657737f90e6fa7bd2"
+    },
+    "mapping": {
+      "X1": "X1",
+      "X2": "X2"
+    },
+    "mode": "canonical",
+    "original_keys": [
+      "X1",
+      "X2"
+    ],
+    "output": {
+      "X1": {
+        "token": 0,
+        "verbatim": "  X1  "
+      },
+      "X2": {
+        "token": 1,
+        "verbatim": "  X2  "
+      }
+    },
+    "path": "$",
+    "version": "lab-D.1"
+  },
+  "K02": {
+    "after": "6eb925f51e17d3b801e58d6d62350ee822084b92a57276219b676679225694c2",
+    "before": "c5ac1b03ccbd03aa565b030948e42e3728a00657b9b6d7175400207f218a9972",
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "envelope": {
+      "body_sha256": "f40c7eac39b45ceaa3be6a70e1d4686fc381264bac28cfe09a2cad457395c646",
+      "method": "plain",
+      "object_sha256": "c5ac1b03ccbd03aa565b030948e42e3728a00657b9b6d7175400207f218a9972",
+      "raw_sha256": "f40c7eac39b45ceaa3be6a70e1d4686fc381264bac28cfe09a2cad457395c646"
+    },
+    "mapping": {
+      "断面内の測定位置": "X1",
+      "記録値の統計量": "X2"
+    },
+    "mode": "exact_name",
+    "original_keys": [
+      "断面内の測定位置",
+      "記録値の統計量"
+    ],
+    "output": {
+      "X1": {
+        "token": 0,
+        "verbatim": "  断面内の測定位置  "
+      },
+      "X2": {
+        "token": 1,
+        "verbatim": "  記録値の統計量  "
+      }
+    },
+    "path": "$",
+    "version": "lab-D.1"
+  },
+  "K03": {
+    "after": "a653fe3c3c54e481e21e3e901f0a6aaed7c76c08e03a752ce838d3dfbd9095c2",
+    "before": "1eb1f90a8472a5bdc5c92191065d9fae0b8277decb3c9e1a8e26c4f518c92673",
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "envelope": {
+      "body_sha256": "cf6e159f7f26efdea7b3620dc72f9ed243b4af0f0032b57e84c566772a0d0c0f",
+      "method": "plain",
+      "object_sha256": "1eb1f90a8472a5bdc5c92191065d9fae0b8277decb3c9e1a8e26c4f518c92673",
+      "raw_sha256": "cf6e159f7f26efdea7b3620dc72f9ed243b4af0f0032b57e84c566772a0d0c0f"
+    },
+    "mapping": {
+      "断面内の測定位置": "X1",
+      "記録値の統計量": "X2"
+    },
+    "mode": "exact_name",
+    "original_keys": [
+      "記録値の統計量",
+      "断面内の測定位置"
+    ],
+    "output": {
+      "X1": {
+        "token": 1,
+        "verbatim": "  断面内の測定位置  "
+      },
+      "X2": {
+        "token": 0,
+        "verbatim": "  記録値の統計量  "
+      }
+    },
+    "path": "$",
+    "version": "lab-D.1"
+  },
+  "K04": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K05": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K06": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K07": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K08": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K09": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K10": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K11": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K12": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K13": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K14": {
+    "mode": "reject",
+    "reason": "expected complete exact names or complete IDs"
+  },
+  "K15": {
+    "mode": "reject",
+    "reason": "duplicate JSON key"
+  },
+  "K16": {
+    "after": "3d5590a43f1264454489c3e3e2808172d9860403d85405dd34e49fad9de9add4",
+    "before": "3d5590a43f1264454489c3e3e2808172d9860403d85405dd34e49fad9de9add4",
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "envelope": {
+      "body_sha256": "5f0fbe6e0cd9def915b326e67f920438590afc0007798332214dfa835af2e130",
+      "method": "plain",
+      "object_sha256": "3d5590a43f1264454489c3e3e2808172d9860403d85405dd34e49fad9de9add4",
+      "raw_sha256": "5f0fbe6e0cd9def915b326e67f920438590afc0007798332214dfa835af2e130"
+    },
+    "mapping": {
+      "X1": "X1",
+      "X2": "X2"
+    },
+    "mode": "canonical",
+    "original_keys": [
+      "X2",
+      "X1"
+    ],
+    "output": {
+      "X1": {
+        "token": 1,
+        "verbatim": "  X1  "
+      },
+      "X2": {
+        "token": 0,
+        "verbatim": "  X2  "
+      }
+    },
+    "path": "$",
+    "version": "lab-D.1"
+  },
+  "V01": {
+    "action": "revalidate",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "518c75a9ec77789ce5247ec1e452fc4232a71fa8b65edec387cd325b1e9deffa",
+    "expected_snapshot": "v2",
+    "reason": "unchanged context"
+  },
+  "V02": {
+    "action": "reextract",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "3ac1cd35d3c69f329c8204c22f749f6540af47c36205181840446d2f3495563c",
+    "expected_snapshot": "v2",
+    "reason": "text"
+  },
+  "V03": {
+    "action": "reextract",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "b9a238e5228770e5006d33b600a609803fe2df217bb8db8b965855f5bc16126e",
+    "expected_snapshot": "v2",
+    "reason": "text"
+  },
+  "V04": {
+    "action": "reextract",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "fe78705d11062e906919419baf79cf4e3aa2e52f4f6a46b55fa70122fefce0f1",
+    "expected_snapshot": "v2",
+    "reason": "text"
+  },
+  "V05": {
+    "action": "reextract",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "03b70b13dbec44461dfb0d2fd8c28c2af3e7d959f6a7b2c1a1a7133a8afa2457",
+    "expected_snapshot": "v2",
+    "reason": "text"
+  },
+  "V06": {
+    "action": "reextract",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "24a9d651beaa5b5639ec4818b61c4d3fffface522b7de2d10abeedf2f0c1e2ef",
+    "expected_snapshot": "v2",
+    "reason": "text"
+  },
+  "V07": {
+    "action": "hold",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "68b9ce3c4e001532dc19ca82753474d4a3ad6bfba75ddb40352ea9c731a507f1",
+    "expected_snapshot": "v2",
+    "reason": "conflict"
+  },
+  "V08": {
+    "action": "hold",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "1f0571461b5aad65b3d736a4cd0ded029521e6c2ece0a88b408930a02ee77f64",
+    "expected_snapshot": "v2",
+    "reason": "not_found"
+  },
+  "V09": {
+    "action": "reextract",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "32e3455a98e5d679fa419230833c4561a2a1f16c841a49c383fae3d6ba055555",
+    "expected_snapshot": "v2",
+    "reason": "note"
+  },
+  "V10": {
+    "action": "blocked",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "e055b829b15142cf31e94807e48daf5165fb0b2ed6b93ee704823747f5732684",
+    "expected_snapshot": "v2",
+    "reason": "scope"
+  },
+  "V11": {
+    "action": "blocked",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "ad524300921cc87d35028535546d9681ffc487358276f4f39990c1864a5e570f",
+    "expected_snapshot": "v2",
+    "reason": "obs"
+  },
+  "V12": {
+    "action": "blocked",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "18f8ef0006e85114de93a1acecc58ae0d664ab0712e0173473c751e2c4d5e4f6",
+    "expected_snapshot": "v2",
+    "reason": "definition_sha256"
+  },
+  "V13": {
+    "action": "error",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "008e02e4b9cfe036d90737f849be9243a2bc54ddddb4862db959d3a166bf3ced",
+    "expected_snapshot": "v2",
+    "reason": "current lookup failed"
+  },
+  "V14": {
+    "action": "reextract",
+    "before": "977e607acbd93ec487bea6207615c991aa2ce8944c8d94475dba4b3fccabcaac",
+    "current": "3468fe4be048fb5001f7661cb1e60a197e2ece171cf8e8cb594bee6fca12d869",
+    "expected_snapshot": "v2",
+    "reason": "text"
+  }
+}

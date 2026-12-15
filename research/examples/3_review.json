@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "review_id": "demo3",
+  "session_id": "demo",
+  "focus": "",
+  "new_from": 1,
+  "log": [
+    {
+      "id": "demo3:log",
+      "role": "user",
+      "text": "GDR.pdf B §3 2026-06-01 からSTDの下限は210 nm",
+      "sequence": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "demo3:1",
+      "kind": "decision",
+      "status": "ready",
+      "title": "Via判定",
+      "scope": "P1 etch STD",
+      "statement": "GDR.pdf B §3 2026-06-01 からSTDの下限は210 nm",
+      "reuse": "判定時",
+      "pending_reason": null,
+      "documents": [
+        {
+          "source": "GDR.pdf",
+          "revision": "B",
+          "location": "§3",
+          "log_ids": [
+            "demo3:log"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "log_id": "demo3:log",
+          "quote": "GDR.pdf B §3 2026-06-01 からSTDの下限は210 nm"
+        }
+      ]
+    }
+  ]
+}

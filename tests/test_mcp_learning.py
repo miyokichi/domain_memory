@@ -8,10 +8,10 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from demo import HEADER, query, review, run
-from learn import learn_header
-from memory import Memory
-from server import read
+from src.domain_memory.demo import HEADER, query, review, run
+from src.domain_memory.learn import learn_header
+from src.domain_memory.memory import Memory
+from src.domain_memory.server import read
 
 
 ROOT = Path(__file__).resolve().parents[1]

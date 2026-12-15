@@ -1,0 +1,72 @@
+{
+  "schema": "DM4C-transfer-1",
+  "synthetic": true,
+  "scope": "common/purpose",
+  "items": [
+    {
+      "id": "z17",
+      "methods": [
+        "B",
+        "Y",
+        "D",
+        "W",
+        "Z"
+      ],
+      "complete": true
+    },
+    {
+      "id": "z31",
+      "methods": [
+        "Y",
+        "T",
+        "W",
+        "Z"
+      ],
+      "complete": true
+    },
+    {
+      "id": "z54",
+      "methods": [
+        "W",
+        "B",
+        "Y",
+        "T",
+        "Z",
+        "D"
+      ],
+      "complete": true
+    },
+    {
+      "id": "z42",
+      "methods": [
+        "D",
+        "W",
+        "Y",
+        "Z"
+      ],
+      "complete": true
+    },
+    {
+      "id": "z08",
+      "methods": [
+        "W",
+        "T",
+        "Y",
+        "Z",
+        "B"
+      ],
+      "complete": true
+    },
+    {
+      "id": "z63",
+      "methods": [
+        "Z",
+        "T",
+        "Y",
+        "D",
+        "W"
+      ],
+      "complete": true
+    }
+  ]
+}

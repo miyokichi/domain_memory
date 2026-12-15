@@ -1,0 +1,42 @@
+{
+  "schema": "DM4-events-1",
+  "synthetic": true,
+  "streams": {
+    "main": [
+      {
+        "sequence": 1,
+        "event_id": "ev01",
+        "type": "confirm_substitution",
+        "scope_ref": "common/M4",
+        "from": "E",
+        "to": "G",
+        "cofactor_sets": [
+          [],
+          [
+            "B"
+          ],
+          [
+            "T"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "direction": "forward",
+        "requires_complete": true,
+        "preserve": "entry",
+        "ref": "synthetic/R4A/section1",
+        "quote": "同じ目的・対象・規定版で、補正の全種類が明らかな場合に限る。照度補正のみ、又は照度補正と基準・温度・ドリフトのうち一種類を併用したとき、照度補正だけをゲイン補正に替えても記載可否は同じ。逆向きへの適用は認めない。"
+      },
+      {
+        "sequence": 2,
+        "event_id": "ev02",
+        "type": "withdraw",
+        "scope_ref": "common/M4",
+        "target": "ev01",
+        "ref": "synthetic/R4A/section2",
+        "quote": "当該置換確認を撤回する。"
+      }
+    ]
+  }
+}

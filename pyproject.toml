@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "domain-memory"
+version = "0.2.0.dev0"
+description = "Evidence-based measurement checks with versioned domain knowledge"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+domain-memory = "domain_memory.server:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]

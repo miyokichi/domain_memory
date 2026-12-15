@@ -1,0 +1,47 @@
+{
+  "mode": "synthetic",
+  "parent_sha256": "93db3513724425942dba8190b8bd7bae2c1f7f174848dea37a6a83bc8095118a",
+  "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+  "packets": {
+    "T04": "7fc6170eb4501b56278dfef2a48075dcd95ad526b601154c14496a2158338164",
+    "T05": "f2479b74a08330f6cdc3d1c73640e93a93d5d4515b5dd872d7de1f92e46f95e8",
+    "T06": "5ea48a72dff1d2ee62c6a685d11578a89c0b1ada2b9d2041f47ac5f29d648bb7",
+    "T07": "0a55f533a935d366553284c02397f937932b0dc306ad244306f0ad1eb4d6453a"
+  },
+  "measurement_unit": "nm",
+  "axes": {
+    "X1": {
+      "subject": "測定観測",
+      "unit": "区分",
+      "coordinate": "測定した断面内の部位"
+    },
+    "X2": {
+      "subject": "記録された測定結果",
+      "unit": "区分",
+      "coordinate": "固定した集計範囲内"
+    }
+  },
+  "basis": "合成専用。B4の固定定義と同じ部位・集計方法を仮定。両属性はカテゴリ。測定値のみ nm。注記の位置と原文は配布入力から固定し、真正性は未検証。",
+  "note_pins": {
+    "QX-101": "673b2797924cd12ba1a0e5dbe16315cf81f52322ca311f2862999807aa416ae3",
+    "QX-102": "34e1aa969c9ab4cc4f70cd36eae0cb38318adb339cab0d52cf1575a796b6293c",
+    "QX-103": "1b5d2d22994f9b900d6e688fcc113ba474a325b10cc2e9ef58dd0294535980e3",
+    "QX-104": "2bdb47702e3fa07f1d1482c6a60f3b52b998f41b35e121a24169779a84665c5b",
+    "QX-105": "64346d0242f84b2ff15a8cf4ebe2806d47f739d2cee0a56867f6620f653ab67b",
+    "QX-106": "0f3c13bab30ae38c5e39feb426da894eede44680b7b6bcde458d19079aa5af72",
+    "QX-107": "b2ecf6a357e6824cfe9f9d941993e3bd5a068a1fa61a3bad13ca6e7afaf5b597",
+    "QX-108": "88bd8723cd3e438bfb0791ba61ca77f7457d821ddd697258382eea595bcb08f4",
+    "QX-109": "0631914d7484f07f57dcc822e03cbd4835a30db316d04433b19fbbf9b3bedc38",
+    "QX-110": "82e706f92cfe204d6dcc04640d82c27bca036017317d4b92f55cd0c67215355c",
+    "QX-111": "578c0d956913109ca5e298aedbee396daeda68f3d8828ece0d55cc75dec2b73c",
+    "QX-112": "0a7f77794ad832ca3abbde18f7b9b427f04d0fd94bf7f5186cc29f4a904a2999",
+    "QX-113": "afd4354c67b65c3c12086c320d932782783b18d756b034bccd21b47e91590503",
+    "QX-114": "1ad685aed7636438a77f163292cf3b19e264b91ac0c678903ae22090cb687b8a",
+    "QX-115": "bb357c860686b55098b974045f9ea9a9888553363cfb10a366b3ed52ffc44c80",
+    "QX-116": "860f7cb132b773a35f199204e03cf42e6965c6c2470bca80f560aa0e1c79ca8f",
+    "QX-117": "4aa8cdec03a6b0c6db25d0417e8973160a25ff6581d3b3aad91fb9f0aec179c1",
+    "QX-118": "d4af2a3c131b6729f6080d5dada0a71a813850f956feee77a40618c9c1f6b01e",
+    "QX-119": "4de575409fbe788aab59c3b0268e0edf3aa9504622ef40fa919750e82621f831",
+    "QX-120": "0729e74babdf6bb57e25b42362fbf4562d711b7911c20dcd1fe66c6bc2a80e79"
+  }
+}

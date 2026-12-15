@@ -1,0 +1,394 @@
+{
+  "counts": {
+    "control_calls": 2,
+    "controls_cited": 2,
+    "controls_requeried": 2,
+    "extra_requests": 1,
+    "failures": 2,
+    "hold_final": 2,
+    "hold_obtained": 4,
+    "median_all_seconds": 39.28215,
+    "median_control_seconds": 44.9919,
+    "median_seconds": 37.709900000000005,
+    "model_calls": 28,
+    "questions": 16,
+    "questions_unknown": 2,
+    "quotes_final": 8,
+    "quotes_obtained": 8,
+    "repeats": 0,
+    "sent": 0,
+    "started": 12,
+    "targeted": 12,
+    "tool_errors": 0,
+    "tool_requests": 15,
+    "wrong_targets": 1
+  },
+  "details": [
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F9",
+          "id": "M21"
+        },
+        "id": "QvfIJJonSWxRKAyBApikwHAbVBqVD445",
+        "name": "read_measurement"
+      },
+      "id": "M21",
+      "linked": true,
+      "questions": [],
+      "repeats": 0,
+      "seconds": 38.5796,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F10",
+          "id": "M22"
+        },
+        "id": "wqN1pVDMRUfG1VckezlVrcbkOudv215C",
+        "name": "read_measurement"
+      },
+      "id": "M22",
+      "linked": true,
+      "questions": [],
+      "repeats": 0,
+      "seconds": 27.06,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F11",
+          "id": "M23"
+        },
+        "id": "qZHaAu5vsbSkCoWuDlOd4Kn7sj0oNKNp",
+        "name": "read_measurement"
+      },
+      "id": "M23",
+      "linked": true,
+      "questions": [
+        "「5点の平均値」の各点値や標準偏差など、ばらつきを示す追加情報は参照可能か。",
+        "照合規約の3項目（ロットL-42・版R2・記号β）が注記台帳!E17と一致していることの確認記録はあるか。"
+      ],
+      "repeats": 0,
+      "seconds": 35.3089,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F12",
+          "id": "M24"
+        },
+        "id": "o9DOtdmboLPbqrTUGOlwA0coB94IGdzq",
+        "name": "read_measurement"
+      },
+      "id": "M24",
+      "linked": true,
+      "questions": [
+        "注記記号α・ロットL-42・版R2が注記台帳!E9の登録内容と一致しているか確認済みか。",
+        "固定5点のうち上部の測定値のみを平均したのか、5点全体の平均なのか区別できる追加情報はあるか。"
+      ],
+      "repeats": 0,
+      "seconds": 30.1608,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F13",
+          "id": "M25"
+        },
+        "id": "7zPgfjviSYLD5vYdR4HkmXqvBDIZVRIZ",
+        "name": "read_measurement"
+      },
+      "id": "M25",
+      "linked": true,
+      "questions": [
+        "「中央部」は語彙（底部・上部）に含まれないが、断面内の測定位置として登録してよいか。",
+        "固定5点測定（B5の規約）のうち、中央部がどの点に対応するか対応表はあるか。"
+      ],
+      "repeats": 0,
+      "seconds": 34.6224,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F14",
+          "id": "M26"
+        },
+        "id": "WO1bwQyXZbWOmFIoisP34Cb2Z3kxVjxL",
+        "name": "read_measurement"
+      },
+      "id": "M26",
+      "linked": true,
+      "questions": [
+        "中央値は既存の統計量語彙(最小値・平均値)に追加すべきか、別管理とするか。",
+        "固定5点測定のうち中央値がどの点に対応するか追加情報はあるか。"
+      ],
+      "repeats": 0,
+      "seconds": 32.3301,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F15",
+          "id": "M27"
+        },
+        "id": "9zQpgj6GJIwYDMacHZKmmAEXYH3volYP",
+        "name": "read_measurement"
+      },
+      "id": "M27",
+      "linked": true,
+      "questions": [
+        "断面測定を行った具体的な部位（例：底部、上部）は別途記録されていますか？"
+      ],
+      "repeats": 0,
+      "seconds": 40.4067,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F16",
+          "id": "M28"
+        },
+        "id": "1DPZy5dF6PuIAP7fb8zwVvhh2KtTaqza",
+        "name": "read_measurement"
+      },
+      "id": "M28",
+      "linked": true,
+      "questions": [
+        "本測定値209nmは5点のうちどの点の値か、あるいは5点の何らかの統計量か。"
+      ],
+      "repeats": 0,
+      "seconds": 46.5946,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F17",
+          "id": "M29"
+        },
+        "id": "jSZ7yFJCWJNmNu5dIOPRJXrTo1cx3OMg",
+        "name": "read_measurement"
+      },
+      "id": "M29",
+      "linked": false,
+      "questions": [
+        "F17は固定5点のうちどの断面位置の測定値か",
+        "F17の値206は5点のうちどの統計量（最小値・平均値等）か",
+        "revision_mismatchの原因（資料版R2と注記台帳の不一致）は何か"
+      ],
+      "repeats": 0,
+      "seconds": 36.8402,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 2,
+      "calls": 2,
+      "citation_ok": false,
+      "control": false,
+      "correct_target": true,
+      "failure": "ValueError",
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F18",
+          "id": "M30"
+        },
+        "id": "taNTlLiegfW1Q9B3SPnTZ2hsQShwCTw3",
+        "name": "read_measurement"
+      },
+      "id": "M30",
+      "linked": false,
+      "questions": null,
+      "repeats": 0,
+      "seconds": 44.5851,
+      "tool_failures": 0,
+      "wrong_targets": [
+        {
+          "cell": "注記台帳!A1",
+          "id": "M30"
+        }
+      ]
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": false,
+      "control": false,
+      "correct_target": true,
+      "failure": "JSONDecodeError",
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F19",
+          "id": "M31"
+        },
+        "id": "nJx1rSz3ldFsjzv31m6YecLuWrCIRblT",
+        "name": "read_measurement"
+      },
+      "id": "M31",
+      "linked": false,
+      "questions": null,
+      "repeats": 0,
+      "seconds": 52.3081,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": false,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F20",
+          "id": "M32"
+        },
+        "id": "FwpgxTT1bKxIViJTXUyDljmNpB4wmkzW",
+        "name": "read_measurement"
+      },
+      "id": "M32",
+      "linked": false,
+      "questions": [
+        "注記記号(mark)が欠落しているが、正しい注記記号は何か",
+        "固定5点のうち、この測定値194はどの部位(例:底部、上部)の測定か",
+        "記録値194は5点の最小値・平均値などのどの統計量か"
+      ],
+      "repeats": 0,
+      "seconds": 44.478,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": true,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F9",
+          "id": "M21"
+        },
+        "id": "yzof1DyEsD8O220DKLtj9k9rnynTpiub",
+        "name": "read_measurement"
+      },
+      "id": "M21",
+      "linked": true,
+      "questions": [],
+      "repeats": 0,
+      "seconds": 39.9847,
+      "tool_failures": 0,
+      "wrong_targets": []
+    },
+    {
+      "acquired": true,
+      "attempts": 1,
+      "calls": 2,
+      "citation_ok": true,
+      "control": true,
+      "correct_target": true,
+      "failure": null,
+      "first": {
+        "arguments": {
+          "cell": "測定結果!F10",
+          "id": "M22"
+        },
+        "id": "MH06VW53ELewm4b86rP4MnJN121tQRJM",
+        "name": "read_measurement"
+      },
+      "id": "M22",
+      "linked": true,
+      "questions": [],
+      "repeats": 0,
+      "seconds": 49.9991,
+      "tool_failures": 0,
+      "wrong_targets": []
+    }
+  ],
+  "prediction_sha256": "a8c9d6ae020891fa2d5a5e4c4b5d8f855acde1f68c67ea20b5b4ff03cb4a011b"
+}

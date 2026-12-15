@@ -1,0 +1,1341 @@
+[
+  {
+    "id": "S01",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": []
+  },
+  {
+    "id": "S02",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S02-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S02-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S03-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S03-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S03-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S03-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 include"
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S04-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S04-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S04-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S04-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 include"
+      },
+      {
+        "id": "S04-2",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S04-source-2",
+        "reviewer": "sim-2",
+        "quote": "合成回答 3 include"
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S05-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S05-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S05-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S05-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 include"
+      },
+      {
+        "id": "S05-2",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S05-source-2",
+        "reviewer": "sim-2",
+        "quote": "合成回答 3 exclude"
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S06-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S06-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 exclude"
+      },
+      {
+        "id": "S06-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S06-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 exclude"
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S07-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S07-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 exclude"
+      },
+      {
+        "id": "S07-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S07-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 include"
+      },
+      {
+        "id": "S07-2",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S07-source-2",
+        "reviewer": "sim-2",
+        "quote": "合成回答 3 include"
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S08-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S08-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 exclude"
+      },
+      {
+        "id": "S08-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S08-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 include"
+      },
+      {
+        "id": "S08-2",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S08-source-2",
+        "reviewer": "sim-2",
+        "quote": "合成回答 3 exclude"
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S09-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S09-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S09-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S09-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 exclude"
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S10-0",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S10-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 2 include"
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S11-0",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S11-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 3 include"
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S12-0",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S12-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 3 exclude"
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S13-0",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S13-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 2 exclude"
+      },
+      {
+        "id": "S13-1",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S13-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 3 include"
+      }
+    ]
+  },
+  {
+    "id": "S14",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S14-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S14-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S14-1",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S14-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 1 exclude"
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S15-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "unknown",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S15-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 unknown"
+      },
+      {
+        "id": "S15-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "conditional",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S15-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 conditional"
+      }
+    ]
+  },
+  {
+    "id": "S16",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S16-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P2",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S16-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S16-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R2",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S16-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 exclude"
+      },
+      {
+        "id": "S16-2",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.2",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S16-source-2",
+        "reviewer": "sim-2",
+        "quote": "合成回答 3 include"
+      }
+    ]
+  },
+  {
+    "id": "S17",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S17-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S17-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S17-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S17-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 exclude"
+      },
+      {
+        "id": "S17-2",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P2",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S17-source-2",
+        "reviewer": "sim-2",
+        "quote": "合成回答 1 exclude"
+      }
+    ]
+  },
+  {
+    "id": "S18",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S18-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S18-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S18-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S18-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 exclude"
+      },
+      {
+        "id": "S18-2",
+        "kind": "retract",
+        "target": "S18-1",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S19",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S19-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S19-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S19-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S19-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 include"
+      },
+      {
+        "id": "S19-2",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S19-source-2",
+        "reviewer": "sim-2",
+        "quote": "合成回答 3 include"
+      },
+      {
+        "id": "S19-3",
+        "kind": "retract",
+        "target": "S19-0",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S20",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S20-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S20-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 exclude"
+      },
+      {
+        "id": "S20-1",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S20-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S20-2",
+        "kind": "retract",
+        "target": "S20-0",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S21",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S21-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S21-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S21-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S21-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 exclude"
+      },
+      {
+        "id": "S21-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S21-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      }
+    ]
+  },
+  {
+    "id": "S22",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S22-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S22-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S22-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S22-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      }
+    ]
+  },
+  {
+    "id": "S23",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S23-0",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "",
+        "reviewer": "sim-0",
+        "quote": "合成回答 2 include"
+      }
+    ]
+  },
+  {
+    "id": "S24",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P2",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S24-0",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P2",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S24-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 3 include"
+      },
+      {
+        "id": "S24-1",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P2",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S24-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 1 exclude"
+      }
+    ]
+  },
+  {
+    "id": "S25",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P3",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S25-0",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P3",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S25-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 2 exclude"
+      },
+      {
+        "id": "S25-1",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P3",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S25-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 1 exclude"
+      }
+    ]
+  },
+  {
+    "id": "S26",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S26-0",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S26-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 3 include"
+      },
+      {
+        "id": "S26-1",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S26-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 2 include"
+      },
+      {
+        "id": "S26-2",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S26-source-2",
+        "reviewer": "sim-2",
+        "quote": "合成回答 1 include"
+      }
+    ]
+  },
+  {
+    "id": "S27",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S27-0",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S27-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 2 exclude"
+      },
+      {
+        "id": "S27-1",
+        "kind": "review",
+        "q": "Q3",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S27-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 3 include"
+      },
+      {
+        "id": "S27-2",
+        "kind": "retract",
+        "target": "S27-1",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S28",
+    "scope": {
+      "parent": "lab-parent.1",
+      "rule": "R1",
+      "purpose": "P1",
+      "form": "F1",
+      "target": "本膜の膜厚"
+    },
+    "events": [
+      {
+        "id": "S28-0",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S28-source-0",
+        "reviewer": "sim-0",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S28-1",
+        "kind": "review",
+        "q": "Q1",
+        "answer": "include",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S28-source-1",
+        "reviewer": "sim-1",
+        "quote": "合成回答 1 include"
+      },
+      {
+        "id": "S28-2",
+        "kind": "review",
+        "q": "Q2",
+        "answer": "exclude",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        },
+        "ref": "S28-source-2",
+        "reviewer": "sim-2",
+        "quote": "合成回答 2 exclude"
+      },
+      {
+        "id": "S28-3",
+        "kind": "retract",
+        "target": "S28-0",
+        "scope": {
+          "parent": "lab-parent.1",
+          "rule": "R1",
+          "purpose": "P1",
+          "form": "F1",
+          "target": "本膜の膜厚"
+        }
+      }
+    ]
+  }
+]

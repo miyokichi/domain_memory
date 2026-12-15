@@ -1,0 +1,235 @@
+{
+  "schema": "DM4-confirmations-1",
+  "synthetic": true,
+  "stage": "extended",
+  "scope": {
+    "rule_id": "SIM-LIMIT",
+    "revision": "R1",
+    "scope": "F-TEST",
+    "product": "sim-product",
+    "process": "sim-process",
+    "line": "sim-line",
+    "item": "sim-film",
+    "form": "sim-form",
+    "form_revision": "1",
+    "subject": "reported-film",
+    "definition": "method-set-v1",
+    "effective_on": "2026-12-15",
+    "parent": "fixture-base-v1"
+  },
+  "known_symbols": [
+    "B",
+    "T",
+    "D"
+  ],
+  "purposes": {
+    "M4": [
+      {
+        "id": "M4-seed0",
+        "methods": [],
+        "answer": "include",
+        "ref": "inputs/initial.json#seed0"
+      },
+      {
+        "id": "M4-seed1",
+        "methods": [
+          "B"
+        ],
+        "answer": "include",
+        "ref": "inputs/initial.json#seed1"
+      },
+      {
+        "id": "M4-seed2",
+        "methods": [
+          "T"
+        ],
+        "answer": "exclude",
+        "ref": "inputs/initial.json#seed2"
+      },
+      {
+        "id": "M4-seed3",
+        "methods": [
+          "B",
+          "T"
+        ],
+        "answer": "include",
+        "ref": "inputs/initial.json#seed3"
+      },
+      {
+        "id": "M4-p1",
+        "methods": [
+          "T",
+          "D"
+        ],
+        "answer": "include",
+        "ref": "review/history.json#M4/p1"
+      },
+      {
+        "id": "M4-p2",
+        "methods": [
+          "B",
+          "D"
+        ],
+        "answer": "include",
+        "ref": "review/history.json#M4/p2"
+      },
+      {
+        "id": "M4-p3",
+        "methods": [
+          "D"
+        ],
+        "answer": "exclude",
+        "ref": "review/history.json#M4/p3"
+      },
+      {
+        "id": "M4-p4",
+        "methods": [
+          "B",
+          "T",
+          "D"
+        ],
+        "answer": "include",
+        "ref": "review/history.json#M4/p4"
+      },
+      {
+        "id": "M4-r1",
+        "methods": [
+          "E"
+        ],
+        "answer": "exclude",
+        "ref": "review/extra.json#M4/r1"
+      },
+      {
+        "id": "M4-r2",
+        "methods": [
+          "B",
+          "E"
+        ],
+        "answer": "include",
+        "ref": "review/extra.json#M4/r2"
+      },
+      {
+        "id": "M4-r3",
+        "methods": [
+          "T",
+          "E"
+        ],
+        "answer": "include",
+        "ref": "review/extra.json#M4/r3"
+      },
+      {
+        "id": "M4-r4",
+        "methods": [
+          "D",
+          "E"
+        ],
+        "answer": "include",
+        "ref": "review/extra.json#M4/r4"
+      }
+    ],
+    "N9": [
+      {
+        "id": "N9-seed0",
+        "methods": [],
+        "answer": "include",
+        "ref": "inputs/initial.json#seed0"
+      },
+      {
+        "id": "N9-seed1",
+        "methods": [
+          "B"
+        ],
+        "answer": "include",
+        "ref": "inputs/initial.json#seed1"
+      },
+      {
+        "id": "N9-seed2",
+        "methods": [
+          "T"
+        ],
+        "answer": "exclude",
+        "ref": "inputs/initial.json#seed2"
+      },
+      {
+        "id": "N9-seed3",
+        "methods": [
+          "B",
+          "T"
+        ],
+        "answer": "include",
+        "ref": "inputs/initial.json#seed3"
+      },
+      {
+        "id": "N9-p1",
+        "methods": [
+          "T",
+          "D"
+        ],
+        "answer": "exclude",
+        "ref": "review/history.json#N9/p1"
+      },
+      {
+        "id": "N9-p2",
+        "methods": [
+          "B",
+          "D"
+        ],
+        "answer": "exclude",
+        "ref": "review/history.json#N9/p2"
+      },
+      {
+        "id": "N9-p3",
+        "methods": [
+          "D"
+        ],
+        "answer": "exclude",
+        "ref": "review/history.json#N9/p3"
+      },
+      {
+        "id": "N9-p4",
+        "methods": [
+          "B",
+          "T",
+          "D"
+        ],
+        "answer": "exclude",
+        "ref": "review/history.json#N9/p4"
+      },
+      {
+        "id": "N9-r1",
+        "methods": [
+          "E"
+        ],
+        "answer": "exclude",
+        "ref": "review/extra.json#N9/r1"
+      },
+      {
+        "id": "N9-r2",
+        "methods": [
+          "B",
+          "E"
+        ],
+        "answer": "exclude",
+        "ref": "review/extra.json#N9/r2"
+      },
+      {
+        "id": "N9-r3",
+        "methods": [
+          "T",
+          "E"
+        ],
+        "answer": "exclude",
+        "ref": "review/extra.json#N9/r3"
+      },
+      {
+        "id": "N9-r4",
+        "methods": [
+          "D",
+          "E"
+        ],
+        "answer": "exclude",
+        "ref": "review/extra.json#N9/r4"
+      }
+    ]
+  }
+}

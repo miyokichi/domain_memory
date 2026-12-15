@@ -1,0 +1,32 @@
+{
+  "L7": {
+    "d": "exclude",
+    "a": "exclude",
+    "h": "include",
+    "b": "include",
+    "g": "exclude",
+    "c": "exclude",
+    "e": "include",
+    "f": "include"
+  },
+  "M4": {
+    "d": "include",
+    "a": "exclude",
+    "h": "include",
+    "b": "include",
+    "g": "include",
+    "c": "include",
+    "e": "include",
+    "f": "include"
+  },
+  "N9": {
+    "d": "exclude",
+    "a": "exclude",
+    "h": "exclude",
+    "b": "exclude",
+    "g": "exclude",
+    "c": "exclude",
+    "e": "exclude",
+    "f": "exclude"
+  }
+}

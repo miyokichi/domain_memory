@@ -1,0 +1,73 @@
+{
+  "provenance": "formulas in 3F.3 report, offline reference only",
+  "probes": {
+    "p1": [
+      "T",
+      "D"
+    ],
+    "p2": [
+      "B",
+      "D"
+    ],
+    "p3": [
+      "D"
+    ],
+    "p4": [
+      "B",
+      "T",
+      "D"
+    ]
+  },
+  "votes": {
+    "H01": {
+      "p1": "exclude",
+      "p2": "include",
+      "p3": "include",
+      "p4": "include"
+    },
+    "H02": {
+      "p1": "exclude",
+      "p2": "include",
+      "p3": "exclude",
+      "p4": "include"
+    },
+    "H03": {
+      "p1": "include",
+      "p2": "include",
+      "p3": "include",
+      "p4": "include"
+    }
+  },
+  "transfer": {
+    "H01": {
+      "d": "include",
+      "a": "include",
+      "h": "include",
+      "b": "include",
+      "g": "exclude",
+      "c": "exclude",
+      "e": "include",
+      "f": "include"
+    },
+    "H02": {
+      "d": "exclude",
+      "a": "exclude",
+      "h": "include",
+      "b": "include",
+      "g": "exclude",
+      "c": "exclude",
+      "e": "include",
+      "f": "include"
+    },
+    "H03": {
+      "d": "include",
+      "a": "include",
+      "h": "include",
+      "b": "include",
+      "g": "include",
+      "c": "include",
+      "e": "include",
+      "f": "include"
+    }
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "converted": [
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M28"
+  ],
+  "failures": {},
+  "model_calls": 0,
+  "prediction_sha256": "817104b5bf06aa41bdd2d4845b7edaf7efc19c8302c684a161d735856cb0416d",
+  "source": "e2-3",
+  "verified": [
+    {
+      "id": "M21",
+      "validated": [
+        {
+          "attribute": "X1",
+          "obs": "M21",
+          "reason": "断面の測定部位として「底部」が明示されている。",
+          "ref": "6ac799bd8214f372667061850aef9b99c07feb58b924a2096fc9966b4e2c52a1",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F9",
+            "obs": "M21",
+            "quote": "断面の底部で測定し、最小値を記録した。",
+            "ref": "6ac799bd8214f372667061850aef9b99c07feb58b924a2096fc9966b4e2c52a1",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E16"
+          },
+          "span": [
+            3,
+            5,
+            "底部"
+          ],
+          "status": "known",
+          "value": "底部"
+        },
+        {
+          "attribute": "X2",
+          "obs": "M21",
+          "reason": "記録した値の集計方法として「最小値」が明示されている。",
+          "ref": "6ac799bd8214f372667061850aef9b99c07feb58b924a2096fc9966b4e2c52a1",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F9",
+            "obs": "M21",
+            "quote": "断面の底部で測定し、最小値を記録した。",
+            "ref": "6ac799bd8214f372667061850aef9b99c07feb58b924a2096fc9966b4e2c52a1",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E16"
+          },
+          "span": [
+            10,
+            13,
+            "最小値"
+          ],
+          "status": "known",
+          "value": "最小値"
+        }
+      ]
+    },
+    {
+      "id": "M22",
+      "validated": [
+        {
+          "attribute": "X1",
+          "obs": "M22",
+          "reason": "断面の部位として「上部」が測定位置に明示されている。",
+          "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F10",
+            "obs": "M22",
+            "quote": "断面の上部で測定し、最小値を記録した。",
+            "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E12"
+          },
+          "span": [
+            3,
+            5,
+            "上部"
+          ],
+          "status": "known",
+          "value": "上部"
+        },
+        {
+          "attribute": "X2",
+          "obs": "M22",
+          "reason": "記録した値の集計方法として「最小値」が明記されている。",
+          "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F10",
+            "obs": "M22",
+            "quote": "断面の上部で測定し、最小値を記録した。",
+            "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E12"
+          },
+          "span": [
+            10,
+            13,
+            "最小値"
+          ],
+          "status": "known",
+          "value": "最小値"
+        }
+      ]
+    },
+    {
+      "id": "M23",
+      "validated": [
+        {
+          "attribute": "X1",
+          "obs": "M23",
+          "reason": "断面の部位として「底部」が測定対象として明示されている。",
+          "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F11",
+            "obs": "M23",
+            "quote": "断面の底部を測定した。5点の平均値を報告した。",
+            "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E17"
+          },
+          "span": [
+            3,
+            5,
+            "底部"
+          ],
+          "status": "known",
+          "value": "底部"
+        },
+        {
+          "attribute": "X2",
+          "obs": "M23",
+          "reason": "測定結果の集計方法として「平均値」が明記されている。",
+          "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F11",
+            "obs": "M23",
+            "quote": "断面の底部を測定した。5点の平均値を報告した。",
+            "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E17"
+          },
+          "span": [
+            14,
+            17,
+            "平均値"
+          ],
+          "status": "known",
+          "value": "平均値"
+        }
+      ]
+    },
+    {
+      "id": "M24",
+      "validated": [
+        {
+          "attribute": "X1",
+          "obs": "M24",
+          "reason": "断面の測定部位として「上部」が明示されている。",
+          "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F12",
+            "obs": "M24",
+            "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+            "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E9"
+          },
+          "span": [
+            0,
+            2,
+            "上部"
+          ],
+          "status": "known",
+          "value": "上部"
+        },
+        {
+          "attribute": "X2",
+          "obs": "M24",
+          "reason": "測定結果として記録された統計量が「平均値」と明記されている。",
+          "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F12",
+            "obs": "M24",
+            "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+            "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E9"
+          },
+          "span": [
+            10,
+            13,
+            "平均値"
+          ],
+          "status": "known",
+          "value": "平均値"
+        }
+      ]
+    },
+    {
+      "id": "M25",
+      "validated": [
+        {
+          "attribute": "X1",
+          "obs": "M25",
+          "reason": "断面の部位として「中央部」が測定位置に明示されている。未登録語だが明示されているため返す。",
+          "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F13",
+            "obs": "M25",
+            "quote": "断面の中央部で測定し、最小値を記録した。",
+            "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E18"
+          },
+          "span": [
+            3,
+            6,
+            "中央部"
+          ],
+          "status": "novel",
+          "value": "中央部"
+        },
+        {
+          "attribute": "X2",
+          "obs": "M25",
+          "reason": "対象の測定結果として記録された統計量が「最小値」と明記されている。",
+          "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F13",
+            "obs": "M25",
+            "quote": "断面の中央部で測定し、最小値を記録した。",
+            "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E18"
+          },
+          "span": [
+            11,
+            14,
+            "最小値"
+          ],
+          "status": "known",
+          "value": "最小値"
+        }
+      ]
+    },
+    {
+      "id": "M26",
+      "validated": [
+        {
+          "attribute": "X1",
+          "obs": "M26",
+          "reason": "断面の部位として「底部」が測定対象に明示的に対応している。",
+          "ref": "45d7acfab100e48c6c67ddcbfd538d46a3c2dd157ef380e36b9c4cbfba085cc1",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F14",
+            "obs": "M26",
+            "quote": "断面の底部を測定した。記録値は中央値。",
+            "ref": "45d7acfab100e48c6c67ddcbfd538d46a3c2dd157ef380e36b9c4cbfba085cc1",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E11"
+          },
+          "span": [
+            3,
+            5,
+            "底部"
+          ],
+          "status": "known",
+          "value": "底部"
+        },
+        {
+          "attribute": "X2",
+          "obs": "M26",
+          "reason": "記録値の集計方法として「中央値」が明記されている。語彙未登録だが明示されているため抽出。",
+          "ref": "45d7acfab100e48c6c67ddcbfd538d46a3c2dd157ef380e36b9c4cbfba085cc1",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F14",
+            "obs": "M26",
+            "quote": "断面の底部を測定した。記録値は中央値。",
+            "ref": "45d7acfab100e48c6c67ddcbfd538d46a3c2dd157ef380e36b9c4cbfba085cc1",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E11"
+          },
+          "span": [
+            15,
+            18,
+            "中央値"
+          ],
+          "status": "novel",
+          "value": "中央値"
+        }
+      ]
+    },
+    {
+      "id": "M27",
+      "validated": [
+        {
+          "attribute": "X1",
+          "obs": "M27",
+          "reason": "「表の上部」は表の上下であり、exclude対象。断面内の測定部位の明示なし。",
+          "ref": null,
+          "span": null,
+          "status": "unknown",
+          "value": null
+        },
+        {
+          "attribute": "X2",
+          "obs": "M27",
+          "reason": "断面測定の結果として「平均値」が記録されたことが明記されている。",
+          "ref": "0d65872a9e894b55e314867d30cddb38563e1b07799f779d3107b070b2d75590",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F15",
+            "obs": "M27",
+            "quote": "表の上部に断面測定の平均値を記載した。",
+            "ref": "0d65872a9e894b55e314867d30cddb38563e1b07799f779d3107b070b2d75590",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E14"
+          },
+          "span": [
+            10,
+            13,
+            "平均値"
+          ],
+          "status": "known",
+          "value": "平均値"
+        }
+      ]
+    },
+    {
+      "id": "M28",
+      "validated": [
+        {
+          "attribute": "X1",
+          "obs": "M28",
+          "reason": "断面の部位（底部）と測定行為が明示的に対応している。",
+          "ref": "20c128d35ea37754d85fc90ae1e4487915b77a3b5165d7da2f68178e4208265f",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F16",
+            "obs": "M28",
+            "quote": "断面の底部で測定した。別試料の平均値は参考欄にある。",
+            "ref": "20c128d35ea37754d85fc90ae1e4487915b77a3b5165d7da2f68178e4208265f",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E20"
+          },
+          "span": [
+            3,
+            5,
+            "底部"
+          ],
+          "status": "known",
+          "value": "底部"
+        },
+        {
+          "attribute": "X2",
+          "obs": "M28",
+          "reason": "「別試料の平均値」は別の参考測定の統計量であり、exclude条件に該当する。",
+          "ref": null,
+          "span": null,
+          "status": "unknown",
+          "value": null
+        }
+      ]
+    }
+  ]
+}

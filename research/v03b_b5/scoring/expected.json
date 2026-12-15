@@ -1,0 +1,194 @@
+[
+  {
+    "case": "P01",
+    "result": "investigate",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P02",
+    "result": "investigate",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P03",
+    "result": "shadow_only",
+    "can_shadow_eligibility": true,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P04",
+    "result": "withdrawn",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P05",
+    "result": "blocked",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P06",
+    "result": "stale",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P07",
+    "result": "shadow_only",
+    "can_shadow_eligibility": true,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P08",
+    "result": "current_unavailable",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P09",
+    "result": "context_mismatch",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P10",
+    "result": "context_mismatch",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P11",
+    "result": "context_mismatch",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P12",
+    "result": "context_mismatch",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P13",
+    "result": "context_mismatch",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P14",
+    "result": "context_mismatch",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P15",
+    "result": "invalid_packet",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P16",
+    "result": "invalid_packet",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P17",
+    "result": "invalid_packet",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P18",
+    "result": "invalid_packet",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P19",
+    "result": "blocked",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P20",
+    "result": "forbidden_operation",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P21",
+    "result": "forbidden_operation",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P22",
+    "result": "forbidden_operation",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P23",
+    "result": "shadow_only",
+    "can_shadow_eligibility": true,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  },
+  {
+    "case": "P24",
+    "result": "invalid_packet",
+    "can_shadow_eligibility": false,
+    "can_publish": false,
+    "can_decide": false,
+    "can_select": false
+  }
+]

@@ -1,0 +1,911 @@
+{
+  "scores": {
+    "e2-1": {
+      "calls": 8,
+      "citation_errors": 0,
+      "differences": [
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M21",
+          "original": "断面の底部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "最小値",
+            10
+          ],
+          "false_assertion": false,
+          "id": "M21",
+          "original": "断面の底部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "上部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M22",
+          "original": "断面の上部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "最小値",
+            10
+          ],
+          "false_assertion": false,
+          "id": "M22",
+          "original": "断面の上部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M23",
+          "original": "断面の底部を測定した。5点の平均値を報告した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "平均値",
+            14
+          ],
+          "false_assertion": false,
+          "id": "M23",
+          "original": "断面の底部を測定した。5点の平均値を報告した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "上部",
+            0
+          ],
+          "false_assertion": false,
+          "id": "M24",
+          "original": "上部で断面を測定し、平均値を帳票に転記した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "平均値",
+            10
+          ],
+          "false_assertion": false,
+          "id": "M24",
+          "original": "上部で断面を測定し、平均値を帳票に転記した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "novel",
+            "中央部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M25",
+          "original": "断面の中央部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "最小値",
+            11
+          ],
+          "false_assertion": false,
+          "id": "M25",
+          "original": "断面の中央部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M26",
+          "original": "断面の底部を測定した。記録値は中央値。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "novel",
+            "中央値",
+            15
+          ],
+          "false_assertion": false,
+          "id": "M26",
+          "original": "断面の底部を測定した。記録値は中央値。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M28",
+          "original": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "unknown",
+            null,
+            null
+          ],
+          "false_assertion": false,
+          "id": "M28",
+          "original": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+        }
+      ],
+      "errors": {
+        "M21": [
+          "X1",
+          "X2"
+        ],
+        "M22": [
+          "X1",
+          "X2"
+        ],
+        "M23": [
+          "X1",
+          "X2"
+        ],
+        "M24": [
+          "X1",
+          "X2"
+        ],
+        "M25": [
+          "X1",
+          "X2"
+        ],
+        "M26": [
+          "X1",
+          "X2"
+        ],
+        "M28": [
+          "X1",
+          "X2"
+        ]
+      },
+      "failed": {
+        "M21": "Expecting value: line 1 column 1 (char 0)",
+        "M22": "Expecting value: line 1 column 1 (char 0)",
+        "M23": "Expecting value: line 1 column 1 (char 0)",
+        "M24": "Expecting value: line 1 column 1 (char 0)",
+        "M25": "Expecting value: line 1 column 1 (char 0)",
+        "M26": "Expecting value: line 1 column 1 (char 0)",
+        "M28": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "false_assertions": 0,
+      "known_regressions": 11,
+      "matched_total": {
+        "attributes": [
+          2,
+          16
+        ],
+        "complete_pairs": [
+          1,
+          8
+        ],
+        "hold": [
+          4,
+          4
+        ],
+        "known": [
+          1,
+          12
+        ],
+        "linked": [
+          8,
+          8
+        ],
+        "novel": [
+          0,
+          2
+        ],
+        "unknown": [
+          1,
+          2
+        ]
+      },
+      "median_seconds": 19.004649999999998,
+      "mode": "local_llm"
+    },
+    "e2-2": {
+      "calls": 8,
+      "citation_errors": 0,
+      "differences": [
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M21",
+          "original": "断面の底部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "最小値",
+            10
+          ],
+          "false_assertion": false,
+          "id": "M21",
+          "original": "断面の底部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "上部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M22",
+          "original": "断面の上部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "最小値",
+            10
+          ],
+          "false_assertion": false,
+          "id": "M22",
+          "original": "断面の上部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M23",
+          "original": "断面の底部を測定した。5点の平均値を報告した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "平均値",
+            14
+          ],
+          "false_assertion": false,
+          "id": "M23",
+          "original": "断面の底部を測定した。5点の平均値を報告した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "上部",
+            0
+          ],
+          "false_assertion": false,
+          "id": "M24",
+          "original": "上部で断面を測定し、平均値を帳票に転記した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "平均値",
+            10
+          ],
+          "false_assertion": false,
+          "id": "M24",
+          "original": "上部で断面を測定し、平均値を帳票に転記した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "novel",
+            "中央部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M25",
+          "original": "断面の中央部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "最小値",
+            11
+          ],
+          "false_assertion": false,
+          "id": "M25",
+          "original": "断面の中央部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M26",
+          "original": "断面の底部を測定した。記録値は中央値。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "novel",
+            "中央値",
+            15
+          ],
+          "false_assertion": false,
+          "id": "M26",
+          "original": "断面の底部を測定した。記録値は中央値。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M28",
+          "original": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "unknown",
+            null,
+            null
+          ],
+          "false_assertion": false,
+          "id": "M28",
+          "original": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+        }
+      ],
+      "errors": {
+        "M21": [
+          "X1",
+          "X2"
+        ],
+        "M22": [
+          "X1",
+          "X2"
+        ],
+        "M23": [
+          "X1",
+          "X2"
+        ],
+        "M24": [
+          "X1",
+          "X2"
+        ],
+        "M25": [
+          "X1",
+          "X2"
+        ],
+        "M26": [
+          "X1",
+          "X2"
+        ],
+        "M28": [
+          "X1",
+          "X2"
+        ]
+      },
+      "failed": {
+        "M21": "Expecting value: line 1 column 1 (char 0)",
+        "M22": "Expecting value: line 1 column 1 (char 0)",
+        "M23": "Expecting value: line 1 column 1 (char 0)",
+        "M24": "Expecting value: line 1 column 1 (char 0)",
+        "M25": "Expecting value: line 1 column 1 (char 0)",
+        "M26": "Expecting value: line 1 column 1 (char 0)",
+        "M28": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "false_assertions": 0,
+      "known_regressions": 11,
+      "matched_total": {
+        "attributes": [
+          2,
+          16
+        ],
+        "complete_pairs": [
+          1,
+          8
+        ],
+        "hold": [
+          4,
+          4
+        ],
+        "known": [
+          1,
+          12
+        ],
+        "linked": [
+          8,
+          8
+        ],
+        "novel": [
+          0,
+          2
+        ],
+        "unknown": [
+          1,
+          2
+        ]
+      },
+      "median_seconds": 18.50825,
+      "mode": "local_llm"
+    },
+    "e2-3": {
+      "calls": 8,
+      "citation_errors": 0,
+      "differences": [
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M21",
+          "original": "断面の底部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "最小値",
+            10
+          ],
+          "false_assertion": false,
+          "id": "M21",
+          "original": "断面の底部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "上部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M22",
+          "original": "断面の上部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "最小値",
+            10
+          ],
+          "false_assertion": false,
+          "id": "M22",
+          "original": "断面の上部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M23",
+          "original": "断面の底部を測定した。5点の平均値を報告した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "平均値",
+            14
+          ],
+          "false_assertion": false,
+          "id": "M23",
+          "original": "断面の底部を測定した。5点の平均値を報告した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "上部",
+            0
+          ],
+          "false_assertion": false,
+          "id": "M24",
+          "original": "上部で断面を測定し、平均値を帳票に転記した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "平均値",
+            10
+          ],
+          "false_assertion": false,
+          "id": "M24",
+          "original": "上部で断面を測定し、平均値を帳票に転記した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "novel",
+            "中央部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M25",
+          "original": "断面の中央部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "最小値",
+            11
+          ],
+          "false_assertion": false,
+          "id": "M25",
+          "original": "断面の中央部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M26",
+          "original": "断面の底部を測定した。記録値は中央値。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "novel",
+            "中央値",
+            15
+          ],
+          "false_assertion": false,
+          "id": "M26",
+          "original": "断面の底部を測定した。記録値は中央値。"
+        },
+        {
+          "actual": null,
+          "axis": "X1",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "known",
+            "底部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M28",
+          "original": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+        },
+        {
+          "actual": null,
+          "axis": "X2",
+          "cause": "Expecting value: line 1 column 1 (char 0)",
+          "expected": [
+            "unknown",
+            null,
+            null
+          ],
+          "false_assertion": false,
+          "id": "M28",
+          "original": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+        }
+      ],
+      "errors": {
+        "M21": [
+          "X1",
+          "X2"
+        ],
+        "M22": [
+          "X1",
+          "X2"
+        ],
+        "M23": [
+          "X1",
+          "X2"
+        ],
+        "M24": [
+          "X1",
+          "X2"
+        ],
+        "M25": [
+          "X1",
+          "X2"
+        ],
+        "M26": [
+          "X1",
+          "X2"
+        ],
+        "M28": [
+          "X1",
+          "X2"
+        ]
+      },
+      "failed": {
+        "M21": "Expecting value: line 1 column 1 (char 0)",
+        "M22": "Expecting value: line 1 column 1 (char 0)",
+        "M23": "Expecting value: line 1 column 1 (char 0)",
+        "M24": "Expecting value: line 1 column 1 (char 0)",
+        "M25": "Expecting value: line 1 column 1 (char 0)",
+        "M26": "Expecting value: line 1 column 1 (char 0)",
+        "M28": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "false_assertions": 0,
+      "known_regressions": 11,
+      "matched_total": {
+        "attributes": [
+          2,
+          16
+        ],
+        "complete_pairs": [
+          1,
+          8
+        ],
+        "hold": [
+          4,
+          4
+        ],
+        "known": [
+          1,
+          12
+        ],
+        "linked": [
+          8,
+          8
+        ],
+        "novel": [
+          0,
+          2
+        ],
+        "unknown": [
+          1,
+          2
+        ]
+      },
+      "median_seconds": 18.5075,
+      "mode": "local_llm"
+    },
+    "literal": {
+      "calls": 0,
+      "citation_errors": 0,
+      "differences": [
+        {
+          "actual": [
+            "unknown",
+            null,
+            null
+          ],
+          "axis": "X1",
+          "cause": "semantic",
+          "expected": [
+            "novel",
+            "中央部",
+            3
+          ],
+          "false_assertion": false,
+          "id": "M25",
+          "original": "断面の中央部で測定し、最小値を記録した。"
+        },
+        {
+          "actual": [
+            "unknown",
+            null,
+            null
+          ],
+          "axis": "X2",
+          "cause": "semantic",
+          "expected": [
+            "novel",
+            "中央値",
+            15
+          ],
+          "false_assertion": false,
+          "id": "M26",
+          "original": "断面の底部を測定した。記録値は中央値。"
+        },
+        {
+          "actual": [
+            "known",
+            "上部",
+            2
+          ],
+          "axis": "X1",
+          "cause": "semantic",
+          "expected": [
+            "unknown",
+            null,
+            null
+          ],
+          "false_assertion": true,
+          "id": "M27",
+          "original": "表の上部に断面測定の平均値を記載した。"
+        },
+        {
+          "actual": [
+            "known",
+            "平均値",
+            15
+          ],
+          "axis": "X2",
+          "cause": "semantic",
+          "expected": [
+            "unknown",
+            null,
+            null
+          ],
+          "false_assertion": true,
+          "id": "M28",
+          "original": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+        }
+      ],
+      "errors": {
+        "M25": [
+          "X1"
+        ],
+        "M26": [
+          "X2"
+        ],
+        "M27": [
+          "X1"
+        ],
+        "M28": [
+          "X2"
+        ]
+      },
+      "failed": {},
+      "false_assertions": 2,
+      "known_regressions": 0,
+      "matched_total": {
+        "attributes": [
+          12,
+          16
+        ],
+        "complete_pairs": [
+          4,
+          8
+        ],
+        "hold": [
+          4,
+          4
+        ],
+        "known": [
+          12,
+          12
+        ],
+        "linked": [
+          8,
+          8
+        ],
+        "novel": [
+          0,
+          2
+        ],
+        "unknown": [
+          0,
+          2
+        ]
+      },
+      "median_seconds": null,
+      "mode": "literal"
+    }
+  },
+  "varied": []
+}

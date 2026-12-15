@@ -1,0 +1,104 @@
+{
+  "3": {
+    "bindings": [
+      {
+        "finding_id": "demo2:1",
+        "header": "測定結果 / CD",
+        "item": "via_diameter",
+        "layout": "L1",
+        "line": "STD",
+        "location": "評価!G8",
+        "product": "P1",
+        "report": "寸法評価",
+        "revision": "L1",
+        "role": "measured",
+        "source": "lot-A.xlsx",
+        "stage": "etch"
+      }
+    ],
+    "rules": [
+      {
+        "finding_id": "demo1:1",
+        "item": "via_diameter",
+        "line": "STD",
+        "location": "§3",
+        "min_nm": 200,
+        "product": "P1",
+        "revision": "A",
+        "source": "GDR.pdf",
+        "stage": "etch",
+        "start": "2026-01-01"
+      },
+      {
+        "finding_id": "demo3:1",
+        "item": "via_diameter",
+        "line": "STD",
+        "location": "§3",
+        "min_nm": 210,
+        "product": "P1",
+        "revision": "B",
+        "source": "GDR.pdf",
+        "stage": "etch",
+        "start": "2026-06-01"
+      }
+    ]
+  },
+  "4": {
+    "bindings": [
+      {
+        "finding_id": "demo2:1",
+        "header": "測定結果 / CD",
+        "item": "via_diameter",
+        "layout": "L1",
+        "line": "STD",
+        "location": "評価!G8",
+        "product": "P1",
+        "report": "寸法評価",
+        "revision": "L1",
+        "role": "measured",
+        "source": "lot-A.xlsx",
+        "stage": "etch"
+      },
+      {
+        "finding_id": "demo4:1",
+        "header": "測定結果 / CD",
+        "item": "via_diameter",
+        "layout": "L2",
+        "line": "STD",
+        "location": "評価!G8",
+        "product": "P1",
+        "report": "寸法評価",
+        "revision": "L2",
+        "role": "measured",
+        "source": "new.xlsx",
+        "stage": "etch"
+      }
+    ],
+    "rules": [
+      {
+        "finding_id": "demo1:1",
+        "item": "via_diameter",
+        "line": "STD",
+        "location": "§3",
+        "min_nm": 200,
+        "product": "P1",
+        "revision": "A",
+        "source": "GDR.pdf",
+        "stage": "etch",
+        "start": "2026-01-01"
+      },
+      {
+        "finding_id": "demo3:1",
+        "item": "via_diameter",
+        "line": "STD",
+        "location": "§3",
+        "min_nm": 210,
+        "product": "P1",
+        "revision": "B",
+        "source": "GDR.pdf",
+        "stage": "etch",
+        "start": "2026-06-01"
+      }
+    ]
+  }
+}

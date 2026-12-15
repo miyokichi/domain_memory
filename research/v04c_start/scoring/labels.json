@@ -1,0 +1,42 @@
+{
+  "schema": "DM4C-transfer-key-1",
+  "synthetic": true,
+  "release": "only_after_prediction_seal",
+  "primary": {
+    "N9": {
+      "z17": "exclude",
+      "z31": "exclude",
+      "z54": "exclude",
+      "z42": "exclude",
+      "z08": "exclude",
+      "z63": "exclude"
+    },
+    "M4": {
+      "z17": "include",
+      "z31": "include",
+      "z54": "include",
+      "z42": "include",
+      "z08": "include",
+      "z63": "include"
+    }
+  },
+  "alternate_overrides": {
+    "N9": {
+      "z17": "include",
+      "z31": "include",
+      "z08": "include"
+    },
+    "M4": {
+      "z54": "exclude",
+      "z42": "exclude",
+      "z63": "exclude"
+    }
+  },
+  "constants": [
+    "include",
+    "exclude",
+    "hold"
+  ],
+  "expected_unique_cards": 6,
+  "expected_main_rows": 162
+}

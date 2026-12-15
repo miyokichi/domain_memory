@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "review_id": "demo2",
+  "session_id": "demo",
+  "focus": "",
+  "new_from": 1,
+  "log": [
+    {
+      "id": "demo2:log",
+      "role": "user",
+      "text": "lot-A.xlsx L1 評価!G8 測定結果 / CD はエッチング後の実測径。設計欄は使わない。",
+      "sequence": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "demo2:1",
+      "kind": "correction",
+      "status": "ready",
+      "title": "Via判定",
+      "scope": "P1 etch STD",
+      "statement": "lot-A.xlsx L1 評価!G8 測定結果 / CD はエッチング後の実測径。設計欄は使わない。",
+      "reuse": "判定時",
+      "pending_reason": null,
+      "documents": [
+        {
+          "source": "lot-A.xlsx",
+          "revision": "L1",
+          "location": "評価!G8",
+          "log_ids": [
+            "demo2:log"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "log_id": "demo2:log",
+          "quote": "lot-A.xlsx L1 評価!G8 測定結果 / CD はエッチング後の実測径。設計欄は使わない。"
+        }
+      ]
+    }
+  ]
+}

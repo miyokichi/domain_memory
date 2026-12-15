@@ -1,0 +1,46 @@
+{
+  "schema": "DM4-search-1",
+  "known_symbols": [
+    "B",
+    "T",
+    "D"
+  ],
+  "other_counts": [
+    0,
+    1,
+    2
+  ],
+  "atoms": [
+    "has",
+    "size_eq"
+  ],
+  "size_eq": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "allow_negation": true,
+  "max_literals_per_term": 3,
+  "max_terms": 3,
+  "max_term_combinations": 200000000,
+  "policies": [
+    "split",
+    "challenge",
+    "reserve"
+  ],
+  "budgets": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "purposes": [
+    "M4",
+    "N9"
+  ],
+  "question_cost": 1
+}

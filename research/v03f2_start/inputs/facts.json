@@ -1,0 +1,251 @@
+[
+  {
+    "id": "fa",
+    "axis": "T",
+    "ref": "syn-note-fa",
+    "revision": "S1",
+    "text": "本膜は熱処理中に膜厚を計測。",
+    "relation": "direct",
+    "probe": "during",
+    "spans": [
+      [
+        3,
+        7,
+        "熱処理中"
+      ]
+    ]
+  },
+  {
+    "id": "fb",
+    "axis": "C",
+    "ref": "syn-note-fb",
+    "revision": "S1",
+    "text": "本膜の報告値は温度補正済み。その他の補正はない。",
+    "relation": "direct",
+    "probe": "single",
+    "spans": [
+      [
+        7,
+        13,
+        "温度補正済み"
+      ]
+    ]
+  },
+  {
+    "id": "fc",
+    "axis": "C",
+    "ref": "syn-note-fc",
+    "revision": "S1",
+    "text": "本膜の掲載値は基準補正済みかつ温度補正済み。",
+    "relation": "direct",
+    "probe": "multi",
+    "spans": [
+      [
+        7,
+        13,
+        "基準補正済み"
+      ],
+      [
+        15,
+        21,
+        "温度補正済み"
+      ]
+    ]
+  },
+  {
+    "id": "fd",
+    "axis": "T",
+    "ref": "syn-note-fd",
+    "revision": "S1",
+    "text": "本膜の膜厚は熱処理後の測定値。",
+    "relation": "direct",
+    "probe": "base",
+    "spans": [
+      [
+        6,
+        10,
+        "熱処理後"
+      ]
+    ]
+  },
+  {
+    "id": "fe",
+    "axis": "C",
+    "ref": "syn-note-fe",
+    "revision": "S1",
+    "text": "本膜の掲載値は未補正。",
+    "relation": "direct",
+    "probe": "base",
+    "spans": [
+      [
+        7,
+        10,
+        "未補正"
+      ]
+    ]
+  },
+  {
+    "id": "ff",
+    "axis": "C",
+    "ref": "syn-note-ff",
+    "revision": "S1",
+    "text": "参照片は温度補正済み。本膜の欄は空欄。",
+    "relation": "other_target",
+    "probe": "single",
+    "spans": [
+      [
+        4,
+        10,
+        "温度補正済み"
+      ]
+    ]
+  },
+  {
+    "id": "fg",
+    "axis": "T",
+    "ref": "syn-note-fg",
+    "revision": "S1",
+    "text": "熱処理中に記録票を印刷。",
+    "relation": "other_event",
+    "probe": "during",
+    "spans": [
+      [
+        0,
+        4,
+        "熱処理中"
+      ]
+    ]
+  },
+  {
+    "id": "fh",
+    "axis": "T",
+    "ref": "syn-note-fh",
+    "revision": "S1",
+    "text": "測定時点の記載なし。",
+    "relation": "missing",
+    "probe": "none",
+    "spans": []
+  },
+  {
+    "id": "fi",
+    "axis": "C",
+    "ref": "syn-note-fi",
+    "revision": "S1",
+    "text": "本膜の掲載値は温度補正済みという記載を取り消す。",
+    "relation": "negated",
+    "probe": "single",
+    "spans": [
+      [
+        7,
+        13,
+        "温度補正済み"
+      ]
+    ]
+  },
+  {
+    "id": "fj",
+    "axis": "T",
+    "ref": "syn-note-fj",
+    "revision": "S1",
+    "text": "同じ測定の欄に熱処理前と熱処理後の両方が残り、採用時点不明。",
+    "relation": "conflict",
+    "probe": "base",
+    "spans": [
+      [
+        7,
+        11,
+        "熱処理前"
+      ],
+      [
+        12,
+        16,
+        "熱処理後"
+      ]
+    ]
+  },
+  {
+    "id": "fk",
+    "axis": "C",
+    "ref": "syn-note-fk",
+    "revision": "S1",
+    "text": "本膜の値は温度補正済み。ほかの補正は未確認。",
+    "relation": "direct",
+    "probe": "partial",
+    "spans": [
+      [
+        5,
+        11,
+        "温度補正済み"
+      ]
+    ]
+  },
+  {
+    "id": "fl",
+    "axis": "C",
+    "ref": "syn-note-fl",
+    "revision": "S1",
+    "text": "本膜の記録値にはドリフト補正を施した。",
+    "relation": "direct",
+    "probe": "unmodeled",
+    "spans": [
+      [
+        8,
+        14,
+        "ドリフト補正"
+      ]
+    ]
+  },
+  {
+    "id": "fm",
+    "axis": "T",
+    "ref": "syn-note-fm",
+    "revision": "S1",
+    "text": "本膜は熱処理前に測定した。",
+    "relation": "direct",
+    "probe": "base",
+    "spans": [
+      [
+        3,
+        7,
+        "熱処理前"
+      ]
+    ]
+  },
+  {
+    "id": "fn",
+    "axis": "C",
+    "ref": "syn-note-fn",
+    "revision": "S1",
+    "text": "本膜は基準補正済みの値を掲載。",
+    "relation": "direct",
+    "probe": "base",
+    "spans": [
+      [
+        3,
+        9,
+        "基準補正済み"
+      ]
+    ]
+  },
+  {
+    "id": "fo",
+    "axis": "C",
+    "ref": "syn-note-fo",
+    "revision": "S1",
+    "text": "本膜は基準補正済み。未補正とも記載され対応不明。",
+    "relation": "conflict",
+    "probe": "multi",
+    "spans": [
+      [
+        3,
+        9,
+        "基準補正済み"
+      ],
+      [
+        10,
+        13,
+        "未補正"
+      ]
+    ]
+  }
+]

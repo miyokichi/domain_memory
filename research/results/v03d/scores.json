@@ -1,0 +1,167 @@
+{
+  "links_only": {
+    "mode": "links_only",
+    "matched_total": {
+      "linked": [
+        8,
+        8
+      ],
+      "hold": [
+        4,
+        4
+      ]
+    },
+    "errors": {}
+  },
+  "literal": {
+    "mode": "literal",
+    "matched_total": {
+      "linked": [
+        8,
+        8
+      ],
+      "hold": [
+        4,
+        4
+      ],
+      "attributes": [
+        12,
+        16
+      ],
+      "complete_pairs": [
+        4,
+        8
+      ],
+      "known": [
+        12,
+        12
+      ],
+      "novel": [
+        0,
+        2
+      ],
+      "unknown": [
+        0,
+        2
+      ]
+    },
+    "errors": {
+      "M25": [
+        "X1"
+      ],
+      "M26": [
+        "X2"
+      ],
+      "M27": [
+        "X1"
+      ],
+      "M28": [
+        "X2"
+      ]
+    }
+  },
+  "fixed": {
+    "mode": "fixed",
+    "matched_total": {
+      "linked": [
+        8,
+        8
+      ],
+      "hold": [
+        4,
+        4
+      ],
+      "attributes": [
+        16,
+        16
+      ],
+      "complete_pairs": [
+        8,
+        8
+      ],
+      "known": [
+        12,
+        12
+      ],
+      "novel": [
+        2,
+        2
+      ],
+      "unknown": [
+        2,
+        2
+      ]
+    },
+    "errors": {}
+  },
+  "replay": {
+    "mode": "replay",
+    "matched_total": {
+      "linked": [
+        8,
+        8
+      ],
+      "hold": [
+        4,
+        4
+      ],
+      "attributes": [
+        16,
+        16
+      ],
+      "complete_pairs": [
+        8,
+        8
+      ],
+      "known": [
+        12,
+        12
+      ],
+      "novel": [
+        2,
+        2
+      ],
+      "unknown": [
+        2,
+        2
+      ]
+    },
+    "errors": {}
+  },
+  "agent_scripted": {
+    "mode": "agent_scripted",
+    "matched_total": {
+      "linked": [
+        8,
+        8
+      ],
+      "hold": [
+        4,
+        4
+      ],
+      "attributes": [
+        16,
+        16
+      ],
+      "complete_pairs": [
+        8,
+        8
+      ],
+      "known": [
+        12,
+        12
+      ],
+      "novel": [
+        2,
+        2
+      ],
+      "unknown": [
+        2,
+        2
+      ]
+    },
+    "errors": {}
+  },
+  "local_llm": null,
+  "agent_local": null
+}

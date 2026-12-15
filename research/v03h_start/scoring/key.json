@@ -1,0 +1,140 @@
+{
+  "truth": {
+    "L7": {
+      "legacy": {
+        "d": "exclude",
+        "a": "exclude",
+        "h": "include",
+        "b": "include",
+        "g": "exclude",
+        "c": "exclude",
+        "e": "include",
+        "f": "include"
+      },
+      "fresh": {
+        "x00": "exclude",
+        "x01": "include",
+        "x02": "exclude",
+        "x03": "include",
+        "x04": "exclude",
+        "x05": "include",
+        "x06": "exclude",
+        "x07": "include",
+        "x08": "exclude",
+        "x09": "include",
+        "x10": "exclude",
+        "x11": "include",
+        "x12": "exclude",
+        "x13": "include",
+        "x14": "exclude",
+        "x15": "include"
+      }
+    },
+    "M4": {
+      "legacy": {
+        "d": "include",
+        "a": "exclude",
+        "h": "include",
+        "b": "include",
+        "g": "include",
+        "c": "include",
+        "e": "include",
+        "f": "include"
+      },
+      "fresh": {
+        "x00": "exclude",
+        "x01": "include",
+        "x02": "include",
+        "x03": "include",
+        "x04": "include",
+        "x05": "include",
+        "x06": "include",
+        "x07": "include",
+        "x08": "include",
+        "x09": "include",
+        "x10": "include",
+        "x11": "include",
+        "x12": "include",
+        "x13": "include",
+        "x14": "include",
+        "x15": "include"
+      }
+    },
+    "N9": {
+      "legacy": {
+        "d": "exclude",
+        "a": "exclude",
+        "h": "exclude",
+        "b": "exclude",
+        "g": "exclude",
+        "c": "exclude",
+        "e": "exclude",
+        "f": "exclude"
+      },
+      "fresh": {
+        "x00": "exclude",
+        "x01": "exclude",
+        "x02": "exclude",
+        "x03": "exclude",
+        "x04": "exclude",
+        "x05": "exclude",
+        "x06": "exclude",
+        "x07": "exclude",
+        "x08": "exclude",
+        "x09": "exclude",
+        "x10": "exclude",
+        "x11": "exclude",
+        "x12": "exclude",
+        "x13": "exclude",
+        "x14": "exclude",
+        "x15": "exclude"
+      }
+    }
+  },
+  "numeric": {
+    "J01": [
+      "OK",
+      "5"
+    ],
+    "J02": [
+      "NG",
+      "-2"
+    ],
+    "J03": [
+      "OK",
+      "0"
+    ],
+    "J04": [
+      "NG",
+      "-1"
+    ],
+    "J05": [
+      "OK",
+      "4"
+    ],
+    "J06": [
+      "NG",
+      "-3"
+    ],
+    "J07": [
+      "OK",
+      "3"
+    ],
+    "J08": [
+      "OK",
+      "1"
+    ],
+    "J09": null,
+    "J10": null,
+    "J11": null,
+    "J12": null,
+    "J13": null,
+    "J14": null,
+    "J15": null,
+    "J16": null,
+    "J17": null,
+    "J18": null,
+    "J19": null,
+    "J20": null
+  }
+}

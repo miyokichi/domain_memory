@@ -1,0 +1,529 @@
+[
+  {
+    "id": "S01",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S01-1",
+              "source": "sheet-S01.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm",
+              "source_context": "欄外注記 α"
+            },
+            {
+              "id": "S01-2",
+              "source": "sheet-S01.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm",
+              "source_context": "欄外注記 β"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S02-1",
+              "source": "sheet-S02.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            },
+            {
+              "id": "S02-2",
+              "source": "sheet-S02.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S03-1",
+              "source": "sheet-S03.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            },
+            {
+              "id": "S03-2",
+              "source": "sheet-S03.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S04-1",
+              "source": "sheet-S04.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            },
+            {
+              "id": "S04-2",
+              "source": "sheet-S04.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S05-1",
+              "source": "sheet-S05.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "設計 / CD",
+              "value": "215",
+              "unit": "nm"
+            },
+            {
+              "id": "S05-2",
+              "source": "sheet-S05.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S06-1",
+              "source": "sheet-S06.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            },
+            {
+              "id": "S06-2",
+              "source": "sheet-S06.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S07a",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S07a-1",
+              "source": "sheet-S07a.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            }
+          ]
+        }
+      },
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-06-01",
+          "cells": [
+            {
+              "id": "S07a-2",
+              "source": "sheet-S07a.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S07b",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S07b-1",
+              "source": "sheet-S07b.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            }
+          ]
+        }
+      },
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "dep",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S07b-2",
+              "source": "sheet-S07b.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S07c",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S07c-1",
+              "source": "sheet-S07c.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            }
+          ]
+        }
+      },
+      {
+        "purpose": "line_monitoring",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S07c-2",
+              "source": "sheet-S07c.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S08-1",
+              "source": "sheet-S08.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            },
+            {
+              "id": "S08-2",
+              "source": "sheet-S08.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "mm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S09-1",
+              "source": "sheet-S09.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            }
+          ]
+        }
+      },
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S09-2",
+              "source": "another.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "requests": [
+      {
+        "purpose": "via_diameter_lower_bound",
+        "model_version": 4,
+        "query": {
+          "product": "P1",
+          "stage": "etch",
+          "item": "via_diameter",
+          "line": "STD",
+          "report": "寸法評価",
+          "layout": "L2",
+          "date": "2026-05-31",
+          "cells": [
+            {
+              "id": "S10-1",
+              "source": "sheet-S10.xlsx",
+              "revision": "r7",
+              "location": "評価!G8",
+              "header": "測定結果 / CD",
+              "value": "215",
+              "unit": "nm"
+            },
+            {
+              "id": "S10-2",
+              "source": "sheet-S10.xlsx",
+              "revision": "r7",
+              "location": "評価!H8",
+              "header": "測定結果 / CD",
+              "value": "191",
+              "unit": "nm"
+            },
+            {
+              "id": "S10-3",
+              "source": "sheet-S10.xlsx",
+              "revision": "r7",
+              "location": "評価!I8",
+              "header": "測定結果 / CD",
+              "value": "203",
+              "unit": "nm"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

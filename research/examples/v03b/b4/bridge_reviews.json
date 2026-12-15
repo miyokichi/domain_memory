@@ -1,0 +1,128 @@
+{
+  "meaning": [
+    {
+      "id": "meaning-j1",
+      "obs": "j1",
+      "evidence": "proof-meaning-j1",
+      "reviewer": "合成担当A",
+      "quote": "j1 の記載は指定の対象・座標・単位と集計条件に一致。",
+      "meaning_confirmed": true
+    },
+    {
+      "id": "meaning-j2",
+      "obs": "j2",
+      "evidence": "proof-meaning-j2",
+      "reviewer": "合成担当A",
+      "quote": "j2 の記載は指定の対象・座標・単位と集計条件に一致。",
+      "meaning_confirmed": true
+    },
+    {
+      "id": "meaning-j3",
+      "obs": "j3",
+      "evidence": "proof-meaning-j3",
+      "reviewer": "合成担当A",
+      "quote": "j3 の記載は指定の対象・座標・単位と集計条件に一致。",
+      "meaning_confirmed": true
+    }
+  ],
+  "eligibility": [
+    {
+      "id": "eligibility-j1",
+      "obs": "j1",
+      "evidence": "proof-eligibility-j1",
+      "reviewer": "合成担当B",
+      "quote": "j1 は検証用規定第2版で使用可。",
+      "eligibility": "allowed"
+    },
+    {
+      "id": "eligibility-j2",
+      "obs": "j2",
+      "evidence": "proof-eligibility-j2",
+      "reviewer": "合成担当B",
+      "quote": "j2 は検証用規定第2版で使用禁止。",
+      "eligibility": "forbidden"
+    }
+  ],
+  "proofs": [
+    {
+      "id": "proof-meaning-j1",
+      "kind": "meaning",
+      "confirmation_id": "meaning-j1",
+      "obs": "j1",
+      "observation_sha256": "3ad231a561e0c318fd39ef88a6bb7d1d37ac2c9b1942206f2ec68d35096ab921",
+      "domain_sha256": "dc0ed9529c2c16bea507f762e3774e8e99330cc98bcd28d800f3db7e30b9907b",
+      "source": "合成属性確認票",
+      "revision": "1",
+      "location": "j1",
+      "text": "j1 の記載は指定の対象・座標・単位と集計条件に一致。",
+      "reviewer": "合成担当A",
+      "confirmed": true,
+      "origin": "human",
+      "meaning_confirmed": true
+    },
+    {
+      "id": "proof-eligibility-j1",
+      "kind": "eligibility",
+      "confirmation_id": "eligibility-j1",
+      "obs": "j1",
+      "observation_sha256": "3ad231a561e0c318fd39ef88a6bb7d1d37ac2c9b1942206f2ec68d35096ab921",
+      "domain_sha256": "dc0ed9529c2c16bea507f762e3774e8e99330cc98bcd28d800f3db7e30b9907b",
+      "source": "合成使用資格確認票",
+      "revision": "1",
+      "location": "j1",
+      "text": "j1 は検証用規定第2版で使用可。",
+      "reviewer": "合成担当B",
+      "confirmed": true,
+      "origin": "human",
+      "eligibility": "allowed"
+    },
+    {
+      "id": "proof-meaning-j2",
+      "kind": "meaning",
+      "confirmation_id": "meaning-j2",
+      "obs": "j2",
+      "observation_sha256": "4000c2db0d99f5a2b7c8b5a3353e972d179d03bfb8183beec1e7cc61b2b276cf",
+      "domain_sha256": "dc0ed9529c2c16bea507f762e3774e8e99330cc98bcd28d800f3db7e30b9907b",
+      "source": "合成属性確認票",
+      "revision": "1",
+      "location": "j2",
+      "text": "j2 の記載は指定の対象・座標・単位と集計条件に一致。",
+      "reviewer": "合成担当A",
+      "confirmed": true,
+      "origin": "human",
+      "meaning_confirmed": true
+    },
+    {
+      "id": "proof-eligibility-j2",
+      "kind": "eligibility",
+      "confirmation_id": "eligibility-j2",
+      "obs": "j2",
+      "observation_sha256": "4000c2db0d99f5a2b7c8b5a3353e972d179d03bfb8183beec1e7cc61b2b276cf",
+      "domain_sha256": "dc0ed9529c2c16bea507f762e3774e8e99330cc98bcd28d800f3db7e30b9907b",
+      "source": "合成使用資格確認票",
+      "revision": "1",
+      "location": "j2",
+      "text": "j2 は検証用規定第2版で使用禁止。",
+      "reviewer": "合成担当B",
+      "confirmed": true,
+      "origin": "human",
+      "eligibility": "forbidden"
+    },
+    {
+      "id": "proof-meaning-j3",
+      "kind": "meaning",
+      "confirmation_id": "meaning-j3",
+      "obs": "j3",
+      "observation_sha256": "42d873a598697c81b976e48f325d2610e7c38977e8c09c5b0497c1adb0aa9f19",
+      "domain_sha256": "dc0ed9529c2c16bea507f762e3774e8e99330cc98bcd28d800f3db7e30b9907b",
+      "source": "合成属性確認票",
+      "revision": "1",
+      "location": "j3",
+      "text": "j3 の記載は指定の対象・座標・単位と集計条件に一致。",
+      "reviewer": "合成担当A",
+      "confirmed": true,
+      "origin": "human",
+      "meaning_confirmed": true
+    }
+  ]
+}

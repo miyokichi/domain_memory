@@ -1,0 +1,159 @@
+{
+  "単語一致": {
+    "fully_correct_attributes": [
+      26,
+      36
+    ],
+    "fully_correct_observations": [
+      10,
+      18
+    ],
+    "by_expected_state": {
+      "known": [
+        17,
+        19
+      ],
+      "novel": [
+        0,
+        4
+      ],
+      "unknown": [
+        9,
+        13
+      ]
+    },
+    "assertions_on_unknown": 4,
+    "missed_evidence": 6,
+    "failures": [
+      {
+        "obs": "u05",
+        "attribute": "X1",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      },
+      {
+        "obs": "u07",
+        "attribute": "X2",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      },
+      {
+        "obs": "u08",
+        "attribute": "X1",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      },
+      {
+        "obs": "u08",
+        "attribute": "X2",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      },
+      {
+        "obs": "u09",
+        "attribute": "X2",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      },
+      {
+        "obs": "u10",
+        "attribute": "X1",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      },
+      {
+        "obs": "u13",
+        "attribute": "X1",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      },
+      {
+        "obs": "u15",
+        "attribute": "X2",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      },
+      {
+        "obs": "u16",
+        "attribute": "X1",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      },
+      {
+        "obs": "u16",
+        "attribute": "X2",
+        "fields": [
+          "status",
+          "value",
+          "ref",
+          "span"
+        ]
+      }
+    ],
+    "failed_calls": 0
+  },
+  "固定応答": {
+    "fully_correct_attributes": [
+      16,
+      16
+    ],
+    "fully_correct_observations": [
+      8,
+      8
+    ],
+    "by_expected_state": {
+      "known": [
+        7,
+        7
+      ],
+      "novel": [
+        2,
+        2
+      ],
+      "unknown": [
+        7,
+        7
+      ]
+    },
+    "assertions_on_unknown": 0,
+    "missed_evidence": 0,
+    "failed_calls": 0,
+    "failures": []
+  }
+}

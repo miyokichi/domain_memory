@@ -1,0 +1,464 @@
+[
+  {
+    "case": "V01",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V02",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の上部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V03",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、平均値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V04",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部ではなく上部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V05",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "別試料は断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V06",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。参考値のみ。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V07",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "conflict",
+      "note": null,
+      "text": null,
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V08",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "not_found",
+      "note": null,
+      "text": null,
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V09",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E19",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V10",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R2",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V11",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Z",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V12",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "1bff1ce9494f80e149182ba3b174ede892b39b886812687bf4b5b98a801532db",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V13",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "io_error",
+      "note": null,
+      "text": null,
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  },
+  {
+    "case": "V14",
+    "before": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の底部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v1"
+    },
+    "current": {
+      "obs": "Q",
+      "target": "測定結果!F9",
+      "scope": "P/E/L/R1",
+      "key": [
+        "L-41",
+        "R2",
+        "α"
+      ],
+      "link": "linked",
+      "note": "注記台帳!E16",
+      "text": "断面の中央部で測定し、最小値を記録した。",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "snapshot": "v2"
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "id": "c01",
+  "synthetic": true,
+  "source": "DM4C/new-synthetic-confirmations/a",
+  "records": [
+    {
+      "purpose": "M4",
+      "scope": "common/M4",
+      "answer": "include",
+      "id": "rev-M4-a"
+    },
+    {
+      "purpose": "N9",
+      "scope": "common/N9",
+      "answer": "exclude",
+      "id": "rev-N9-a"
+    }
+  ]
+}

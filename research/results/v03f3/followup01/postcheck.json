@@ -1,0 +1,207 @@
+{
+  "mode": "sealed_bundle_matrices",
+  "old": {
+    "H01": {
+      "seed0": "include",
+      "seed1": "include",
+      "seed2": "exclude",
+      "seed3": "include",
+      "p1": "exclude",
+      "p2": "include",
+      "p3": "include",
+      "p4": "include"
+    },
+    "H02": {
+      "seed0": "include",
+      "seed1": "include",
+      "seed2": "exclude",
+      "seed3": "include",
+      "p1": "exclude",
+      "p2": "include",
+      "p3": "exclude",
+      "p4": "include"
+    },
+    "H03": {
+      "seed0": "include",
+      "seed1": "include",
+      "seed2": "exclude",
+      "seed3": "include",
+      "p1": "include",
+      "p2": "include",
+      "p3": "include",
+      "p4": "include"
+    }
+  },
+  "new": {
+    "H01": {
+      "d": "include",
+      "a": "include",
+      "h": "include",
+      "b": "include",
+      "g": "exclude",
+      "c": "exclude",
+      "e": "include",
+      "f": "include"
+    },
+    "H02": {
+      "d": "exclude",
+      "a": "exclude",
+      "h": "include",
+      "b": "include",
+      "g": "exclude",
+      "c": "exclude",
+      "e": "include",
+      "f": "include"
+    },
+    "H03": {
+      "d": "include",
+      "a": "include",
+      "h": "include",
+      "b": "include",
+      "g": "include",
+      "c": "include",
+      "e": "include",
+      "f": "include"
+    }
+  },
+  "seed_consistent": [
+    "H01",
+    "H02",
+    "H03"
+  ],
+  "branches": {
+    "L7": {
+      "asked": [
+        "p1",
+        "p3"
+      ],
+      "remaining": [
+        "H02"
+      ],
+      "unasked": [
+        "p2",
+        "p4"
+      ],
+      "contradicted_by": {
+        "H02": []
+      },
+      "unsure": {
+        "H02": []
+      },
+      "fully_matching": [
+        "H02"
+      ],
+      "diagnosis": "covered_on_four_probes",
+      "before": {
+        "hits": 4,
+        "total": 8,
+        "errors": [],
+        "holds": [
+          "a",
+          "c",
+          "d",
+          "g"
+        ]
+      },
+      "after": {
+        "hits": 8,
+        "total": 8,
+        "errors": [],
+        "holds": []
+      }
+    },
+    "M4": {
+      "asked": [
+        "p1"
+      ],
+      "remaining": [
+        "H03"
+      ],
+      "unasked": [
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "contradicted_by": {
+        "H03": [
+          "p3"
+        ]
+      },
+      "unsure": {
+        "H03": []
+      },
+      "fully_matching": [],
+      "diagnosis": "gap_on_unasked",
+      "before": {
+        "hits": 4,
+        "total": 8,
+        "errors": [],
+        "holds": [
+          "a",
+          "c",
+          "d",
+          "g"
+        ]
+      },
+      "after": {
+        "hits": 7,
+        "total": 8,
+        "errors": [
+          "a"
+        ],
+        "holds": []
+      }
+    },
+    "N9": {
+      "asked": [
+        "p1",
+        "p3"
+      ],
+      "remaining": [
+        "H02"
+      ],
+      "unasked": [
+        "p2",
+        "p4"
+      ],
+      "contradicted_by": {
+        "H02": [
+          "p2",
+          "p4"
+        ]
+      },
+      "unsure": {
+        "H02": []
+      },
+      "fully_matching": [],
+      "diagnosis": "gap_on_unasked",
+      "before": {
+        "hits": 0,
+        "total": 8,
+        "errors": [
+          "b",
+          "e",
+          "f",
+          "h"
+        ],
+        "holds": [
+          "a",
+          "c",
+          "d",
+          "g"
+        ]
+      },
+      "after": {
+        "hits": 4,
+        "total": 8,
+        "errors": [
+          "b",
+          "e",
+          "f",
+          "h"
+        ],
+        "holds": []
+      }
+    }
+  }
+}

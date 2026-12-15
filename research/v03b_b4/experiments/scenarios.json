@@ -1,0 +1,509 @@
+[
+  {
+    "case": "T01",
+    "extra": [],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T02",
+    "extra": [
+      {
+        "id": "L-c-T02",
+        "obs": "c",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "f924c70e6ff4402d1167e85cf2617aa1700c22cd5718e2f8e3d194e24c619284",
+        "reviewer": "synthetic",
+        "evidence": "E-c-T02",
+        "quote": "合成規定R第1版で観測cは使用可。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T03",
+    "extra": [
+      {
+        "id": "L-c-T03",
+        "obs": "c",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "f924c70e6ff4402d1167e85cf2617aa1700c22cd5718e2f8e3d194e24c619284",
+        "reviewer": "synthetic",
+        "evidence": "E-c-T03",
+        "quote": "合成規定R第1版で観測cは使用禁止。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T04",
+    "extra": [
+      {
+        "id": "L-c-T04",
+        "obs": "c",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "f924c70e6ff4402d1167e85cf2617aa1700c22cd5718e2f8e3d194e24c619284",
+        "reviewer": "synthetic",
+        "evidence": "E-c-T04",
+        "quote": "合成規定R第1版で観測cは使用可。"
+      },
+      {
+        "id": "L-d-T04",
+        "obs": "d",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "5adf099d7d07f7df79d386886ee472838a0a8eee7d6234eee0bc0a6ac19d59b4",
+        "reviewer": "synthetic",
+        "evidence": "E-d-T04",
+        "quote": "合成規定R第1版で観測dは使用禁止。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T05",
+    "extra": [
+      {
+        "id": "L-c-T05",
+        "obs": "c",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "f924c70e6ff4402d1167e85cf2617aa1700c22cd5718e2f8e3d194e24c619284",
+        "reviewer": "synthetic",
+        "evidence": "E-c-T05",
+        "quote": "合成規定R第1版で観測cは使用禁止。"
+      },
+      {
+        "id": "L-d-T05",
+        "obs": "d",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "5adf099d7d07f7df79d386886ee472838a0a8eee7d6234eee0bc0a6ac19d59b4",
+        "reviewer": "synthetic",
+        "evidence": "E-d-T05",
+        "quote": "合成規定R第1版で観測dは使用可。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T06",
+    "extra": [
+      {
+        "id": "L-c-T06",
+        "obs": "c",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "f924c70e6ff4402d1167e85cf2617aa1700c22cd5718e2f8e3d194e24c619284",
+        "reviewer": "synthetic",
+        "evidence": "E-c-T06",
+        "quote": "合成規定R第1版で観測cは使用禁止。"
+      },
+      {
+        "id": "L-d-T06",
+        "obs": "d",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "5adf099d7d07f7df79d386886ee472838a0a8eee7d6234eee0bc0a6ac19d59b4",
+        "reviewer": "synthetic",
+        "evidence": "E-d-T06",
+        "quote": "合成規定R第1版で観測dは使用禁止。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T07",
+    "extra": [
+      {
+        "id": "L-c-T07",
+        "obs": "c",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "f924c70e6ff4402d1167e85cf2617aa1700c22cd5718e2f8e3d194e24c619284",
+        "reviewer": "synthetic",
+        "evidence": "E-c-T07",
+        "quote": "合成規定R第1版で観測cは使用可。"
+      },
+      {
+        "id": "L-d-T07",
+        "obs": "d",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "5adf099d7d07f7df79d386886ee472838a0a8eee7d6234eee0bc0a6ac19d59b4",
+        "reviewer": "synthetic",
+        "evidence": "E-d-T07",
+        "quote": "合成規定R第1版で観測dは使用可。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T08",
+    "extra": [
+      {
+        "id": "L-c-T08",
+        "obs": "c",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "f924c70e6ff4402d1167e85cf2617aa1700c22cd5718e2f8e3d194e24c619284",
+        "reviewer": "synthetic",
+        "evidence": "E-c-T08",
+        "quote": "合成規定R第1版で観測cは使用可。"
+      },
+      {
+        "id": "L-d-T08",
+        "obs": "d",
+        "eligibility": "unknown",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "5adf099d7d07f7df79d386886ee472838a0a8eee7d6234eee0bc0a6ac19d59b4",
+        "reviewer": "synthetic",
+        "evidence": "E-d-T08",
+        "quote": "合成規定R第1版で観測dは未確認。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T09",
+    "extra": [
+      {
+        "id": "L-e-T09",
+        "obs": "e",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "082abc032ef417c0abc62e2ddc295e088a7ea4e4974bf1f1e30369360b5bd1d4",
+        "reviewer": "synthetic",
+        "evidence": "E-e-T09",
+        "quote": "合成規定R第1版で観測eは使用可。"
+      },
+      {
+        "id": "L-f-T09",
+        "obs": "f",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "63307290b1c780ffdaac35e52c41288ba7e96eb2fb60712dd1cd2458f8fdc488",
+        "reviewer": "synthetic",
+        "evidence": "E-f-T09",
+        "quote": "合成規定R第1版で観測fは使用禁止。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T10",
+    "extra": [],
+    "costs": {
+      "cd": 4
+    },
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T11",
+    "extra": [],
+    "costs": {
+      "d": 1
+    },
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T12",
+    "extra": [],
+    "costs": {},
+    "available": [
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T13",
+    "extra": [
+      {
+        "id": "L-a-T13",
+        "obs": "a",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "4f259998527785e0a1a9dee7aa191dd43f587372dbeb8a1d5d5b1d081cc57872",
+        "reviewer": "synthetic",
+        "evidence": "E-a-T13",
+        "quote": "合成規定R第1版で観測aは使用禁止。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T14",
+    "extra": [
+      {
+        "id": "L-e-T14",
+        "obs": "e",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "082abc032ef417c0abc62e2ddc295e088a7ea4e4974bf1f1e30369360b5bd1d4",
+        "reviewer": "synthetic",
+        "evidence": "E-e-T14",
+        "quote": "合成規定R第1版で観測eは使用禁止。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T15",
+    "extra": [
+      {
+        "id": "L-g-T15",
+        "obs": "g",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "a926dd83638811d9ecada50271f44ebe2ceaf6477b0a7c870b86a88b8bb64965",
+        "reviewer": "synthetic",
+        "evidence": "E-g-T15",
+        "quote": "合成規定R第1版で観測gは使用可。"
+      },
+      {
+        "id": "L-h-T15",
+        "obs": "h",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "0b0d218f78171d3dcce4a6221d8b0416b75b652e30c3222dff08f7df64adde3a",
+        "reviewer": "synthetic",
+        "evidence": "E-h-T15",
+        "quote": "合成規定R第1版で観測hは使用禁止。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T16",
+    "extra": [
+      {
+        "id": "L-c-T16",
+        "obs": "c",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "f924c70e6ff4402d1167e85cf2617aa1700c22cd5718e2f8e3d194e24c619284",
+        "reviewer": "synthetic",
+        "evidence": "E-c-T16",
+        "quote": "合成規定R第1版で観測cは使用可。"
+      },
+      {
+        "id": "L-d-T16",
+        "obs": "d",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "5adf099d7d07f7df79d386886ee472838a0a8eee7d6234eee0bc0a6ac19d59b4",
+        "reviewer": "synthetic",
+        "evidence": "E-d-T16",
+        "quote": "合成規定R第1版で観測dは使用禁止。"
+      },
+      {
+        "id": "L-e-T16",
+        "obs": "e",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "082abc032ef417c0abc62e2ddc295e088a7ea4e4974bf1f1e30369360b5bd1d4",
+        "reviewer": "synthetic",
+        "evidence": "E-e-T16",
+        "quote": "合成規定R第1版で観測eは使用禁止。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T17",
+    "extra": [
+      {
+        "id": "L-a-T17",
+        "obs": "a",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "4f259998527785e0a1a9dee7aa191dd43f587372dbeb8a1d5d5b1d081cc57872",
+        "reviewer": "synthetic",
+        "evidence": "E-a-T17",
+        "quote": "合成規定R第1版で観測aは使用可。"
+      },
+      {
+        "id": "L-b-T17",
+        "obs": "b",
+        "eligibility": "forbidden",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "619e87a8cfe45657d2f453494a9707780e98a04a8b76754a78d3b51ff7a94522",
+        "reviewer": "synthetic",
+        "evidence": "E-b-T17",
+        "quote": "合成規定R第1版で観測bは使用禁止。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  },
+  {
+    "case": "T18",
+    "extra": [
+      {
+        "id": "L-d-T18",
+        "obs": "d",
+        "eligibility": "allowed",
+        "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+        "observation_sha256": "5adf099d7d07f7df79d386886ee472838a0a8eee7d6234eee0bc0a6ac19d59b4",
+        "reviewer": "synthetic",
+        "evidence": "E-d-T18",
+        "quote": "合成規定R第1版で観測dは使用可。"
+      }
+    ],
+    "costs": {},
+    "available": [
+      "c",
+      "d",
+      "cd",
+      "e",
+      "f",
+      "g",
+      "h"
+    ]
+  }
+]

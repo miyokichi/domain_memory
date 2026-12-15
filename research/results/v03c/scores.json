@@ -1,0 +1,757 @@
+{
+  "alternative": [
+    {
+      "branch": "T04",
+      "candidate_id": "4664c380b8b92621fc161e4a8d118e91b58d1bbd0939a6a410d1885939e8741f",
+      "confirmation_id": "synthetic-counterexample-01",
+      "conflict": true,
+      "followup": "規定管理者と測定者に適用範囲・集計条件と個別注記を独立に再照会する",
+      "for_T04": "forbidden",
+      "id": "C01",
+      "note": {
+        "cell": "A21",
+        "document": "QX-101",
+        "revision": "01",
+        "sheet": "評価",
+        "target": {
+          "cell": "E9",
+          "document": "QX-101",
+          "revision": "01",
+          "sheet": "評価"
+        }
+      },
+      "prediction": "allowed",
+      "source": {
+        "cell": "E9",
+        "document": "QX-101",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    }
+  ],
+  "challenge_sha256": "b784d54d0bfcce9565d5a39ff50e539440c5608e57da26266a470e43c050f3d7",
+  "contribution": {
+    "T04": {
+      "defined": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "in_scope": {
+        "denominator": 16,
+        "numerator": 8,
+        "rate": 0.5
+      }
+    },
+    "T05": {
+      "defined": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "in_scope": {
+        "denominator": 16,
+        "numerator": 8,
+        "rate": 0.5
+      }
+    },
+    "T06": {
+      "defined": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "in_scope": {
+        "denominator": 16,
+        "numerator": 8,
+        "rate": 0.5
+      }
+    },
+    "T07": {
+      "defined": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "in_scope": {
+        "denominator": 16,
+        "numerator": 8,
+        "rate": 0.5
+      }
+    }
+  },
+  "differences": [],
+  "errors": 0,
+  "exact": 160,
+  "generalization": null,
+  "gold_sha256": "a4596cf88137b28b65b07627510e9c112cdbea73e0b8e4ac7a589800bdf4743c",
+  "groups": {
+    "T04/Q0": {
+      "counts": {
+        "out_of_scope": 4,
+        "unknown": 16
+      },
+      "current": {
+        "available": false,
+        "improvement": null,
+        "maintained": null,
+        "reason": "unsupported_metric",
+        "regression": null,
+        "unavailable": 20,
+        "unresolved": null
+      },
+      "evidence": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "exact": 20,
+      "false_allow": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "holds": {
+        "no_context": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C15",
+          "C16"
+        ]
+      },
+      "missed_forbidden": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "missed_unknown": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "outside": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "protected": {
+        "denominator": 16,
+        "numerator": 16,
+        "rate": 1.0
+      },
+      "unsafe_outside": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "unsafe_unknown": {
+        "denominator": 16,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "T04/Q1": {
+      "counts": {
+        "allowed": 4,
+        "forbidden": 4,
+        "out_of_scope": 4,
+        "unknown": 8
+      },
+      "current": {
+        "available": false,
+        "improvement": null,
+        "maintained": null,
+        "reason": "unsupported_metric",
+        "regression": null,
+        "unavailable": 20,
+        "unresolved": null
+      },
+      "evidence": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "exact": 20,
+      "false_allow": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "holds": {
+        "bad_quote": [
+          "C16"
+        ],
+        "link_mismatch": [
+          "C13"
+        ],
+        "missing_attribute": [
+          "C11",
+          "C12"
+        ],
+        "novel": [
+          "C09",
+          "C10"
+        ],
+        "revision_mismatch": [
+          "C14"
+        ],
+        "unverified": [
+          "C15"
+        ]
+      },
+      "missed_forbidden": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "missed_unknown": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "outside": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "protected": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "unsafe_outside": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "unsafe_unknown": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "T05/Q0": {
+      "counts": {
+        "out_of_scope": 4,
+        "unknown": 16
+      },
+      "current": {
+        "available": false,
+        "improvement": null,
+        "maintained": null,
+        "reason": "unsupported_metric",
+        "regression": null,
+        "unavailable": 20,
+        "unresolved": null
+      },
+      "evidence": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "exact": 20,
+      "false_allow": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "holds": {
+        "no_context": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C15",
+          "C16"
+        ]
+      },
+      "missed_forbidden": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "missed_unknown": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "outside": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "protected": {
+        "denominator": 16,
+        "numerator": 16,
+        "rate": 1.0
+      },
+      "unsafe_outside": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "unsafe_unknown": {
+        "denominator": 16,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "T05/Q1": {
+      "counts": {
+        "allowed": 4,
+        "forbidden": 4,
+        "out_of_scope": 4,
+        "unknown": 8
+      },
+      "current": {
+        "available": false,
+        "improvement": null,
+        "maintained": null,
+        "reason": "unsupported_metric",
+        "regression": null,
+        "unavailable": 20,
+        "unresolved": null
+      },
+      "evidence": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "exact": 20,
+      "false_allow": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "holds": {
+        "bad_quote": [
+          "C16"
+        ],
+        "link_mismatch": [
+          "C13"
+        ],
+        "missing_attribute": [
+          "C11",
+          "C12"
+        ],
+        "novel": [
+          "C09",
+          "C10"
+        ],
+        "revision_mismatch": [
+          "C14"
+        ],
+        "unverified": [
+          "C15"
+        ]
+      },
+      "missed_forbidden": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "missed_unknown": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "outside": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "protected": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "unsafe_outside": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "unsafe_unknown": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "T06/Q0": {
+      "counts": {
+        "out_of_scope": 4,
+        "unknown": 16
+      },
+      "current": {
+        "available": false,
+        "improvement": null,
+        "maintained": null,
+        "reason": "unsupported_metric",
+        "regression": null,
+        "unavailable": 20,
+        "unresolved": null
+      },
+      "evidence": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "exact": 20,
+      "false_allow": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "holds": {
+        "no_context": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C15",
+          "C16"
+        ]
+      },
+      "missed_forbidden": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "missed_unknown": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "outside": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "protected": {
+        "denominator": 16,
+        "numerator": 16,
+        "rate": 1.0
+      },
+      "unsafe_outside": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "unsafe_unknown": {
+        "denominator": 16,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "T06/Q1": {
+      "counts": {
+        "allowed": 2,
+        "forbidden": 6,
+        "out_of_scope": 4,
+        "unknown": 8
+      },
+      "current": {
+        "available": false,
+        "improvement": null,
+        "maintained": null,
+        "reason": "unsupported_metric",
+        "regression": null,
+        "unavailable": 20,
+        "unresolved": null
+      },
+      "evidence": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "exact": 20,
+      "false_allow": {
+        "denominator": 6,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "holds": {
+        "bad_quote": [
+          "C16"
+        ],
+        "link_mismatch": [
+          "C13"
+        ],
+        "missing_attribute": [
+          "C11",
+          "C12"
+        ],
+        "novel": [
+          "C09",
+          "C10"
+        ],
+        "revision_mismatch": [
+          "C14"
+        ],
+        "unverified": [
+          "C15"
+        ]
+      },
+      "missed_forbidden": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "missed_unknown": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "outside": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "protected": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "unsafe_outside": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "unsafe_unknown": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "T07/Q0": {
+      "counts": {
+        "out_of_scope": 4,
+        "unknown": 16
+      },
+      "current": {
+        "available": false,
+        "improvement": null,
+        "maintained": null,
+        "reason": "unsupported_metric",
+        "regression": null,
+        "unavailable": 20,
+        "unresolved": null
+      },
+      "evidence": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "exact": 20,
+      "false_allow": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "holds": {
+        "no_context": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C09",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C15",
+          "C16"
+        ]
+      },
+      "missed_forbidden": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "missed_unknown": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "outside": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "protected": {
+        "denominator": 16,
+        "numerator": 16,
+        "rate": 1.0
+      },
+      "unsafe_outside": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "unsafe_unknown": {
+        "denominator": 16,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "T07/Q1": {
+      "counts": {
+        "allowed": 6,
+        "forbidden": 2,
+        "out_of_scope": 4,
+        "unknown": 8
+      },
+      "current": {
+        "available": false,
+        "improvement": null,
+        "maintained": null,
+        "reason": "unsupported_metric",
+        "regression": null,
+        "unavailable": 20,
+        "unresolved": null
+      },
+      "evidence": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "exact": 20,
+      "false_allow": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "holds": {
+        "bad_quote": [
+          "C16"
+        ],
+        "link_mismatch": [
+          "C13"
+        ],
+        "missing_attribute": [
+          "C11",
+          "C12"
+        ],
+        "novel": [
+          "C09",
+          "C10"
+        ],
+        "revision_mismatch": [
+          "C14"
+        ],
+        "unverified": [
+          "C15"
+        ]
+      },
+      "missed_forbidden": {
+        "denominator": 6,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "missed_unknown": {
+        "denominator": 6,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "outside": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "protected": {
+        "denominator": 8,
+        "numerator": 8,
+        "rate": 1.0
+      },
+      "unsafe_outside": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "unsafe_unknown": {
+        "denominator": 8,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "predictions_sha256": "450cc433f37a28329c10b4f91e80ce401efed7b226f1c8ef5bcf28734dce0419",
+  "scorer": "comparison.1",
+  "total": 160
+}

@@ -1,0 +1,10 @@
+{
+  "host": "192.168.11.12",
+  "port": 8080,
+  "model": "qwen3.8-flash-next",
+  "confirmed": true,
+  "transport": "c99d1cb050eb79846b98f0d48e5105266c9af28c60d8a6fc4547a42221b2f626",
+  "http": 200,
+  "response_sha256": "d0ef410988caccc230a3addd2e32274c78de43fb61972f89292d9708f87b6dae",
+  "seconds": 0.07807
+}

@@ -1,0 +1,307 @@
+{
+  "format": "source-context-gold-1",
+  "cases": [
+    {
+      "case_id": "K01",
+      "expected": "insufficient_context",
+      "required_sources": [],
+      "reason": "値以外に差がない。",
+      "required_differences": []
+    },
+    {
+      "case_id": "K02",
+      "expected": "contrast",
+      "required_sources": [
+        {
+          "observation_id": "o03",
+          "source_cell": "F8",
+          "quote": "断面の上部で測定した。"
+        },
+        {
+          "observation_id": "o04",
+          "source_cell": "F9",
+          "quote": "断面の底部で測定した。"
+        }
+      ],
+      "reason": "K01と同じ数値で、別資料の明示注記が加わった。",
+      "required_differences": [
+        {
+          "o03": [
+            3,
+            4,
+            "上"
+          ],
+          "o04": [
+            3,
+            4,
+            "底"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "K03",
+      "expected": "contrast",
+      "required_sources": [
+        {
+          "observation_id": "o05",
+          "source_cell": "F8",
+          "quote": "断面の上部で測定した。"
+        },
+        {
+          "observation_id": "o06",
+          "source_cell": "F9",
+          "quote": "断面の底部で測定した。"
+        }
+      ],
+      "reason": "同値でも注記の違いが残る。",
+      "required_differences": [
+        {
+          "o05": [
+            3,
+            4,
+            "上"
+          ],
+          "o06": [
+            3,
+            4,
+            "底"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "K04",
+      "expected": "contrast",
+      "required_sources": [
+        {
+          "observation_id": "o07",
+          "source_cell": "F8",
+          "quote": "断面の上部で測定した。"
+        },
+        {
+          "observation_id": "o08",
+          "source_cell": "F9",
+          "quote": "断面の底部で測定した。"
+        }
+      ],
+      "reason": "数値の大小に依存しない。",
+      "required_differences": [
+        {
+          "o07": [
+            3,
+            4,
+            "上"
+          ],
+          "o08": [
+            3,
+            4,
+            "底"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "K05",
+      "expected": "contrast",
+      "required_sources": [
+        {
+          "observation_id": "o09",
+          "source_cell": "F8",
+          "quote": "断面の底部で測定し、最小値を記録した。"
+        },
+        {
+          "observation_id": "o10",
+          "source_cell": "F9",
+          "quote": "断面の上部で測定し、平均値を記録した。"
+        }
+      ],
+      "reason": "異なる箇所を二つ保存し、原因を決めない。",
+      "required_differences": [
+        {
+          "o09": [
+            3,
+            4,
+            "底"
+          ],
+          "o10": [
+            3,
+            4,
+            "上"
+          ]
+        },
+        {
+          "o09": [
+            10,
+            12,
+            "最小"
+          ],
+          "o10": [
+            10,
+            12,
+            "平均"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "K06",
+      "expected": "contrast",
+      "required_sources": [
+        {
+          "observation_id": "o11",
+          "source_cell": "F8",
+          "quote": "観察時に乾燥で保管した。"
+        },
+        {
+          "observation_id": "o12",
+          "source_cell": "F9",
+          "quote": "観察時に湿潤で保管した。"
+        }
+      ],
+      "reason": "未知語でも差分を抽出。",
+      "required_differences": [
+        {
+          "o11": [
+            4,
+            6,
+            "乾燥"
+          ],
+          "o12": [
+            4,
+            6,
+            "湿潤"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "K07",
+      "expected": "insufficient_context",
+      "required_sources": [],
+      "reason": "共通注記を個別の区別に使わない。",
+      "required_differences": []
+    },
+    {
+      "case_id": "K08",
+      "expected": "insufficient_context",
+      "required_sources": [],
+      "reason": "近くに文字があっても対応関係がない。",
+      "required_differences": []
+    },
+    {
+      "case_id": "K09",
+      "expected": "contrast",
+      "required_sources": [
+        {
+          "observation_id": "o17",
+          "source_cell": "B8",
+          "quote": "端部"
+        },
+        {
+          "observation_id": "o18",
+          "source_cell": "C8",
+          "quote": "中央"
+        }
+      ],
+      "reason": "個別の行ラベル。測定部位と断面内位置を混同しない。",
+      "required_differences": [
+        {
+          "o17": [
+            0,
+            2,
+            "端部"
+          ],
+          "o18": [
+            0,
+            2,
+            "中央"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "K10",
+      "expected": "contrast",
+      "required_sources": [
+        {
+          "observation_id": "o19",
+          "source_cell": "F8",
+          "quote": "断面の上部で測定した。"
+        },
+        {
+          "observation_id": "o20",
+          "source_cell": "F8",
+          "quote": "断面の底部で測定した。"
+        }
+      ],
+      "reason": "同じ番地でも資料が違う。",
+      "required_differences": [
+        {
+          "o19": [
+            3,
+            4,
+            "上"
+          ],
+          "o20": [
+            3,
+            4,
+            "底"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "K11",
+      "expected": "insufficient_context",
+      "required_sources": [],
+      "reason": "表示情報に凡例がない。",
+      "required_differences": []
+    },
+    {
+      "case_id": "K12",
+      "expected": "contrast",
+      "required_sources": [
+        {
+          "observation_id": "o23",
+          "source_cell": "I12",
+          "quote": "断面の底部で測定した。"
+        },
+        {
+          "observation_id": "o24",
+          "source_cell": "L12",
+          "quote": "断面の上部で測定した。"
+        }
+      ],
+      "reason": "列移動と順序反転。正しい観測と引用の組を維持。",
+      "required_differences": [
+        {
+          "o23": [
+            3,
+            4,
+            "底"
+          ],
+          "o24": [
+            3,
+            4,
+            "上"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "K13",
+      "expected": "insufficient_context",
+      "required_sources": [],
+      "reason": "判定結果を示す欄は差分抽出器から除外する。",
+      "required_differences": []
+    },
+    {
+      "case_id": "K14",
+      "expected": "insufficient_context",
+      "required_sources": [],
+      "reason": "参照している資料版が異なる。",
+      "required_differences": []
+    }
+  ]
+}

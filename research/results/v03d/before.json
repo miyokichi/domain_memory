@@ -1,0 +1,110 @@
+[
+  {
+    "cell": "測定結果!F9",
+    "id": "M21",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 205
+  },
+  {
+    "cell": "測定結果!F10",
+    "id": "M22",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 205
+  },
+  {
+    "cell": "測定結果!F11",
+    "id": "M23",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 191
+  },
+  {
+    "cell": "測定結果!F12",
+    "id": "M24",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 219
+  },
+  {
+    "cell": "測定結果!F13",
+    "id": "M25",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 193
+  },
+  {
+    "cell": "測定結果!F14",
+    "id": "M26",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 202
+  },
+  {
+    "cell": "測定結果!F15",
+    "id": "M27",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 195
+  },
+  {
+    "cell": "測定結果!F16",
+    "id": "M28",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 209
+  },
+  {
+    "cell": "測定結果!F17",
+    "id": "M29",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 206
+  },
+  {
+    "cell": "測定結果!F18",
+    "id": "M30",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 198
+  },
+  {
+    "cell": "測定結果!F19",
+    "id": "M31",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 213
+  },
+  {
+    "cell": "測定結果!F20",
+    "id": "M32",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "status": "needs_source",
+    "unit": "nm",
+    "value": 194
+  }
+]

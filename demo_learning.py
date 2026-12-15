@@ -6,11 +6,11 @@ import argparse
 import json
 import sys
 
-from demo import run as bootstrap, suite
-from evaluation import compare_cases
-from learn import learn_header
-from memory import Memory, digest, require
-from server import read
+from src.domain_memory.demo import run as bootstrap, suite
+from src.domain_memory.evaluation import compare_cases
+from src.domain_memory.learn import learn_header
+from src.domain_memory.memory import Memory, digest, require
+from src.domain_memory.server import read
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "examples" / "v02"

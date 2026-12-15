@@ -1,0 +1,40 @@
+{
+  "experiment": "B4-synthetic",
+  "scope": {
+    "product": "P",
+    "process": "E",
+    "line": "L",
+    "item": "CD",
+    "purpose": "規定Rでの実測値の使用資格",
+    "rule": "R",
+    "revision": "1",
+    "family": "F",
+    "form_revision": "01",
+    "aggregation_population": "同一試験片の固定5点・合成条件",
+    "aggregation_window": "同一測定回・合成条件"
+  },
+  "definition_version": "lab-D.1",
+  "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+  "axes": [
+    "X1",
+    "X2"
+  ],
+  "states": [
+    [
+      "底部",
+      "最小値"
+    ],
+    [
+      "上部",
+      "平均値"
+    ],
+    [
+      "底部",
+      "平均値"
+    ],
+    [
+      "上部",
+      "最小値"
+    ]
+  ]
+}

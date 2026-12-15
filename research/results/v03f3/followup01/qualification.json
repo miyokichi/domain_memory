@@ -1,0 +1,1 @@
+{"start":["H01","H02","H03"],"uncertain":[],"rejected":{},"distinct":3,"groups":[["H01"],["H02"],["H03"]],"primary":{"pairs":{"p1":2,"p2":0,"p3":2,"p4":0},"ranked":["p1","p3"]},"collapsed":{"pairs":{"p1":2,"p2":0,"p3":2,"p4":0},"ranked":["p1","p3"]}}

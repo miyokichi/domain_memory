@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "975069e91b0d248507da129ec6fea2b4c76168c05955373cb4206ee4c88bbc68",
+      "seconds": 2.0149,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "tool_calls",
+      "http": 200,
+      "request_sha256": "e44a16566ee4bb5dc1026b353431d1c9c02a2f8ad3c739fab2350b24053c057b",
+      "seconds": 4.6064,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "b61a853b7ec48d24328fc65fb0ff3b8bbde3b745bd0e3809e6ef7a7a1bc98526",
+      "seconds": 1.3765,
+      "served_model": "qwen3.8-flash-next"
+    }
+  ],
+  "exact": true,
+  "forced_tool_roundtrip": true,
+  "generation": true,
+  "model": "qwen3.8-flash-next",
+  "reply": "READY",
+  "returned": "DM-6821",
+  "synthetic_only": true,
+  "temperature": 0,
+  "tool_request": {
+    "content": "",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"id\":\"demo\"}",
+          "name": "read_note"
+        },
+        "id": "wNhhP7R4L757VJIZO1wBhaOr78HviNyA",
+        "type": "function"
+      }
+    ]
+  }
+}

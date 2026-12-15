@@ -5,11 +5,11 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from demo import query
 from demo_learning import experiment, train, write_results, DATA
-from evaluation import compare_cases, score, classify, metrics
-from memory import Memory, diagnosis_report
-from server import read
+from src.domain_memory.demo import query
+from src.domain_memory.evaluation import compare_cases, score, classify, metrics
+from src.domain_memory.memory import Memory, diagnosis_report
+from src.domain_memory.server import read
 
 
 class EvaluationTests(unittest.TestCase):

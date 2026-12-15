@@ -1,0 +1,1 @@
+{"can_decide":false,"can_publish":false,"errors":3,"issue":"missing yaml in disposable 3D scripted runtime","resolution":"copy existing Python package sources as independent files, no installation","shadow":true,"synthetic":true,"tests":332}

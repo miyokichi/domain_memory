@@ -1,0 +1,201 @@
+{
+  "domain": {
+    "experiment": "B3-bridge-synthetic",
+    "scope": {
+      "product": "S",
+      "process": "J",
+      "item": "合成測定",
+      "line": "試作",
+      "family": "確認票",
+      "form_revision": "02",
+      "rule": "検証用規定",
+      "revision": "2",
+      "purpose": "独立結合試験",
+      "aggregation_population": "同一試料の3点",
+      "aggregation_window": "同一測定回"
+    },
+    "definition_version": "lab-D.1",
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "axes": [
+      "X1",
+      "X2"
+    ],
+    "axis_context": {
+      "X1": {
+        "subject": "測定観測",
+        "unit": "区分",
+        "coordinate": "試料断面内"
+      },
+      "X2": {
+        "subject": "記録された測定結果",
+        "unit": "区分",
+        "coordinate": "集計範囲内"
+      }
+    },
+    "states": [
+      [
+        "底部",
+        "最小値"
+      ],
+      [
+        "上部",
+        "平均値"
+      ],
+      [
+        "底部",
+        "平均値"
+      ],
+      [
+        "上部",
+        "最小値"
+      ]
+    ]
+  },
+  "items": [
+    {
+      "obs": "j1",
+      "ref": "note-j1",
+      "text": "断面の底部を測定。最小値を記録。"
+    },
+    {
+      "obs": "j2",
+      "ref": "note-j2",
+      "text": "断面の上部を測定。平均値を記録。"
+    },
+    {
+      "obs": "j3",
+      "ref": "note-j3",
+      "text": "断面の底部を測定。平均値を記録。"
+    }
+  ],
+  "links": [
+    {
+      "obs": "j1",
+      "ref": "note-j1",
+      "document": "合成j1",
+      "revision": "1",
+      "sheet": "測定",
+      "measurement": "E6",
+      "source_cell": "A4",
+      "link": "explicit_note"
+    },
+    {
+      "obs": "j2",
+      "ref": "note-j2",
+      "document": "合成j2",
+      "revision": "1",
+      "sheet": "測定",
+      "measurement": "E6",
+      "source_cell": "A4",
+      "link": "explicit_note"
+    },
+    {
+      "obs": "j3",
+      "ref": "note-j3",
+      "document": "合成j3",
+      "revision": "1",
+      "sheet": "測定",
+      "measurement": "E6",
+      "source_cell": "A4",
+      "link": "explicit_note"
+    }
+  ],
+  "responses": {
+    "j1": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "ref": "f",
+          "attribute": "X1",
+          "status": "known",
+          "value": "底部",
+          "span": [
+            3,
+            5,
+            "底部"
+          ]
+        },
+        {
+          "obs": "p",
+          "ref": "f",
+          "attribute": "X2",
+          "status": "known",
+          "value": "最小値",
+          "span": [
+            9,
+            12,
+            "最小値"
+          ]
+        }
+      ]
+    },
+    "j2": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "ref": "f",
+          "attribute": "X1",
+          "status": "known",
+          "value": "上部",
+          "span": [
+            3,
+            5,
+            "上部"
+          ]
+        },
+        {
+          "obs": "p",
+          "ref": "f",
+          "attribute": "X2",
+          "status": "known",
+          "value": "平均値",
+          "span": [
+            9,
+            12,
+            "平均値"
+          ]
+        }
+      ]
+    },
+    "j3": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "ref": "f",
+          "attribute": "X1",
+          "status": "known",
+          "value": "底部",
+          "span": [
+            3,
+            5,
+            "底部"
+          ]
+        },
+        {
+          "obs": "p",
+          "ref": "f",
+          "attribute": "X2",
+          "status": "known",
+          "value": "平均値",
+          "span": [
+            9,
+            12,
+            "平均値"
+          ]
+        }
+      ]
+    }
+  },
+  "probes": [
+    {
+      "id": "verify-other",
+      "obs": [
+        "j3"
+      ],
+      "cost": 2
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "actions": [],
+  "attempts": [],
+  "body": "{\"status\":\"linked\",\"note\":\"注記台帳!E17\",\"quote\":\"断面の底部を測定した。5点の平均値を報告した。\",\"explanation\":\"注記台帳!E17の注記に「断面の底部を測定した」と測定部位が明示され、「5点の平均値を報告した」と記録値の集計方法が明記されている。両属性とも対象測定との対応が明示的であり、抽出条件を満たす。\",\"questions\":[],\"features\":{\"X1\":{\"value\":\"底部\",\"quote\":\"断面の底部を測定した\",\"reason\":\"断面のうち測定を行った部位として「底部」が明示されている\"},\"X2\":{\"value\":\"平均値\",\"quote\":\"5点の平均値を報告した\",\"reason\":\"記録された測定結果の集計方法として「平均値」が明記されている\"}}}",
+  "error": null,
+  "events": [
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "1e94c3fcf908539d3e38b86a423fc539bdfa30b8e275add3b726f68e91121265",
+      "seconds": 37.7566,
+      "served_model": "qwen3.8-flash-next"
+    }
+  ],
+  "evidence": {
+    "candidates": [
+      {
+        "lot": {
+          "cell": "注記台帳!B9",
+          "value": "L-42"
+        },
+        "mark": {
+          "cell": "注記台帳!D9",
+          "value": "α"
+        },
+        "quote": {
+          "cell": "注記台帳!E9",
+          "value": "上部で断面を測定し、平均値を帳票に転記した。"
+        },
+        "revision": {
+          "cell": "注記台帳!C9",
+          "value": "R2"
+        }
+      },
+      {
+        "lot": {
+          "cell": "注記台帳!B17",
+          "value": "L-42"
+        },
+        "mark": {
+          "cell": "注記台帳!D17",
+          "value": "β"
+        },
+        "quote": {
+          "cell": "注記台帳!E17",
+          "value": "断面の底部を測定した。5点の平均値を報告した。"
+        },
+        "revision": {
+          "cell": "注記台帳!C17",
+          "value": "R2"
+        }
+      }
+    ],
+    "initial": {
+      "cell": "測定結果!F11",
+      "id": "M23",
+      "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+      "source": "CD_Records.xlsx",
+      "unit": "nm",
+      "value": 191
+    },
+    "matches": [
+      {
+        "lot": {
+          "cell": "注記台帳!B17",
+          "value": "L-42"
+        },
+        "mark": {
+          "cell": "注記台帳!D17",
+          "value": "β"
+        },
+        "quote": {
+          "cell": "注記台帳!E17",
+          "value": "断面の底部を測定した。5点の平均値を報告した。"
+        },
+        "revision": {
+          "cell": "注記台帳!C17",
+          "value": "R2"
+        }
+      }
+    ],
+    "measurement": {
+      "design": {
+        "cell": "測定結果!E11",
+        "value": "240"
+      },
+      "id": {
+        "cell": "測定結果!B11",
+        "value": "M23"
+      },
+      "lot": {
+        "cell": "測定結果!C11",
+        "value": "L-42"
+      },
+      "mark": {
+        "cell": "測定結果!G11",
+        "value": "β"
+      },
+      "revision": {
+        "cell": "測定結果!D11",
+        "value": "R2"
+      },
+      "run": {
+        "cell": "測定結果!H11",
+        "value": "RUN-02"
+      },
+      "value": {
+        "cell": "測定結果!F11",
+        "value": "191"
+      }
+    },
+    "next": null,
+    "row": {
+      "cell": "測定結果!F11",
+      "id": "M23",
+      "lot": "L-42",
+      "mark": "β",
+      "note": "注記台帳!E17",
+      "quote": "断面の底部を測定した。5点の平均値を報告した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 191
+    },
+    "rule": {
+      "cell": "測定結果!B5",
+      "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+    },
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+  },
+  "final": {
+    "answer": {
+      "explanation": "注記台帳!E17の注記に「断面の底部を測定した」と測定部位が明示され、「5点の平均値を報告した」と記録値の集計方法が明記されている。両属性とも対象測定との対応が明示的であり、抽出条件を満たす。",
+      "features": {
+        "X1": {
+          "quote": "断面の底部を測定した",
+          "reason": "断面のうち測定を行った部位として「底部」が明示されている",
+          "value": "底部"
+        },
+        "X2": {
+          "quote": "5点の平均値を報告した",
+          "reason": "記録された測定結果の集計方法として「平均値」が明記されている",
+          "value": "平均値"
+        }
+      },
+      "note": "注記台帳!E17",
+      "questions": [],
+      "quote": "断面の底部を測定した。5点の平均値を報告した。",
+      "status": "linked"
+    },
+    "envelope": {
+      "body_sha256": "ccaf779a327b4480e94a40ddabc2b549fe4abde47109ac165939e208cb2fb3d2",
+      "method": "plain",
+      "object_sha256": "c4d90102b555519d18a48df268443d271174dac2ca3cdf2c2471b661d6391beb",
+      "raw_sha256": "ccaf779a327b4480e94a40ddabc2b549fe4abde47109ac165939e208cb2fb3d2"
+    },
+    "features": {
+      "X1": [
+        "known",
+        "底部",
+        3
+      ],
+      "X2": [
+        "known",
+        "平均値",
+        14
+      ]
+    },
+    "origin": "model",
+    "questions": [],
+    "status": "linked",
+    "text": "注記台帳!E17の注記に「断面の底部を測定した」と測定部位が明示され、「5点の平均値を報告した」と記録値の集計方法が明記されている。両属性とも対象測定との対応が明示的であり、抽出条件を満たす。",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M23",
+        "reason": "断面のうち測定を行った部位として「底部」が明示されている",
+        "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F11",
+          "obs": "M23",
+          "quote": "断面の底部を測定した。5点の平均値を報告した。",
+          "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E17"
+        },
+        "span": [
+          3,
+          5,
+          "底部"
+        ],
+        "status": "known",
+        "value": "底部"
+      },
+      {
+        "attribute": "X2",
+        "obs": "M23",
+        "reason": "記録された測定結果の集計方法として「平均値」が明記されている",
+        "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F11",
+          "obs": "M23",
+          "quote": "断面の底部を測定した。5点の平均値を報告した。",
+          "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E17"
+        },
+        "span": [
+          14,
+          17,
+          "平均値"
+        ],
+        "status": "known",
+        "value": "平均値"
+      }
+    ]
+  },
+  "initial": {
+    "cell": "測定結果!F11",
+    "held": {
+      "proof": "c215236256e542a128850da9d22ce3b5abab47eea10c0c73972071e6752ea6ce",
+      "purpose": "合成測定の部位・記録方法の根拠確認",
+      "row": {
+        "cell": "測定結果!F11",
+        "id": "M23",
+        "lot": "L-42",
+        "mark": "β",
+        "note": "注記台帳!E17",
+        "quote": "断面の底部を測定した。5点の平均値を報告した。",
+        "revision": "R2",
+        "status": "linked",
+        "value": 191
+      },
+      "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+      "snapshot": "simulation-02",
+      "verified": true
+    },
+    "id": "M23",
+    "purpose": "合成測定の部位・記録方法の根拠確認",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "snapshot": "simulation-02",
+    "source": "CD_Records.xlsx",
+    "unit": "nm",
+    "value": 191
+  },
+  "reads": 0,
+  "seconds": 37.7594,
+  "trace": [],
+  "turns": [
+    {
+      "content": "{\"status\":\"linked\",\"note\":\"注記台帳!E17\",\"quote\":\"断面の底部を測定した。5点の平均値を報告した。\",\"explanation\":\"注記台帳!E17の注記に「断面の底部を測定した」と測定部位が明示され、「5点の平均値を報告した」と記録値の集計方法が明記されている。両属性とも対象測定との対応が明示的であり、抽出条件を満たす。\",\"questions\":[],\"features\":{\"X1\":{\"value\":\"底部\",\"quote\":\"断面の底部を測定した\",\"reason\":\"断面のうち測定を行った部位として「底部」が明示されている\"},\"X2\":{\"value\":\"平均値\",\"quote\":\"5点の平均値を報告した\",\"reason\":\"記録された測定結果の集計方法として「平均値」が明記されている\"}}}"
+    }
+  ]
+}

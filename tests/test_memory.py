@@ -6,10 +6,10 @@ import sqlite3
 import subprocess
 import sys
 import unittest
-from demo import run, query, review, rule, test, suite, HEADER
-from learn import contrast, learn_header
-from memory import Memory, decide, apply
-from server import read
+from src.domain_memory.demo import run, query, review, rule, test, suite, HEADER
+from src.domain_memory.learn import contrast, learn_header
+from src.domain_memory.memory import Memory, decide, apply
+from src.domain_memory.server import read
 
 EX = Path(__file__).resolve().parents[1] / "examples"
 

@@ -1,0 +1,524 @@
+[
+  {
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "id": "M21",
+    "prompt_sha256": "d91cc5e2c92a016a2e4ab3be96d967dde194a2bfb4b36bb1547afc95d752c9a7",
+    "response": {
+      "X1": {
+        "quote": "底部",
+        "reason": "単一の既知語彙を検索",
+        "value": "底部"
+      },
+      "X2": {
+        "quote": "最小値",
+        "reason": "単一の既知語彙を検索",
+        "value": "最小値"
+      }
+    },
+    "response_sha256": "c9ef984b537133730fa2289999021a56dc699801694b6ab84fa42caced473595",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M21",
+        "reason": "単一の既知語彙を検索",
+        "ref": "6ac799bd8214f372667061850aef9b99c07feb58b924a2096fc9966b4e2c52a1",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F9",
+          "obs": "M21",
+          "quote": "断面の底部で測定し、最小値を記録した。",
+          "ref": "6ac799bd8214f372667061850aef9b99c07feb58b924a2096fc9966b4e2c52a1",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E16"
+        },
+        "span": [
+          3,
+          5,
+          "底部"
+        ],
+        "status": "known",
+        "value": "底部"
+      },
+      {
+        "attribute": "X2",
+        "obs": "M21",
+        "reason": "単一の既知語彙を検索",
+        "ref": "6ac799bd8214f372667061850aef9b99c07feb58b924a2096fc9966b4e2c52a1",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F9",
+          "obs": "M21",
+          "quote": "断面の底部で測定し、最小値を記録した。",
+          "ref": "6ac799bd8214f372667061850aef9b99c07feb58b924a2096fc9966b4e2c52a1",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E16"
+        },
+        "span": [
+          10,
+          13,
+          "最小値"
+        ],
+        "status": "known",
+        "value": "最小値"
+      }
+    ],
+    "version": "D2.1"
+  },
+  {
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "id": "M22",
+    "prompt_sha256": "d40c326a8c31b5034c48780a5d6924ec63f99b837655551876ae2adefec3eef0",
+    "response": {
+      "X1": {
+        "quote": "上部",
+        "reason": "単一の既知語彙を検索",
+        "value": "上部"
+      },
+      "X2": {
+        "quote": "最小値",
+        "reason": "単一の既知語彙を検索",
+        "value": "最小値"
+      }
+    },
+    "response_sha256": "45e5c0ca3cb6eebcd589d6830f435c13941a86c22ce3d9a6847219ede6fd9008",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M22",
+        "reason": "単一の既知語彙を検索",
+        "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F10",
+          "obs": "M22",
+          "quote": "断面の上部で測定し、最小値を記録した。",
+          "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E12"
+        },
+        "span": [
+          3,
+          5,
+          "上部"
+        ],
+        "status": "known",
+        "value": "上部"
+      },
+      {
+        "attribute": "X2",
+        "obs": "M22",
+        "reason": "単一の既知語彙を検索",
+        "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F10",
+          "obs": "M22",
+          "quote": "断面の上部で測定し、最小値を記録した。",
+          "ref": "12a75389e08c72e0d4a2c3a26e11b451f8809abf4e2a9bb363f542d1d8a7bca3",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E12"
+        },
+        "span": [
+          10,
+          13,
+          "最小値"
+        ],
+        "status": "known",
+        "value": "最小値"
+      }
+    ],
+    "version": "D2.1"
+  },
+  {
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "id": "M23",
+    "prompt_sha256": "adcdf1632e16ed27829249279e374f38256b1b82f3978a31d448a557cd623900",
+    "response": {
+      "X1": {
+        "quote": "底部",
+        "reason": "単一の既知語彙を検索",
+        "value": "底部"
+      },
+      "X2": {
+        "quote": "平均値",
+        "reason": "単一の既知語彙を検索",
+        "value": "平均値"
+      }
+    },
+    "response_sha256": "4f674e1b309207daac5b7eeba73a3aeb3efbb123dbc61676583b69dc0d05cdbc",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M23",
+        "reason": "単一の既知語彙を検索",
+        "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F11",
+          "obs": "M23",
+          "quote": "断面の底部を測定した。5点の平均値を報告した。",
+          "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E17"
+        },
+        "span": [
+          3,
+          5,
+          "底部"
+        ],
+        "status": "known",
+        "value": "底部"
+      },
+      {
+        "attribute": "X2",
+        "obs": "M23",
+        "reason": "単一の既知語彙を検索",
+        "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F11",
+          "obs": "M23",
+          "quote": "断面の底部を測定した。5点の平均値を報告した。",
+          "ref": "bba659f6264cb2eb96dabd6d115a4542f32c713cb2b7f60bf614d89b7fc2f49a",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E17"
+        },
+        "span": [
+          14,
+          17,
+          "平均値"
+        ],
+        "status": "known",
+        "value": "平均値"
+      }
+    ],
+    "version": "D2.1"
+  },
+  {
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "id": "M24",
+    "prompt_sha256": "7aad58d0b764264e7200889c496c5c4d9d0ff15a07fa51cf55013a8f0bd1df79",
+    "response": {
+      "X1": {
+        "quote": "上部",
+        "reason": "単一の既知語彙を検索",
+        "value": "上部"
+      },
+      "X2": {
+        "quote": "平均値",
+        "reason": "単一の既知語彙を検索",
+        "value": "平均値"
+      }
+    },
+    "response_sha256": "520a1b66a48af9d9b0596773c380c7ee086e44a3e5406c9e6f0e00bea3443a4e",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M24",
+        "reason": "単一の既知語彙を検索",
+        "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F12",
+          "obs": "M24",
+          "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+          "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E9"
+        },
+        "span": [
+          0,
+          2,
+          "上部"
+        ],
+        "status": "known",
+        "value": "上部"
+      },
+      {
+        "attribute": "X2",
+        "obs": "M24",
+        "reason": "単一の既知語彙を検索",
+        "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F12",
+          "obs": "M24",
+          "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+          "ref": "f7aaf5b260c81f1eb7602f86b8eeac436acda6ad25e5cee5c54478475c41db65",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E9"
+        },
+        "span": [
+          10,
+          13,
+          "平均値"
+        ],
+        "status": "known",
+        "value": "平均値"
+      }
+    ],
+    "version": "D2.1"
+  },
+  {
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "id": "M25",
+    "prompt_sha256": "6087bea00b2c9a8ea18400635c8d1970e0b4936ffba7611aada7668103eb98c9",
+    "response": {
+      "X1": {
+        "quote": null,
+        "reason": "単一の既知語彙を検索",
+        "value": null
+      },
+      "X2": {
+        "quote": "最小値",
+        "reason": "単一の既知語彙を検索",
+        "value": "最小値"
+      }
+    },
+    "response_sha256": "c2e3f4fae64f4edb163a10efda78e9083f129fec27986e9f4518c27b80f668fc",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M25",
+        "reason": "単一の既知語彙を検索",
+        "ref": null,
+        "span": null,
+        "status": "unknown",
+        "value": null
+      },
+      {
+        "attribute": "X2",
+        "obs": "M25",
+        "reason": "単一の既知語彙を検索",
+        "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F13",
+          "obs": "M25",
+          "quote": "断面の中央部で測定し、最小値を記録した。",
+          "ref": "8733e3f145f191b138e10788ebc373fe9e45a31686397ba5b7ea3029239964c8",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E18"
+        },
+        "span": [
+          11,
+          14,
+          "最小値"
+        ],
+        "status": "known",
+        "value": "最小値"
+      }
+    ],
+    "version": "D2.1"
+  },
+  {
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "id": "M26",
+    "prompt_sha256": "4f98735092f58c216c6f4e64bfaf950ffc61e7c39ba73d30e33a6a2670aaa3c0",
+    "response": {
+      "X1": {
+        "quote": "底部",
+        "reason": "単一の既知語彙を検索",
+        "value": "底部"
+      },
+      "X2": {
+        "quote": null,
+        "reason": "単一の既知語彙を検索",
+        "value": null
+      }
+    },
+    "response_sha256": "98aa522e0af7e1f4b746fa6b5f0a21ee186f7b0731a6dc53aa16691a55c12d00",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M26",
+        "reason": "単一の既知語彙を検索",
+        "ref": "45d7acfab100e48c6c67ddcbfd538d46a3c2dd157ef380e36b9c4cbfba085cc1",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F14",
+          "obs": "M26",
+          "quote": "断面の底部を測定した。記録値は中央値。",
+          "ref": "45d7acfab100e48c6c67ddcbfd538d46a3c2dd157ef380e36b9c4cbfba085cc1",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E11"
+        },
+        "span": [
+          3,
+          5,
+          "底部"
+        ],
+        "status": "known",
+        "value": "底部"
+      },
+      {
+        "attribute": "X2",
+        "obs": "M26",
+        "reason": "単一の既知語彙を検索",
+        "ref": null,
+        "span": null,
+        "status": "unknown",
+        "value": null
+      }
+    ],
+    "version": "D2.1"
+  },
+  {
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "id": "M27",
+    "prompt_sha256": "651ef376487a7c936068debc599d66d57cb0a7df4c57f750c4fb6dc6ad224e4f",
+    "response": {
+      "X1": {
+        "quote": "上部",
+        "reason": "単一の既知語彙を検索",
+        "value": "上部"
+      },
+      "X2": {
+        "quote": "平均値",
+        "reason": "単一の既知語彙を検索",
+        "value": "平均値"
+      }
+    },
+    "response_sha256": "520a1b66a48af9d9b0596773c380c7ee086e44a3e5406c9e6f0e00bea3443a4e",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M27",
+        "reason": "単一の既知語彙を検索",
+        "ref": "0d65872a9e894b55e314867d30cddb38563e1b07799f779d3107b070b2d75590",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F15",
+          "obs": "M27",
+          "quote": "表の上部に断面測定の平均値を記載した。",
+          "ref": "0d65872a9e894b55e314867d30cddb38563e1b07799f779d3107b070b2d75590",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E14"
+        },
+        "span": [
+          2,
+          4,
+          "上部"
+        ],
+        "status": "known",
+        "value": "上部"
+      },
+      {
+        "attribute": "X2",
+        "obs": "M27",
+        "reason": "単一の既知語彙を検索",
+        "ref": "0d65872a9e894b55e314867d30cddb38563e1b07799f779d3107b070b2d75590",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F15",
+          "obs": "M27",
+          "quote": "表の上部に断面測定の平均値を記載した。",
+          "ref": "0d65872a9e894b55e314867d30cddb38563e1b07799f779d3107b070b2d75590",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E14"
+        },
+        "span": [
+          10,
+          13,
+          "平均値"
+        ],
+        "status": "known",
+        "value": "平均値"
+      }
+    ],
+    "version": "D2.1"
+  },
+  {
+    "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "id": "M28",
+    "prompt_sha256": "cbebd26360967e3861b3fcb6df43d8a9149f501809b3267a364c6c97aa7b2673",
+    "response": {
+      "X1": {
+        "quote": "底部",
+        "reason": "単一の既知語彙を検索",
+        "value": "底部"
+      },
+      "X2": {
+        "quote": "平均値",
+        "reason": "単一の既知語彙を検索",
+        "value": "平均値"
+      }
+    },
+    "response_sha256": "4f674e1b309207daac5b7eeba73a3aeb3efbb123dbc61676583b69dc0d05cdbc",
+    "verified": [
+      {
+        "attribute": "X1",
+        "obs": "M28",
+        "reason": "単一の既知語彙を検索",
+        "ref": "20c128d35ea37754d85fc90ae1e4487915b77a3b5165d7da2f68178e4208265f",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F16",
+          "obs": "M28",
+          "quote": "断面の底部で測定した。別試料の平均値は参考欄にある。",
+          "ref": "20c128d35ea37754d85fc90ae1e4487915b77a3b5165d7da2f68178e4208265f",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E20"
+        },
+        "span": [
+          3,
+          5,
+          "底部"
+        ],
+        "status": "known",
+        "value": "底部"
+      },
+      {
+        "attribute": "X2",
+        "obs": "M28",
+        "reason": "単一の既知語彙を検索",
+        "ref": "20c128d35ea37754d85fc90ae1e4487915b77a3b5165d7da2f68178e4208265f",
+        "source": {
+          "document": "CD_Records.xlsx",
+          "link": "explicit_note",
+          "measurement": "測定結果!F16",
+          "obs": "M28",
+          "quote": "断面の底部で測定した。別試料の平均値は参考欄にある。",
+          "ref": "20c128d35ea37754d85fc90ae1e4487915b77a3b5165d7da2f68178e4208265f",
+          "revision": "R2",
+          "sheet": "注記台帳",
+          "source_cell": "注記台帳!E20"
+        },
+        "span": [
+          15,
+          18,
+          "平均値"
+        ],
+        "status": "known",
+        "value": "平均値"
+      }
+    ],
+    "version": "D2.1"
+  }
+]

@@ -1,0 +1,470 @@
+{
+  "extractor": "B1-B2.v1",
+  "mode": "independent_sheets",
+  "cases": [
+    {
+      "case_id": "K01",
+      "status": "insufficient_context",
+      "sources": [],
+      "differences": [],
+      "reason": "missing_link",
+      "next_action": "原資料で注記・見出しから各観測への個別の対応を確認する"
+    },
+    {
+      "case_id": "K02",
+      "status": "contrast",
+      "sources": [
+        {
+          "observation_id": "o03",
+          "document_id": "D02",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8",
+          "kind": "note",
+          "quote": "断面の上部で測定した。",
+          "source_cell": "F8",
+          "field": "cells"
+        },
+        {
+          "observation_id": "o04",
+          "document_id": "D02",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8",
+          "kind": "note",
+          "quote": "断面の底部で測定した。",
+          "source_cell": "F9",
+          "field": "cells"
+        }
+      ],
+      "differences": [
+        {
+          "id": "X1",
+          "kind": "note",
+          "spans": {
+            "o03": [
+              3,
+              4,
+              "上"
+            ],
+            "o04": [
+              3,
+              4,
+              "底"
+            ]
+          }
+        }
+      ],
+      "templates": {
+        "note": "断面の〈X1〉部で測定した。"
+      },
+      "excluded_reasons": []
+    },
+    {
+      "case_id": "K03",
+      "status": "contrast",
+      "sources": [
+        {
+          "observation_id": "o05",
+          "document_id": "D03",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8",
+          "kind": "note",
+          "quote": "断面の上部で測定した。",
+          "source_cell": "F8",
+          "field": "cells"
+        },
+        {
+          "observation_id": "o06",
+          "document_id": "D03",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8",
+          "kind": "note",
+          "quote": "断面の底部で測定した。",
+          "source_cell": "F9",
+          "field": "cells"
+        }
+      ],
+      "differences": [
+        {
+          "id": "X1",
+          "kind": "note",
+          "spans": {
+            "o05": [
+              3,
+              4,
+              "上"
+            ],
+            "o06": [
+              3,
+              4,
+              "底"
+            ]
+          }
+        }
+      ],
+      "templates": {
+        "note": "断面の〈X1〉部で測定した。"
+      },
+      "excluded_reasons": []
+    },
+    {
+      "case_id": "K04",
+      "status": "contrast",
+      "sources": [
+        {
+          "observation_id": "o07",
+          "document_id": "D04",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8",
+          "kind": "note",
+          "quote": "断面の上部で測定した。",
+          "source_cell": "F8",
+          "field": "cells"
+        },
+        {
+          "observation_id": "o08",
+          "document_id": "D04",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8",
+          "kind": "note",
+          "quote": "断面の底部で測定した。",
+          "source_cell": "F9",
+          "field": "cells"
+        }
+      ],
+      "differences": [
+        {
+          "id": "X1",
+          "kind": "note",
+          "spans": {
+            "o07": [
+              3,
+              4,
+              "上"
+            ],
+            "o08": [
+              3,
+              4,
+              "底"
+            ]
+          }
+        }
+      ],
+      "templates": {
+        "note": "断面の〈X1〉部で測定した。"
+      },
+      "excluded_reasons": []
+    },
+    {
+      "case_id": "K05",
+      "status": "contrast",
+      "sources": [
+        {
+          "observation_id": "o10",
+          "document_id": "D05",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8",
+          "kind": "note",
+          "quote": "断面の上部で測定し、平均値を記録した。",
+          "source_cell": "F9",
+          "field": "cells"
+        },
+        {
+          "observation_id": "o09",
+          "document_id": "D05",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8",
+          "kind": "note",
+          "quote": "断面の底部で測定し、最小値を記録した。",
+          "source_cell": "F8",
+          "field": "cells"
+        }
+      ],
+      "differences": [
+        {
+          "id": "X1",
+          "kind": "note",
+          "spans": {
+            "o10": [
+              3,
+              4,
+              "上"
+            ],
+            "o09": [
+              3,
+              4,
+              "底"
+            ]
+          }
+        },
+        {
+          "id": "X2",
+          "kind": "note",
+          "spans": {
+            "o10": [
+              10,
+              12,
+              "平均"
+            ],
+            "o09": [
+              10,
+              12,
+              "最小"
+            ]
+          }
+        }
+      ],
+      "templates": {
+        "note": "断面の〈X1〉部で測定し、〈X2〉値を記録した。"
+      },
+      "excluded_reasons": []
+    },
+    {
+      "case_id": "K06",
+      "status": "contrast",
+      "sources": [
+        {
+          "observation_id": "o11",
+          "document_id": "D06",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8",
+          "kind": "note",
+          "quote": "観察時に乾燥で保管した。",
+          "source_cell": "F8",
+          "field": "cells"
+        },
+        {
+          "observation_id": "o12",
+          "document_id": "D06",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8",
+          "kind": "note",
+          "quote": "観察時に湿潤で保管した。",
+          "source_cell": "F9",
+          "field": "cells"
+        }
+      ],
+      "differences": [
+        {
+          "id": "X1",
+          "kind": "note",
+          "spans": {
+            "o11": [
+              4,
+              6,
+              "乾燥"
+            ],
+            "o12": [
+              4,
+              6,
+              "湿潤"
+            ]
+          }
+        }
+      ],
+      "templates": {
+        "note": "観察時に〈X1〉で保管した。"
+      },
+      "excluded_reasons": []
+    },
+    {
+      "case_id": "K07",
+      "status": "insufficient_context",
+      "sources": [],
+      "differences": [],
+      "reason": "shared_context",
+      "next_action": "共通注記以外に個別の根拠を探す"
+    },
+    {
+      "case_id": "K08",
+      "status": "insufficient_context",
+      "sources": [],
+      "differences": [],
+      "reason": "missing_link",
+      "next_action": "原資料で注記・見出しから各観測への個別の対応を確認する"
+    },
+    {
+      "case_id": "K09",
+      "status": "contrast",
+      "sources": [
+        {
+          "observation_id": "o18",
+          "document_id": "D09",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8",
+          "kind": "row_label",
+          "quote": "中央",
+          "source_cell": "C8",
+          "field": "cells"
+        },
+        {
+          "observation_id": "o17",
+          "document_id": "D09",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8",
+          "kind": "row_label",
+          "quote": "端部",
+          "source_cell": "B8",
+          "field": "cells"
+        }
+      ],
+      "differences": [
+        {
+          "id": "X1",
+          "kind": "row_label",
+          "spans": {
+            "o18": [
+              0,
+              2,
+              "中央"
+            ],
+            "o17": [
+              0,
+              2,
+              "端部"
+            ]
+          }
+        }
+      ],
+      "templates": {
+        "row_label": "〈X1〉"
+      },
+      "excluded_reasons": []
+    },
+    {
+      "case_id": "K10",
+      "status": "contrast",
+      "sources": [
+        {
+          "observation_id": "o19",
+          "document_id": "D10",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8",
+          "kind": "note",
+          "quote": "断面の上部で測定した。",
+          "source_cell": "F8",
+          "field": "cells"
+        },
+        {
+          "observation_id": "o20",
+          "document_id": "D11",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8",
+          "kind": "note",
+          "quote": "断面の底部で測定した。",
+          "source_cell": "F8",
+          "field": "cells"
+        }
+      ],
+      "differences": [
+        {
+          "id": "X1",
+          "kind": "note",
+          "spans": {
+            "o19": [
+              3,
+              4,
+              "上"
+            ],
+            "o20": [
+              3,
+              4,
+              "底"
+            ]
+          }
+        }
+      ],
+      "templates": {
+        "note": "断面の〈X1〉部で測定した。"
+      },
+      "excluded_reasons": []
+    },
+    {
+      "case_id": "K11",
+      "status": "insufficient_context",
+      "sources": [],
+      "differences": [],
+      "reason": "style",
+      "next_action": "表示の違いを説明する凡例と対応関係を確認する"
+    },
+    {
+      "case_id": "K12",
+      "status": "contrast",
+      "sources": [
+        {
+          "observation_id": "o24",
+          "document_id": "D13",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "M12",
+          "kind": "note",
+          "quote": "断面の上部で測定した。",
+          "source_cell": "L12",
+          "field": "cells"
+        },
+        {
+          "observation_id": "o23",
+          "document_id": "D13",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "J12",
+          "kind": "note",
+          "quote": "断面の底部で測定した。",
+          "source_cell": "I12",
+          "field": "cells"
+        }
+      ],
+      "differences": [
+        {
+          "id": "X1",
+          "kind": "note",
+          "spans": {
+            "o24": [
+              3,
+              4,
+              "上"
+            ],
+            "o23": [
+              3,
+              4,
+              "底"
+            ]
+          }
+        }
+      ],
+      "templates": {
+        "note": "断面の〈X1〉部で測定した。"
+      },
+      "excluded_reasons": []
+    },
+    {
+      "case_id": "K13",
+      "status": "insufficient_context",
+      "sources": [],
+      "differences": [],
+      "reason": "decision_log",
+      "next_action": "採否記録とは別に観測時の記述を取得する"
+    },
+    {
+      "case_id": "K14",
+      "status": "insufficient_context",
+      "sources": [],
+      "differences": [],
+      "reason": "revision_mismatch",
+      "next_action": "観測が参照する版の資料を取得する"
+    }
+  ]
+}

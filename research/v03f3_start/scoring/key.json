@@ -1,0 +1,166 @@
+{
+  "rows": {
+    "u4": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正"
+      ],
+      "card": "a"
+    },
+    "j7": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正",
+        "基準補正"
+      ],
+      "card": "b"
+    },
+    "w8": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正",
+        "温度補正"
+      ],
+      "card": "c"
+    },
+    "m2": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正",
+        "ドリフト補正"
+      ],
+      "card": "d"
+    },
+    "h6": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正",
+        "基準補正",
+        "温度補正"
+      ],
+      "card": "e"
+    },
+    "b3": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正",
+        "ドリフト補正",
+        "基準補正"
+      ],
+      "card": "f"
+    },
+    "n5": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正",
+        "ドリフト補正",
+        "温度補正"
+      ],
+      "card": "g"
+    },
+    "z9": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正",
+        "ドリフト補正",
+        "基準補正",
+        "温度補正"
+      ],
+      "card": "h"
+    },
+    "t8": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正"
+      ],
+      "card": "a"
+    },
+    "k2": {
+      "status": "complete",
+      "quotes": [
+        "ゲイン補正",
+        "基準補正"
+      ],
+      "card": "b"
+    },
+    "v3": {
+      "status": "partial",
+      "quotes": [
+        "ゲイン補正"
+      ],
+      "card": null
+    },
+    "e6": {
+      "status": "unknown",
+      "quotes": [],
+      "card": null
+    },
+    "i9": {
+      "status": "unknown",
+      "quotes": [],
+      "card": null
+    },
+    "q8": {
+      "status": "conflict",
+      "quotes": [],
+      "card": null
+    },
+    "s5": {
+      "status": "partial",
+      "quotes": [
+        "温度補正"
+      ],
+      "card": null
+    },
+    "x1": {
+      "status": "complete",
+      "quotes": [
+        "未補正"
+      ],
+      "card": "seed0"
+    },
+    "r8": {
+      "status": "complete",
+      "quotes": [
+        "温度補正"
+      ],
+      "card": "seed2"
+    },
+    "l9": {
+      "status": "complete",
+      "quotes": [
+        "基準補正",
+        "温度補正"
+      ],
+      "card": "seed3"
+    }
+  },
+  "include": {
+    "L7": [
+      "b",
+      "e",
+      "f",
+      "h",
+      "seed0",
+      "seed1",
+      "seed3"
+    ],
+    "M4": [
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "seed0",
+      "seed1",
+      "seed3"
+    ],
+    "N9": [
+      "seed0",
+      "seed1",
+      "seed3"
+    ]
+  }
+}

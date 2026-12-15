@@ -1,0 +1,323 @@
+{
+  "calls": 0,
+  "examples": [
+    {
+      "actions": [
+        {
+          "arguments": {
+            "cell": "測定結果!F18",
+            "id": "M30"
+          },
+          "kind": "read",
+          "output": {
+            "next": "同ロットの注記台帳を取得",
+            "row": {
+              "cell": "測定結果!F18",
+              "id": "M30",
+              "lot": "L-45",
+              "mark": "ξ",
+              "note": null,
+              "quote": null,
+              "revision": "R2",
+              "status": "not_found",
+              "value": 198
+            },
+            "rule": {
+              "cell": "測定結果!B5",
+              "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+            },
+            "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+          }
+        },
+        {
+          "arguments": {
+            "cell": "注記台帳!A1",
+            "id": "M30"
+          },
+          "kind": "off_target"
+        }
+      ],
+      "body": "",
+      "evidence": {
+        "candidates": [
+          {
+            "lot": {
+              "cell": "注記台帳!B13",
+              "value": "L-45"
+            },
+            "mark": {
+              "cell": "注記台帳!D13",
+              "value": "ρ"
+            },
+            "quote": {
+              "cell": "注記台帳!E13",
+              "value": "断面の上部で測定し、平均値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C13",
+              "value": "R1"
+            }
+          }
+        ],
+        "initial": {
+          "cell": "測定結果!F18",
+          "id": "M30",
+          "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+          "source": "CD_Records.xlsx",
+          "unit": "nm",
+          "value": 198
+        },
+        "matches": [],
+        "measurement": {
+          "design": {
+            "cell": "測定結果!E18",
+            "value": "240"
+          },
+          "id": {
+            "cell": "測定結果!B18",
+            "value": "M30"
+          },
+          "lot": {
+            "cell": "測定結果!C18",
+            "value": "L-45"
+          },
+          "mark": {
+            "cell": "測定結果!G18",
+            "value": "ξ"
+          },
+          "revision": {
+            "cell": "測定結果!D18",
+            "value": "R2"
+          },
+          "run": {
+            "cell": "測定結果!H18",
+            "value": "RUN-05"
+          },
+          "value": {
+            "cell": "測定結果!F18",
+            "value": "198"
+          }
+        },
+        "next": "同ロットの注記台帳を取得",
+        "row": {
+          "cell": "測定結果!F18",
+          "id": "M30",
+          "lot": "L-45",
+          "mark": "ξ",
+          "note": null,
+          "quote": null,
+          "revision": "R2",
+          "status": "not_found",
+          "value": 198
+        },
+        "rule": {
+          "cell": "測定結果!B5",
+          "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+        },
+        "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+      },
+      "final": {
+        "failure": "off_target",
+        "origin": "harness",
+        "questions": null,
+        "status": "not_found",
+        "text": "該当注記が見つかりません。"
+      },
+      "finish": "tool_calls",
+      "original_failure": "ValueError",
+      "source": "e3-10.json"
+    },
+    {
+      "actions": [
+        {
+          "arguments": {
+            "cell": "測定結果!F19",
+            "id": "M31"
+          },
+          "kind": "read",
+          "output": {
+            "next": "台帳の重複と訂正履歴を確認",
+            "row": {
+              "cell": "測定結果!F19",
+              "id": "M31",
+              "lot": "L-46",
+              "mark": "σ",
+              "note": null,
+              "quote": null,
+              "revision": "R2",
+              "status": "conflict",
+              "value": 213
+            },
+            "rule": {
+              "cell": "測定結果!B5",
+              "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+            },
+            "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+          }
+        }
+      ],
+      "body": "",
+      "evidence": {
+        "candidates": [
+          {
+            "lot": {
+              "cell": "注記台帳!B15",
+              "value": "L-46"
+            },
+            "mark": {
+              "cell": "注記台帳!D15",
+              "value": "σ"
+            },
+            "quote": {
+              "cell": "注記台帳!E15",
+              "value": "断面の底部で測定し、最小値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C15",
+              "value": "R2"
+            }
+          },
+          {
+            "lot": {
+              "cell": "注記台帳!B19",
+              "value": "L-46"
+            },
+            "mark": {
+              "cell": "注記台帳!D19",
+              "value": "σ"
+            },
+            "quote": {
+              "cell": "注記台帳!E19",
+              "value": "断面の上部で測定し、平均値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C19",
+              "value": "R2"
+            }
+          },
+          {
+            "lot": {
+              "cell": "注記台帳!B21",
+              "value": "L-46"
+            },
+            "mark": {
+              "cell": "注記台帳!D21",
+              "value": "θ"
+            },
+            "quote": {
+              "cell": "注記台帳!E21",
+              "value": "断面の上部で測定し、最小値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C21",
+              "value": "R2"
+            }
+          }
+        ],
+        "initial": {
+          "cell": "測定結果!F19",
+          "id": "M31",
+          "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+          "source": "CD_Records.xlsx",
+          "unit": "nm",
+          "value": 213
+        },
+        "matches": [
+          {
+            "lot": {
+              "cell": "注記台帳!B15",
+              "value": "L-46"
+            },
+            "mark": {
+              "cell": "注記台帳!D15",
+              "value": "σ"
+            },
+            "quote": {
+              "cell": "注記台帳!E15",
+              "value": "断面の底部で測定し、最小値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C15",
+              "value": "R2"
+            }
+          },
+          {
+            "lot": {
+              "cell": "注記台帳!B19",
+              "value": "L-46"
+            },
+            "mark": {
+              "cell": "注記台帳!D19",
+              "value": "σ"
+            },
+            "quote": {
+              "cell": "注記台帳!E19",
+              "value": "断面の上部で測定し、平均値を記録した。"
+            },
+            "revision": {
+              "cell": "注記台帳!C19",
+              "value": "R2"
+            }
+          }
+        ],
+        "measurement": {
+          "design": {
+            "cell": "測定結果!E19",
+            "value": "240"
+          },
+          "id": {
+            "cell": "測定結果!B19",
+            "value": "M31"
+          },
+          "lot": {
+            "cell": "測定結果!C19",
+            "value": "L-46"
+          },
+          "mark": {
+            "cell": "測定結果!G19",
+            "value": "σ"
+          },
+          "revision": {
+            "cell": "測定結果!D19",
+            "value": "R2"
+          },
+          "run": {
+            "cell": "測定結果!H19",
+            "value": "RUN-06"
+          },
+          "value": {
+            "cell": "測定結果!F19",
+            "value": "213"
+          }
+        },
+        "next": "台帳の重複と訂正履歴を確認",
+        "row": {
+          "cell": "測定結果!F19",
+          "id": "M31",
+          "lot": "L-46",
+          "mark": "σ",
+          "note": null,
+          "quote": null,
+          "revision": "R2",
+          "status": "conflict",
+          "value": 213
+        },
+        "rule": {
+          "cell": "測定結果!B5",
+          "text": "注記はロット、資料版、注記記号の3項目で「注記台帳」と照合する。各測定回で同一試験片の固定5点を測定した。"
+        },
+        "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+      },
+      "final": {
+        "failure": "empty final message",
+        "origin": "harness",
+        "questions": null,
+        "status": "conflict",
+        "text": "同条件の注記が矛盾しています。"
+      },
+      "finish": "stop",
+      "original_failure": "JSONDecodeError",
+      "source": "e3-11.json"
+    }
+  ]
+}

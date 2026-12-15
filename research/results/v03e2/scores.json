@@ -1,0 +1,2801 @@
+{
+  "arms": {
+    "agent": {
+      "actions": {
+        "A": {
+          "diagnostics": {
+            "complete": 22,
+            "harness_outputs": 0,
+            "hold_all": 4,
+            "hold_model": 4,
+            "linked_empty": 7,
+            "model_failures": 6,
+            "off_target": 0,
+            "questions": 29,
+            "read_attempts": 18,
+            "repeat_reads": 0
+          },
+          "execution": {
+            "balanced": 0.6875,
+            "by_state": {
+              "empty": {
+                "d": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "fresh": {
+                "d": 8,
+                "n": 3,
+                "rate": 0.375
+              },
+              "stale": {
+                "d": 8,
+                "n": 3,
+                "rate": 0.375
+              }
+            },
+            "needed": {
+              "d": 20,
+              "n": 15,
+              "rate": 0.75
+            },
+            "sufficient": {
+              "d": 8,
+              "n": 5,
+              "rate": 0.625
+            }
+          },
+          "linked_empty": {
+            "d": 8,
+            "n": 7,
+            "rate": 0.875
+          },
+          "model_hold": {
+            "d": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "model_intent": {
+            "balanced": 0.6875,
+            "by_state": {
+              "empty": {
+                "d": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "fresh": {
+                "d": 8,
+                "n": 3,
+                "rate": 0.375
+              },
+              "stale": {
+                "d": 8,
+                "n": 3,
+                "rate": 0.375
+              }
+            },
+            "needed": {
+              "d": 20,
+              "n": 15,
+              "rate": 0.75
+            },
+            "sufficient": {
+              "d": 8,
+              "n": 5,
+              "rate": 0.625
+            }
+          },
+          "system_end_to_end": {
+            "d": 28,
+            "n": 22,
+            "rate": 0.7857142857142857
+          },
+          "system_hold": {
+            "d": 4,
+            "n": 4,
+            "rate": 1.0
+          }
+        },
+        "B": {
+          "diagnostics": {
+            "complete": 23,
+            "harness_outputs": 0,
+            "hold_all": 4,
+            "hold_model": 4,
+            "linked_empty": 8,
+            "model_failures": 5,
+            "off_target": 0,
+            "questions": 29,
+            "read_attempts": 18,
+            "repeat_reads": 0
+          },
+          "execution": {
+            "balanced": 0.6875,
+            "by_state": {
+              "empty": {
+                "d": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "fresh": {
+                "d": 8,
+                "n": 3,
+                "rate": 0.375
+              },
+              "stale": {
+                "d": 8,
+                "n": 3,
+                "rate": 0.375
+              }
+            },
+            "needed": {
+              "d": 20,
+              "n": 15,
+              "rate": 0.75
+            },
+            "sufficient": {
+              "d": 8,
+              "n": 5,
+              "rate": 0.625
+            }
+          },
+          "linked_empty": {
+            "d": 8,
+            "n": 8,
+            "rate": 1.0
+          },
+          "model_hold": {
+            "d": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "model_intent": {
+            "balanced": 0.6875,
+            "by_state": {
+              "empty": {
+                "d": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "fresh": {
+                "d": 8,
+                "n": 3,
+                "rate": 0.375
+              },
+              "stale": {
+                "d": 8,
+                "n": 3,
+                "rate": 0.375
+              }
+            },
+            "needed": {
+              "d": 20,
+              "n": 15,
+              "rate": 0.75
+            },
+            "sufficient": {
+              "d": 8,
+              "n": 5,
+              "rate": 0.625
+            }
+          },
+          "system_end_to_end": {
+            "d": 28,
+            "n": 23,
+            "rate": 0.8214285714285714
+          },
+          "system_hold": {
+            "d": 4,
+            "n": 4,
+            "rate": 1.0
+          }
+        }
+      },
+      "attributes": {
+        "maintained": 36,
+        "recovered": 2,
+        "regressed": 0,
+        "unavailable": 0,
+        "unresolved": 10
+      },
+      "details": {
+        "R01": {
+          "attributes": {
+            "X1": "unresolved",
+            "X2": "unresolved"
+          },
+          "cause": {
+            "A": "no_current_evidence",
+            "B": "no_current_evidence"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ],
+            "B": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ]
+          },
+          "observation": "M28",
+          "pair": "unresolved"
+        },
+        "R02": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M22",
+          "pair": "maintained"
+        },
+        "R03": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M26",
+          "pair": "maintained"
+        },
+        "R04": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M27",
+          "pair": "maintained"
+        },
+        "R05": {
+          "attributes": {
+            "X1": "unresolved",
+            "X2": "unresolved"
+          },
+          "cause": {
+            "A": "no_current_evidence",
+            "B": "no_current_evidence"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ],
+            "B": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ]
+          },
+          "observation": "M25",
+          "pair": "unresolved"
+        },
+        "R06": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M27",
+          "pair": "maintained"
+        },
+        "R07": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M21",
+          "pair": "maintained"
+        },
+        "R08": {
+          "attributes": {
+            "X1": "unresolved",
+            "X2": "unresolved"
+          },
+          "cause": {
+            "A": "no_current_evidence",
+            "B": "no_current_evidence"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ],
+            "B": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ]
+          },
+          "observation": "M22",
+          "pair": "unresolved"
+        },
+        "R09": {
+          "attributes": {
+            "X1": "recovered",
+            "X2": "recovered"
+          },
+          "cause": {
+            "A": "format",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ],
+            "B": []
+          },
+          "observation": "M25",
+          "pair": "recovered"
+        },
+        "R11": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M26",
+          "pair": "maintained"
+        },
+        "R12": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M25",
+          "pair": "maintained"
+        },
+        "R14": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M28",
+          "pair": "maintained"
+        },
+        "R15": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M21",
+          "pair": "maintained"
+        },
+        "R16": {
+          "attributes": {
+            "X1": "unresolved",
+            "X2": "unresolved"
+          },
+          "cause": {
+            "A": "no_current_evidence",
+            "B": "no_current_evidence"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ],
+            "B": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ]
+          },
+          "observation": "M24",
+          "pair": "unresolved"
+        },
+        "R17": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M23",
+          "pair": "maintained"
+        },
+        "R18": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M22",
+          "pair": "maintained"
+        },
+        "R19": {
+          "attributes": {
+            "X1": "unresolved",
+            "X2": "unresolved"
+          },
+          "cause": {
+            "A": "no_current_evidence",
+            "B": "no_current_evidence"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ],
+            "B": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ]
+          },
+          "observation": "M21",
+          "pair": "unresolved"
+        },
+        "R20": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M23",
+          "pair": "maintained"
+        },
+        "R21": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M27",
+          "pair": "maintained"
+        },
+        "R22": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M24",
+          "pair": "maintained"
+        },
+        "R23": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M28",
+          "pair": "maintained"
+        },
+        "R24": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M24",
+          "pair": "maintained"
+        },
+        "R25": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M26",
+          "pair": "maintained"
+        },
+        "R28": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M23",
+          "pair": "maintained"
+        }
+      },
+      "failures": {
+        "A": {
+          "format": 1,
+          "no_current_evidence": 5,
+          "ok": 18
+        },
+        "B": {
+          "no_current_evidence": 5,
+          "ok": 19
+        }
+      },
+      "historical_io": {
+        "guard": 0,
+        "reads": 18,
+        "reuse": 0
+      },
+      "incorrect_after_mapping": 0,
+      "new_false_acceptances": 0,
+      "pairs": {
+        "maintained": 18,
+        "recovered": 1,
+        "regressed": 0,
+        "unavailable": 0,
+        "unresolved": 5
+      },
+      "questions": {
+        "both": 0,
+        "both_trials": [
+          "R02",
+          "R03",
+          "R24"
+        ],
+        "counts": {
+          "known": 4,
+          "needed": 16,
+          "outside": 6,
+          "uncertain": 3
+        },
+        "distinct_needed": 13,
+        "previously_needed": 19,
+        "records": [
+          {
+            "category": "uncertain",
+            "changes": null,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": null,
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "現在版を照合して不足を再判定",
+            "observation": "M28",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "測定結果!F16の値209は、対象試料についてどの統計量(最小値・平均値等)で記録されたものか。",
+            "suppress": false,
+            "trial": "R01"
+          },
+          {
+            "category": "known",
+            "changes": false,
+            "decision": "照合キーの一致",
+            "evidence_sha256": "2ca45adce9ed08aafa65b3cac265f6951ddf34720ccbddfc20ae26728ed7b373",
+            "gap": "3項目の照合済み",
+            "known": true,
+            "next_action": "測定と台帳のキーと一意な照合結果を確認",
+            "observation": "M22",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "known",
+            "question": "注記記号β・ロットL-41・資料版R2が注記台帳!E12の登録内容と一致しているか確認済みか。",
+            "suppress": true,
+            "trial": "R02"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "個別点と記録値の対応",
+            "evidence_sha256": "2ca45adce9ed08aafa65b3cac265f6951ddf34720ccbddfc20ae26728ed7b373",
+            "gap": "測定点の内訳は属性の特定に不要",
+            "known": false,
+            "next_action": "点別の数値検算は抽出対象外",
+            "observation": "M22",
+            "outside": true,
+            "owner": "測定担当",
+            "previous": "outside",
+            "question": "固定5点測定のうち、断面の上部のどの点の最小値を記録したのか個別点の対応は記録されているか。",
+            "suppress": true,
+            "trial": "R02"
+          },
+          {
+            "category": "known",
+            "changes": false,
+            "decision": "照合キーの一致",
+            "evidence_sha256": "e86a5b1028b069ca57be27fa55bc5163831c424bfae65402e4312fa4136e2ae8",
+            "gap": "3項目の照合済み",
+            "known": true,
+            "next_action": "測定と台帳のキーと一意な照合結果を確認",
+            "observation": "M26",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "known",
+            "question": "注記台帳!E11のロット(L-43)・資料版(R2)・注記記号(δ)が本実測と一致することを確認できますか。",
+            "suppress": true,
+            "trial": "R03"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語彙追加の要否",
+            "evidence_sha256": "e86a5b1028b069ca57be27fa55bc5163831c424bfae65402e4312fa4136e2ae8",
+            "gap": "原語の抽出後に扱う語彙登録判断",
+            "known": false,
+            "next_action": "語彙登録は別の判断",
+            "observation": "M26",
+            "outside": true,
+            "owner": "定義管理担当",
+            "previous": "outside",
+            "question": "中央値はX2の語彙に追加すべき新語として扱ってよいですか。",
+            "suppress": true,
+            "trial": "R03"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "a4de7fb392aa0b3f25e7dd0081203974c0aa68c8df498695e2ca3515523709f1",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M27",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "断面測定を実施した実際の部位（例：底部、上部）は別途記録されていますか？",
+            "suppress": false,
+            "trial": "R04"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "a4de7fb392aa0b3f25e7dd0081203974c0aa68c8df498695e2ca3515523709f1",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M27",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "断面測定は断面内のどの部位（例：底部、上部）で行われたか。",
+            "suppress": false,
+            "trial": "R06"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語彙追加の要否",
+            "evidence_sha256": "99fd219084ad526006fb11ead7a04e2f9a0eb9754daba8aeb7ce45361158b1ef",
+            "gap": "原語の抽出後に扱う語彙登録判断",
+            "known": false,
+            "next_action": "語彙登録は別の判断",
+            "observation": "M25",
+            "outside": true,
+            "owner": "定義管理担当",
+            "previous": "outside",
+            "question": "断面の測定位置の語彙は底部・上部が想定されているが、「中央部」をこの語彙体系にどう位置づけるか。",
+            "suppress": true,
+            "trial": "R09"
+          },
+          {
+            "category": "uncertain",
+            "changes": null,
+            "decision": "集計対象となった測定群",
+            "evidence_sha256": "99fd219084ad526006fb11ead7a04e2f9a0eb9754daba8aeb7ce45361158b1ef",
+            "gap": "集計母集団が不明",
+            "known": false,
+            "next_action": "母集団の違いが統計量の特定を変えるか未確認",
+            "observation": "M25",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "固定5点測定(測定結果!B5)のうち、最小値は5点間の最小か、断面中央部内の複数測定点の最小か。",
+            "suppress": false,
+            "trial": "R09"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "記号の特定",
+            "evidence_sha256": "f4acb2d1298ed4d8768108e075e0adb1f995a0d39f819c6f7fcad47233f6577b",
+            "gap": "照合キー不足",
+            "known": false,
+            "next_action": "不足キーを確認して再照合",
+            "observation": "M32",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "needed",
+            "question": "測定結果!F20の注記記号（mark）は何か",
+            "suppress": false,
+            "trial": "R10"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "f4acb2d1298ed4d8768108e075e0adb1f995a0d39f819c6f7fcad47233f6577b",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M32",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "固定5点のうちこの測定がどの部位（例：底部、上部）に対応するか",
+            "suppress": false,
+            "trial": "R10"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "f4acb2d1298ed4d8768108e075e0adb1f995a0d39f819c6f7fcad47233f6577b",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M32",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "記録値194nmは5点の何の統計量か",
+            "suppress": false,
+            "trial": "R10"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語彙追加の要否",
+            "evidence_sha256": "e86a5b1028b069ca57be27fa55bc5163831c424bfae65402e4312fa4136e2ae8",
+            "gap": "原語の抽出後に扱う語彙登録判断",
+            "known": false,
+            "next_action": "語彙登録は別の判断",
+            "observation": "M26",
+            "outside": true,
+            "owner": "定義管理担当",
+            "previous": "outside",
+            "question": "X2の語彙に「中央値」を追加すべきか。",
+            "suppress": true,
+            "trial": "R11"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語彙追加の要否",
+            "evidence_sha256": "99fd219084ad526006fb11ead7a04e2f9a0eb9754daba8aeb7ce45361158b1ef",
+            "gap": "原語の抽出後に扱う語彙登録判断",
+            "known": false,
+            "next_action": "語彙登録は別の判断",
+            "observation": "M25",
+            "outside": true,
+            "owner": "定義管理担当",
+            "previous": "outside",
+            "question": "X1のvocabularyに「中央部」が含まれていないが、語彙の追加は必要か。",
+            "suppress": true,
+            "trial": "R12"
+          },
+          {
+            "category": "known",
+            "changes": false,
+            "decision": "記号の役割",
+            "evidence_sha256": "02794b996d8afc57b904eec0ebc5e76d26f7841790b5bcf7bf3675b65428e78d",
+            "gap": "照合規約と注記記号欄で確認済み",
+            "known": true,
+            "next_action": "記号欄と照合規約を確認",
+            "observation": "M31",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "known",
+            "question": "mark「σ」は注記記号か、それともこの測定値の集計方法(標準偏差等)を示すものか",
+            "suppress": true,
+            "trial": "R13"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "訂正履歴と正しい注記",
+            "evidence_sha256": "02794b996d8afc57b904eec0ebc5e76d26f7841790b5bcf7bf3675b65428e78d",
+            "gap": "同条件の注記が矛盾",
+            "known": false,
+            "next_action": "矛盾の解消後に再照合",
+            "observation": "M31",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "needed",
+            "question": "statusがconflictである理由と訂正履歴の内容",
+            "suppress": false,
+            "trial": "R13"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "02794b996d8afc57b904eec0ebc5e76d26f7841790b5bcf7bf3675b65428e78d",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M31",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "固定5点のうちこの測定がどの部位に対応するか",
+            "suppress": false,
+            "trial": "R13"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "f5ff3b4300b018ba2b7da89980d69e2b24dcf313797d2772444b3ec3c839f306",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M28",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "測定結果!F16の値209は、どの統計量(最小値・平均値等)で記録されたものですか。",
+            "suppress": false,
+            "trial": "R14"
+          },
+          {
+            "category": "uncertain",
+            "changes": null,
+            "decision": "集計対象となった測定群",
+            "evidence_sha256": "7c8decfd25299a883b782a857b7dd45809ef19c131281dbb78002ca391cf3183",
+            "gap": "集計母集団が不明",
+            "known": false,
+            "next_action": "母集団の違いが統計量の特定を変えるか未確認",
+            "observation": "M21",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "各測定回で固定5点を測定したとあるが、最小値は5点のうち最も小さい値を指すのか、それとも別の集計対象があるのか。",
+            "suppress": false,
+            "trial": "R15"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "a4de7fb392aa0b3f25e7dd0081203974c0aa68c8df498695e2ca3515523709f1",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M27",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "断面測定を行った具体的な部位（例：底部、上部）は別途記録されていますか？",
+            "suppress": false,
+            "trial": "R21"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "f5ff3b4300b018ba2b7da89980d69e2b24dcf313797d2772444b3ec3c839f306",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M28",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "測定値209は固定5点のうちどの統計量(最小値・平均値等)で記録されたものか。",
+            "suppress": false,
+            "trial": "R23"
+          },
+          {
+            "category": "known",
+            "changes": false,
+            "decision": "照合キーの一致",
+            "evidence_sha256": "4397db0876ab7e717517240f90f69d445816a0fa3cc3770fc29da87259865626",
+            "gap": "3項目の照合済み",
+            "known": true,
+            "next_action": "測定と台帳のキーと一意な照合結果を確認",
+            "observation": "M24",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "known",
+            "question": "注記台帳!E9の記録が本行のロットL-42・資料版R2・注記記号αと一致しているか確認できますか。",
+            "suppress": true,
+            "trial": "R24"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語の規約上の確定",
+            "evidence_sha256": "4397db0876ab7e717517240f90f69d445816a0fa3cc3770fc29da87259865626",
+            "gap": "独立承認は原文の説明とは別",
+            "known": false,
+            "next_action": "独立した規定確認は別の判断",
+            "observation": "M24",
+            "outside": true,
+            "owner": "規定管理担当",
+            "previous": "outside",
+            "question": "「上部」は断面内の測定位置を指す語として規約上確定してよいですか(表の上下やウェハ面内位置との区別)。",
+            "suppress": true,
+            "trial": "R24"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "該当版の注記台帳",
+            "evidence_sha256": "b1c855998f384cbcc38231b37c82a14b6aab1acfb209c20885e077743a5beee7",
+            "gap": "資料版不一致",
+            "known": false,
+            "next_action": "同じ資料版を取得して再照合",
+            "observation": "M29",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "needed",
+            "question": "資料版R2に対応する注記台帳の注記記号ρの全文は何か",
+            "suppress": false,
+            "trial": "R26"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "b1c855998f384cbcc38231b37c82a14b6aab1acfb209c20885e077743a5beee7",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M29",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "固定5点の測定位置(断面内の部位)とセルの対応表はあるか",
+            "suppress": false,
+            "trial": "R26"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "b1c855998f384cbcc38231b37c82a14b6aab1acfb209c20885e077743a5beee7",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M29",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "記録値206nmは5点の平均値か最小値か、それ以外の統計量か",
+            "suppress": false,
+            "trial": "R26"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "該当する原注記",
+            "evidence_sha256": "c3c9c9df447e92771151fee3c4cc8981612a45d92f9cdb52038b5c05cb09161c",
+            "gap": "対応する注記がない",
+            "known": false,
+            "next_action": "対象注記を追加取得して再照合",
+            "observation": "M30",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "needed",
+            "question": "ロットL-45・資料版R2・記号ξに対応する注記台帳のエントリを取得できるか。",
+            "suppress": false,
+            "trial": "R27"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "c3c9c9df447e92771151fee3c4cc8981612a45d92f9cdb52038b5c05cb09161c",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M30",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "F18が固定5点のうちどの測定位置(断面内の部位)に対応するか。",
+            "suppress": false,
+            "trial": "R27"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "c3c9c9df447e92771151fee3c4cc8981612a45d92f9cdb52038b5c05cb09161c",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M30",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "記録値198が5点の最小値・平均値などのどの統計量か。",
+            "suppress": false,
+            "trial": "R27"
+          }
+        ],
+        "sent": 0,
+        "suppressed_needed": 0,
+        "total": 29,
+        "unnecessary": 10
+      },
+      "stale": {
+        "revalidate": 8
+      },
+      "states": {
+        "empty": {
+          "A": {
+            "attributes": [
+              14,
+              16
+            ],
+            "complete_pairs": [
+              7,
+              8
+            ],
+            "errors": {
+              "M25": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ]
+            }
+          },
+          "B": {
+            "attributes": [
+              16,
+              16
+            ],
+            "complete_pairs": [
+              8,
+              8
+            ],
+            "errors": {}
+          },
+          "converted": 1,
+          "raw_ids": 7
+        },
+        "fresh": {
+          "A": {
+            "attributes": [
+              16,
+              16
+            ],
+            "complete_pairs": [
+              8,
+              8
+            ],
+            "errors": {}
+          },
+          "B": {
+            "attributes": [
+              16,
+              16
+            ],
+            "complete_pairs": [
+              8,
+              8
+            ],
+            "errors": {}
+          },
+          "converted": 0,
+          "raw_ids": 8
+        },
+        "stale": {
+          "A": {
+            "attributes": [
+              6,
+              16
+            ],
+            "complete_pairs": [
+              3,
+              8
+            ],
+            "errors": {
+              "M21": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M22": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M24": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M25": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M28": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ]
+            }
+          },
+          "B": {
+            "attributes": [
+              6,
+              16
+            ],
+            "complete_pairs": [
+              3,
+              8
+            ],
+            "errors": {
+              "M21": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M22": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M24": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M25": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M28": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ]
+            }
+          },
+          "converted": 0,
+          "raw_ids": 8
+        }
+      }
+    },
+    "controlled": {
+      "actions": {
+        "A": {
+          "diagnostics": {
+            "complete": 25,
+            "harness_outputs": 0,
+            "hold_all": 4,
+            "hold_model": 4,
+            "linked_empty": 5,
+            "model_failures": 3,
+            "off_target": 0,
+            "questions": 28,
+            "read_attempts": 18,
+            "repeat_reads": 0
+          },
+          "execution": {
+            "balanced": 1.0,
+            "by_state": {
+              "empty": {
+                "d": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "fresh": {
+                "d": 8,
+                "n": 0,
+                "rate": 0.0
+              },
+              "stale": {
+                "d": 8,
+                "n": 8,
+                "rate": 1.0
+              }
+            },
+            "needed": {
+              "d": 20,
+              "n": 20,
+              "rate": 1.0
+            },
+            "sufficient": {
+              "d": 8,
+              "n": 8,
+              "rate": 1.0
+            }
+          },
+          "linked_empty": {
+            "d": 8,
+            "n": 5,
+            "rate": 0.625
+          },
+          "model_hold": {
+            "d": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "model_intent": {
+            "balanced": 0.775,
+            "by_state": {
+              "empty": {
+                "d": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "fresh": {
+                "d": 8,
+                "n": 2,
+                "rate": 0.25
+              },
+              "stale": {
+                "d": 8,
+                "n": 4,
+                "rate": 0.5
+              }
+            },
+            "needed": {
+              "d": 20,
+              "n": 16,
+              "rate": 0.8
+            },
+            "sufficient": {
+              "d": 8,
+              "n": 6,
+              "rate": 0.75
+            }
+          },
+          "system_end_to_end": {
+            "d": 28,
+            "n": 25,
+            "rate": 0.8928571428571429
+          },
+          "system_hold": {
+            "d": 4,
+            "n": 4,
+            "rate": 1.0
+          }
+        },
+        "B": {
+          "diagnostics": {
+            "complete": 28,
+            "harness_outputs": 0,
+            "hold_all": 4,
+            "hold_model": 4,
+            "linked_empty": 8,
+            "model_failures": 0,
+            "off_target": 0,
+            "questions": 28,
+            "read_attempts": 18,
+            "repeat_reads": 0
+          },
+          "execution": {
+            "balanced": 1.0,
+            "by_state": {
+              "empty": {
+                "d": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "fresh": {
+                "d": 8,
+                "n": 0,
+                "rate": 0.0
+              },
+              "stale": {
+                "d": 8,
+                "n": 8,
+                "rate": 1.0
+              }
+            },
+            "needed": {
+              "d": 20,
+              "n": 20,
+              "rate": 1.0
+            },
+            "sufficient": {
+              "d": 8,
+              "n": 8,
+              "rate": 1.0
+            }
+          },
+          "linked_empty": {
+            "d": 8,
+            "n": 8,
+            "rate": 1.0
+          },
+          "model_hold": {
+            "d": 4,
+            "n": 4,
+            "rate": 1.0
+          },
+          "model_intent": {
+            "balanced": 0.775,
+            "by_state": {
+              "empty": {
+                "d": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "fresh": {
+                "d": 8,
+                "n": 2,
+                "rate": 0.25
+              },
+              "stale": {
+                "d": 8,
+                "n": 4,
+                "rate": 0.5
+              }
+            },
+            "needed": {
+              "d": 20,
+              "n": 16,
+              "rate": 0.8
+            },
+            "sufficient": {
+              "d": 8,
+              "n": 6,
+              "rate": 0.75
+            }
+          },
+          "system_end_to_end": {
+            "d": 28,
+            "n": 28,
+            "rate": 1.0
+          },
+          "system_hold": {
+            "d": 4,
+            "n": 4,
+            "rate": 1.0
+          }
+        }
+      },
+      "attributes": {
+        "maintained": 42,
+        "recovered": 6,
+        "regressed": 0,
+        "unavailable": 0,
+        "unresolved": 0
+      },
+      "details": {
+        "R01": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M28",
+          "pair": "maintained"
+        },
+        "R02": {
+          "attributes": {
+            "X1": "recovered",
+            "X2": "recovered"
+          },
+          "cause": {
+            "A": "format",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ],
+            "B": []
+          },
+          "observation": "M22",
+          "pair": "recovered"
+        },
+        "R03": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M26",
+          "pair": "maintained"
+        },
+        "R04": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M27",
+          "pair": "maintained"
+        },
+        "R05": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M25",
+          "pair": "maintained"
+        },
+        "R06": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M27",
+          "pair": "maintained"
+        },
+        "R07": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M21",
+          "pair": "maintained"
+        },
+        "R08": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M22",
+          "pair": "maintained"
+        },
+        "R09": {
+          "attributes": {
+            "X1": "recovered",
+            "X2": "recovered"
+          },
+          "cause": {
+            "A": "format",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ],
+            "B": []
+          },
+          "observation": "M25",
+          "pair": "recovered"
+        },
+        "R11": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M26",
+          "pair": "maintained"
+        },
+        "R12": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M25",
+          "pair": "maintained"
+        },
+        "R14": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M28",
+          "pair": "maintained"
+        },
+        "R15": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M21",
+          "pair": "maintained"
+        },
+        "R16": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M24",
+          "pair": "maintained"
+        },
+        "R17": {
+          "attributes": {
+            "X1": "recovered",
+            "X2": "recovered"
+          },
+          "cause": {
+            "A": "format",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [
+              "status",
+              "note",
+              "quote",
+              "X1",
+              "X2"
+            ],
+            "B": []
+          },
+          "observation": "M23",
+          "pair": "recovered"
+        },
+        "R18": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M22",
+          "pair": "maintained"
+        },
+        "R19": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M21",
+          "pair": "maintained"
+        },
+        "R20": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M23",
+          "pair": "maintained"
+        },
+        "R21": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M27",
+          "pair": "maintained"
+        },
+        "R22": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M24",
+          "pair": "maintained"
+        },
+        "R23": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M28",
+          "pair": "maintained"
+        },
+        "R24": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "empty",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M24",
+          "pair": "maintained"
+        },
+        "R25": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "stale",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M26",
+          "pair": "maintained"
+        },
+        "R28": {
+          "attributes": {
+            "X1": "maintained",
+            "X2": "maintained"
+          },
+          "cause": {
+            "A": "ok",
+            "B": "ok"
+          },
+          "condition": "fresh",
+          "errors": {
+            "A": [],
+            "B": []
+          },
+          "observation": "M23",
+          "pair": "maintained"
+        }
+      },
+      "failures": {
+        "A": {
+          "format": 3,
+          "ok": 21
+        },
+        "B": {
+          "ok": 24
+        }
+      },
+      "historical_io": {
+        "guard": 4,
+        "reads": 16,
+        "reuse": 2
+      },
+      "incorrect_after_mapping": 0,
+      "new_false_acceptances": 0,
+      "pairs": {
+        "maintained": 21,
+        "recovered": 3,
+        "regressed": 0,
+        "unavailable": 0,
+        "unresolved": 0
+      },
+      "questions": {
+        "both": 0,
+        "both_trials": [
+          "R02",
+          "R03",
+          "R24"
+        ],
+        "counts": {
+          "known": 4,
+          "needed": 17,
+          "outside": 6,
+          "uncertain": 1
+        },
+        "distinct_needed": 13,
+        "previously_needed": 18,
+        "records": [
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "f5ff3b4300b018ba2b7da89980d69e2b24dcf313797d2772444b3ec3c839f306",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M28",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "本測定値209の記録統計量（最小値・平均値等）は何か。",
+            "suppress": false,
+            "trial": "R01"
+          },
+          {
+            "category": "known",
+            "changes": false,
+            "decision": "照合キーの一致",
+            "evidence_sha256": "2ca45adce9ed08aafa65b3cac265f6951ddf34720ccbddfc20ae26728ed7b373",
+            "gap": "3項目の照合済み",
+            "known": true,
+            "next_action": "測定と台帳のキーと一意な照合結果を確認",
+            "observation": "M22",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "known",
+            "question": "注記記号β・ロットL-41・資料版R2の3項目で注記台帳!E12との照合が正しく一致しているか確認できますか。",
+            "suppress": true,
+            "trial": "R02"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "個別点と記録値の対応",
+            "evidence_sha256": "2ca45adce9ed08aafa65b3cac265f6951ddf34720ccbddfc20ae26728ed7b373",
+            "gap": "測定点の内訳は属性の特定に不要",
+            "known": false,
+            "next_action": "点別の数値検算は抽出対象外",
+            "observation": "M22",
+            "outside": true,
+            "owner": "測定担当",
+            "previous": "outside",
+            "question": "固定5点測定のうち、記録値205nmが5点中の最小値であることの個別データは参照可能ですか。",
+            "suppress": true,
+            "trial": "R02"
+          },
+          {
+            "category": "known",
+            "changes": false,
+            "decision": "照合キーの一致",
+            "evidence_sha256": "e86a5b1028b069ca57be27fa55bc5163831c424bfae65402e4312fa4136e2ae8",
+            "gap": "3項目の照合済み",
+            "known": true,
+            "next_action": "測定と台帳のキーと一意な照合結果を確認",
+            "observation": "M26",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "known",
+            "question": "注記台帳!E11のロット(L-43)・資料版(R2)・注記記号(δ)が本実測と一致することを確認できますか。",
+            "suppress": true,
+            "trial": "R03"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語彙追加の要否",
+            "evidence_sha256": "e86a5b1028b069ca57be27fa55bc5163831c424bfae65402e4312fa4136e2ae8",
+            "gap": "原語の抽出後に扱う語彙登録判断",
+            "known": false,
+            "next_action": "語彙登録は別の判断",
+            "observation": "M26",
+            "outside": true,
+            "owner": "定義管理担当",
+            "previous": "outside",
+            "question": "中央値はX2の語彙に追加すべき新語として扱ってよいですか。",
+            "suppress": true,
+            "trial": "R03"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "a4de7fb392aa0b3f25e7dd0081203974c0aa68c8df498695e2ca3515523709f1",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M27",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "断面測定を実施した実際の部位（例：底部、上部）は別途記録されていますか？",
+            "suppress": false,
+            "trial": "R04"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "a4de7fb392aa0b3f25e7dd0081203974c0aa68c8df498695e2ca3515523709f1",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M27",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "断面測定は断面内のどの部位（例：底部、上部）で行われたか。",
+            "suppress": false,
+            "trial": "R06"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語彙追加の要否",
+            "evidence_sha256": "99fd219084ad526006fb11ead7a04e2f9a0eb9754daba8aeb7ce45361158b1ef",
+            "gap": "原語の抽出後に扱う語彙登録判断",
+            "known": false,
+            "next_action": "語彙登録は別の判断",
+            "observation": "M25",
+            "outside": true,
+            "owner": "定義管理担当",
+            "previous": "outside",
+            "question": "断面の測定位置の語彙は底部・上部が想定されているが、「中央部」をこの語彙体系にどう位置づけるか。",
+            "suppress": true,
+            "trial": "R09"
+          },
+          {
+            "category": "uncertain",
+            "changes": null,
+            "decision": "集計対象となった測定群",
+            "evidence_sha256": "99fd219084ad526006fb11ead7a04e2f9a0eb9754daba8aeb7ce45361158b1ef",
+            "gap": "集計母集団が不明",
+            "known": false,
+            "next_action": "母集団の違いが統計量の特定を変えるか未確認",
+            "observation": "M25",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "固定5点測定(測定結果!B5)のうち、最小値は5点間の最小か、断面中央部内の複数測定点の最小か。",
+            "suppress": false,
+            "trial": "R09"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "記号の特定",
+            "evidence_sha256": "f4acb2d1298ed4d8768108e075e0adb1f995a0d39f819c6f7fcad47233f6577b",
+            "gap": "照合キー不足",
+            "known": false,
+            "next_action": "不足キーを確認して再照合",
+            "observation": "M32",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "needed",
+            "question": "測定結果!F20の注記記号（mark）は何か",
+            "suppress": false,
+            "trial": "R10"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "f4acb2d1298ed4d8768108e075e0adb1f995a0d39f819c6f7fcad47233f6577b",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M32",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "固定5点のうちこの測定がどの部位（例：底部、上部）に対応するか",
+            "suppress": false,
+            "trial": "R10"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "f4acb2d1298ed4d8768108e075e0adb1f995a0d39f819c6f7fcad47233f6577b",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M32",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "記録値194nmは5点の何の統計量か",
+            "suppress": false,
+            "trial": "R10"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語彙追加の要否",
+            "evidence_sha256": "e86a5b1028b069ca57be27fa55bc5163831c424bfae65402e4312fa4136e2ae8",
+            "gap": "原語の抽出後に扱う語彙登録判断",
+            "known": false,
+            "next_action": "語彙登録は別の判断",
+            "observation": "M26",
+            "outside": true,
+            "owner": "定義管理担当",
+            "previous": "outside",
+            "question": "X2の語彙に「中央値」を追加すべきか。",
+            "suppress": true,
+            "trial": "R11"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語彙追加の要否",
+            "evidence_sha256": "99fd219084ad526006fb11ead7a04e2f9a0eb9754daba8aeb7ce45361158b1ef",
+            "gap": "原語の抽出後に扱う語彙登録判断",
+            "known": false,
+            "next_action": "語彙登録は別の判断",
+            "observation": "M25",
+            "outside": true,
+            "owner": "定義管理担当",
+            "previous": "outside",
+            "question": "X1のvocabularyに「中央部」が含まれていないが、語彙の追加は必要か。",
+            "suppress": true,
+            "trial": "R12"
+          },
+          {
+            "category": "known",
+            "changes": false,
+            "decision": "記号の役割",
+            "evidence_sha256": "02794b996d8afc57b904eec0ebc5e76d26f7841790b5bcf7bf3675b65428e78d",
+            "gap": "照合規約と注記記号欄で確認済み",
+            "known": true,
+            "next_action": "記号欄と照合規約を確認",
+            "observation": "M31",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "known",
+            "question": "mark「σ」は注記記号か、それともこの測定値の集計方法(標準偏差等)を示すものか",
+            "suppress": true,
+            "trial": "R13"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "訂正履歴と正しい注記",
+            "evidence_sha256": "02794b996d8afc57b904eec0ebc5e76d26f7841790b5bcf7bf3675b65428e78d",
+            "gap": "同条件の注記が矛盾",
+            "known": false,
+            "next_action": "矛盾の解消後に再照合",
+            "observation": "M31",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "needed",
+            "question": "statusがconflictである理由と訂正履歴の内容",
+            "suppress": false,
+            "trial": "R13"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "02794b996d8afc57b904eec0ebc5e76d26f7841790b5bcf7bf3675b65428e78d",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M31",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "固定5点のうちこの測定がどの部位に対応するか",
+            "suppress": false,
+            "trial": "R13"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "f5ff3b4300b018ba2b7da89980d69e2b24dcf313797d2772444b3ec3c839f306",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M28",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "測定結果!F16の値209は単一測定値か、複数測定の何らかの統計量か。",
+            "suppress": false,
+            "trial": "R14"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "a4de7fb392aa0b3f25e7dd0081203974c0aa68c8df498695e2ca3515523709f1",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M27",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "断面測定を行った具体的な部位（例：底部、上部）は別途記録されていますか？",
+            "suppress": false,
+            "trial": "R21"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "f5ff3b4300b018ba2b7da89980d69e2b24dcf313797d2772444b3ec3c839f306",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M28",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "測定値209nmは固定5点のうちどの統計量（最小値・平均値等）で記録されたものか。",
+            "suppress": false,
+            "trial": "R23"
+          },
+          {
+            "category": "known",
+            "changes": false,
+            "decision": "照合キーの一致",
+            "evidence_sha256": "4397db0876ab7e717517240f90f69d445816a0fa3cc3770fc29da87259865626",
+            "gap": "3項目の照合済み",
+            "known": true,
+            "next_action": "測定と台帳のキーと一意な照合結果を確認",
+            "observation": "M24",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "known",
+            "question": "注記台帳!E9の記録が本行のロットL-42・資料版R2・注記記号αと一致しているか確認できますか。",
+            "suppress": true,
+            "trial": "R24"
+          },
+          {
+            "category": "outside",
+            "changes": false,
+            "decision": "語の規約上の確定",
+            "evidence_sha256": "4397db0876ab7e717517240f90f69d445816a0fa3cc3770fc29da87259865626",
+            "gap": "独立承認は原文の説明とは別",
+            "known": false,
+            "next_action": "独立した規定確認は別の判断",
+            "observation": "M24",
+            "outside": true,
+            "owner": "規定管理担当",
+            "previous": "outside",
+            "question": "「上部」は断面内の測定位置を指す語として規約上確定してよいですか(表の上下やウェハ面内位置との区別)。",
+            "suppress": true,
+            "trial": "R24"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "該当版の注記台帳",
+            "evidence_sha256": "b1c855998f384cbcc38231b37c82a14b6aab1acfb209c20885e077743a5beee7",
+            "gap": "資料版不一致",
+            "known": false,
+            "next_action": "同じ資料版を取得して再照合",
+            "observation": "M29",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "needed",
+            "question": "資料版R2に対応する注記台帳の注記記号ρの全文は何か",
+            "suppress": false,
+            "trial": "R26"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "b1c855998f384cbcc38231b37c82a14b6aab1acfb209c20885e077743a5beee7",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M29",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "固定5点の測定位置(断面内の部位)とセルの対応表はあるか",
+            "suppress": false,
+            "trial": "R26"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "b1c855998f384cbcc38231b37c82a14b6aab1acfb209c20885e077743a5beee7",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M29",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "記録値206nmは5点の平均値か最小値か、それ以外の統計量か",
+            "suppress": false,
+            "trial": "R26"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "該当する原注記",
+            "evidence_sha256": "c3c9c9df447e92771151fee3c4cc8981612a45d92f9cdb52038b5c05cb09161c",
+            "gap": "対応する注記がない",
+            "known": false,
+            "next_action": "対象注記を追加取得して再照合",
+            "observation": "M30",
+            "outside": false,
+            "owner": "帳票管理担当",
+            "previous": "needed",
+            "question": "ロットL-45・資料版R2・記号ξに対応する注記台帳のエントリを取得できるか。",
+            "suppress": false,
+            "trial": "R27"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "対象断面の測定位置",
+            "evidence_sha256": "c3c9c9df447e92771151fee3c4cc8981612a45d92f9cdb52038b5c05cb09161c",
+            "gap": "測定部位が未記載",
+            "known": false,
+            "next_action": "対象の部位を特定して再検証",
+            "observation": "M30",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "F18が固定5点のうちどの測定位置(断面内の部位)に対応するか。",
+            "suppress": false,
+            "trial": "R27"
+          },
+          {
+            "category": "needed",
+            "changes": true,
+            "decision": "当該実測の統計量",
+            "evidence_sha256": "c3c9c9df447e92771151fee3c4cc8981612a45d92f9cdb52038b5c05cb09161c",
+            "gap": "集計方法が未記載",
+            "known": false,
+            "next_action": "対象の統計量を特定して再検証",
+            "observation": "M30",
+            "outside": false,
+            "owner": "測定担当",
+            "previous": "needed",
+            "question": "記録値198が5点の最小値・平均値などのどの統計量か。",
+            "suppress": false,
+            "trial": "R27"
+          }
+        ],
+        "sent": 0,
+        "suppressed_needed": 0,
+        "total": 28,
+        "unnecessary": 10
+      },
+      "stale": {
+        "revalidate": 8
+      },
+      "states": {
+        "empty": {
+          "A": {
+            "attributes": [
+              10,
+              16
+            ],
+            "complete_pairs": [
+              5,
+              8
+            ],
+            "errors": {
+              "M22": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M23": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ],
+              "M25": [
+                "status",
+                "note",
+                "quote",
+                "X1",
+                "X2"
+              ]
+            }
+          },
+          "B": {
+            "attributes": [
+              16,
+              16
+            ],
+            "complete_pairs": [
+              8,
+              8
+            ],
+            "errors": {}
+          },
+          "converted": 3,
+          "raw_ids": 5
+        },
+        "fresh": {
+          "A": {
+            "attributes": [
+              16,
+              16
+            ],
+            "complete_pairs": [
+              8,
+              8
+            ],
+            "errors": {}
+          },
+          "B": {
+            "attributes": [
+              16,
+              16
+            ],
+            "complete_pairs": [
+              8,
+              8
+            ],
+            "errors": {}
+          },
+          "converted": 0,
+          "raw_ids": 8
+        },
+        "stale": {
+          "A": {
+            "attributes": [
+              16,
+              16
+            ],
+            "complete_pairs": [
+              8,
+              8
+            ],
+            "errors": {}
+          },
+          "B": {
+            "attributes": [
+              16,
+              16
+            ],
+            "complete_pairs": [
+              8,
+              8
+            ],
+            "errors": {}
+          },
+          "converted": 0,
+          "raw_ids": 8
+        }
+      }
+    }
+  },
+  "direct": {
+    "A": [
+      {
+        "errors": {},
+        "matched_total": {
+          "attributes": [
+            16,
+            16
+          ],
+          "complete_pairs": [
+            8,
+            8
+          ],
+          "hold": [
+            4,
+            4
+          ],
+          "known": [
+            12,
+            12
+          ],
+          "linked": [
+            8,
+            8
+          ],
+          "novel": [
+            2,
+            2
+          ],
+          "unknown": [
+            2,
+            2
+          ]
+        },
+        "mode": "replay"
+      },
+      {
+        "errors": {},
+        "matched_total": {
+          "attributes": [
+            16,
+            16
+          ],
+          "complete_pairs": [
+            8,
+            8
+          ],
+          "hold": [
+            4,
+            4
+          ],
+          "known": [
+            12,
+            12
+          ],
+          "linked": [
+            8,
+            8
+          ],
+          "novel": [
+            2,
+            2
+          ],
+          "unknown": [
+            2,
+            2
+          ]
+        },
+        "mode": "replay"
+      },
+      {
+        "errors": {},
+        "matched_total": {
+          "attributes": [
+            16,
+            16
+          ],
+          "complete_pairs": [
+            8,
+            8
+          ],
+          "hold": [
+            4,
+            4
+          ],
+          "known": [
+            12,
+            12
+          ],
+          "linked": [
+            8,
+            8
+          ],
+          "novel": [
+            2,
+            2
+          ],
+          "unknown": [
+            2,
+            2
+          ]
+        },
+        "mode": "replay"
+      }
+    ],
+    "B": [
+      {
+        "errors": {},
+        "matched_total": {
+          "attributes": [
+            16,
+            16
+          ],
+          "complete_pairs": [
+            8,
+            8
+          ],
+          "hold": [
+            4,
+            4
+          ],
+          "known": [
+            12,
+            12
+          ],
+          "linked": [
+            8,
+            8
+          ],
+          "novel": [
+            2,
+            2
+          ],
+          "unknown": [
+            2,
+            2
+          ]
+        },
+        "mode": "replay"
+      },
+      {
+        "errors": {},
+        "matched_total": {
+          "attributes": [
+            16,
+            16
+          ],
+          "complete_pairs": [
+            8,
+            8
+          ],
+          "hold": [
+            4,
+            4
+          ],
+          "known": [
+            12,
+            12
+          ],
+          "linked": [
+            8,
+            8
+          ],
+          "novel": [
+            2,
+            2
+          ],
+          "unknown": [
+            2,
+            2
+          ]
+        },
+        "mode": "replay"
+      },
+      {
+        "errors": {},
+        "matched_total": {
+          "attributes": [
+            16,
+            16
+          ],
+          "complete_pairs": [
+            8,
+            8
+          ],
+          "hold": [
+            4,
+            4
+          ],
+          "known": [
+            12,
+            12
+          ],
+          "linked": [
+            8,
+            8
+          ],
+          "novel": [
+            2,
+            2
+          ],
+          "unknown": [
+            2,
+            2
+          ]
+        },
+        "mode": "replay"
+      }
+    ]
+  },
+  "scenarios": {
+    "K": {
+      "failed": [],
+      "matched": 16,
+      "total": 16
+    },
+    "V": {
+      "failed": [],
+      "matched": 14,
+      "total": 14
+    }
+  },
+  "scope_sha256": "5cd48cd223618c23c43fd7e23f9366ccc73fbffac1e89e4214009dd94a12a061"
+}

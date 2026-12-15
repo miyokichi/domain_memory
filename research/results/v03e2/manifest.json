@@ -1,0 +1,95 @@
+{
+  "agent_batches": 1,
+  "definition": {
+    "definitions": [
+      {
+        "definition": "断面のうち、対象の測定を行った部位。",
+        "exclude": [
+          "表の上下",
+          "ウェハ面内の位置",
+          "装置の位置"
+        ],
+        "existing_relation": "unresolved",
+        "extract_when": "対象の測定と断面の部位に明示的な対応がある場合。",
+        "kind": "observation_attribute",
+        "missing_value_policy": "unknown",
+        "proposed_name": "断面内の測定位置",
+        "subject": "測定観測",
+        "temporary_id": "X1",
+        "vocabulary": [
+          "底部",
+          "上部"
+        ]
+      },
+      {
+        "definition": "その測定について記録した値の集計方法。",
+        "exclude": [
+          "規定の下限",
+          "別の参考測定の統計量",
+          "候補中で一番小さい数値"
+        ],
+        "existing_relation": "unresolved",
+        "extract_when": "対象の測定結果として記録された統計量が明記されている場合。",
+        "kind": "aggregation_method",
+        "missing_value_policy": "unknown",
+        "proposed_name": "記録値の統計量",
+        "subject": "記録された測定結果",
+        "temporary_id": "X2",
+        "vocabulary": [
+          "最小値",
+          "平均値"
+        ]
+      }
+    ],
+    "version": "lab-D.1"
+  },
+  "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+  "direct_batches": 3,
+  "files": {
+    "A-agent-actions.json": "901d2df5c119abaaf602480abe61714ca8741f6410f7586d08a8c8fba693e102",
+    "A-agent-empty.json": "e39e4533885876464a503d3a2dcf664113fbad95633ee204b711e90d734eac3f",
+    "A-agent-fresh.json": "f2a401e5566bac518f6e1101e92b545e7d1959ac8ce89dec979b80f3ae4c129e",
+    "A-agent-stale.json": "024b15f1fa5082de3ce33768c8d3fabd952059153285337141276f7ba0fd72b3",
+    "A-controlled-actions.json": "0fe276c9554eedc45668151b2f3661787d0e32a83362a37f79e81be5ef02a4a2",
+    "A-controlled-empty.json": "085ea6b772b9d8da037312c42cfee685e3e2d34cae61515b8c47ea977bf73f57",
+    "A-controlled-fresh.json": "4fc28005b7a2d7ea076f5dcddfcca5c4d10d4037e46a432ac6107b146ea4f1fb",
+    "A-controlled-stale.json": "d8209e763536ff60b9bcd60b607506d1552fc30980a7aaea23a43ae22a3d2316",
+    "A-direct-1.json": "55bf8d74b2eb6a947e42e2a61a157ec82605ce26432a09bf3862b9c70890700d",
+    "A-direct-2.json": "55bf8d74b2eb6a947e42e2a61a157ec82605ce26432a09bf3862b9c70890700d",
+    "A-direct-3.json": "55bf8d74b2eb6a947e42e2a61a157ec82605ce26432a09bf3862b9c70890700d",
+    "B-agent-actions.json": "4707a11534c539237b1eee2c970703f8cf58661e7ce5519ef30b8f5a67f76931",
+    "B-agent-empty.json": "a5919e947c4284d923f0fc0af9a3cbbe10a1fb58dbea6743df1f3bf7685c6a7b",
+    "B-agent-fresh.json": "f2a401e5566bac518f6e1101e92b545e7d1959ac8ce89dec979b80f3ae4c129e",
+    "B-agent-stale.json": "024b15f1fa5082de3ce33768c8d3fabd952059153285337141276f7ba0fd72b3",
+    "B-controlled-actions.json": "39dcf62a640b3a68307f5c948fecc76dd9dad6012a45f0ecb3eb07dc2ad52726",
+    "B-controlled-empty.json": "193a5e55af1fcef115b413bdc0b0063ef4afeac17a01bef06e70bb81f5c85557",
+    "B-controlled-fresh.json": "4fc28005b7a2d7ea076f5dcddfcca5c4d10d4037e46a432ac6107b146ea4f1fb",
+    "B-controlled-stale.json": "d8209e763536ff60b9bcd60b607506d1552fc30980a7aaea23a43ae22a3d2316",
+    "B-direct-1.json": "55bf8d74b2eb6a947e42e2a61a157ec82605ce26432a09bf3862b9c70890700d",
+    "B-direct-2.json": "55bf8d74b2eb6a947e42e2a61a157ec82605ce26432a09bf3862b9c70890700d",
+    "B-direct-3.json": "55bf8d74b2eb6a947e42e2a61a157ec82605ce26432a09bf3862b9c70890700d",
+    "agent.json": "3352ad1d5a7e8f1532fad77eedcd899204ee5453960b15ad304b522ab7934b33",
+    "controlled.json": "be22f3323e7bca8957ad1bba321e7134738abf9092ea3bc1fde8c2af04a3eb11",
+    "decisions.json": "70b63c752cf78663731ccfcf558efba294fdb569283b6bc5faf0bffd6d785398",
+    "direct-1.json": "e4d88e6d8fff40177bbf44b37b3c5618f7114e15251ee41f7f2f92313c3bf23e",
+    "direct-2.json": "e4d88e6d8fff40177bbf44b37b3c5618f7114e15251ee41f7f2f92313c3bf23e",
+    "direct-3.json": "e4d88e6d8fff40177bbf44b37b3c5618f7114e15251ee41f7f2f92313c3bf23e",
+    "paired.json": "a1e72e420515913ef61feec9ac5c976ed3443c0e5c82d024f23eb9c4ad8dfbb4",
+    "scenarios.json": "c90f5ae63506f3556ef56d61cb94fd9f21774b6387a1077101df08c6045934a1"
+  },
+  "inferences": 0,
+  "inputs": {
+    "e": "8dbbc4d63ff0f22300ec95af06cb5a6bbdfaf58fecc1cd7522da4689230da364",
+    "e1": "5fbbdc5251061c4b67e9cfdf29b0e36083e7d59c1ae24f8ab1d7ef351a15eab0",
+    "e1_count": 79,
+    "e_count": 50,
+    "package": {
+      "definitions.json": "910fb30329032471c758dc24fc0e1a0b06673ccdd0af43173bd4b17879746b1f",
+      "keys.json": "29f57d6fe4f5a6c0f1e0488252bcca266a3bb0aa94eb716293adeeb7712bb049",
+      "revisions.json": "671c2585521fefdfb8120e76dd8e01531afdf9902bd53d913277b7f95ee586fd"
+    },
+    "synthetic": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+  },
+  "key_policy": "3E.2-exact-name-1",
+  "replay_seconds": 0.21663269998680335
+}

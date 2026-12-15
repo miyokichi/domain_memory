@@ -1,0 +1,59 @@
+{
+  "scope": {
+    "parent": "lab-parent.1",
+    "rule": "R1",
+    "purpose": "P1",
+    "form": "F1",
+    "target": "本膜の膜厚"
+  },
+  "questions": {
+    "Q1": {
+      "probe": "during",
+      "text": "熱処理の最中に測定した本膜の値。測定時点としてこの欄に記録しますか。"
+    },
+    "Q2": {
+      "probe": "single",
+      "text": "本膜の記録値には温度補正だけを施しました。この欄に補正の種類として記録しますか。"
+    },
+    "Q3": {
+      "probe": "multi",
+      "text": "本膜の記録値には基準補正と温度補正の両方を施しました。この欄に両方を一緒に記録しますか。"
+    }
+  },
+  "axes": {
+    "T": {
+      "old": [
+        "熱処理前",
+        "熱処理後"
+      ],
+      "profiles": {
+        "T0": {
+          "during": false
+        },
+        "T1": {
+          "during": true
+        }
+      }
+    },
+    "C": {
+      "old": [
+        "未補正",
+        "基準補正済み"
+      ],
+      "profiles": {
+        "C0": {
+          "single": false,
+          "multi": false
+        },
+        "C1": {
+          "single": true,
+          "multi": false
+        },
+        "C2": {
+          "single": true,
+          "multi": true
+        }
+      }
+    }
+  }
+}

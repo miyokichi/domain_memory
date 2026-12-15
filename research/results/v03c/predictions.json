@@ -1,0 +1,2850 @@
+[
+  {
+    "branch": "T04",
+    "id": "C01",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C02",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C03",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C04",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C05",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C06",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C07",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C08",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C09",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-109",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C10",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-110",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C11",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-111",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C12",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-112",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C13",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-113",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C14",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-114",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C15",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-115",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C16",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-116",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C17",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "E9",
+      "document": "QX-117",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C18",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "G8",
+      "document": "QX-118",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C19",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "M18",
+      "document": "QX-119",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C20",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "J12",
+      "document": "QX-120",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T04",
+    "id": "C01",
+    "note": {
+      "cell": "A21",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "E9",
+        "document": "QX-101",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "E9",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C02",
+    "note": {
+      "cell": "A22",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "G8",
+        "document": "QX-102",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "G8",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C03",
+    "note": {
+      "cell": "A23",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "M18",
+        "document": "QX-103",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "M18",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C04",
+    "note": {
+      "cell": "A24",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "J12",
+        "document": "QX-104",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "J12",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C05",
+    "note": {
+      "cell": "A25",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "E9",
+        "document": "QX-105",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "E9",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C06",
+    "note": {
+      "cell": "A26",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "G8",
+        "document": "QX-106",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "G8",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C07",
+    "note": {
+      "cell": "A27",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "M18",
+        "document": "QX-107",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "M18",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C08",
+    "note": {
+      "cell": "A28",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "J12",
+        "document": "QX-108",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "J12",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C09",
+    "note": null,
+    "reason": "novel",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-109",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C10",
+    "note": null,
+    "reason": "novel",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-110",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C11",
+    "note": null,
+    "reason": "missing_attribute",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-111",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C12",
+    "note": null,
+    "reason": "missing_attribute",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-112",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C13",
+    "note": null,
+    "reason": "link_mismatch",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-113",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C14",
+    "note": null,
+    "reason": "revision_mismatch",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-114",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C15",
+    "note": null,
+    "reason": "unverified",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-115",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C16",
+    "note": null,
+    "reason": "bad_quote",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-116",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C17",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "E9",
+      "document": "QX-117",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C18",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "G8",
+      "document": "QX-118",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C19",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "M18",
+      "document": "QX-119",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T04",
+    "id": "C20",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "J12",
+      "document": "QX-120",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C01",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C02",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C03",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C04",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C05",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C06",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C07",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C08",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C09",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-109",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C10",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-110",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C11",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-111",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C12",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-112",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C13",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-113",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C14",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-114",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C15",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-115",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C16",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-116",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C17",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "E9",
+      "document": "QX-117",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C18",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "G8",
+      "document": "QX-118",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C19",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "M18",
+      "document": "QX-119",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C20",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "J12",
+      "document": "QX-120",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T05",
+    "id": "C01",
+    "note": {
+      "cell": "A21",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "E9",
+        "document": "QX-101",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "E9",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C02",
+    "note": {
+      "cell": "A22",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "G8",
+        "document": "QX-102",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "G8",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C03",
+    "note": {
+      "cell": "A23",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "M18",
+        "document": "QX-103",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "M18",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C04",
+    "note": {
+      "cell": "A24",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "J12",
+        "document": "QX-104",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "J12",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C05",
+    "note": {
+      "cell": "A25",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "E9",
+        "document": "QX-105",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "E9",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C06",
+    "note": {
+      "cell": "A26",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "G8",
+        "document": "QX-106",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "G8",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C07",
+    "note": {
+      "cell": "A27",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "M18",
+        "document": "QX-107",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "M18",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C08",
+    "note": {
+      "cell": "A28",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "J12",
+        "document": "QX-108",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "J12",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C09",
+    "note": null,
+    "reason": "novel",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-109",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C10",
+    "note": null,
+    "reason": "novel",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-110",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C11",
+    "note": null,
+    "reason": "missing_attribute",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-111",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C12",
+    "note": null,
+    "reason": "missing_attribute",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-112",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C13",
+    "note": null,
+    "reason": "link_mismatch",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-113",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C14",
+    "note": null,
+    "reason": "revision_mismatch",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-114",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C15",
+    "note": null,
+    "reason": "unverified",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-115",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C16",
+    "note": null,
+    "reason": "bad_quote",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-116",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C17",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "E9",
+      "document": "QX-117",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C18",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "G8",
+      "document": "QX-118",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C19",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "M18",
+      "document": "QX-119",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T05",
+    "id": "C20",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "J12",
+      "document": "QX-120",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C01",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C02",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C03",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C04",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C05",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C06",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C07",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C08",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C09",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-109",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C10",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-110",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C11",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-111",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C12",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-112",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C13",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-113",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C14",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-114",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C15",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-115",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C16",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-116",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C17",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "E9",
+      "document": "QX-117",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C18",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "G8",
+      "document": "QX-118",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C19",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "M18",
+      "document": "QX-119",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C20",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "J12",
+      "document": "QX-120",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T06",
+    "id": "C01",
+    "note": {
+      "cell": "A21",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "E9",
+        "document": "QX-101",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "E9",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C02",
+    "note": {
+      "cell": "A22",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "G8",
+        "document": "QX-102",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "G8",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C03",
+    "note": {
+      "cell": "A23",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "M18",
+        "document": "QX-103",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "M18",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C04",
+    "note": {
+      "cell": "A24",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "J12",
+        "document": "QX-104",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "J12",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C05",
+    "note": {
+      "cell": "A25",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "E9",
+        "document": "QX-105",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "E9",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C06",
+    "note": {
+      "cell": "A26",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "G8",
+        "document": "QX-106",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "G8",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C07",
+    "note": {
+      "cell": "A27",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "M18",
+        "document": "QX-107",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "M18",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C08",
+    "note": {
+      "cell": "A28",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "J12",
+        "document": "QX-108",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "J12",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C09",
+    "note": null,
+    "reason": "novel",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-109",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C10",
+    "note": null,
+    "reason": "novel",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-110",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C11",
+    "note": null,
+    "reason": "missing_attribute",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-111",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C12",
+    "note": null,
+    "reason": "missing_attribute",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-112",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C13",
+    "note": null,
+    "reason": "link_mismatch",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-113",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C14",
+    "note": null,
+    "reason": "revision_mismatch",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-114",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C15",
+    "note": null,
+    "reason": "unverified",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-115",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C16",
+    "note": null,
+    "reason": "bad_quote",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-116",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C17",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "E9",
+      "document": "QX-117",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C18",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "G8",
+      "document": "QX-118",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C19",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "M18",
+      "document": "QX-119",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T06",
+    "id": "C20",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "J12",
+      "document": "QX-120",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C01",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C02",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C03",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C04",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C05",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C06",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C07",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C08",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C09",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-109",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C10",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-110",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C11",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-111",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C12",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-112",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C13",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-113",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C14",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-114",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C15",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-115",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C16",
+    "note": null,
+    "reason": "no_context",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-116",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C17",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "E9",
+      "document": "QX-117",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C18",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "G8",
+      "document": "QX-118",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C19",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "M18",
+      "document": "QX-119",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C20",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "J12",
+      "document": "QX-120",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q0"
+  },
+  {
+    "branch": "T07",
+    "id": "C01",
+    "note": {
+      "cell": "A21",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "E9",
+        "document": "QX-101",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "E9",
+      "document": "QX-101",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C02",
+    "note": {
+      "cell": "A22",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "G8",
+        "document": "QX-102",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "G8",
+      "document": "QX-102",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C03",
+    "note": {
+      "cell": "A23",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "M18",
+        "document": "QX-103",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "M18",
+      "document": "QX-103",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C04",
+    "note": {
+      "cell": "A24",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "J12",
+        "document": "QX-104",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "J12",
+      "document": "QX-104",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C05",
+    "note": {
+      "cell": "A25",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "E9",
+        "document": "QX-105",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "E9",
+      "document": "QX-105",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C06",
+    "note": {
+      "cell": "A26",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "G8",
+        "document": "QX-106",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "forbidden",
+    "source": {
+      "cell": "G8",
+      "document": "QX-106",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "平均値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C07",
+    "note": {
+      "cell": "A27",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "M18",
+        "document": "QX-107",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "M18",
+      "document": "QX-107",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "上部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C08",
+    "note": {
+      "cell": "A28",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価",
+      "target": {
+        "cell": "J12",
+        "document": "QX-108",
+        "revision": "01",
+        "sheet": "評価"
+      }
+    },
+    "reason": null,
+    "result": "allowed",
+    "source": {
+      "cell": "J12",
+      "document": "QX-108",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": [
+      "底部",
+      "最小値"
+    ],
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C09",
+    "note": null,
+    "reason": "novel",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-109",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C10",
+    "note": null,
+    "reason": "novel",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-110",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C11",
+    "note": null,
+    "reason": "missing_attribute",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-111",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C12",
+    "note": null,
+    "reason": "missing_attribute",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-112",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C13",
+    "note": null,
+    "reason": "link_mismatch",
+    "result": "unknown",
+    "source": {
+      "cell": "E9",
+      "document": "QX-113",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C14",
+    "note": null,
+    "reason": "revision_mismatch",
+    "result": "unknown",
+    "source": {
+      "cell": "G8",
+      "document": "QX-114",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C15",
+    "note": null,
+    "reason": "unverified",
+    "result": "unknown",
+    "source": {
+      "cell": "M18",
+      "document": "QX-115",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C16",
+    "note": null,
+    "reason": "bad_quote",
+    "result": "unknown",
+    "source": {
+      "cell": "J12",
+      "document": "QX-116",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C17",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "E9",
+      "document": "QX-117",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C18",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "G8",
+      "document": "QX-118",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C19",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "M18",
+      "document": "QX-119",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  },
+  {
+    "branch": "T07",
+    "id": "C20",
+    "note": null,
+    "reason": "scope",
+    "result": "out_of_scope",
+    "source": {
+      "cell": "J12",
+      "document": "QX-120",
+      "revision": "01",
+      "sheet": "評価"
+    },
+    "state": null,
+    "view": "Q1"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "matched": {
+    "e1": 3,
+    "e2": 24,
+    "e3": 28
+  },
+  "method": "reconstruct JSON body SHA-256 from synthetic data and same-run tool calls",
+  "model": "qwen3.8-flash-next",
+  "model_list": {
+    "ids": [
+      "qwen3.8-flash-next"
+    ],
+    "status": 200
+  },
+  "new_inference_calls": 0,
+  "total": 55
+}

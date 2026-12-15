@@ -1,0 +1,1 @@
+{"raw":2,"rules":[{"id":"A","rule":"colors A","falsifier":"counter A"},{"id":"B","rule":"colors B","falsifier":"counter B"}],"invalid":[],"persistent":{"A":"8f39caa780837683ec4fe6eaf0ec822e9e75c3b30c0e8a7f79f0fbd32015458b","B":"2ea321d5ecf41322a01355fe80dbfad3676c8a4312328b6e4852294f17db183c"}}

@@ -1,0 +1,308 @@
+{
+  "definitions": [
+    {
+      "temporary_id": "t",
+      "vocabulary": [
+        "工程前",
+        "工程後"
+      ]
+    },
+    {
+      "temporary_id": "m",
+      "vocabulary": [
+        "未調整",
+        "調整済み"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "K01",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K02",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": null}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K03",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K04",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K05",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": 0}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K06",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"unknown\", \"value\": null, \"ref\": null, \"reason\": \"対応が不明\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K07",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"unknown\", \"value\": null, \"ref\": null, \"reason\": null}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K08",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"unknown\", \"value\": null, \"ref\": null}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K09",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"unknown\", \"value\": null, \"ref\": null, \"reason\": \"   \"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K10",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"unknown\", \"value\": \"工程前\", \"ref\": null, \"reason\": \"対応が不明\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K11",
+      "source": {
+        "obs": "extra",
+        "ref": "s2",
+        "text": "工程中に読んだ。掲載値は未調整。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"extra\", \"attribute\": \"t\", \"status\": \"novel\", \"value\": \"工程中\", \"ref\": \"s2\", \"reason\": null}, {\"obs\": \"extra\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s2\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K12",
+      "source": {
+        "obs": "extra",
+        "ref": "s2",
+        "text": "工程中に読んだ。掲載値は未調整。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"extra\", \"attribute\": \"t\", \"status\": \"novel\", \"value\": \"工程中\", \"ref\": \"s2\"}, {\"obs\": \"extra\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s2\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K13",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s3\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K14",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程後\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K15",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\", \"quote_start\": true}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K16",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\", \"quote_start\": 0}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K17",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"novel\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K18",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K19",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"other\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K20",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K21",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"r\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K22",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\":null,\"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K23",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "本文です{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K24",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K25",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "工程前か工程後の欄。本文に工程前と明記。掲載値は未調整。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K26",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "工程前か工程後の欄。本文に工程前と明記。掲載値は未調整。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\", \"quote_start\": 13}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K27",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"error\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K28",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": null}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \" \"}]}"
+    },
+    {
+      "id": "K29",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": null}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"novel\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K30",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": null}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"elsewhere\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K31",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": null}, {\"obs\": \"demo\", \"attribute\": \"p\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": \"本文に記載\"}]}"
+    },
+    {
+      "id": "K32",
+      "source": {
+        "obs": "demo",
+        "ref": "s1",
+        "text": "本膜の値は工程前に読み取った。掲載値は未調整。記入は黒色。"
+      },
+      "raw": "{\"rows\": [{\"obs\": \"demo\", \"attribute\": \"t\", \"status\": \"known\", \"value\": \"工程前\", \"ref\": \"s1\", \"reason\": null}, {\"obs\": \"demo\", \"attribute\": \"m\", \"status\": \"known\", \"value\": \"未調整\", \"ref\": \"s1\", \"reason\": null}]}"
+    }
+  ]
+}

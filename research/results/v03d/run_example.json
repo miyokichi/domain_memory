@@ -1,0 +1,11 @@
+{
+  "fixed": "python demo_source.py --output results/d-fixed",
+  "host": "127.0.0.1",
+  "local": "python demo_source.py --model MODEL_ID --port 1234 --output results/d-local",
+  "max_tool_steps": 3,
+  "port": 1234,
+  "replay": "python demo_source.py --replay results/v03d/fixed.responses.json --output results/d-replay",
+  "requirements": "ローカルに読込済みで、JSONとツール呼出に対応するモデルのIDを指定する",
+  "score": "python report_source.py --output results/d-local",
+  "temperature": 0
+}

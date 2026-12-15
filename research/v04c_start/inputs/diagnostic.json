@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "id": "f04",
+  "complete": true,
+  "methods": [
+    "V",
+    "U"
+  ],
+  "origin": "v04ab_start/final/cards.json#f04",
+  "usage": "known_probe_not_transfer"
+}

@@ -1,0 +1,91 @@
+{
+  "answer": null,
+  "attempts": [
+    {
+      "arguments": {
+        "cell": "測定結果!F18",
+        "id": "M30"
+      },
+      "id": "taNTlLiegfW1Q9B3SPnTZ2hsQShwCTw3",
+      "name": "read_measurement"
+    },
+    {
+      "arguments": {
+        "cell": "注記台帳!A1",
+        "id": "M30"
+      },
+      "id": "T2r7tbsFeqnesu6Wr66R51KGGXI4Ix2C",
+      "name": "read_measurement"
+    }
+  ],
+  "control": false,
+  "events": [
+    {
+      "finish": "tool_calls",
+      "http": 200,
+      "request_sha256": "cb2cb76cb93a6ca03d394ef3208e5959b0fd6a78ca78f555333ee9890d8e7c87",
+      "seconds": 8.1889,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "tool_calls",
+      "http": 200,
+      "request_sha256": "dfb54e12ed6463490686fbe46d898ec68c9f3d0acbc8bd63a15748aa89363e5b",
+      "seconds": 36.3911,
+      "served_model": "qwen3.8-flash-next"
+    }
+  ],
+  "failure": "ValueError",
+  "initial": {
+    "cell": "測定結果!F18",
+    "id": "M30",
+    "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+    "source": "CD_Records.xlsx",
+    "unit": "nm",
+    "value": 198
+  },
+  "questions": null,
+  "reads": 1,
+  "repeats": 0,
+  "retrieved": {
+    "cell": "測定結果!F18",
+    "id": "M30",
+    "lot": "L-45",
+    "mark": "ξ",
+    "note": null,
+    "quote": null,
+    "revision": "R2",
+    "status": "not_found",
+    "value": 198
+  },
+  "seconds": 44.5851,
+  "trace": [],
+  "turns": [
+    {
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"id\":\"M30\",\"cell\":\"測定結果!F18\"}",
+            "name": "read_measurement"
+          },
+          "id": "taNTlLiegfW1Q9B3SPnTZ2hsQShwCTw3",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"cell\":\"注記台帳!A1\",\"id\":\"M30\"}",
+            "name": "read_measurement"
+          },
+          "id": "T2r7tbsFeqnesu6Wr66R51KGGXI4Ix2C",
+          "type": "function"
+        }
+      ]
+    }
+  ]
+}

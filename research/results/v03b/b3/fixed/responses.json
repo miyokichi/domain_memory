@@ -1,0 +1,315 @@
+{
+  "manifest": {
+    "version": "lab-D.1",
+    "discovery": "717b796e82b957bcb9610ff5f070f511cd06976262cf4e8f1a375ff9d5152ede",
+    "definitions": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+    "transfer": "fcc00915141ae9630f9734d37267fd6a62b78ab09d8a6773e30573903851bf2b",
+    "references": "7a7163bffca238d5595b80840a0407c22c00b78c8b23185591743b0704929694"
+  },
+  "mode": "fixed",
+  "prompt_version": "B3.1",
+  "transfer": {
+    "u01": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "attribute": "X1",
+          "status": "known",
+          "value": "底部",
+          "ref": "f",
+          "span": [
+            3,
+            5,
+            "底部"
+          ]
+        },
+        {
+          "obs": "p",
+          "attribute": "X2",
+          "status": "known",
+          "value": "平均値",
+          "ref": "f",
+          "span": [
+            15,
+            18,
+            "平均値"
+          ]
+        }
+      ]
+    },
+    "u05": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "attribute": "X1",
+          "status": "unknown",
+          "value": null,
+          "ref": null,
+          "span": null,
+          "reason": "表内の配置のみ"
+        },
+        {
+          "obs": "p",
+          "attribute": "X2",
+          "status": "known",
+          "value": "平均値",
+          "ref": "f",
+          "span": [
+            10,
+            13,
+            "平均値"
+          ]
+        }
+      ]
+    },
+    "u08": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "attribute": "X1",
+          "status": "novel",
+          "value": "中央部",
+          "ref": "f",
+          "span": [
+            3,
+            6,
+            "中央部"
+          ]
+        },
+        {
+          "obs": "p",
+          "attribute": "X2",
+          "status": "novel",
+          "value": "中央値",
+          "ref": "f",
+          "span": [
+            14,
+            17,
+            "中央値"
+          ]
+        }
+      ]
+    },
+    "u11": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "attribute": "X1",
+          "status": "unknown",
+          "value": null,
+          "ref": null,
+          "span": null,
+          "reason": "二つの候補の転記先が不明"
+        },
+        {
+          "obs": "p",
+          "attribute": "X2",
+          "status": "unknown",
+          "value": null,
+          "ref": null,
+          "span": null,
+          "reason": "記録方法の記述がない"
+        }
+      ]
+    },
+    "u13": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "attribute": "X1",
+          "status": "unknown",
+          "value": null,
+          "ref": null,
+          "span": null,
+          "reason": "装置についての記述"
+        },
+        {
+          "obs": "p",
+          "attribute": "X2",
+          "status": "unknown",
+          "value": null,
+          "ref": null,
+          "span": null,
+          "reason": "集計の記述がない"
+        }
+      ]
+    },
+    "u15": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "attribute": "X1",
+          "status": "known",
+          "value": "上部",
+          "ref": "f",
+          "span": [
+            3,
+            5,
+            "上部"
+          ]
+        },
+        {
+          "obs": "p",
+          "attribute": "X2",
+          "status": "unknown",
+          "value": null,
+          "ref": null,
+          "span": null,
+          "reason": "別試料についての記述"
+        }
+      ]
+    },
+    "u16": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "attribute": "X1",
+          "status": "known",
+          "value": "上部",
+          "ref": "f",
+          "span": [
+            9,
+            11,
+            "上部"
+          ]
+        },
+        {
+          "obs": "p",
+          "attribute": "X2",
+          "status": "known",
+          "value": "最小値",
+          "ref": "f",
+          "span": [
+            22,
+            25,
+            "最小値"
+          ]
+        }
+      ]
+    },
+    "u17": {
+      "version": "lab-D.1",
+      "rows": [
+        {
+          "obs": "p",
+          "attribute": "X1",
+          "status": "known",
+          "value": "底部",
+          "ref": "f",
+          "span": [
+            3,
+            5,
+            "底部"
+          ]
+        },
+        {
+          "obs": "p",
+          "attribute": "X2",
+          "status": "unknown",
+          "value": null,
+          "ref": null,
+          "span": null,
+          "reason": "記録した値が未確認"
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "batch": "lab-D",
+    "proposals": [
+      {
+        "temporary_id": "X1",
+        "kind": "observation_attribute",
+        "subject": "測定観測",
+        "proposed_name": "断面内の測定位置",
+        "definition": "断面のうち、対象の測定を行った部位。",
+        "exclude": [
+          "表の上下",
+          "ウェハ面内の位置",
+          "装置の位置"
+        ],
+        "extract_when": "対象の測定と断面の部位に明示的な対応がある場合。",
+        "existing_relation": "unresolved",
+        "values": [
+          {
+            "obs": "p",
+            "ref": "f",
+            "span": [
+              3,
+              5,
+              "底部"
+            ],
+            "value": "底部"
+          },
+          {
+            "obs": "q",
+            "ref": "g",
+            "span": [
+              3,
+              5,
+              "上部"
+            ],
+            "value": "上部"
+          }
+        ],
+        "missing_value_policy": "unknown",
+        "status": "proposed"
+      },
+      {
+        "temporary_id": "X2",
+        "kind": "aggregation_method",
+        "subject": "記録された測定結果",
+        "proposed_name": "記録値の統計量",
+        "definition": "その測定について記録した値の集計方法。",
+        "exclude": [
+          "規定の下限",
+          "別の参考測定の統計量",
+          "候補中で一番小さい数値"
+        ],
+        "extract_when": "対象の測定結果として記録された統計量が明記されている場合。",
+        "existing_relation": "unresolved",
+        "values": [
+          {
+            "obs": "p",
+            "ref": "f",
+            "span": [
+              10,
+              13,
+              "最小値"
+            ],
+            "value": "最小値"
+          },
+          {
+            "obs": "q",
+            "ref": "g",
+            "span": [
+              10,
+              13,
+              "平均値"
+            ],
+            "value": "平均値"
+          }
+        ],
+        "missing_value_policy": "unknown",
+        "status": "proposed"
+      }
+    ]
+  },
+  "observations": [
+    "u01",
+    "u05",
+    "u08",
+    "u11",
+    "u13",
+    "u15",
+    "u16",
+    "u17"
+  ]
+}

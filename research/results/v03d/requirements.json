@@ -1,0 +1,134 @@
+[
+  {
+    "id": "M21",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M22",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M23",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M24",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M25",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff",
+      "known_attributes"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M26",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff",
+      "known_attributes"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M27",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff",
+      "known_attributes"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M28",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff",
+      "known_attributes"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M29",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff",
+      "revision_mismatch",
+      "known_attributes"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M30",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff",
+      "not_found",
+      "known_attributes"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M31",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff",
+      "conflict",
+      "known_attributes"
+    ],
+    "ready": false
+  },
+  {
+    "id": "M32",
+    "missing": [
+      "independent_meaning_review",
+      "rule_scope",
+      "independent_eligibility",
+      "current_handoff",
+      "missing_key",
+      "known_attributes"
+    ],
+    "ready": false
+  }
+]

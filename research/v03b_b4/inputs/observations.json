@@ -1,0 +1,262 @@
+[
+  {
+    "id": "a",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "reference": {
+      "document": "B4-a",
+      "revision": "01",
+      "sheet": "T",
+      "measurement": "E8",
+      "note": "D8",
+      "link": "explicit_note"
+    },
+    "text": "断面の底部で測定。記録値は最小値。",
+    "features": {
+      "X1": {
+        "status": "known",
+        "value": "底部",
+        "span": [
+          3,
+          5,
+          "底部"
+        ]
+      },
+      "X2": {
+        "status": "known",
+        "value": "最小値",
+        "span": [
+          13,
+          16,
+          "最小値"
+        ]
+      }
+    }
+  },
+  {
+    "id": "b",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "reference": {
+      "document": "B4-b",
+      "revision": "01",
+      "sheet": "T",
+      "measurement": "E8",
+      "note": "D8",
+      "link": "explicit_note"
+    },
+    "text": "断面の上部で測定。記録値は平均値。",
+    "features": {
+      "X1": {
+        "status": "known",
+        "value": "上部",
+        "span": [
+          3,
+          5,
+          "上部"
+        ]
+      },
+      "X2": {
+        "status": "known",
+        "value": "平均値",
+        "span": [
+          13,
+          16,
+          "平均値"
+        ]
+      }
+    }
+  },
+  {
+    "id": "c",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "reference": {
+      "document": "B4-c",
+      "revision": "01",
+      "sheet": "T",
+      "measurement": "E8",
+      "note": "D8",
+      "link": "explicit_note"
+    },
+    "text": "断面の底部で測定。記録値は平均値。",
+    "features": {
+      "X1": {
+        "status": "known",
+        "value": "底部",
+        "span": [
+          3,
+          5,
+          "底部"
+        ]
+      },
+      "X2": {
+        "status": "known",
+        "value": "平均値",
+        "span": [
+          13,
+          16,
+          "平均値"
+        ]
+      }
+    }
+  },
+  {
+    "id": "d",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "reference": {
+      "document": "B4-d",
+      "revision": "01",
+      "sheet": "T",
+      "measurement": "E8",
+      "note": "D8",
+      "link": "explicit_note"
+    },
+    "text": "断面の上部で測定。記録値は最小値。",
+    "features": {
+      "X1": {
+        "status": "known",
+        "value": "上部",
+        "span": [
+          3,
+          5,
+          "上部"
+        ]
+      },
+      "X2": {
+        "status": "known",
+        "value": "最小値",
+        "span": [
+          13,
+          16,
+          "最小値"
+        ]
+      }
+    }
+  },
+  {
+    "id": "e",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "reference": {
+      "document": "B4-e",
+      "revision": "01",
+      "sheet": "T",
+      "measurement": "E8",
+      "note": "D8",
+      "link": "explicit_note"
+    },
+    "text": "断面の底部で測定。記録値は最小値。",
+    "features": {
+      "X1": {
+        "status": "known",
+        "value": "底部",
+        "span": [
+          3,
+          5,
+          "底部"
+        ]
+      },
+      "X2": {
+        "status": "known",
+        "value": "最小値",
+        "span": [
+          13,
+          16,
+          "最小値"
+        ]
+      }
+    }
+  },
+  {
+    "id": "f",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "reference": {
+      "document": "B4-f",
+      "revision": "01",
+      "sheet": "T",
+      "measurement": "E8",
+      "note": "D8",
+      "link": "explicit_note"
+    },
+    "text": "断面の上部で測定。記録値は平均値。",
+    "features": {
+      "X1": {
+        "status": "known",
+        "value": "上部",
+        "span": [
+          3,
+          5,
+          "上部"
+        ]
+      },
+      "X2": {
+        "status": "known",
+        "value": "平均値",
+        "span": [
+          13,
+          16,
+          "平均値"
+        ]
+      }
+    }
+  },
+  {
+    "id": "g",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "reference": {
+      "document": "B4-g",
+      "revision": "01",
+      "sheet": "T",
+      "measurement": "E8",
+      "note": "D8",
+      "link": "explicit_note"
+    },
+    "text": "断面の中央部で測定。記録値は最小値。",
+    "features": {
+      "X1": {
+        "status": "novel",
+        "value": "中央部",
+        "span": [
+          3,
+          6,
+          "中央部"
+        ]
+      },
+      "X2": {
+        "status": "known",
+        "value": "最小値",
+        "span": [
+          14,
+          17,
+          "最小値"
+        ]
+      }
+    }
+  },
+  {
+    "id": "h",
+    "domain_sha256": "bad1b28569f7d3a76c8771fc073a0d09fddf92091e3140db8ac17693687b377d",
+    "reference": {
+      "document": "B4-h",
+      "revision": "01",
+      "sheet": "T",
+      "measurement": "E8",
+      "note": "D8",
+      "link": "explicit_note"
+    },
+    "text": "断面の底部で測定。記録方式の記載なし。",
+    "features": {
+      "X1": {
+        "status": "known",
+        "value": "底部",
+        "span": [
+          3,
+          5,
+          "底部"
+        ]
+      },
+      "X2": {
+        "status": "unknown",
+        "value": null,
+        "span": null
+      }
+    }
+  }
+]

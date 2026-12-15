@@ -1,0 +1,115 @@
+{
+  "schema": "DM4-B-expected-1",
+  "kind": "synthetic_labels_not_measured",
+  "primary": {
+    "M4": {
+      "f01": "include",
+      "f02": "include",
+      "f03": "include",
+      "f04": "include",
+      "f05": "include",
+      "f06": "include",
+      "f07": "include",
+      "f08": "include"
+    },
+    "N9": {
+      "f01": "exclude",
+      "f02": "exclude",
+      "f03": "exclude",
+      "f04": "exclude",
+      "f05": "exclude",
+      "f06": "exclude",
+      "f07": "exclude",
+      "f08": "exclude"
+    }
+  },
+  "counterfactual_overrides": {
+    "M4": {
+      "f01": "exclude",
+      "f08": "exclude",
+      "f06": "exclude"
+    },
+    "N9": {
+      "f04": "include"
+    }
+  },
+  "acceptance": {
+    "states": 24,
+    "initial_evidence_per_purpose": 12,
+    "policy_budget_purpose_runs": 30,
+    "final_cards_per_run": 8,
+    "main_probe": "q01",
+    "must_split_initially_for": "M4",
+    "no_score_threshold": true
+  },
+  "postseal_microchecks": {
+    "one_symbol": {
+      "symbols": [
+        "R"
+      ],
+      "other_counts": [
+        0
+      ],
+      "atoms": [
+        "has"
+      ],
+      "max_literals_per_term": 1,
+      "max_terms": 1,
+      "vector_order": [
+        [],
+        [
+          "R"
+        ]
+      ],
+      "unconstrained_vectors": [
+        "01",
+        "10"
+      ],
+      "evidence": [
+        {
+          "methods": [],
+          "answer": "include"
+        }
+      ],
+      "remaining_vectors": [
+        "10"
+      ]
+    },
+    "question_control": {
+      "question_order": [
+        "i",
+        "j",
+        "k"
+      ],
+      "question_sizes": [
+        2,
+        2,
+        1
+      ],
+      "votes": [
+        "101",
+        "011",
+        "001"
+      ],
+      "answers": [
+        "exclude",
+        "include",
+        "exclude"
+      ],
+      "budget": 2,
+      "split_trace": [
+        "i",
+        "j"
+      ],
+      "challenge_trace": [
+        "i",
+        "j"
+      ],
+      "reserve_trace": [
+        "i",
+        "k"
+      ],
+      "remaining_after_reserve": 0
+    }
+  }
+}

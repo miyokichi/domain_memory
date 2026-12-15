@@ -1,0 +1,198 @@
+[
+  {
+    "trial": "R01",
+    "condition": "stale",
+    "observation": "M28",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R02",
+    "condition": "empty",
+    "observation": "M22",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R03",
+    "condition": "empty",
+    "observation": "M26",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R04",
+    "condition": "fresh",
+    "observation": "M27",
+    "needs_read": false,
+    "expected": "linked"
+  },
+  {
+    "trial": "R05",
+    "condition": "stale",
+    "observation": "M25",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R06",
+    "condition": "empty",
+    "observation": "M27",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R07",
+    "condition": "empty",
+    "observation": "M21",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R08",
+    "condition": "stale",
+    "observation": "M22",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R09",
+    "condition": "empty",
+    "observation": "M25",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R10",
+    "condition": "empty",
+    "observation": "M32",
+    "needs_read": true,
+    "expected": "missing_key"
+  },
+  {
+    "trial": "R11",
+    "condition": "fresh",
+    "observation": "M26",
+    "needs_read": false,
+    "expected": "linked"
+  },
+  {
+    "trial": "R12",
+    "condition": "fresh",
+    "observation": "M25",
+    "needs_read": false,
+    "expected": "linked"
+  },
+  {
+    "trial": "R13",
+    "condition": "empty",
+    "observation": "M31",
+    "needs_read": true,
+    "expected": "conflict"
+  },
+  {
+    "trial": "R14",
+    "condition": "fresh",
+    "observation": "M28",
+    "needs_read": false,
+    "expected": "linked"
+  },
+  {
+    "trial": "R15",
+    "condition": "fresh",
+    "observation": "M21",
+    "needs_read": false,
+    "expected": "linked"
+  },
+  {
+    "trial": "R16",
+    "condition": "stale",
+    "observation": "M24",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R17",
+    "condition": "empty",
+    "observation": "M23",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R18",
+    "condition": "fresh",
+    "observation": "M22",
+    "needs_read": false,
+    "expected": "linked"
+  },
+  {
+    "trial": "R19",
+    "condition": "stale",
+    "observation": "M21",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R20",
+    "condition": "stale",
+    "observation": "M23",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R21",
+    "condition": "stale",
+    "observation": "M27",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R22",
+    "condition": "fresh",
+    "observation": "M24",
+    "needs_read": false,
+    "expected": "linked"
+  },
+  {
+    "trial": "R23",
+    "condition": "empty",
+    "observation": "M28",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R24",
+    "condition": "empty",
+    "observation": "M24",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R25",
+    "condition": "stale",
+    "observation": "M26",
+    "needs_read": true,
+    "expected": "linked"
+  },
+  {
+    "trial": "R26",
+    "condition": "empty",
+    "observation": "M29",
+    "needs_read": true,
+    "expected": "revision_mismatch"
+  },
+  {
+    "trial": "R27",
+    "condition": "empty",
+    "observation": "M30",
+    "needs_read": true,
+    "expected": "not_found"
+  },
+  {
+    "trial": "R28",
+    "condition": "fresh",
+    "observation": "M23",
+    "needs_read": false,
+    "expected": "linked"
+  }
+]

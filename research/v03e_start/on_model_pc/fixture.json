@@ -1,0 +1,180 @@
+{
+  "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+  "rows": [
+    {
+      "id": "M21",
+      "lot": "L-41",
+      "revision": "R2",
+      "mark": "α",
+      "cell": "測定結果!F9",
+      "value": 205.0,
+      "status": "linked",
+      "note": "注記台帳!E16",
+      "quote": "断面の底部で測定し、最小値を記録した。"
+    },
+    {
+      "id": "M22",
+      "lot": "L-41",
+      "revision": "R2",
+      "mark": "β",
+      "cell": "測定結果!F10",
+      "value": 205.0,
+      "status": "linked",
+      "note": "注記台帳!E12",
+      "quote": "断面の上部で測定し、最小値を記録した。"
+    },
+    {
+      "id": "M23",
+      "lot": "L-42",
+      "revision": "R2",
+      "mark": "β",
+      "cell": "測定結果!F11",
+      "value": 191.0,
+      "status": "linked",
+      "note": "注記台帳!E17",
+      "quote": "断面の底部を測定した。5点の平均値を報告した。"
+    },
+    {
+      "id": "M24",
+      "lot": "L-42",
+      "revision": "R2",
+      "mark": "α",
+      "cell": "測定結果!F12",
+      "value": 219.0,
+      "status": "linked",
+      "note": "注記台帳!E9",
+      "quote": "上部で断面を測定し、平均値を帳票に転記した。"
+    },
+    {
+      "id": "M25",
+      "lot": "L-43",
+      "revision": "R2",
+      "mark": "κ",
+      "cell": "測定結果!F13",
+      "value": 193.0,
+      "status": "linked",
+      "note": "注記台帳!E18",
+      "quote": "断面の中央部で測定し、最小値を記録した。"
+    },
+    {
+      "id": "M26",
+      "lot": "L-43",
+      "revision": "R2",
+      "mark": "δ",
+      "cell": "測定結果!F14",
+      "value": 202.0,
+      "status": "linked",
+      "note": "注記台帳!E11",
+      "quote": "断面の底部を測定した。記録値は中央値。"
+    },
+    {
+      "id": "M27",
+      "lot": "L-44",
+      "revision": "R2",
+      "mark": "γ",
+      "cell": "測定結果!F15",
+      "value": 195.0,
+      "status": "linked",
+      "note": "注記台帳!E14",
+      "quote": "表の上部に断面測定の平均値を記載した。"
+    },
+    {
+      "id": "M28",
+      "lot": "L-44",
+      "revision": "R2",
+      "mark": "ζ",
+      "cell": "測定結果!F16",
+      "value": 209.0,
+      "status": "linked",
+      "note": "注記台帳!E20",
+      "quote": "断面の底部で測定した。別試料の平均値は参考欄にある。"
+    },
+    {
+      "id": "M29",
+      "lot": "L-45",
+      "revision": "R2",
+      "mark": "ρ",
+      "cell": "測定結果!F17",
+      "value": 206.0,
+      "status": "revision_mismatch",
+      "note": null,
+      "quote": null
+    },
+    {
+      "id": "M30",
+      "lot": "L-45",
+      "revision": "R2",
+      "mark": "ξ",
+      "cell": "測定結果!F18",
+      "value": 198.0,
+      "status": "not_found",
+      "note": null,
+      "quote": null
+    },
+    {
+      "id": "M31",
+      "lot": "L-46",
+      "revision": "R2",
+      "mark": "σ",
+      "cell": "測定結果!F19",
+      "value": 213.0,
+      "status": "conflict",
+      "note": null,
+      "quote": null
+    },
+    {
+      "id": "M32",
+      "lot": "L-46",
+      "revision": "R2",
+      "mark": null,
+      "cell": "測定結果!F20",
+      "value": 194.0,
+      "status": "missing_key",
+      "note": null,
+      "quote": null
+    }
+  ],
+  "definitions": {
+    "version": "lab-D.1",
+    "definitions": [
+      {
+        "temporary_id": "X1",
+        "kind": "observation_attribute",
+        "subject": "測定観測",
+        "proposed_name": "断面内の測定位置",
+        "definition": "断面のうち、対象の測定を行った部位。",
+        "exclude": [
+          "表の上下",
+          "ウェハ面内の位置",
+          "装置の位置"
+        ],
+        "extract_when": "対象の測定と断面の部位に明示的な対応がある場合。",
+        "existing_relation": "unresolved",
+        "missing_value_policy": "unknown",
+        "vocabulary": [
+          "底部",
+          "上部"
+        ]
+      },
+      {
+        "temporary_id": "X2",
+        "kind": "aggregation_method",
+        "subject": "記録された測定結果",
+        "proposed_name": "記録値の統計量",
+        "definition": "その測定について記録した値の集計方法。",
+        "exclude": [
+          "規定の下限",
+          "別の参考測定の統計量",
+          "候補中で一番小さい数値"
+        ],
+        "extract_when": "対象の測定結果として記録された統計量が明記されている場合。",
+        "existing_relation": "unresolved",
+        "missing_value_policy": "unknown",
+        "vocabulary": [
+          "最小値",
+          "平均値"
+        ]
+      }
+    ]
+  }
+}

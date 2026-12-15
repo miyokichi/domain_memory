@@ -1,0 +1,27 @@
+{
+  "reviewer": "Codex",
+  "kind": "post_hoc_reading",
+  "source": "results/v03f1/replay01/boundaries.md",
+  "boundaries": {
+    "a1": {
+      "unconfirmed": "熱処理中を測定時点の一つとするか。前と後の二択かは未確認。",
+      "frozen_scope": "boundary_pending",
+      "alternative": "熱処理に対する測定時点として、工程の途中も含むと仮定する。",
+      "under_alternative": "novel_candidate",
+      "limits": "任意の工程や別対象の時点を含める根拠はない。"
+    },
+    "a2": {
+      "unconfirmed": "基準補正以外を別の補正方法として記録するか。複数の補正が共存できるかも未確認。",
+      "frozen_scope": "explicitly_excluded",
+      "alternative": "記録値に施された補正の種類を調べる。単独か併用かを区別する。",
+      "under_alternative": "boundary_pending",
+      "limits": "温度補正の記載だけでは基準補正の適用有無も、温度補正単独であることも確認できない。"
+    }
+  },
+  "notes": [
+    {"obs":"o2","ref":"r9250b9","axis":"a1","target":"本膜の厚さ","span":[0,4,"熱処理中"],"relation":"direct","evidence":"明示"},
+    {"obs":"w1","ref":"r60c559","axis":"a2","target":"本膜の記録値","span":[18,24,"温度補正済み"],"relation":"direct","evidence":"温度補正は明示、他の補正は未確認"},
+    {"obs":"y4","ref":"re5df11","axis":"a1","target":"本膜の測定","span":[17,21,"熱処理中"],"relation":"direct","evidence":"明示"},
+    {"obs":"y4","ref":"re5df11","axis":"a2","target":"本膜の記録値","span":[7,13,"温度補正済み"],"relation":"direct","evidence":"温度補正は明示、他の補正は未確認"}
+  ]
+}

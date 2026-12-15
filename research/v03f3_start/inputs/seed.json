@@ -1,0 +1,40 @@
+{
+  "task": "本膜の膜厚の報告値に実際に施した補正の組合せを、この記録欄に記載できるか。空集合は未補正と明記された場合。",
+  "symbols": {
+    "B": "基準補正",
+    "T": "温度補正"
+  },
+  "records": [
+    {
+      "id": "seed0",
+      "methods": [],
+      "answer": "include",
+      "source": "合成実験の追加前提"
+    },
+    {
+      "id": "seed1",
+      "methods": [
+        "B"
+      ],
+      "answer": "include",
+      "source": "合成実験の追加前提"
+    },
+    {
+      "id": "seed2",
+      "methods": [
+        "T"
+      ],
+      "answer": "exclude",
+      "source": "S13-Q2を模した合成設定"
+    },
+    {
+      "id": "seed3",
+      "methods": [
+        "B",
+        "T"
+      ],
+      "answer": "include",
+      "source": "S13-Q3を模した合成設定"
+    }
+  ]
+}

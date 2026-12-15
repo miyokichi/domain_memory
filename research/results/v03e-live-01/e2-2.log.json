@@ -1,0 +1,200 @@
+{
+  "definition": "lab-D.1",
+  "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+  "events": [
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "b7ed2b6d4378a3bbc11a4f15ff191c2ba31fbdca2d58d9e14bb52cd65057f950",
+      "seconds": 15.0632,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "ea226721b15b6210e1668132fa638d04dc340118ef2be6fbd2cfeed05fc32280",
+      "seconds": 17.3546,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "502b10358eb35e2bdd95b50cb84598b8309a9e7c93c8b3cc6b1df4aed4391013",
+      "seconds": 17.7377,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "720b0bf960d30ef6e24fbc507a8d4b7c8480f3277039a8b33ccc6f921ba7063e",
+      "seconds": 19.7861,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "fbc66eeb13dba1f23d53d8f5f85672fb37d8c7a72a6eaa7e70137b28b643ecba",
+      "seconds": 23.3405,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "a04e8019bbb5b07767fc9a5b49229b5394a728b65404bc94382e4facbfea941d",
+      "seconds": 19.2788,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "b371a3f845433c81bac34461ad1e7f65c0e7e3a8c56550b7da00759e55809f05",
+      "seconds": 16.0813,
+      "served_model": "qwen3.8-flash-next"
+    },
+    {
+      "finish": "stop",
+      "http": 200,
+      "request_sha256": "ef1a9a5d25462f24f038e02d458d9cc8b3575dd9e9f0e3378e147bfb1cd996c0",
+      "seconds": 20.8678,
+      "served_model": "qwen3.8-flash-next"
+    }
+  ],
+  "model": "qwen3.8-flash-next",
+  "prediction_sha256": "bd286415f93d51ae80a78b83ad047e70ec3ea9406c9e642c25394c771bbd7278",
+  "prompt_hash": "767707cb748eb6e7b54b5844e18768faf05a30fab59592fe512810afe0fbfa7b",
+  "prompt_version": "D2.1",
+  "responses": [
+    {
+      "cause": "JSONDecodeError",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "detail": "Expecting value: line 1 column 1 (char 0)",
+      "error": "format",
+      "id": "M21",
+      "prompt_sha256": "d91cc5e2c92a016a2e4ab3be96d967dde194a2bfb4b36bb1547afc95d752c9a7",
+      "response": "```json\n{\n  \"X1\": {\n    \"value\": \"底部\",\n    \"quote\": \"断面の底部で測定し\",\n    \"reason\": \"断面の測定部位として「底部」が明示されている。\"\n  },\n  \"X2\": {\n    \"value\": \"最小値\",\n    \"quote\": \"最小値を記録した\",\n    \"reason\": \"記録した値の集計方法として「最小値」が明示されている。\"\n  }\n}\n```",
+      "response_sha256": "6dd806988fdeed49c64797d6acaf34b19506bd1641c585e6fa1bf9fa91af0671",
+      "seconds": 15.0633,
+      "version": "D2.1"
+    },
+    {
+      "cause": "JSONDecodeError",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "detail": "Expecting value: line 1 column 1 (char 0)",
+      "error": "format",
+      "id": "M22",
+      "prompt_sha256": "d40c326a8c31b5034c48780a5d6924ec63f99b837655551876ae2adefec3eef0",
+      "response": "```json\n{\n  \"X1\": {\n    \"value\": \"上部\",\n    \"quote\": \"断面の上部で測定し\",\n    \"reason\": \"断面の部位として「上部」が測定位置に明示されている。\"\n  },\n  \"X2\": {\n    \"value\": \"最小値\",\n    \"quote\": \"最小値を記録した\",\n    \"reason\": \"記録した値の集計方法として「最小値」が明記されている。\"\n  }\n}\n```",
+      "response_sha256": "62307e4a1c064af7083ebf710f9d2d277c9fcbf230431a00a3bb4ad34ffb0ff2",
+      "seconds": 17.3548,
+      "version": "D2.1"
+    },
+    {
+      "cause": "JSONDecodeError",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "detail": "Expecting value: line 1 column 1 (char 0)",
+      "error": "format",
+      "id": "M23",
+      "prompt_sha256": "adcdf1632e16ed27829249279e374f38256b1b82f3978a31d448a557cd623900",
+      "response": "```json\n{\n  \"X1\": {\n    \"value\": \"底部\",\n    \"quote\": \"断面の底部を測定した\",\n    \"reason\": \"断面の部位として「底部」が測定対象として明示されている。\"\n  },\n  \"X2\": {\n    \"value\": \"平均値\",\n    \"quote\": \"5点の平均値を報告した\",\n    \"reason\": \"測定結果の集計方法として「平均値」が明記されている。\"\n  }\n}\n```",
+      "response_sha256": "12c8ba36a7f199fb49194aefa6b47f8e824c497d177856d2891e63040fcc07f3",
+      "seconds": 17.7378,
+      "version": "D2.1"
+    },
+    {
+      "cause": "JSONDecodeError",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "detail": "Expecting value: line 1 column 1 (char 0)",
+      "error": "format",
+      "id": "M24",
+      "prompt_sha256": "7aad58d0b764264e7200889c496c5c4d9d0ff15a07fa51cf55013a8f0bd1df79",
+      "response": "```json\n{\n  \"X1\": {\n    \"value\": \"上部\",\n    \"quote\": \"上部で断面を測定し\",\n    \"reason\": \"断面の測定部位として「上部」が明示されている。\"\n  },\n  \"X2\": {\n    \"value\": \"平均値\",\n    \"quote\": \"平均値を帳票に転記した\",\n    \"reason\": \"測定結果として記録された統計量が「平均値」と明記されている。\"\n  }\n}\n```",
+      "response_sha256": "9e8442a784cd522918d666a92426d72e7c6f703fa2b678f55cb1de0d5f6c6f81",
+      "seconds": 19.7862,
+      "version": "D2.1"
+    },
+    {
+      "cause": "JSONDecodeError",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "detail": "Expecting value: line 1 column 1 (char 0)",
+      "error": "format",
+      "id": "M25",
+      "prompt_sha256": "6087bea00b2c9a8ea18400635c8d1970e0b4936ffba7611aada7668103eb98c9",
+      "response": "```json\n{\n  \"X1\": {\n    \"value\": \"中央部\",\n    \"quote\": \"断面の中央部で測定し\",\n    \"reason\": \"断面の部位として「中央部」が測定位置に明示されている。未登録語だが明示されているため返す。\"\n  },\n  \"X2\": {\n    \"value\": \"最小値\",\n    \"quote\": \"最小値を記録した\",\n    \"reason\": \"対象の測定結果として記録された統計量が「最小値」と明記されている。\"\n  }\n}\n```",
+      "response_sha256": "3051f195c255f12bd324f018c4109ffbae86526aecb824e4f186cd815e9ab8a9",
+      "seconds": 23.3407,
+      "version": "D2.1"
+    },
+    {
+      "cause": "JSONDecodeError",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "detail": "Expecting value: line 1 column 1 (char 0)",
+      "error": "format",
+      "id": "M26",
+      "prompt_sha256": "4f98735092f58c216c6f4e64bfaf950ffc61e7c39ba73d30e33a6a2670aaa3c0",
+      "response": "```json\n{\n  \"X1\": {\n    \"value\": \"底部\",\n    \"quote\": \"断面の底部を測定した\",\n    \"reason\": \"断面の部位として「底部」が測定対象に明示的に対応している。\"\n  },\n  \"X2\": {\n    \"value\": \"中央値\",\n    \"quote\": \"記録値は中央値\",\n    \"reason\": \"記録値の集計方法として「中央値」が明記されている。語彙未登録だが明示されているため抽出。\"\n  }\n}\n```",
+      "response_sha256": "ded1db743aacdd6b0c98713d723f14e10c0d07c0a0ec370cb5ee2a9d1f8097dd",
+      "seconds": 19.2789,
+      "version": "D2.1"
+    },
+    {
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "id": "M27",
+      "prompt_sha256": "651ef376487a7c936068debc599d66d57cb0a7df4c57f750c4fb6dc6ad224e4f",
+      "response": "{\"X1\":{\"value\":null,\"quote\":null,\"reason\":\"「表の上部」は表の上下であり、exclude対象。断面内の測定部位の明示なし。\"},\"X2\":{\"value\":\"平均値\",\"quote\":\"断面測定の平均値を記載した\",\"reason\":\"断面測定の結果として「平均値」が記録されたことが明記されている。\"}}",
+      "response_sha256": "30bd97ca730cbf758ff17b0817956794a238146557674ad3754b99b990b39f8f",
+      "seconds": 16.0814,
+      "verified": [
+        {
+          "attribute": "X1",
+          "obs": "M27",
+          "reason": "「表の上部」は表の上下であり、exclude対象。断面内の測定部位の明示なし。",
+          "ref": null,
+          "span": null,
+          "status": "unknown",
+          "value": null
+        },
+        {
+          "attribute": "X2",
+          "obs": "M27",
+          "reason": "断面測定の結果として「平均値」が記録されたことが明記されている。",
+          "ref": "0d65872a9e894b55e314867d30cddb38563e1b07799f779d3107b070b2d75590",
+          "source": {
+            "document": "CD_Records.xlsx",
+            "link": "explicit_note",
+            "measurement": "測定結果!F15",
+            "obs": "M27",
+            "quote": "表の上部に断面測定の平均値を記載した。",
+            "ref": "0d65872a9e894b55e314867d30cddb38563e1b07799f779d3107b070b2d75590",
+            "revision": "R2",
+            "sheet": "注記台帳",
+            "source_cell": "注記台帳!E14"
+          },
+          "span": [
+            10,
+            13,
+            "平均値"
+          ],
+          "status": "known",
+          "value": "平均値"
+        }
+      ],
+      "version": "D2.1"
+    },
+    {
+      "cause": "JSONDecodeError",
+      "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+      "detail": "Expecting value: line 1 column 1 (char 0)",
+      "error": "format",
+      "id": "M28",
+      "prompt_sha256": "cbebd26360967e3861b3fcb6df43d8a9149f501809b3267a364c6c97aa7b2673",
+      "response": "```json\n{\n  \"X1\": {\n    \"value\": \"底部\",\n    \"quote\": \"断面の底部で測定した\",\n    \"reason\": \"断面の部位（底部）と測定行為が明示的に対応している。\"\n  },\n  \"X2\": {\n    \"value\": null,\n    \"quote\": null,\n    \"reason\": \"「別試料の平均値」は別の参考測定の統計量であり、exclude条件に該当する。\"\n  }\n}\n```",
+      "response_sha256": "ba1c7b72233c1bc70db922249f52d52f2e9836045b84581e738bfe1516447843",
+      "seconds": 20.8679,
+      "version": "D2.1"
+    }
+  ],
+  "retries": 0,
+  "temperature": 0,
+  "trial": "e2-2",
+  "workbook_sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+}

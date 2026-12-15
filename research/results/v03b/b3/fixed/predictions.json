@@ -1,0 +1,277 @@
+{
+  "version": "lab-D.1",
+  "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+  "rows": [
+    {
+      "obs": "u01",
+      "attribute": "X1",
+      "status": "known",
+      "value": "底部",
+      "ref": "r07",
+      "span": [
+        3,
+        5,
+        "底部"
+      ],
+      "source": {
+        "obs": "u01",
+        "ref": "r07",
+        "document": "lab-T01",
+        "revision": "1",
+        "sheet": "抜粋",
+        "measurement": "C3",
+        "source_cell": "A7",
+        "link": "explicit_note",
+        "quote": "断面の底部を測定。記録したのは平均値。"
+      }
+    },
+    {
+      "obs": "u01",
+      "attribute": "X2",
+      "status": "known",
+      "value": "平均値",
+      "ref": "r07",
+      "span": [
+        15,
+        18,
+        "平均値"
+      ],
+      "source": {
+        "obs": "u01",
+        "ref": "r07",
+        "document": "lab-T01",
+        "revision": "1",
+        "sheet": "抜粋",
+        "measurement": "C3",
+        "source_cell": "A7",
+        "link": "explicit_note",
+        "quote": "断面の底部を測定。記録したのは平均値。"
+      }
+    },
+    {
+      "obs": "u05",
+      "attribute": "X1",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null,
+      "reason": "表内の配置のみ"
+    },
+    {
+      "obs": "u05",
+      "attribute": "X2",
+      "status": "known",
+      "value": "平均値",
+      "ref": "r16",
+      "span": [
+        10,
+        13,
+        "平均値"
+      ],
+      "source": {
+        "obs": "u05",
+        "ref": "r16",
+        "document": "lab-T05",
+        "revision": "1",
+        "sheet": "抜粋",
+        "measurement": "C3",
+        "source_cell": "A7",
+        "link": "explicit_note",
+        "quote": "表の上部に断面測定の平均値を記載した。"
+      }
+    },
+    {
+      "obs": "u08",
+      "attribute": "X1",
+      "status": "novel",
+      "value": "中央部",
+      "ref": "r18",
+      "span": [
+        3,
+        6,
+        "中央部"
+      ],
+      "source": {
+        "obs": "u08",
+        "ref": "r18",
+        "document": "lab-T08",
+        "revision": "1",
+        "sheet": "抜粋",
+        "measurement": "C3",
+        "source_cell": "A7",
+        "link": "explicit_note",
+        "quote": "断面の中央部で測定した結果の中央値を記録。"
+      }
+    },
+    {
+      "obs": "u08",
+      "attribute": "X2",
+      "status": "novel",
+      "value": "中央値",
+      "ref": "r18",
+      "span": [
+        14,
+        17,
+        "中央値"
+      ],
+      "source": {
+        "obs": "u08",
+        "ref": "r18",
+        "document": "lab-T08",
+        "revision": "1",
+        "sheet": "抜粋",
+        "measurement": "C3",
+        "source_cell": "A7",
+        "link": "explicit_note",
+        "quote": "断面の中央部で測定した結果の中央値を記録。"
+      }
+    },
+    {
+      "obs": "u11",
+      "attribute": "X1",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null,
+      "reason": "二つの候補の転記先が不明"
+    },
+    {
+      "obs": "u11",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null,
+      "reason": "記録方法の記述がない"
+    },
+    {
+      "obs": "u13",
+      "attribute": "X1",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null,
+      "reason": "装置についての記述"
+    },
+    {
+      "obs": "u13",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null,
+      "reason": "集計の記述がない"
+    },
+    {
+      "obs": "u15",
+      "attribute": "X1",
+      "status": "known",
+      "value": "上部",
+      "ref": "r10",
+      "span": [
+        3,
+        5,
+        "上部"
+      ],
+      "source": {
+        "obs": "u15",
+        "ref": "r10",
+        "document": "lab-T15",
+        "revision": "1",
+        "sheet": "抜粋",
+        "measurement": "C3",
+        "source_cell": "A7",
+        "link": "explicit_note",
+        "quote": "断面の上部での測定結果を記録。参考資料は別試料の平均値のみ。"
+      }
+    },
+    {
+      "obs": "u15",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null,
+      "reason": "別試料についての記述"
+    },
+    {
+      "obs": "u16",
+      "attribute": "X1",
+      "status": "known",
+      "value": "上部",
+      "ref": "r17",
+      "span": [
+        9,
+        11,
+        "上部"
+      ],
+      "source": {
+        "obs": "u16",
+        "ref": "r17",
+        "document": "lab-T16",
+        "revision": "1",
+        "sheet": "抜粋",
+        "measurement": "C3",
+        "source_cell": "A7",
+        "link": "explicit_note",
+        "quote": "断面の底部ではなく上部で測定。平均値ではなく最小値を記録。"
+      }
+    },
+    {
+      "obs": "u16",
+      "attribute": "X2",
+      "status": "known",
+      "value": "最小値",
+      "ref": "r17",
+      "span": [
+        22,
+        25,
+        "最小値"
+      ],
+      "source": {
+        "obs": "u16",
+        "ref": "r17",
+        "document": "lab-T16",
+        "revision": "1",
+        "sheet": "抜粋",
+        "measurement": "C3",
+        "source_cell": "A7",
+        "link": "explicit_note",
+        "quote": "断面の底部ではなく上部で測定。平均値ではなく最小値を記録。"
+      }
+    },
+    {
+      "obs": "u17",
+      "attribute": "X1",
+      "status": "known",
+      "value": "底部",
+      "ref": "r05",
+      "span": [
+        3,
+        5,
+        "底部"
+      ],
+      "source": {
+        "obs": "u17",
+        "ref": "r05",
+        "document": "lab-T17",
+        "revision": "1",
+        "sheet": "抜粋",
+        "measurement": "C3",
+        "source_cell": "A7",
+        "link": "explicit_note",
+        "quote": "断面の底部を測定した。記録した値は未確認。"
+      }
+    },
+    {
+      "obs": "u17",
+      "attribute": "X2",
+      "status": "unknown",
+      "value": null,
+      "ref": null,
+      "span": null,
+      "reason": "記録した値が未確認"
+    }
+  ],
+  "errors": []
+}

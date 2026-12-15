@@ -1,0 +1,104 @@
+{
+  "schema": "DM4-A-expected-1",
+  "kind": "expected_not_measured",
+  "scope": "M4",
+  "denominator_ids": [
+    "J01",
+    "J03",
+    "J04",
+    "J05",
+    "J06",
+    "J07",
+    "J08"
+  ],
+  "baseline_unmeasured": [
+    "M4/full",
+    "N9/minus",
+    "N9/full"
+  ],
+  "protected_L7_numeric_ids": [
+    "J01",
+    "J05",
+    "J06",
+    "J07"
+  ],
+  "expected_recovery_counts": {
+    "A0": 0,
+    "A1": 0,
+    "A2": 0,
+    "A3": 3,
+    "A4": 0
+  },
+  "test_cases": {
+    "A2_predictions_only": {
+      "J01": "include",
+      "J02": "exclude",
+      "J03": "include",
+      "J08": "include"
+    },
+    "A3_entries": {
+      "J01": "include",
+      "J02": "exclude",
+      "J03": "include",
+      "J08": "include"
+    },
+    "A3_numeric": {
+      "J01": {
+        "result": "OK",
+        "margin_nm": "5",
+        "ref": "SIM!M1",
+        "support": [
+          "M4-r2",
+          "ev01"
+        ]
+      },
+      "J03": {
+        "result": "OK",
+        "margin_nm": "0",
+        "ref": "SIM!M3",
+        "support": [
+          "M4-r3",
+          "ev01"
+        ]
+      },
+      "J08": {
+        "result": "OK",
+        "margin_nm": "1",
+        "ref": "SIM!M8",
+        "support": [
+          "M4-r4",
+          "ev01"
+        ]
+      }
+    },
+    "A3_J02_support": [
+      "M4-r1",
+      "ev01"
+    ],
+    "A3_to_A4_changed_entries": [
+      "J01",
+      "J02",
+      "J03",
+      "J08"
+    ],
+    "A3_to_A4_lost_numeric": [
+      "J01",
+      "J03",
+      "J08"
+    ],
+    "invalid_input_hold_reasons": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  }
+}

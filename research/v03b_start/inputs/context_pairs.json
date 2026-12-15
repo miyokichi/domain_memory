@@ -1,0 +1,1087 @@
+{
+  "format": "source-context-lab-1",
+  "cases": [
+    {
+      "case_id": "K01",
+      "documents": [
+        {
+          "document_id": "D01",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 215,
+            "H8": 191
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o01",
+          "document_id": "D01",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o02",
+          "document_id": "D01",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K02",
+      "documents": [
+        {
+          "document_id": "D02",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 215,
+            "H8": 191,
+            "F8": "断面の上部で測定した。",
+            "F9": "断面の底部で測定した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F9",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o03",
+          "document_id": "D02",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o04",
+          "document_id": "D02",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K03",
+      "documents": [
+        {
+          "document_id": "D03",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 200,
+            "H8": 200,
+            "F8": "断面の上部で測定した。",
+            "F9": "断面の底部で測定した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F9",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o05",
+          "document_id": "D03",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o06",
+          "document_id": "D03",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K04",
+      "documents": [
+        {
+          "document_id": "D04",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 191,
+            "H8": 215,
+            "F8": "断面の上部で測定した。",
+            "F9": "断面の底部で測定した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F9",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o07",
+          "document_id": "D04",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o08",
+          "document_id": "D04",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K05",
+      "documents": [
+        {
+          "document_id": "D05",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 199,
+            "H8": 204,
+            "F8": "断面の底部で測定し、最小値を記録した。",
+            "F9": "断面の上部で測定し、平均値を記録した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F9",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o09",
+          "document_id": "D05",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o10",
+          "document_id": "D05",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K06",
+      "documents": [
+        {
+          "document_id": "D06",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 207,
+            "H8": 192,
+            "F8": "観察時に乾燥で保管した。",
+            "F9": "観察時に湿潤で保管した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F9",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o11",
+          "document_id": "D06",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o12",
+          "document_id": "D06",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K07",
+      "documents": [
+        {
+          "document_id": "D07",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 196,
+            "H8": 204,
+            "C9": "断面の底部で測定した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "C9",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o13",
+          "document_id": "D07",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o14",
+          "document_id": "D07",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K08",
+      "documents": [
+        {
+          "document_id": "D08",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 196,
+            "H8": 204,
+            "G9": "断面の上部で測定した。",
+            "H9": "断面の底部で測定した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o15",
+          "document_id": "D08",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o16",
+          "document_id": "D08",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K09",
+      "documents": [
+        {
+          "document_id": "D09",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 204,
+            "H8": 203,
+            "B8": "端部",
+            "C8": "中央"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "row_label",
+              "source": "B8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "row_label",
+              "source": "C8",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o17",
+          "document_id": "D09",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o18",
+          "document_id": "D09",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K10",
+      "documents": [
+        {
+          "document_id": "D10",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 215,
+            "H8": 211,
+            "F8": "断面の上部で測定した。",
+            "F9": "断面の底部で測定した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F9",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        },
+        {
+          "document_id": "D11",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 198,
+            "H8": 203,
+            "F8": "断面の底部で測定した。",
+            "F9": "断面の上部で測定した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F9",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o19",
+          "document_id": "D10",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o20",
+          "document_id": "D11",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        }
+      ]
+    },
+    {
+      "case_id": "K11",
+      "documents": [
+        {
+          "document_id": "D12",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 195,
+            "H8": 204,
+            "F6": "赤",
+            "F7": "青"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "style",
+              "source": "F6",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "style",
+              "source": "F7",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o21",
+          "document_id": "D12",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o22",
+          "document_id": "D12",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K12",
+      "documents": [
+        {
+          "document_id": "D13",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "M12": 210,
+            "J12": 200,
+            "L12": "断面の上部で測定した。",
+            "I12": "断面の底部で測定した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "M12",
+                "J12"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "M12",
+                "J12"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "M12",
+                "J12"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "L12",
+              "targets": [
+                "M12"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "I12",
+              "targets": [
+                "J12"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o23",
+          "document_id": "D13",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "J12"
+        },
+        {
+          "id": "o24",
+          "document_id": "D13",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "M12"
+        }
+      ]
+    },
+    {
+      "case_id": "K13",
+      "documents": [
+        {
+          "document_id": "D14",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 199,
+            "H8": 205,
+            "C8": "測定結果を採用",
+            "C9": "使用禁止"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "decision_log",
+              "source": "C8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "decision_log",
+              "source": "C9",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o25",
+          "document_id": "D14",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o26",
+          "document_id": "D14",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    },
+    {
+      "case_id": "K14",
+      "documents": [
+        {
+          "document_id": "D15",
+          "revision": "L2",
+          "sheet": "評価",
+          "cells": {
+            "B2": "寸法評価",
+            "B4": "測定結果",
+            "B5": "CD",
+            "B6": "nm",
+            "G8": 199,
+            "H8": 202,
+            "F8": "断面の上部で測定した。",
+            "F9": "断面の底部で測定した。"
+          },
+          "edges": [
+            {
+              "kind": "group",
+              "source": "B4",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "header",
+              "source": "B5",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "unit",
+              "source": "B6",
+              "targets": [
+                "G8",
+                "H8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F8",
+              "targets": [
+                "G8"
+              ]
+            },
+            {
+              "kind": "note",
+              "source": "F9",
+              "targets": [
+                "H8"
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "o27",
+          "document_id": "D15",
+          "revision": "L2",
+          "sheet": "評価",
+          "cell": "G8"
+        },
+        {
+          "id": "o28",
+          "document_id": "D15",
+          "revision": "L3",
+          "sheet": "評価",
+          "cell": "H8"
+        }
+      ]
+    }
+  ]
+}

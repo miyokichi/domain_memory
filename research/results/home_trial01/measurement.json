@@ -1,0 +1,189 @@
+{
+  "synthetic": true,
+  "shadow": true,
+  "can_publish": false,
+  "can_decide": false,
+  "host": "192.168.11.12:8080",
+  "model": "qwen3.8-flash-next",
+  "temperature": 0,
+  "requests": 2,
+  "automatic_retries": 0,
+  "limit_seconds_per_run": 120,
+  "model_role": "propose a bottom-note mark and verbatim quote only",
+  "experiments": [
+    {
+      "command": "home_cli.py demo --runtime little-agent --model qwen3.8-flash-next",
+      "exit_code": 2,
+      "record_type": "transcribed CLI advice before single JSON fence handling",
+      "advice": {
+        "model": "qwen3.8-flash-next",
+        "runtime": "little-agent",
+        "agent_ran": true,
+        "status": "failed",
+        "reply_sha256": "f0725d527cda32d20ba8758610826786e6b40433143261b40392db4635cd65d8",
+        "error": "JSONDecodeError",
+        "errno": null,
+        "requests": 1,
+        "connections": 1,
+        "seconds": 9.162,
+        "payload_sha256": "10a50d0671e90a2f3dd961c5093068c5f26dabda70eef16bf542780eafbf5fff"
+      }
+    },
+    {
+      "command": "home_cli.py check moved --stage revised --runtime little-agent --model qwen3.8-flash-next --json",
+      "exit_code": 0,
+      "record_type": "parsed CLI JSON after single JSON fence handling",
+      "output": {
+        "synthetic": true,
+        "shadow": true,
+        "can_publish": false,
+        "can_decide": false,
+        "checks": [
+          {
+            "synthetic": true,
+            "shadow": true,
+            "can_publish": false,
+            "can_decide": false,
+            "scope": "PAN1",
+            "scope_status": "confirmed",
+            "snapshot_id": "01c81ecd02b21cdfbc5e9fa3c3ffacbf7821354c43c8854d88128905dc973805",
+            "hold_reason": null,
+            "grounded": true,
+            "selected_cell": "測定結果!E4",
+            "measurement_nm": "201",
+            "limit_nm": "202",
+            "numeric": {
+              "result": "NG",
+              "margin_nm": "-1"
+            },
+            "support_sets": [
+              [
+                "confirmation:K01",
+                "obs:23481e56d62c5db87b2fa965b9b0bb2da1c547fad63de501132bfd4a47603cb1",
+                "obs:4d21b176f589d186fa769a6b5848815b109b8370e4e4f393f4cfdd4b03d2f7e3",
+                "rule:home-L2",
+                "source:3b3bd4d0b3fed6e9d42f766d97edc44d10c945fb12b4ed6cc5195f22efe3ae43"
+              ]
+            ],
+            "rule_refs": [
+              "K01",
+              "home-L2"
+            ],
+            "sample": "moved",
+            "branch": "revised",
+            "source_revision": "1",
+            "source_sha256": "3b3bd4d0b3fed6e9d42f766d97edc44d10c945fb12b4ed6cc5195f22efe3ae43",
+            "source_id": "lab-sheet-moved",
+            "lot": "HOME-17",
+            "events": [
+              {
+                "event_id": "home-limit",
+                "synthetic": true,
+                "kind": "limit",
+                "scope": "PAN1",
+                "new_rule_id": "home-L2",
+                "limit_nm": "202",
+                "replaces": "L1"
+              }
+            ],
+            "evidence": [
+              {
+                "cell": "測定結果!E3",
+                "key": {
+                  "lot": "HOME-17",
+                  "revision": "1",
+                  "mark": "X"
+                },
+                "value": "218",
+                "unit": "nm",
+                "status": "ok",
+                "eligibility": "forbidden",
+                "reason": "selector_mismatch",
+                "notes": [
+                  {
+                    "raw": "対象Viaの上部で測定した平均値。",
+                    "key": {
+                      "lot": "HOME-17",
+                      "revision": "1",
+                      "mark": "X"
+                    },
+                    "cells": {
+                      "lot": "注記台帳!A2",
+                      "revision": "注記台帳!B2",
+                      "mark": "注記台帳!C2",
+                      "raw": "注記台帳!D2"
+                    },
+                    "cell": "注記台帳!D2",
+                    "quote": "対象Viaの上部で測定した平均値。",
+                    "span": [
+                      0,
+                      17
+                    ],
+                    "sha256": "3b3bd4d0b3fed6e9d42f766d97edc44d10c945fb12b4ed6cc5195f22efe3ae43"
+                  }
+                ],
+                "rejected_notes": []
+              },
+              {
+                "cell": "測定結果!E4",
+                "key": {
+                  "lot": "HOME-17",
+                  "revision": "1",
+                  "mark": "Y"
+                },
+                "value": "201",
+                "unit": "nm",
+                "status": "ok",
+                "eligibility": "eligible",
+                "reason": "selector_match",
+                "notes": [
+                  {
+                    "raw": "対象Viaの底部で測定した平均値。",
+                    "key": {
+                      "lot": "HOME-17",
+                      "revision": "1",
+                      "mark": "Y"
+                    },
+                    "cells": {
+                      "lot": "注記台帳!A3",
+                      "revision": "注記台帳!B3",
+                      "mark": "注記台帳!C3",
+                      "raw": "注記台帳!D3"
+                    },
+                    "cell": "注記台帳!D3",
+                    "quote": "対象Viaの底部で測定した平均値。",
+                    "span": [
+                      0,
+                      17
+                    ],
+                    "sha256": "3b3bd4d0b3fed6e9d42f766d97edc44d10c945fb12b4ed6cc5195f22efe3ae43"
+                  }
+                ],
+                "rejected_notes": []
+              }
+            ],
+            "result": "NG"
+          }
+        ],
+        "advice": {
+          "model": "qwen3.8-flash-next",
+          "runtime": "little-agent",
+          "agent_ran": true,
+          "status": "verified_candidate",
+          "reply_sha256": "f0725d527cda32d20ba8758610826786e6b40433143261b40392db4635cd65d8",
+          "format": "json_fence",
+          "candidate": {
+            "mark": "Y",
+            "quote": "対象Viaの底部で測定した平均値。"
+          },
+          "requests": 1,
+          "connections": 1,
+          "seconds": 8.273,
+          "payload_sha256": "10a50d0671e90a2f3dd961c5093068c5f26dabda70eef16bf542780eafbf5fff"
+        },
+        "advice_check_index": 0
+      }
+    }
+  ],
+  "offline_checks": "Offline candidate fixture matched the first reply SHA-256. After the second request, no-query guards for unsupported scope, withdrawn evidence and U were tested offline only."
+}

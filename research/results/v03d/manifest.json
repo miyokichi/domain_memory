@@ -1,0 +1,81 @@
+{
+  "after": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+  "agents": {
+    "agent_scripted": {
+      "calls": 12,
+      "cited": 12,
+      "controls": 2,
+      "failures": 0,
+      "proposals": 0,
+      "reads": 12,
+      "repeats": 0,
+      "retrieved": 12,
+      "seconds": null,
+      "sent": 0,
+      "steps": 26,
+      "tool_errors": 0,
+      "trials": 12,
+      "unknown_questions": 0,
+      "unnecessary": 0
+    }
+  },
+  "before": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+  "definition_sha256": "430f18e780afbef91f816c1e9b60caf20a45b25432c529c4d225cb904291cb13",
+  "definition_version": "lab-D.1",
+  "files": {
+    "agent_scripted.json": "b7198f084d0ee972b685e74192a17f1c109da2c033d363d71de961ca6d221585",
+    "agent_scripted.responses.json": "56a0a7a9875a90f0f860fa495506304cb25bfba98f8f7d380a619bd17cbf7bde",
+    "agent_scripted.trace.json": "7c6e5f3fd067daa50ab9a5641ddd68cd92034ec59394124e49500835a54c1a64",
+    "before.json": "3e588a28e79706b58e31609b2a6febaf7697b31babe00dd7eee6d024aeeeb5fc",
+    "evidence.json": "d62e40c78172f1f2aebe14dc5e3129561e2f93f709b8527f2585b45b7baea869",
+    "failures.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "fixed.json": "060bebb2732f01dce4510f958a4d37d6a42ff75e5d62a3e024b9fbeb00cbb25d",
+    "fixed.responses.json": "56a0a7a9875a90f0f860fa495506304cb25bfba98f8f7d380a619bd17cbf7bde",
+    "links_only.json": "1b6a89c9fd5e54dd678fe1034f02b9cc445811ef2bb8df859bbe99b02ba85b8e",
+    "literal.json": "5daa2070d67eb508028dc11e4dbab71cd8493dd649d7605c2352c7992348e631",
+    "literal.responses.json": "68950e14567d84f74406a054f8c49e9e3ca30d721f20285239bb7ae7d8cce1e4",
+    "replay.json": "b19cf01cd7c0390c5873627d852c3a90a3c69c370e867e10012681726a602f89",
+    "replay.responses.json": "56a0a7a9875a90f0f860fa495506304cb25bfba98f8f7d380a619bd17cbf7bde",
+    "requirements.json": "ecc5ed86a6ca53f51a9263a8abe9b54255ca3150d1f87735becd8c3ec63d12cf",
+    "run_example.json": "af86ba3a4aeb34d016a68f17416bc7daaea153e99e7965ccbb41d1963b4e0793"
+  },
+  "local_status": "not_run_no_loopback_model_selected",
+  "methods": {
+    "agent_scripted": {
+      "calls": 8,
+      "failures": 0,
+      "predictions_sha256": "b7198f084d0ee972b685e74192a17f1c109da2c033d363d71de961ca6d221585",
+      "seconds": null
+    },
+    "fixed": {
+      "calls": 8,
+      "failures": 0,
+      "predictions_sha256": "060bebb2732f01dce4510f958a4d37d6a42ff75e5d62a3e024b9fbeb00cbb25d",
+      "seconds": null
+    },
+    "links_only": {
+      "calls": 0,
+      "failures": 0,
+      "predictions_sha256": "1b6a89c9fd5e54dd678fe1034f02b9cc445811ef2bb8df859bbe99b02ba85b8e",
+      "seconds": null
+    },
+    "literal": {
+      "calls": 8,
+      "failures": 0,
+      "predictions_sha256": "5daa2070d67eb508028dc11e4dbab71cd8493dd649d7605c2352c7992348e631",
+      "seconds": null
+    },
+    "replay": {
+      "calls": 8,
+      "failures": 0,
+      "predictions_sha256": "b19cf01cd7c0390c5873627d852c3a90a3c69c370e867e10012681726a602f89",
+      "seconds": null
+    }
+  },
+  "model": null,
+  "port": null,
+  "prompt_version": "D2.1",
+  "replay_sha256": "56a0a7a9875a90f0f860fa495506304cb25bfba98f8f7d380a619bd17cbf7bde",
+  "source_count": 12,
+  "temperature": null
+}

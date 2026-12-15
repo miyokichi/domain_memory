@@ -1,0 +1,71 @@
+{
+  "S01": {
+    "kind": "candidate_for_refinement",
+    "pairs": [
+      [
+        "S01-1",
+        "S01-2"
+      ]
+    ]
+  },
+  "S02": {
+    "kind": "insufficient_evidence",
+    "pairs": []
+  },
+  "S03": {
+    "kind": "no_contrast",
+    "pairs": []
+  },
+  "S04": {
+    "kind": "candidate_for_refinement",
+    "pairs": [
+      [
+        "S04-1",
+        "S04-2"
+      ]
+    ]
+  },
+  "S05": {
+    "kind": "existing_distinction",
+    "pairs": []
+  },
+  "S06": {
+    "kind": "evidence_conflict",
+    "pairs": []
+  },
+  "S07a": {
+    "kind": "different_scope",
+    "pairs": []
+  },
+  "S07b": {
+    "kind": "different_scope",
+    "pairs": []
+  },
+  "S07c": {
+    "kind": "different_scope",
+    "pairs": []
+  },
+  "S08": {
+    "kind": "insufficient_evidence",
+    "pairs": []
+  },
+  "S09": {
+    "kind": "candidate_for_refinement",
+    "pairs": [
+      [
+        "S09-1",
+        "S09-2"
+      ]
+    ]
+  },
+  "S10": {
+    "kind": "candidate_for_refinement",
+    "additional_kinds": ["evidence_conflict"],
+    "pairs": [
+      [
+        "S10-2",
+        "S10-3"
+      ]
+    ]
+  }
+}

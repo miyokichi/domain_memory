@@ -1,0 +1,165 @@
+[
+  {
+    "case": "T01",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1000",
+      "1001",
+      "1010",
+      "1011"
+    ],
+    "first": "c"
+  },
+  {
+    "case": "T02",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1010",
+      "1011"
+    ],
+    "first": "d"
+  },
+  {
+    "case": "T03",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1000",
+      "1001"
+    ],
+    "first": "d"
+  },
+  {
+    "case": "T04",
+    "action": "candidate_only",
+    "tables": [
+      "1010"
+    ],
+    "first": null
+  },
+  {
+    "case": "T05",
+    "action": "candidate_only",
+    "tables": [
+      "1001"
+    ],
+    "first": null
+  },
+  {
+    "case": "T06",
+    "action": "candidate_only",
+    "tables": [
+      "1000"
+    ],
+    "first": null
+  },
+  {
+    "case": "T07",
+    "action": "candidate_only",
+    "tables": [
+      "1011"
+    ],
+    "first": null
+  },
+  {
+    "case": "T08",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1010",
+      "1011"
+    ],
+    "first": "d"
+  },
+  {
+    "case": "T09",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1000",
+      "1001",
+      "1010",
+      "1011"
+    ],
+    "first": "c"
+  },
+  {
+    "case": "T10",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1000",
+      "1001",
+      "1010",
+      "1011"
+    ],
+    "first": "cd"
+  },
+  {
+    "case": "T11",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1000",
+      "1001",
+      "1010",
+      "1011"
+    ],
+    "first": "d"
+  },
+  {
+    "case": "T12",
+    "action": "seek_new_source",
+    "tables": [
+      "1000",
+      "1001",
+      "1010",
+      "1011"
+    ],
+    "first": null
+  },
+  {
+    "case": "T13",
+    "action": "evidence_conflict",
+    "tables": [],
+    "first": null
+  },
+  {
+    "case": "T14",
+    "action": "missing_dimension_or_conflict",
+    "tables": [],
+    "first": null
+  },
+  {
+    "case": "T15",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1000",
+      "1001",
+      "1010",
+      "1011"
+    ],
+    "first": "c"
+  },
+  {
+    "case": "T16",
+    "action": "missing_dimension_or_conflict",
+    "tables": [],
+    "first": null
+  },
+  {
+    "case": "T17",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1000",
+      "1001",
+      "1010",
+      "1011"
+    ],
+    "first": "c"
+  },
+  {
+    "case": "T18",
+    "action": "inspect_disagreement",
+    "tables": [
+      "1001",
+      "1011"
+    ],
+    "first": "c"
+  }
+]

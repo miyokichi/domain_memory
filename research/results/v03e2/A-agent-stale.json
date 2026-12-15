@@ -1,0 +1,146 @@
+{
+  "mode": "agent",
+  "rows": [
+    {
+      "cell": "測定結果!F16",
+      "id": "M28",
+      "lot": "L-44",
+      "mark": "ζ",
+      "note": null,
+      "quote": null,
+      "revision": "R2",
+      "status": "error",
+      "value": 209
+    },
+    {
+      "cell": "測定結果!F13",
+      "id": "M25",
+      "lot": "L-43",
+      "mark": "κ",
+      "note": null,
+      "quote": null,
+      "revision": "R2",
+      "status": "error",
+      "value": 193
+    },
+    {
+      "cell": "測定結果!F10",
+      "id": "M22",
+      "lot": "L-41",
+      "mark": "β",
+      "note": null,
+      "quote": null,
+      "revision": "R2",
+      "status": "error",
+      "value": 205
+    },
+    {
+      "cell": "測定結果!F12",
+      "id": "M24",
+      "lot": "L-42",
+      "mark": "α",
+      "note": null,
+      "quote": null,
+      "revision": "R2",
+      "status": "error",
+      "value": 219
+    },
+    {
+      "cell": "測定結果!F9",
+      "id": "M21",
+      "lot": "L-41",
+      "mark": "α",
+      "note": null,
+      "quote": null,
+      "revision": "R2",
+      "status": "error",
+      "value": 205
+    },
+    {
+      "cell": "測定結果!F11",
+      "features": {
+        "X1": [
+          "known",
+          "底部",
+          3
+        ],
+        "X2": [
+          "known",
+          "平均値",
+          14
+        ]
+      },
+      "id": "M23",
+      "lot": "L-42",
+      "mark": "β",
+      "note": "注記台帳!E17",
+      "quote": "断面の底部を測定した。5点の平均値を報告した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 191
+    },
+    {
+      "cell": "測定結果!F15",
+      "features": {
+        "X1": [
+          "unknown",
+          null,
+          null
+        ],
+        "X2": [
+          "known",
+          "平均値",
+          10
+        ]
+      },
+      "id": "M27",
+      "lot": "L-44",
+      "mark": "γ",
+      "note": "注記台帳!E14",
+      "quote": "表の上部に断面測定の平均値を記載した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 195
+    },
+    {
+      "cell": "測定結果!F14",
+      "features": {
+        "X1": [
+          "known",
+          "底部",
+          3
+        ],
+        "X2": [
+          "novel",
+          "中央値",
+          15
+        ]
+      },
+      "id": "M26",
+      "lot": "L-43",
+      "mark": "δ",
+      "note": "注記台帳!E11",
+      "quote": "断面の底部を測定した。記録値は中央値。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 202
+    },
+    {
+      "id": "M29",
+      "status": "not_in_trial"
+    },
+    {
+      "id": "M30",
+      "status": "not_in_trial"
+    },
+    {
+      "id": "M31",
+      "status": "not_in_trial"
+    },
+    {
+      "id": "M32",
+      "status": "not_in_trial"
+    }
+  ],
+  "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+}

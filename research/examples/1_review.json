@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "review_id": "demo1",
+  "session_id": "demo",
+  "focus": "",
+  "new_from": 1,
+  "log": [
+    {
+      "id": "demo1:log",
+      "role": "user",
+      "text": "GDR.pdf A §3 2026-01-01 から実測200 nm以上",
+      "sequence": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "demo1:1",
+      "kind": "decision",
+      "status": "ready",
+      "title": "Via判定",
+      "scope": "P1 etch STD",
+      "statement": "GDR.pdf A §3 2026-01-01 から実測200 nm以上",
+      "reuse": "判定時",
+      "pending_reason": null,
+      "documents": [
+        {
+          "source": "GDR.pdf",
+          "revision": "A",
+          "location": "§3",
+          "log_ids": [
+            "demo1:log"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "log_id": "demo1:log",
+          "quote": "GDR.pdf A §3 2026-01-01 から実測200 nm以上"
+        }
+      ]
+    }
+  ]
+}

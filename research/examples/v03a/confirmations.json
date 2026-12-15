@@ -1,0 +1,864 @@
+{
+  "confirmations": [
+    {
+      "id": "f-S01-1",
+      "observation_id": "S01-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S01-1",
+      "quote": "sheet-S01.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S01-2",
+      "observation_id": "S01-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S01-2",
+      "quote": "sheet-S01.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S02-1",
+      "observation_id": "S02-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S02-1",
+      "quote": "sheet-S02.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S03-1",
+      "observation_id": "S03-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S03-1",
+      "quote": "sheet-S03.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S03-2",
+      "observation_id": "S03-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S03-2",
+      "quote": "sheet-S03.xlsx r7 評価!H8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S04-1",
+      "observation_id": "S04-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S04-1",
+      "quote": "sheet-S04.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S04-2",
+      "observation_id": "S04-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S04-2",
+      "quote": "sheet-S04.xlsx r7 評価!H8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S05-1",
+      "observation_id": "S05-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S05-1",
+      "quote": "sheet-S05.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S05-2",
+      "observation_id": "S05-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S05-2",
+      "quote": "sheet-S05.xlsx r7 評価!H8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S06-1",
+      "observation_id": "S06-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S06-1",
+      "quote": "sheet-S06.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S06-2",
+      "observation_id": "S06-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S06-2",
+      "quote": "sheet-S06.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S06-1-second",
+      "observation_id": "S06-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S06-1-second",
+      "quote": "sheet-S06.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S07a-1",
+      "observation_id": "S07a-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S07a-1",
+      "quote": "sheet-S07a.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S07a-2",
+      "observation_id": "S07a-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo3:1",
+        "revision": "B"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S07a-2",
+      "quote": "sheet-S07a.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S07b-1",
+      "observation_id": "S07b-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S07b-1",
+      "quote": "sheet-S07b.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S07b-2",
+      "observation_id": "S07b-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S07b-2",
+      "quote": "sheet-S07b.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S07c-1",
+      "observation_id": "S07c-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S07c-1",
+      "quote": "sheet-S07c.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S07c-2",
+      "observation_id": "S07c-2",
+      "purpose": "line_monitoring",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S07c-2",
+      "quote": "sheet-S07c.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S08-1",
+      "observation_id": "S08-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S08-1",
+      "quote": "sheet-S08.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S08-2",
+      "observation_id": "S08-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S08-2",
+      "quote": "sheet-S08.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S09-1",
+      "observation_id": "S09-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S09-1",
+      "quote": "sheet-S09.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S09-2",
+      "observation_id": "S09-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S09-2",
+      "quote": "another.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S10-1",
+      "observation_id": "S10-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S10-1",
+      "quote": "sheet-S10.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S10-2",
+      "observation_id": "S10-2",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S10-2",
+      "quote": "sheet-S10.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "f-S10-3",
+      "observation_id": "S10-3",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "evidence_id": "e-S10-3",
+      "quote": "sheet-S10.xlsx r7 評価!I8 はこの用途で使用可。"
+    },
+    {
+      "id": "f-S10-1-second",
+      "observation_id": "S10-1",
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "evidence_id": "e-S10-1-second",
+      "quote": "sheet-S10.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e-S01-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S01-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S01.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S01.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S01-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S01-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S01.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S01.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S02-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S02-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S02.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S02.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S03-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S03-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S03.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S03.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S03-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S03-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S03.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S03.xlsx r7 評価!H8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S04-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S04-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S04.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S04.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S04-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S04-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S04.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S04.xlsx r7 評価!H8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S05-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S05-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S05.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S05.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S05-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S05-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S05.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S05.xlsx r7 評価!H8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S06-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S06-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S06.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S06.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S06-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S06-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S06.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S06.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S06-1-second",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S06-1-second",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S06.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S06.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S07a-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S07a-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S07a.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S07a.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S07a-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S07a-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S07a.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo3:1",
+        "revision": "B"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S07a.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S07b-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S07b-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S07b.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S07b.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S07b-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S07b-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S07b.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S07b.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S07c-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S07c-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S07c.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S07c.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S07c-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S07c-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S07c.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "line_monitoring",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S07c.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S08-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S08-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S08.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S08.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S08-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S08-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S08.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S08.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S09-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S09-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S09.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S09.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S09-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S09-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "another.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "another.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S10-1",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S10-1",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S10.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S10.xlsx r7 評価!G8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S10-2",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S10-2",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S10.xlsx",
+        "revision": "r7",
+        "location": "評価!H8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S10.xlsx r7 評価!H8 はこの用途で使用禁止。"
+    },
+    {
+      "id": "e-S10-3",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S10-3",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S10.xlsx",
+        "revision": "r7",
+        "location": "評価!I8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "allowed",
+      "text": "sheet-S10.xlsx r7 評価!I8 はこの用途で使用可。"
+    },
+    {
+      "id": "e-S10-1-second",
+      "source": "合成確認票",
+      "revision": "1",
+      "location": "S10-1-second",
+      "confirmed": true,
+      "reviewer": "synthetic-reviewer",
+      "origin": "human",
+      "target": {
+        "source": "sheet-S10.xlsx",
+        "revision": "r7",
+        "location": "評価!G8"
+      },
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "eligibility": "forbidden",
+      "text": "sheet-S10.xlsx r7 評価!G8 はこの用途で使用禁止。"
+    }
+  ]
+}

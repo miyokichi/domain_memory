@@ -16,3 +16,7 @@ mcp.json
 !examples/mcp.json
 .vscode/
 .pytest_cache/
+/build/
+/dist/
+*.egg-info/
+/results/

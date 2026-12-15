@@ -1,0 +1,1 @@
+{"can_decide":false,"can_publish":false,"error":"NameError: hashlib missing in temporary copy helper before any tests","resolution":"Imported hashlib in the temporary helper, then staged a fresh disposable copy. No experiment started.","shadow":true,"stage":"precheck_copy","synthetic":true}

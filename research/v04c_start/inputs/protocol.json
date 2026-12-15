@@ -1,0 +1,129 @@
+{
+  "protocol": "DM4C-synthetic-01",
+  "mode": "offline_shadow",
+  "known": [
+    "B",
+    "T",
+    "D"
+  ],
+  "domains": {
+    "D24": [
+      0,
+      1,
+      2
+    ],
+    "D32": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "state_order": [
+    "has_B",
+    "has_T",
+    "has_D",
+    "other_count"
+  ],
+  "order": "ascending_lexicographic",
+  "common_atoms": {
+    "has": [
+      "B",
+      "T",
+      "D"
+    ],
+    "size_eq": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "allow_literal_negation": true,
+  "max_terms": 3,
+  "arms": {
+    "G0": {
+      "max_literals_per_term": 3,
+      "add_atoms": []
+    },
+    "G1": {
+      "max_literals_per_term": 3,
+      "add_atoms": [
+        [
+          "other_eq",
+          1
+        ]
+      ]
+    },
+    "W4": {
+      "max_literals_per_term": 4,
+      "add_atoms": [],
+      "diagnostic_only": true
+    }
+  },
+  "max_term_combinations_per_pool": 200000000,
+  "old_evidence": [
+    "seed0",
+    "seed1",
+    "seed2",
+    "seed3",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "q01",
+    "q02",
+    "q03",
+    "q04"
+  ],
+  "tracks": [
+    {
+      "id": "N0",
+      "purpose": "N9",
+      "teach": false
+    },
+    {
+      "id": "N1",
+      "purpose": "N9",
+      "teach": true
+    },
+    {
+      "id": "M",
+      "purpose": "M4",
+      "teach": false
+    }
+  ],
+  "budgets": [
+    0,
+    1,
+    2
+  ],
+  "order_of_release": [
+    "c01",
+    "c02"
+  ],
+  "response_mode": "exogenous_prefix",
+  "cost_per_confirmation": 1,
+  "branch_events": {
+    "R1": [
+      "withdraw_c02"
+    ],
+    "R2": [
+      "withdraw_c02",
+      "withdraw_c01"
+    ],
+    "RT": [
+      "withdraw_teaching_only"
+    ]
+  },
+  "projection": "unanimity_otherwise_hold",
+  "max_external_requests": 0,
+  "can_decide": false,
+  "can_publish": false
+}

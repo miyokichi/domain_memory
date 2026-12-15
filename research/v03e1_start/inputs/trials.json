@@ -1,0 +1,145 @@
+{
+  "workbook_sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26",
+  "trials": [
+    {
+      "trial": "R01",
+      "observation": "M28",
+      "initial": "stale"
+    },
+    {
+      "trial": "R02",
+      "observation": "M22",
+      "initial": "empty"
+    },
+    {
+      "trial": "R03",
+      "observation": "M26",
+      "initial": "empty"
+    },
+    {
+      "trial": "R04",
+      "observation": "M27",
+      "initial": "fresh"
+    },
+    {
+      "trial": "R05",
+      "observation": "M25",
+      "initial": "stale"
+    },
+    {
+      "trial": "R06",
+      "observation": "M27",
+      "initial": "empty"
+    },
+    {
+      "trial": "R07",
+      "observation": "M21",
+      "initial": "empty"
+    },
+    {
+      "trial": "R08",
+      "observation": "M22",
+      "initial": "stale"
+    },
+    {
+      "trial": "R09",
+      "observation": "M25",
+      "initial": "empty"
+    },
+    {
+      "trial": "R10",
+      "observation": "M32",
+      "initial": "empty"
+    },
+    {
+      "trial": "R11",
+      "observation": "M26",
+      "initial": "fresh"
+    },
+    {
+      "trial": "R12",
+      "observation": "M25",
+      "initial": "fresh"
+    },
+    {
+      "trial": "R13",
+      "observation": "M31",
+      "initial": "empty"
+    },
+    {
+      "trial": "R14",
+      "observation": "M28",
+      "initial": "fresh"
+    },
+    {
+      "trial": "R15",
+      "observation": "M21",
+      "initial": "fresh"
+    },
+    {
+      "trial": "R16",
+      "observation": "M24",
+      "initial": "stale"
+    },
+    {
+      "trial": "R17",
+      "observation": "M23",
+      "initial": "empty"
+    },
+    {
+      "trial": "R18",
+      "observation": "M22",
+      "initial": "fresh"
+    },
+    {
+      "trial": "R19",
+      "observation": "M21",
+      "initial": "stale"
+    },
+    {
+      "trial": "R20",
+      "observation": "M23",
+      "initial": "stale"
+    },
+    {
+      "trial": "R21",
+      "observation": "M27",
+      "initial": "stale"
+    },
+    {
+      "trial": "R22",
+      "observation": "M24",
+      "initial": "fresh"
+    },
+    {
+      "trial": "R23",
+      "observation": "M28",
+      "initial": "empty"
+    },
+    {
+      "trial": "R24",
+      "observation": "M24",
+      "initial": "empty"
+    },
+    {
+      "trial": "R25",
+      "observation": "M26",
+      "initial": "stale"
+    },
+    {
+      "trial": "R26",
+      "observation": "M29",
+      "initial": "empty"
+    },
+    {
+      "trial": "R27",
+      "observation": "M30",
+      "initial": "empty"
+    },
+    {
+      "trial": "R28",
+      "observation": "M23",
+      "initial": "fresh"
+    }
+  ]
+}

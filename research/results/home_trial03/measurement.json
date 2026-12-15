@@ -1,0 +1,878 @@
+{
+  "synthetic": true,
+  "shadow": true,
+  "can_publish": false,
+  "can_decide": false,
+  "data": [
+    {
+      "decision": {
+        "synthetic": true,
+        "shadow": true,
+        "can_publish": false,
+        "can_decide": false,
+        "case_id": "A01",
+        "policy": "D",
+        "snapshot_id": "642f702e23e6b1efffc74ac97b357d35524f115fde8e814483f50ee95e0a0279",
+        "knowledge_stage": "V0",
+        "execution_status": "ok",
+        "scope": "PBN1",
+        "scope_status": "unconfirmed",
+        "representation": "fine",
+        "hypothesis_ids": [
+          "B",
+          "T"
+        ],
+        "entry": "hold",
+        "eligibility": [
+          {
+            "id": "91d21a33bef267a587480a5e46ff22f232e355da05a5ee964654cf881d4ab0f6",
+            "cell": "測定結果!E3",
+            "status": "unknown",
+            "reason": "no_selector"
+          },
+          {
+            "id": "1b28c17b5819ac2753f7aa382a900ff716b86eb18feb7838a875f181ef2af929",
+            "cell": "測定結果!E4",
+            "status": "unknown",
+            "reason": "no_selector"
+          }
+        ],
+        "selected_observation_id": null,
+        "selected_cell": null,
+        "measurement_nm": null,
+        "limit_nm": null,
+        "numeric": null,
+        "hold_reason": "unconfirmed",
+        "support_sets": [],
+        "rule_refs": [],
+        "source_refs": {
+          "case_id": "A01",
+          "effective_date": "2026-12-01",
+          "family": "B",
+          "format_revision": "1",
+          "head": "1",
+          "knowledge_as_of": "V0",
+          "line": "L1",
+          "lot_id": "TEST-31",
+          "mode": "N",
+          "process": "CD-CHECK",
+          "product": "VIA-SIM",
+          "purpose": "P",
+          "source_id": "SYN-A01",
+          "source_revision": "1",
+          "source_sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a",
+          "measurements": [
+            {
+              "role": "実測",
+              "item": "CD",
+              "value": "218",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-31",
+                "revision": "1",
+                "mark": "X"
+              },
+              "cells": {
+                "lot": "測定結果!A3",
+                "revision": "測定結果!B3",
+                "mark": "測定結果!G3",
+                "role": "測定結果!C3",
+                "item": "測定結果!D3",
+                "value": "測定結果!E3",
+                "unit": "測定結果!F3"
+              },
+              "sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a",
+              "sheet": "測定結果",
+              "cell": "測定結果!E3",
+              "unit_cell": "測定結果!F3",
+              "mark_cell": "測定結果!G3",
+              "id": "91d21a33bef267a587480a5e46ff22f232e355da05a5ee964654cf881d4ab0f6",
+              "notes": [
+                {
+                  "raw": "対象Viaの上部で測定した平均値。",
+                  "key": {
+                    "lot": "TEST-31",
+                    "revision": "1",
+                    "mark": "X"
+                  },
+                  "cells": {
+                    "lot": "注記台帳!A2",
+                    "revision": "注記台帳!B2",
+                    "mark": "注記台帳!C2",
+                    "raw": "注記台帳!D2"
+                  },
+                  "cell": "注記台帳!D2",
+                  "quote": "対象Viaの上部で測定した平均値。",
+                  "span": [
+                    0,
+                    17
+                  ],
+                  "sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a"
+                }
+              ],
+              "position": "T",
+              "statistic": "A",
+              "rejected_notes": [],
+              "status": "ok"
+            },
+            {
+              "role": "実測",
+              "item": "CD",
+              "value": "201",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-31",
+                "revision": "1",
+                "mark": "Y"
+              },
+              "cells": {
+                "lot": "測定結果!A4",
+                "revision": "測定結果!B4",
+                "mark": "測定結果!G4",
+                "role": "測定結果!C4",
+                "item": "測定結果!D4",
+                "value": "測定結果!E4",
+                "unit": "測定結果!F4"
+              },
+              "sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a",
+              "sheet": "測定結果",
+              "cell": "測定結果!E4",
+              "unit_cell": "測定結果!F4",
+              "mark_cell": "測定結果!G4",
+              "id": "1b28c17b5819ac2753f7aa382a900ff716b86eb18feb7838a875f181ef2af929",
+              "notes": [
+                {
+                  "raw": "対象Viaの底部で測定した平均値。",
+                  "key": {
+                    "lot": "TEST-31",
+                    "revision": "1",
+                    "mark": "Y"
+                  },
+                  "cells": {
+                    "lot": "注記台帳!A3",
+                    "revision": "注記台帳!B3",
+                    "mark": "注記台帳!C3",
+                    "raw": "注記台帳!D3"
+                  },
+                  "cell": "注記台帳!D3",
+                  "quote": "対象Viaの底部で測定した平均値。",
+                  "span": [
+                    0,
+                    17
+                  ],
+                  "sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a"
+                }
+              ],
+              "position": "B",
+              "statistic": "A",
+              "rejected_notes": [],
+              "status": "ok"
+            }
+          ],
+          "references": [
+            {
+              "role": "設計値",
+              "item": "CD",
+              "value": "240",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-31",
+                "revision": "1",
+                "mark": null
+              },
+              "cells": {
+                "lot": "測定結果!A2",
+                "revision": "測定結果!B2",
+                "mark": "測定結果!G2",
+                "role": "測定結果!C2",
+                "item": "測定結果!D2",
+                "value": "測定結果!E2",
+                "unit": "測定結果!F2"
+              },
+              "sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a",
+              "sheet": "測定結果",
+              "cell": "測定結果!E2",
+              "unit_cell": "測定結果!F2",
+              "mark_cell": "測定結果!G2",
+              "id": "0874055269636e8842c859ab2c894f22565898733ac8f85fc3fa04a4624b2dc4"
+            },
+            {
+              "role": "ターゲット",
+              "item": "CD",
+              "value": "220",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-31",
+                "revision": "1",
+                "mark": null
+              },
+              "cells": {
+                "lot": "測定結果!A5",
+                "revision": "測定結果!B5",
+                "mark": "測定結果!G5",
+                "role": "測定結果!C5",
+                "item": "測定結果!D5",
+                "value": "測定結果!E5",
+                "unit": "測定結果!F5"
+              },
+              "sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a",
+              "sheet": "測定結果",
+              "cell": "測定結果!E5",
+              "unit_cell": "測定結果!F5",
+              "mark_cell": "測定結果!G5",
+              "id": "c3fb1e6ed359770bf7b0fa87669add9583091ee3214d5100b508445ff2d92e3f"
+            },
+            {
+              "role": "規定下限表示",
+              "item": "CD",
+              "value": "200",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-31",
+                "revision": "1",
+                "mark": null
+              },
+              "cells": {
+                "lot": "測定結果!A6",
+                "revision": "測定結果!B6",
+                "mark": "測定結果!G6",
+                "role": "測定結果!C6",
+                "item": "測定結果!D6",
+                "value": "測定結果!E6",
+                "unit": "測定結果!F6"
+              },
+              "sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a",
+              "sheet": "測定結果",
+              "cell": "測定結果!E6",
+              "unit_cell": "測定結果!F6",
+              "mark_cell": "測定結果!G6",
+              "id": "4b98c9f43bdc37a565a981d93905fffe3d8784f0af6c1ce4f8ec4d43c2721392"
+            }
+          ],
+          "convention": "対象Viaの同一測定集合について帳票で確定済みの統計量を使用し、再集計しない。"
+        },
+        "trace": {
+          "selector": null,
+          "hypotheses": [
+            "B",
+            "T"
+          ],
+          "paths": [],
+          "confirmed": [],
+          "votes": {
+            "PBN1": []
+          },
+          "basis": "none",
+          "status": "unconfirmed",
+          "hypothesis_status": "investigating"
+        },
+        "basis": "none",
+        "grounded": false
+      },
+      "question": "PBN1 の使用位置と有効な確認記録を確認してください。",
+      "agent": {
+        "agent_ran": true,
+        "agent_turns": 2,
+        "can_decide": false,
+        "can_publish": false,
+        "connections": 1,
+        "final_answer": {
+          "A01": {
+            "decision_sha256": "32e8731386bdfbd29e6782f44452f2c5f8a44785d21c357f3d3b9864ebc43bf6",
+            "hold_reason": "unconfirmed",
+            "limit_nm": null,
+            "measurement_nm": null,
+            "numeric": null,
+            "question": "PBN1 の使用位置と有効な確認記録を確認してください。",
+            "quote_evidence": [
+              {
+                "cell": "測定結果!E3",
+                "note": "注記台帳!D2",
+                "position": "T",
+                "quote": "対象Viaの上部で測定した平均値。"
+              },
+              {
+                "cell": "測定結果!E4",
+                "note": "注記台帳!D3",
+                "position": "B",
+                "quote": "対象Viaの底部で測定した平均値。"
+              }
+            ],
+            "rule_refs": [],
+            "selected": null,
+            "source_sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a"
+          },
+          "U01": {
+            "decision_sha256": "c0e82a5db9ee4a0d4a696cc44c0e30da2cd0bbabf983dbf3ee8506f86b3373f1",
+            "hold_reason": null,
+            "limit_nm": "200",
+            "measurement_nm": "218",
+            "numeric": {
+              "margin_nm": "18",
+              "result": "OK"
+            },
+            "question": null,
+            "quote_evidence": [
+              {
+                "cell": "測定結果!E3",
+                "note": "注記台帳!D2",
+                "position": "T",
+                "quote": "対象Viaの上部で測定した平均値。"
+              },
+              {
+                "cell": "測定結果!E4",
+                "note": "注記台帳!D3",
+                "position": "B",
+                "quote": "対象Viaの底部で測定した平均値。"
+              }
+            ],
+            "rule_refs": [
+              "K02",
+              "L1"
+            ],
+            "selected": "測定結果!E3",
+            "source_sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef"
+          }
+        },
+        "final_origin": "deterministic_tool",
+        "http": 200,
+        "model": "qwen3.8-flash-next",
+        "proposal": {
+          "arguments": {
+            "ids": [
+              "A01",
+              "U01"
+            ]
+          },
+          "name": "inspect_cases",
+          "origin": "qwen3.8-flash-next"
+        },
+        "request_sha256": "551cd50bb6eb7ff1d82e3684e587eaad41d7a3ce69e0bed904a97f30b1953ffa",
+        "requests": 1,
+        "response_sha256": "7b5407ff5aafe7e6cd0b40d24ae36a14069b26edc04fda67eab6f7b66aca3854",
+        "second_turn": "harness",
+        "seconds": 6.7041,
+        "shadow": true,
+        "status": "ok",
+        "synthetic": true,
+        "tool_calls": [
+          {
+            "arguments": {
+              "ids": [
+                "A01",
+                "U01"
+              ]
+            },
+            "name": "inspect_cases",
+            "output": {
+              "A01": {
+                "decision_sha256": "32e8731386bdfbd29e6782f44452f2c5f8a44785d21c357f3d3b9864ebc43bf6",
+                "hold_reason": "unconfirmed",
+                "limit_nm": null,
+                "measurement_nm": null,
+                "numeric": null,
+                "question": "PBN1 の使用位置と有効な確認記録を確認してください。",
+                "quote_evidence": [
+                  {
+                    "cell": "測定結果!E3",
+                    "note": "注記台帳!D2",
+                    "position": "T",
+                    "quote": "対象Viaの上部で測定した平均値。"
+                  },
+                  {
+                    "cell": "測定結果!E4",
+                    "note": "注記台帳!D3",
+                    "position": "B",
+                    "quote": "対象Viaの底部で測定した平均値。"
+                  }
+                ],
+                "rule_refs": [],
+                "selected": null,
+                "source_sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a"
+              },
+              "U01": {
+                "decision_sha256": "c0e82a5db9ee4a0d4a696cc44c0e30da2cd0bbabf983dbf3ee8506f86b3373f1",
+                "hold_reason": null,
+                "limit_nm": "200",
+                "measurement_nm": "218",
+                "numeric": {
+                  "margin_nm": "18",
+                  "result": "OK"
+                },
+                "question": null,
+                "quote_evidence": [
+                  {
+                    "cell": "測定結果!E3",
+                    "note": "注記台帳!D2",
+                    "position": "T",
+                    "quote": "対象Viaの上部で測定した平均値。"
+                  },
+                  {
+                    "cell": "測定結果!E4",
+                    "note": "注記台帳!D3",
+                    "position": "B",
+                    "quote": "対象Viaの底部で測定した平均値。"
+                  }
+                ],
+                "rule_refs": [
+                  "K02",
+                  "L1"
+                ],
+                "selected": "測定結果!E3",
+                "source_sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef"
+              }
+            },
+            "output_sha256": "16d9f2b3ce5fa7e5f805b705afd5858790424c1a26571994a201d343182fe5ad"
+          }
+        ],
+        "verified": true
+      },
+      "history_id": 4
+    },
+    {
+      "decision": {
+        "synthetic": true,
+        "shadow": true,
+        "can_publish": false,
+        "can_decide": false,
+        "case_id": "U01",
+        "policy": "D",
+        "snapshot_id": "642f702e23e6b1efffc74ac97b357d35524f115fde8e814483f50ee95e0a0279",
+        "knowledge_stage": "V0",
+        "execution_status": "ok",
+        "scope": "UAN1",
+        "scope_status": "confirmed",
+        "representation": "fine",
+        "hypothesis_ids": [
+          "T"
+        ],
+        "entry": "selected",
+        "eligibility": [
+          {
+            "id": "f88a5e6216eea754de92e703917ff4dd4d9af569242d70d528676216bbd3c8b6",
+            "cell": "測定結果!E3",
+            "status": "eligible",
+            "reason": "selector_match"
+          },
+          {
+            "id": "4e83a7c920140e7cd9fc3429ff165ab2ac3c4950cc2c99b85ad591a87e43a102",
+            "cell": "測定結果!E4",
+            "status": "forbidden",
+            "reason": "selector_mismatch"
+          }
+        ],
+        "selected_observation_id": "f88a5e6216eea754de92e703917ff4dd4d9af569242d70d528676216bbd3c8b6",
+        "selected_cell": "測定結果!E3",
+        "measurement_nm": "218",
+        "limit_nm": "200",
+        "numeric": {
+          "result": "OK",
+          "margin_nm": "18"
+        },
+        "hold_reason": null,
+        "support_sets": [
+          [
+            "confirmation:K02",
+            "obs:4e83a7c920140e7cd9fc3429ff165ab2ac3c4950cc2c99b85ad591a87e43a102",
+            "obs:f88a5e6216eea754de92e703917ff4dd4d9af569242d70d528676216bbd3c8b6",
+            "rule:L1",
+            "source:274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef"
+          ]
+        ],
+        "rule_refs": [
+          "K02",
+          "L1"
+        ],
+        "source_refs": {
+          "case_id": "U01",
+          "effective_date": "2026-12-01",
+          "family": "A",
+          "format_revision": "1",
+          "head": "1",
+          "knowledge_as_of": "V0",
+          "line": "L1",
+          "lot_id": "TEST-34",
+          "mode": "N",
+          "process": "CD-CHECK",
+          "product": "VIA-SIM",
+          "purpose": "U",
+          "source_id": "SYN-U01",
+          "source_revision": "1",
+          "source_sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef",
+          "measurements": [
+            {
+              "role": "実測",
+              "item": "CD",
+              "value": "218",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-34",
+                "revision": "1",
+                "mark": "X"
+              },
+              "cells": {
+                "lot": "測定結果!A3",
+                "revision": "測定結果!B3",
+                "mark": "測定結果!G3",
+                "role": "測定結果!C3",
+                "item": "測定結果!D3",
+                "value": "測定結果!E3",
+                "unit": "測定結果!F3"
+              },
+              "sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef",
+              "sheet": "測定結果",
+              "cell": "測定結果!E3",
+              "unit_cell": "測定結果!F3",
+              "mark_cell": "測定結果!G3",
+              "id": "f88a5e6216eea754de92e703917ff4dd4d9af569242d70d528676216bbd3c8b6",
+              "notes": [
+                {
+                  "raw": "対象Viaの上部で測定した平均値。",
+                  "key": {
+                    "lot": "TEST-34",
+                    "revision": "1",
+                    "mark": "X"
+                  },
+                  "cells": {
+                    "lot": "注記台帳!A2",
+                    "revision": "注記台帳!B2",
+                    "mark": "注記台帳!C2",
+                    "raw": "注記台帳!D2"
+                  },
+                  "cell": "注記台帳!D2",
+                  "quote": "対象Viaの上部で測定した平均値。",
+                  "span": [
+                    0,
+                    17
+                  ],
+                  "sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef"
+                }
+              ],
+              "position": "T",
+              "statistic": "A",
+              "rejected_notes": [],
+              "status": "ok"
+            },
+            {
+              "role": "実測",
+              "item": "CD",
+              "value": "207",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-34",
+                "revision": "1",
+                "mark": "Y"
+              },
+              "cells": {
+                "lot": "測定結果!A4",
+                "revision": "測定結果!B4",
+                "mark": "測定結果!G4",
+                "role": "測定結果!C4",
+                "item": "測定結果!D4",
+                "value": "測定結果!E4",
+                "unit": "測定結果!F4"
+              },
+              "sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef",
+              "sheet": "測定結果",
+              "cell": "測定結果!E4",
+              "unit_cell": "測定結果!F4",
+              "mark_cell": "測定結果!G4",
+              "id": "4e83a7c920140e7cd9fc3429ff165ab2ac3c4950cc2c99b85ad591a87e43a102",
+              "notes": [
+                {
+                  "raw": "対象Viaの底部で測定した平均値。",
+                  "key": {
+                    "lot": "TEST-34",
+                    "revision": "1",
+                    "mark": "Y"
+                  },
+                  "cells": {
+                    "lot": "注記台帳!A3",
+                    "revision": "注記台帳!B3",
+                    "mark": "注記台帳!C3",
+                    "raw": "注記台帳!D3"
+                  },
+                  "cell": "注記台帳!D3",
+                  "quote": "対象Viaの底部で測定した平均値。",
+                  "span": [
+                    0,
+                    17
+                  ],
+                  "sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef"
+                }
+              ],
+              "position": "B",
+              "statistic": "A",
+              "rejected_notes": [],
+              "status": "ok"
+            }
+          ],
+          "references": [
+            {
+              "role": "設計値",
+              "item": "CD",
+              "value": "240",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-34",
+                "revision": "1",
+                "mark": null
+              },
+              "cells": {
+                "lot": "測定結果!A2",
+                "revision": "測定結果!B2",
+                "mark": "測定結果!G2",
+                "role": "測定結果!C2",
+                "item": "測定結果!D2",
+                "value": "測定結果!E2",
+                "unit": "測定結果!F2"
+              },
+              "sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef",
+              "sheet": "測定結果",
+              "cell": "測定結果!E2",
+              "unit_cell": "測定結果!F2",
+              "mark_cell": "測定結果!G2",
+              "id": "692c643c55562cdc1d2d6b21a46491b7b9a2d2c93c938008d22781637009a63b"
+            },
+            {
+              "role": "ターゲット",
+              "item": "CD",
+              "value": "220",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-34",
+                "revision": "1",
+                "mark": null
+              },
+              "cells": {
+                "lot": "測定結果!A5",
+                "revision": "測定結果!B5",
+                "mark": "測定結果!G5",
+                "role": "測定結果!C5",
+                "item": "測定結果!D5",
+                "value": "測定結果!E5",
+                "unit": "測定結果!F5"
+              },
+              "sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef",
+              "sheet": "測定結果",
+              "cell": "測定結果!E5",
+              "unit_cell": "測定結果!F5",
+              "mark_cell": "測定結果!G5",
+              "id": "d1c67dc9ded5ea7995343125bb7f5791ecc7f49c049c03538f81b236d57d6252"
+            },
+            {
+              "role": "規定下限表示",
+              "item": "CD",
+              "value": "200",
+              "unit": "nm",
+              "key": {
+                "lot": "TEST-34",
+                "revision": "1",
+                "mark": null
+              },
+              "cells": {
+                "lot": "測定結果!A6",
+                "revision": "測定結果!B6",
+                "mark": "測定結果!G6",
+                "role": "測定結果!C6",
+                "item": "測定結果!D6",
+                "value": "測定結果!E6",
+                "unit": "測定結果!F6"
+              },
+              "sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef",
+              "sheet": "測定結果",
+              "cell": "測定結果!E6",
+              "unit_cell": "測定結果!F6",
+              "mark_cell": "測定結果!G6",
+              "id": "86215e8e8d27fe1286d47fbe9ce4f0ce961eac780a738c24cead25cee8940acd"
+            }
+          ],
+          "convention": "対象Viaの同一測定集合について帳票で確定済みの統計量を使用し、再集計しない。"
+        },
+        "trace": {
+          "selector": "T",
+          "hypotheses": [
+            "T"
+          ],
+          "paths": [
+            [
+              "K02"
+            ]
+          ],
+          "confirmed": [
+            "UAN1"
+          ],
+          "votes": {
+            "UAN1": [
+              "T"
+            ]
+          },
+          "basis": "confirmed",
+          "status": "confirmed",
+          "hypothesis_status": "candidate_only"
+        },
+        "basis": "confirmed",
+        "grounded": true
+      },
+      "question": null,
+      "agent": {
+        "agent_ran": true,
+        "agent_turns": 2,
+        "can_decide": false,
+        "can_publish": false,
+        "connections": 1,
+        "final_answer": {
+          "A01": {
+            "decision_sha256": "32e8731386bdfbd29e6782f44452f2c5f8a44785d21c357f3d3b9864ebc43bf6",
+            "hold_reason": "unconfirmed",
+            "limit_nm": null,
+            "measurement_nm": null,
+            "numeric": null,
+            "question": "PBN1 の使用位置と有効な確認記録を確認してください。",
+            "quote_evidence": [
+              {
+                "cell": "測定結果!E3",
+                "note": "注記台帳!D2",
+                "position": "T",
+                "quote": "対象Viaの上部で測定した平均値。"
+              },
+              {
+                "cell": "測定結果!E4",
+                "note": "注記台帳!D3",
+                "position": "B",
+                "quote": "対象Viaの底部で測定した平均値。"
+              }
+            ],
+            "rule_refs": [],
+            "selected": null,
+            "source_sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a"
+          },
+          "U01": {
+            "decision_sha256": "c0e82a5db9ee4a0d4a696cc44c0e30da2cd0bbabf983dbf3ee8506f86b3373f1",
+            "hold_reason": null,
+            "limit_nm": "200",
+            "measurement_nm": "218",
+            "numeric": {
+              "margin_nm": "18",
+              "result": "OK"
+            },
+            "question": null,
+            "quote_evidence": [
+              {
+                "cell": "測定結果!E3",
+                "note": "注記台帳!D2",
+                "position": "T",
+                "quote": "対象Viaの上部で測定した平均値。"
+              },
+              {
+                "cell": "測定結果!E4",
+                "note": "注記台帳!D3",
+                "position": "B",
+                "quote": "対象Viaの底部で測定した平均値。"
+              }
+            ],
+            "rule_refs": [
+              "K02",
+              "L1"
+            ],
+            "selected": "測定結果!E3",
+            "source_sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef"
+          }
+        },
+        "final_origin": "deterministic_tool",
+        "http": 200,
+        "model": "qwen3.8-flash-next",
+        "proposal": {
+          "arguments": {
+            "ids": [
+              "A01",
+              "U01"
+            ]
+          },
+          "name": "inspect_cases",
+          "origin": "qwen3.8-flash-next"
+        },
+        "request_sha256": "551cd50bb6eb7ff1d82e3684e587eaad41d7a3ce69e0bed904a97f30b1953ffa",
+        "requests": 1,
+        "response_sha256": "7b5407ff5aafe7e6cd0b40d24ae36a14069b26edc04fda67eab6f7b66aca3854",
+        "second_turn": "harness",
+        "seconds": 6.7041,
+        "shadow": true,
+        "status": "ok",
+        "synthetic": true,
+        "tool_calls": [
+          {
+            "arguments": {
+              "ids": [
+                "A01",
+                "U01"
+              ]
+            },
+            "name": "inspect_cases",
+            "output": {
+              "A01": {
+                "decision_sha256": "32e8731386bdfbd29e6782f44452f2c5f8a44785d21c357f3d3b9864ebc43bf6",
+                "hold_reason": "unconfirmed",
+                "limit_nm": null,
+                "measurement_nm": null,
+                "numeric": null,
+                "question": "PBN1 の使用位置と有効な確認記録を確認してください。",
+                "quote_evidence": [
+                  {
+                    "cell": "測定結果!E3",
+                    "note": "注記台帳!D2",
+                    "position": "T",
+                    "quote": "対象Viaの上部で測定した平均値。"
+                  },
+                  {
+                    "cell": "測定結果!E4",
+                    "note": "注記台帳!D3",
+                    "position": "B",
+                    "quote": "対象Viaの底部で測定した平均値。"
+                  }
+                ],
+                "rule_refs": [],
+                "selected": null,
+                "source_sha256": "24e0af00e8bd28b42ec2fdcbfc84089da819f779e29e0a50293c758baca17c2a"
+              },
+              "U01": {
+                "decision_sha256": "c0e82a5db9ee4a0d4a696cc44c0e30da2cd0bbabf983dbf3ee8506f86b3373f1",
+                "hold_reason": null,
+                "limit_nm": "200",
+                "measurement_nm": "218",
+                "numeric": {
+                  "margin_nm": "18",
+                  "result": "OK"
+                },
+                "question": null,
+                "quote_evidence": [
+                  {
+                    "cell": "測定結果!E3",
+                    "note": "注記台帳!D2",
+                    "position": "T",
+                    "quote": "対象Viaの上部で測定した平均値。"
+                  },
+                  {
+                    "cell": "測定結果!E4",
+                    "note": "注記台帳!D3",
+                    "position": "B",
+                    "quote": "対象Viaの底部で測定した平均値。"
+                  }
+                ],
+                "rule_refs": [
+                  "K02",
+                  "L1"
+                ],
+                "selected": "測定結果!E3",
+                "source_sha256": "274465778e49b65836f0e14a7e498e58a913c87140d25c6a4f730da2872912ef"
+              }
+            },
+            "output_sha256": "16d9f2b3ce5fa7e5f805b705afd5858790424c1a26571994a201d343182fe5ad"
+          }
+        ],
+        "verified": true
+      },
+      "history_id": 5
+    }
+  ]
+}

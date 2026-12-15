@@ -1,0 +1,20 @@
+{
+  "L7": {
+    "p1": "exclude",
+    "p2": "include",
+    "p3": "exclude",
+    "p4": "include"
+  },
+  "M4": {
+    "p1": "include",
+    "p2": "include",
+    "p3": "exclude",
+    "p4": "include"
+  },
+  "N9": {
+    "p1": "exclude",
+    "p2": "exclude",
+    "p3": "exclude",
+    "p4": "exclude"
+  }
+}

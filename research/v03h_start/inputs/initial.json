@@ -1,0 +1,74 @@
+{
+  "seed": [
+    {
+      "id": "seed0",
+      "methods": [],
+      "answer": "include",
+      "source": "合成実験の追加前提"
+    },
+    {
+      "id": "seed1",
+      "methods": [
+        "B"
+      ],
+      "answer": "include",
+      "source": "合成実験の追加前提"
+    },
+    {
+      "id": "seed2",
+      "methods": [
+        "T"
+      ],
+      "answer": "exclude",
+      "source": "S13-Q2を模した合成設定"
+    },
+    {
+      "id": "seed3",
+      "methods": [
+        "B",
+        "T"
+      ],
+      "answer": "include",
+      "source": "S13-Q3を模した合成設定"
+    }
+  ],
+  "probes": {
+    "p1": [
+      "T",
+      "D"
+    ],
+    "p2": [
+      "B",
+      "D"
+    ],
+    "p3": [
+      "D"
+    ],
+    "p4": [
+      "B",
+      "T",
+      "D"
+    ]
+  },
+  "symbols": {
+    "B": "基準補正",
+    "T": "温度補正",
+    "D": "ドリフト補正"
+  },
+  "challenge3": {
+    "M4": [
+      "p1",
+      "p3"
+    ],
+    "N9": [
+      "p1",
+      "p3",
+      "p2"
+    ],
+    "L7": [
+      "p1",
+      "p3",
+      "p2"
+    ]
+  }
+}

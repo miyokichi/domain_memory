@@ -1,0 +1,232 @@
+{
+  "extractor": "B1-B2.v1",
+  "mode": "confirmed_3a",
+  "cases": [
+    {
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "scope": {
+        "product": "P1",
+        "stage": "etch",
+        "item": "via_diameter",
+        "line": "STD",
+        "report": "寸法評価",
+        "layout": "L2"
+      },
+      "model_version": 4,
+      "case_id": "S01",
+      "pair": [
+        "S01-1",
+        "S01-2"
+      ],
+      "references": [
+        {
+          "source": "sheet-S01.xlsx",
+          "revision": "r7",
+          "location": "評価!G8"
+        },
+        {
+          "source": "sheet-S01.xlsx",
+          "revision": "r7",
+          "location": "評価!H8"
+        }
+      ],
+      "confirmation_ids": [
+        "f-S01-1",
+        "f-S01-2"
+      ],
+      "evidence_ids": [
+        "e-S01-1",
+        "e-S01-2"
+      ],
+      "status": "contrast",
+      "sources": [
+        {
+          "observation_id": "S01-1",
+          "document_id": "sheet-S01.xlsx",
+          "revision": "r7",
+          "sheet": "評価",
+          "cell": "G8",
+          "kind": "note",
+          "quote": "欄外注記 α",
+          "source_cell": null,
+          "field": "source_context"
+        },
+        {
+          "observation_id": "S01-2",
+          "document_id": "sheet-S01.xlsx",
+          "revision": "r7",
+          "sheet": "評価",
+          "cell": "H8",
+          "kind": "note",
+          "quote": "欄外注記 β",
+          "source_cell": null,
+          "field": "source_context"
+        }
+      ],
+      "differences": [
+        {
+          "id": "X1",
+          "kind": "note",
+          "spans": {
+            "S01-1": [
+              5,
+              6,
+              "α"
+            ],
+            "S01-2": [
+              5,
+              6,
+              "β"
+            ]
+          }
+        }
+      ],
+      "templates": {
+        "note": "欄外注記 〈X1〉"
+      },
+      "excluded_reasons": []
+    },
+    {
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "scope": {
+        "product": "P1",
+        "stage": "etch",
+        "item": "via_diameter",
+        "line": "STD",
+        "report": "寸法評価",
+        "layout": "L2"
+      },
+      "model_version": 4,
+      "case_id": "S04",
+      "pair": [
+        "S04-1",
+        "S04-2"
+      ],
+      "references": [
+        {
+          "source": "sheet-S04.xlsx",
+          "revision": "r7",
+          "location": "評価!G8"
+        },
+        {
+          "source": "sheet-S04.xlsx",
+          "revision": "r7",
+          "location": "評価!H8"
+        }
+      ],
+      "confirmation_ids": [
+        "f-S04-1",
+        "f-S04-2"
+      ],
+      "evidence_ids": [
+        "e-S04-1",
+        "e-S04-2"
+      ],
+      "status": "insufficient_context",
+      "sources": [],
+      "differences": [],
+      "reason": "missing_context",
+      "next_action": "各観測に対応する行名・注記とその参照元を取得する"
+    },
+    {
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "scope": {
+        "product": "P1",
+        "stage": "etch",
+        "item": "via_diameter",
+        "line": "STD",
+        "report": "寸法評価",
+        "layout": "L2"
+      },
+      "model_version": 4,
+      "case_id": "S09",
+      "pair": [
+        "S09-1",
+        "S09-2"
+      ],
+      "references": [
+        {
+          "source": "sheet-S09.xlsx",
+          "revision": "r7",
+          "location": "評価!G8"
+        },
+        {
+          "source": "another.xlsx",
+          "revision": "r7",
+          "location": "評価!G8"
+        }
+      ],
+      "confirmation_ids": [
+        "f-S09-1",
+        "f-S09-2"
+      ],
+      "evidence_ids": [
+        "e-S09-1",
+        "e-S09-2"
+      ],
+      "status": "insufficient_context",
+      "sources": [],
+      "differences": [],
+      "reason": "missing_context",
+      "next_action": "各観測に対応する行名・注記とその参照元を取得する"
+    },
+    {
+      "purpose": "via_diameter_lower_bound",
+      "rule_ref": {
+        "id": "demo1:1",
+        "revision": "A"
+      },
+      "scope": {
+        "product": "P1",
+        "stage": "etch",
+        "item": "via_diameter",
+        "line": "STD",
+        "report": "寸法評価",
+        "layout": "L2"
+      },
+      "model_version": 4,
+      "case_id": "S10",
+      "pair": [
+        "S10-2",
+        "S10-3"
+      ],
+      "references": [
+        {
+          "source": "sheet-S10.xlsx",
+          "revision": "r7",
+          "location": "評価!H8"
+        },
+        {
+          "source": "sheet-S10.xlsx",
+          "revision": "r7",
+          "location": "評価!I8"
+        }
+      ],
+      "confirmation_ids": [
+        "f-S10-2",
+        "f-S10-3"
+      ],
+      "evidence_ids": [
+        "e-S10-2",
+        "e-S10-3"
+      ],
+      "status": "insufficient_context",
+      "sources": [],
+      "differences": [],
+      "reason": "missing_context",
+      "next_action": "各観測に対応する行名・注記とその参照元を取得する"
+    }
+  ]
+}

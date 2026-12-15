@@ -1,0 +1,138 @@
+{
+  "mode": "links_only",
+  "rows": [
+    {
+      "cell": "測定結果!F9",
+      "id": "M21",
+      "lot": "L-41",
+      "mark": "α",
+      "note": "注記台帳!E16",
+      "quote": "断面の底部で測定し、最小値を記録した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 205
+    },
+    {
+      "cell": "測定結果!F10",
+      "id": "M22",
+      "lot": "L-41",
+      "mark": "β",
+      "note": "注記台帳!E12",
+      "quote": "断面の上部で測定し、最小値を記録した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 205
+    },
+    {
+      "cell": "測定結果!F11",
+      "id": "M23",
+      "lot": "L-42",
+      "mark": "β",
+      "note": "注記台帳!E17",
+      "quote": "断面の底部を測定した。5点の平均値を報告した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 191
+    },
+    {
+      "cell": "測定結果!F12",
+      "id": "M24",
+      "lot": "L-42",
+      "mark": "α",
+      "note": "注記台帳!E9",
+      "quote": "上部で断面を測定し、平均値を帳票に転記した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 219
+    },
+    {
+      "cell": "測定結果!F13",
+      "id": "M25",
+      "lot": "L-43",
+      "mark": "κ",
+      "note": "注記台帳!E18",
+      "quote": "断面の中央部で測定し、最小値を記録した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 193
+    },
+    {
+      "cell": "測定結果!F14",
+      "id": "M26",
+      "lot": "L-43",
+      "mark": "δ",
+      "note": "注記台帳!E11",
+      "quote": "断面の底部を測定した。記録値は中央値。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 202
+    },
+    {
+      "cell": "測定結果!F15",
+      "id": "M27",
+      "lot": "L-44",
+      "mark": "γ",
+      "note": "注記台帳!E14",
+      "quote": "表の上部に断面測定の平均値を記載した。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 195
+    },
+    {
+      "cell": "測定結果!F16",
+      "id": "M28",
+      "lot": "L-44",
+      "mark": "ζ",
+      "note": "注記台帳!E20",
+      "quote": "断面の底部で測定した。別試料の平均値は参考欄にある。",
+      "revision": "R2",
+      "status": "linked",
+      "value": 209
+    },
+    {
+      "cell": "測定結果!F17",
+      "id": "M29",
+      "lot": "L-45",
+      "mark": "ρ",
+      "note": null,
+      "quote": null,
+      "revision": "R2",
+      "status": "revision_mismatch",
+      "value": 206
+    },
+    {
+      "cell": "測定結果!F18",
+      "id": "M30",
+      "lot": "L-45",
+      "mark": "ξ",
+      "note": null,
+      "quote": null,
+      "revision": "R2",
+      "status": "not_found",
+      "value": 198
+    },
+    {
+      "cell": "測定結果!F19",
+      "id": "M31",
+      "lot": "L-46",
+      "mark": "σ",
+      "note": null,
+      "quote": null,
+      "revision": "R2",
+      "status": "conflict",
+      "value": 213
+    },
+    {
+      "cell": "測定結果!F20",
+      "id": "M32",
+      "lot": "L-46",
+      "mark": null,
+      "note": null,
+      "quote": null,
+      "revision": "R2",
+      "status": "missing_key",
+      "value": 194
+    }
+  ],
+  "sha256": "ed9808101319265ba82086921da3524c4f3fc5c8c4c018baadf6305f106a4c26"
+}

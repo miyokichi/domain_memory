@@ -1,0 +1,1 @@
+{"ok":true,"rules":[{"id":"A","rule":"colors A","falsifier":"counter A"},{"id":"B","rule":"colors B","falsifier":"counter B"}],"start":["A","B"],"memory_sha256":"9d9626a07d73e94904783581d7b6ce47afa09de71567bcc2455939cc3e869133"}

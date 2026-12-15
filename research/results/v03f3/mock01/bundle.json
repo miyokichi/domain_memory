@@ -1,0 +1,1 @@
+{"old":{"A":{"r":"include","b":"include"},"B":{"r":"include","b":"exclude"}},"new":{"A":{"y":"include"},"B":{"y":"exclude"}},"plan":{"start":["A","B"],"branches":{"paint":{"log":[{"q":"b","answer":"include","remaining":["A"]}],"remaining":["A"]}}},"facts":{"paper":{"id":"paper","status":"complete","quotes":["yellow"],"reason":null}}}

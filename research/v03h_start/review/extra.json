@@ -1,0 +1,36 @@
+{
+  "symbol": {
+    "E": "照度補正"
+  },
+  "cards": {
+    "r1": [
+      "E"
+    ],
+    "r2": [
+      "B",
+      "E"
+    ],
+    "r3": [
+      "T",
+      "E"
+    ],
+    "r4": [
+      "D",
+      "E"
+    ]
+  },
+  "answers": {
+    "M4": [
+      "exclude",
+      "include",
+      "include",
+      "include"
+    ],
+    "N9": [
+      "exclude",
+      "exclude",
+      "exclude",
+      "exclude"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "4C-probes-v1",
+  "synthetic": true,
+  "scope": "common/purpose",
+  "items": [
+    {
+      "id": "c01",
+      "methods": [
+        "P",
+        "R",
+        "S"
+      ],
+      "complete": true,
+      "question": "本膜の補正がこの3種類だけのとき、この目的の欄に記載できるか。"
+    },
+    {
+      "id": "c02",
+      "methods": [
+        "B",
+        "P",
+        "R",
+        "S"
+      ],
+      "complete": true,
+      "question": "本膜の補正がこの4種類だけのとき、この目的の欄に記載できるか。"
+    }
+  ]
+}

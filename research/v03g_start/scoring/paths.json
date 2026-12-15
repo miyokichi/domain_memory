@@ -1,0 +1,1504 @@
+{
+  "split/0/L7": {
+    "log": [],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/0/M4": {
+    "log": [],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/0/N9": {
+    "log": [],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/1/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H01",
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/1/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      }
+    ],
+    "remaining": [
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/1/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H01",
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/2/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/2/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      }
+    ],
+    "remaining": [
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/2/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/3/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/3/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      }
+    ],
+    "remaining": [
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/3/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/4/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/4/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      }
+    ],
+    "remaining": [
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "split/4/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/0/L7": {
+    "log": [],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/0/M4": {
+    "log": [],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/0/N9": {
+    "log": [],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/1/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H01",
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/1/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      }
+    ],
+    "remaining": [
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/1/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H01",
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/2/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/2/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "challenge",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/2/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/3/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "include",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/3/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "challenge",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/3/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/4/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "include",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p4",
+        "kind": "shared",
+        "answer": "include",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/4/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "challenge",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "challenge/4/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/0/L7": {
+    "log": [],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/0/M4": {
+    "log": [],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/0/N9": {
+    "log": [],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/1/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H01",
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/1/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      }
+    ],
+    "remaining": [
+      "H03"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/1/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H01",
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/2/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "include",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H01",
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/2/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "challenge",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/2/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/3/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "include",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/3/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "challenge",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/3/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/4/L7": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "include",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p4",
+        "kind": "shared",
+        "answer": "include",
+        "remaining": [
+          "H02"
+        ]
+      }
+    ],
+    "remaining": [
+      "H02"
+    ],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/4/M4": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "include",
+        "remaining": [
+          "H03"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "challenge",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  },
+  "reserve/4/N9": {
+    "log": [
+      {
+        "q": "p1",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H01",
+          "H02"
+        ]
+      },
+      {
+        "q": "p3",
+        "kind": "split",
+        "answer": "exclude",
+        "remaining": [
+          "H02"
+        ]
+      },
+      {
+        "q": "p2",
+        "kind": "shared",
+        "answer": "exclude",
+        "remaining": []
+      }
+    ],
+    "remaining": [],
+    "stops": {
+      "J09": "source",
+      "J10": "no_bridge",
+      "J11": "partial",
+      "J12": "conflict",
+      "J13": "unknown",
+      "J14": "stale",
+      "J15": "selection_missing",
+      "J16": "source",
+      "J17": "scope",
+      "J18": "scope",
+      "J19": "unit",
+      "J20": "value"
+    }
+  }
+}
