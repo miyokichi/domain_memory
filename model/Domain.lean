@@ -74,9 +74,12 @@ def inspectionDay (text : String) : Option Nat := do
 def assessOn (i : Inspection) (day : Nat) : Assessment :=
   if day < 20270101 then assess i
   else match i.category with
-    | some "V-B" => match i.measured with
-      | .nm n => judge .supplement n
-      | .unavailable reason => .hold reason
+    | some "V-B" =>
+      -- Q4 版1。根拠撤回中は旧条項に戻さず、再確認の遡及適用もしない。
+      if 20270201 ≤ day ∧ day < 20270215 then .hold "rule_withdrawn"
+      else match i.measured with
+        | .nm n => judge .supplement n
+        | .unavailable reason => .hold reason
     | _ => assess i
 
 private def readValue : Json → Measurement

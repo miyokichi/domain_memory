@@ -60,6 +60,19 @@ theorem supplement_boundary (i : Inspection) (n : Nat) (lo : 215 ≤ n) (hi : n 
 #guard inspectionDay "2027-02-29" == none
 #guard inspectionDay "2026-12-31" == some 20261231
 
+theorem withdrawn (i : Inspection) (d : Nat) (lo : 20270201 ≤ d) (hi : d < 20270215) :
+    assessOn { i with category := some "V-B" } d = .hold "rule_withdrawn" := by
+  have prior : ¬ d < 20270101 := by omega
+  simp [assessOn, prior, lo, hi]
+
+theorem reconfirmed (i : Inspection) (d n : Nat) (lo : 20270215 ≤ d) :
+    assessOn { i with category := some "V-B", measured := .nm n } d = judge .supplement n := by
+  have prior : ¬ d < 20270101 := by omega
+  simp [assessOn, prior, Nat.not_lt_of_ge lo]
+
+theorem dated_fields_irrelevant (i : Inspection) (id : Option String) (x y : Option JsonNumber) (d : Nat) :
+    assessOn { i with via := id, designDiameterNm := x, diameterNm := y } d = assessOn i d := rfl
+
 -- A single diameter in the source is not automatically a measurement.
 #guard match readInspection (Json.mkObj [("diameter_nm", 100), ("design_diameter_nm", 180),
                                         ("measured_diameter_nm", 240)]) with

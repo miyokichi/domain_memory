@@ -106,7 +106,8 @@
       "dialogues/Q1.md": "7fd9338c7af50c84cb95578c5559e6c5a632d644e662a980de1075c879204c4d",
       "observations/O1.md": "4e7de6d45dd5f39029c6a15766a581ffa50dd13f74e37444498f5e136b1e74b0",
       "dialogues/Q2.md": "2e9f2a22ac3b60871336a0b3436e3203327c9a0dda647b579126131382e584fa",
-      "dialogues/Q3.md": "3be2ab16582424d0a23d9aa6bbff9e89c584fef6bd3e2bad0c21592a4de36a02"
+      "dialogues/Q3.md": "3be2ab16582424d0a23d9aa6bbff9e89c584fef6bd3e2bad0c21592a4de36a02",
+      "dialogues/Q4.md": "94db2a1da90ae8ccde1a3bfe817e4617f81548592ecc234b84eec430e078e09e"
     },
     "unresolved": [
       "合成以外の適用、対象外の区分、2026年・2027年以外の規定は未確認。"
@@ -114,6 +115,31 @@
     "validation": [
       "候補で型・公理依存・14定理と入力検査4件を確認。47件成功、従来39件の期待値変更なし。",
       "検査日による切替、別の識別名、欠測、対象外の日付、V-A 不変を確認。"
+    ]
+  },
+  {
+    "id": "S7",
+    "status": "accepted-demo",
+    "before": "a28887e127452b4decab3d7f8aff4f32a391ce69",
+    "base_sha256": "fda228a7579b36ca8e868e453ef68d367183964c10e91a0d7d567f4e1646f00e",
+    "model_sha256": "7652d0d6728e8d301df8075a1e446a7bd843ac0278e2e4ed04e08d9dd36fcebc",
+    "operation": "Specialize",
+    "affected_model": "model/Domain.lean — assessment by inspection date",
+    "reason": "Q4 版1 回答1〜3。V-B の追補の適用根拠が一時撤回された。過去の値への復帰も、再確認の遡及適用もしない。",
+    "scope": "合成 LAB-7 第1版。日付省略は追補前の試算。指定できる検査日は2026〜2027年。V-A は §2、V-B は2026年 §3、2027年 追補1 §3、ただし2027-02-01〜02-14は V-B のみ規定撤回で保留。",
+    "evidence": {
+      "dialogues/Q1.md": "7fd9338c7af50c84cb95578c5559e6c5a632d644e662a980de1075c879204c4d",
+      "observations/O1.md": "4e7de6d45dd5f39029c6a15766a581ffa50dd13f74e37444498f5e136b1e74b0",
+      "dialogues/Q2.md": "2e9f2a22ac3b60871336a0b3436e3203327c9a0dda647b579126131382e584fa",
+      "dialogues/Q3.md": "3be2ab16582424d0a23d9aa6bbff9e89c584fef6bd3e2bad0c21592a4de36a02",
+      "dialogues/Q4.md": "94db2a1da90ae8ccde1a3bfe817e4617f81548592ecc234b84eec430e078e09e"
+    },
+    "unresolved": [
+      "合成以外の適用、対象外の区分、2026年・2027年以外の規定は未確認。"
+    ],
+    "validation": [
+      "候補の型・公理依存・17定理と入力検査4件、回帰53件成功。従来47件は不変。",
+      "旧版と1512入力を比較。V-B の該当期間108入力だけ保留理由または結果を変更し、ほか1404入力に変化なし。"
     ]
   }
 ]

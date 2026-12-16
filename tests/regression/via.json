@@ -45,5 +45,11 @@
   {"id":"no-date","input":{"category":"V-A","measured_diameter_nm":217,"inspection_date":null},"expect":{"status":"hold","reason":"unconfirmed_inspection_date"}},
   {"id":"bad-date","input":{"category":"V-B","measured_diameter_nm":218,"inspection_date":"2027-02-29"},"expect":{"status":"hold","reason":"unconfirmed_inspection_date"}},
   {"id":"outside-period","input":{"category":"V-B","measured_diameter_nm":220,"inspection_date":"2028-01-01"},"expect":{"status":"hold","reason":"unconfirmed_inspection_date"}},
-  {"id":"dated-no-cd","input":{"category":"V-B","inspection_date":"2027-01-22"},"expect":{"status":"hold","reason":"missing_measurement"}}
+  {"id":"dated-no-cd","input":{"category":"V-B","inspection_date":"2027-01-22"},"expect":{"status":"hold","reason":"missing_measurement"}},
+  {"id":"before-withdrawal","input":{"category":"V-B","measured_diameter_nm":218,"inspection_date":"2027-01-31"},"expect":{"status":"OK","rule":"LAB-7 第1版 追補1 §3","measured_diameter_nm":218}},
+  {"id":"withdrawn","input":{"category":"V-B","measured_diameter_nm":218,"inspection_date":"2027-02-01"},"expect":{"status":"hold","reason":"rule_withdrawn"}},
+  {"id":"withdrawn-end","input":{"category":"V-B","measured_diameter_nm":216,"inspection_date":"2027-02-14"},"expect":{"status":"hold","reason":"rule_withdrawn"}},
+  {"id":"withdrawn-missing","input":{"category":"V-B","inspection_date":"2027-02-05"},"expect":{"status":"hold","reason":"rule_withdrawn"}},
+  {"id":"reconfirmed","input":{"category":"V-B","measured_diameter_nm":218,"inspection_date":"2027-02-15"},"expect":{"status":"OK","rule":"LAB-7 第1版 追補1 §3","measured_diameter_nm":218}},
+  {"id":"unaffected-A","input":{"category":"V-A","measured_diameter_nm":208,"inspection_date":"2027-02-10"},"expect":{"status":"OK","rule":"LAB-7 第1版 §2","measured_diameter_nm":208}}
 ]
