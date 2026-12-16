@@ -1,0 +1,14 @@
+[
+  {"id":"T01","status":"NG","source":"P","nm":205,"rule":"LAB-7 第1版 §2","reason":null},
+  {"id":"T02","status":"OK","source":"P","nm":207,"rule":"LAB-7 第1版 §2","reason":null},
+  {"id":"T03","status":"OK","source":"P","nm":211,"rule":"LAB-7 第1版 §2","reason":null},
+  {"id":"T04","status":"hold","source":null,"nm":null,"rule":null,"reason":"scope"},
+  {"id":"T05","status":"NG","source":"M","nm":206,"rule":"LAB-7 第1版 §2","reason":null},
+  {"id":"T06","status":"OK","source":"M","nm":220,"rule":"LAB-7 第1版 §2","reason":null},
+  {"id":"T07","status":"hold","source":null,"nm":null,"rule":null,"reason":"missing"},
+  {"id":"T08","status":"hold","source":null,"nm":null,"rule":null,"reason":"ambiguous"},
+  {"id":"T09","status":"hold","source":null,"nm":null,"rule":null,"reason":"scope"},
+  {"id":"T10","status":"hold","source":null,"nm":null,"rule":null,"reason":"mapping"},
+  {"id":"T11","status":"hold","source":null,"nm":null,"rule":null,"reason":"unit"},
+  {"id":"T12","status":"OK","source":"S","nm":207,"rule":"LAB-7 第1版 §2","reason":null}
+]
