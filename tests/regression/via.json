@@ -1,0 +1,6 @@
+[
+  {"id":"A-1","input":{"via":"A","diameter_nm":240},"expect":{"status":"hold","reason":"unconfirmed_rule"}},
+  {"id":"A-2","input":{"via":"B","diameter_nm":180},"expect":{"status":"hold","reason":"unconfirmed_rule"}},
+  {"id":"unknown-input","input":{},"expect":{"status":"hold","reason":"unconfirmed_rule"}},
+  {"id":"no-label-leak","input":{"via":"A","diameter_nm":180,"status":"OK"},"expect":{"status":"hold","reason":"unconfirmed_rule"}}
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "S1",
+    "status": "accepted-demo",
+    "before": "73124366f33c2f1dfc032674ecae54bc83c30b15",
+    "base_sha256": "c3e286c0475066267c102511eb73ba25b9640d7c8910675dd53adfc9fad8cb7b",
+    "model_sha256": "93a6641c3b31888cb8c3d769a6f21a89b6d3b138c248fdd965259007d7df222e",
+    "operation": "Add",
+    "affected_model": "model/Domain.lean — Inspection, Assessment, assess",
+    "reason": "A 版1の2行を入力属性と観測された出力に分ける。判断手順が未確認のため観測ラベルの再生はしない。",
+    "scope": "合成資料 A。径の列の単位は nm。規則未確認の間は全件保留。",
+    "evidence": {
+      "documents/A.md": "2596fa91581767ae57325dccd7abdb59892a190d78b7b67964782cd835395eb1"
+    },
+    "unresolved": [
+      "径が下限以上という仮説なら下限は (180,240] のどこでもよい。Via ごとに異なる説明も残る。",
+      "Via A が 180 nm、B が 240 nm ならどうなるか。径の意味、適用対象、基準値と等号の扱いは何か。"
+    ],
+    "validation": [
+      "型検査と全入力の保留の証明に成功。観測を規則と混同しないことを確認。",
+      "開発4件成功。未完の証明、警告を抑制した未完の証明、未使用の公理の負例を各1件拒否。実務妥当性は未確認。"
+    ]
+  }
+]
