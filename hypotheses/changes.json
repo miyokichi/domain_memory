@@ -43,5 +43,29 @@
       "全件保留の証明、未分類・設計・実測の独立保持、未分類の代用禁止を確認。",
       "開発7件成功。既存4件に退行なし。実務妥当性は未確認。"
     ]
+  },
+  {
+    "id": "S3",
+    "status": "accepted-demo",
+    "before": "2a886075b2d82e71983033579bf330ff7df8efd0",
+    "base_sha256": "e9714f427e3099f2b2793f4d7e8f377b2dd366d9088f471a47b528c523a0e749",
+    "model_sha256": "febb270a7ebc51879b0ab1763d942c6929d6fae9cdc4f25cc5ed4f0805990f5f",
+    "operation": "Refine",
+    "affected_model": "model/Domain.lean — Measurement, Inspection, judge, assess, readInspection, Assessment.toJson",
+    "reason": "模擬回答 Q1 版1の回答1〜4で、対象区分、判定に使う径、下限、等号、欠損時の扱いを確認した。設計との差の上限という仮説は質問例と矛盾する。",
+    "scope": "合成規定 LAB-7 第1版 §2。Q1 時点では V-A と V-B の加工後実測径だけを 207 nm と比較する。区分や実測が不明なら保留。",
+    "evidence": {
+      "documents/A.md": "2596fa91581767ae57325dccd7abdb59892a190d78b7b67964782cd835395eb1",
+      "documents/B.md": "ae99d1f66bcfba662d381d0a89ff4abd2c016e4004b83c9a9ec3defde69199a3",
+      "dialogues/Q1.md": "7fd9338c7af50c84cb95578c5559e6c5a632d644e662a980de1075c879204c4d"
+    },
+    "unresolved": [
+      "資料 A の区分と径の意味は不明。Q1 は架空の対話で、規定原本や実業務の承認ではない。",
+      "未対応の追加項目、配列1件、207.0 のような小数表記は保留。上流で重複を消した入力の復元はできない。"
+    ],
+    "validation": [
+      "型検査、証明8件、3欄の入力検査2件、開発31件に成功。既存7件の保留理由を規則未確認から区分不足へ変更。合否への変更なし。",
+      "Q1 の区分を明示すると B の2行に一致。独立した転移・実務妥当性は未確認。"
+    ]
   }
 ]
