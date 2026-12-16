@@ -24,6 +24,10 @@ def require(condition, message):
 def lean(folder, *args, data=""):
     # Keep the pinned toolchain, but never load a previous project's .olean files.
     env = {**os.environ, "LEAN_PATH": str(folder)}
+    # The Windows launcher and the host can resolve different default home directories.
+    home = Path.home() / ".elan"
+    if home.is_dir():
+        env.setdefault("ELAN_HOME", str(home))
     result = subprocess.run(
         ["lean", "-DwarningAsError=true", *args], input=data, cwd=folder, env=env,
         encoding="utf-8", capture_output=True, timeout=90,

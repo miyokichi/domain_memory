@@ -4,7 +4,7 @@
 
 ## little_agent で使う
 
-プロジェクト直下で `.\.venv\Scripts\python.exe scripts/little_agent_chat.py` を実行します。末尾に `--check` を付けると外部 LLM を使わず接続試験ができます。[前提と操作例](docs/little-agent.md)
+このPCでは [DomainMemory.cmd](DomainMemory.cmd) をダブルクリックし、付属の合成 Excel を選ぶとチャットが開きます。PowerShell では `.\.venv\Scripts\python.exe scripts/little_agent_chat.py --gui --pick` を実行します。末尾の2つのオプションを `--offline` に替えると外部 LLM を使わずに原票を判定できます。`--check` では little_agent と接続試験をします。[前提と操作例](docs/little-agent.md)
 
 ## 合成の業務モデル
 

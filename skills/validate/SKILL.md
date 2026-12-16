@@ -14,6 +14,8 @@ description: Domain Memory の Lean モデル変更を採用する前に、証�
 
 ## 合成実験の候補を反映するとき
 
+新しい根拠は新しい変更記録だけに追加する。旧版から辞書を流用する場合は入れ子の値も複製する。採用時に Git の親版の採用済み履歴と一致しなければ処理を停止する。規定が変わる場合は、適用期間の直前、初日、最終日、翌日、無関係な区分と識別名を含む入力を検査する。
+
 1. 信頼できる候補だけを対象にする。`hypotheses/Candidate.lean` と `model/Domain.lean` を比較し、`tests/unit/Properties.lean` と `tests/regression/via.json` に新しい性質と事例を追加する。既存の ID と入力は残し、意味のある期待値の変更には根拠を付ける。
 2. `--candidate` の検査と資料の照合を終えたら、[変更記録](../../hypotheses/changes.json)の末尾に今回の記録を追記する。`before` は変更前の `git rev-parse HEAD`、`base_sha256` と `model_sha256` は旧モデルと候補の SHA-256（小文字）。`evidence` は `evidence/` 以下の根拠の相対パスと SHA-256。ファイルは UTF-8・LF。既存事例の期待値を変更した場合は `expected_changes` に変更した ID ごとの理由を記す。検証した範囲に限り状態を `reviewed-demo` とする。未確認の案や保留は別記する。
 3. `python scripts/validate.py --candidate --adopt-demo` を実行する。再検査、親版、根拠、回帰の照合に成功した場合に限り候補を移し、状態を `accepted-demo` にする。採用後に再検査し、モデル・根拠・試験・変更記録だけを指定して Git に保存する。

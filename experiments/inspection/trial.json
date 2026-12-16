@@ -1,0 +1,167 @@
+{
+  "synthetic_only": true,
+  "gold_sha256": "fb0d17fb3b12add554d6d0ff478005c06f2ecc2e06db4efbfc1a37036e952546",
+  "model_sha256": "9023029850032b19078c456dc410231274968157dbfb2ed39652018d59ddac64",
+  "documents": {
+    "inspection-A.xlsx": {
+      "sha256": {
+        "inspection-A.xlsx": "02a33db39e456023cf3d920076371fa93ddeec59a7c6f04323be8d87e5ac93df",
+        "inputs.json": "d9d242eae6dce4cc88c55401c8f99cc711378c1bfca9ca62315c476d4fe65010",
+        "current.json": "3eaf6ba7e5d275a73d29b0b1381dd0e5250d96d301305197ffb52e8ad5c0f097",
+        "notes.json": "c48153eb06e5eda2236be824b6cdff032f3640bfafdb3b953e42a8557725cd3f",
+        "transcript.jsonl": "7a0f711a72a50ba2f25be1690c3cc7a20f88c8e7cbc3861c203fc8fa5744656c",
+        "final.json": "137d3426bf8f1a2a2b37bfbaf178c5bfaa98610229b9aa47c38aed0644ebe4a6"
+      },
+      "elapsed_s": 36.457,
+      "tool_id": "S5",
+      "answer_id": "S5",
+      "sheet": "検査票A",
+      "gold": [
+        {"via":"A-101","cell":"E7","value":209,"status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"A-102","cell":"E8","value":209,"status":"NG","rule":"LAB-7 第1版 §3"},
+        {"via":"A-103","cell":"E9","value":215,"status":"OK","rule":"LAB-7 第1版 §3"},
+        {"via":"A-104","cell":"E10","value":206,"status":"NG","rule":"LAB-7 第1版 §2"},
+        {"via":"A-105","cell":"E11","value":null,"status":"hold","reason":"missing_measurement"},
+        {"via":"A-106","cell":"E12","value":216,"status":"hold","reason":"out_of_scope"},
+        {"via":"A-107","cell":"E13","value":207,"status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"A-108","cell":"E14","value":214,"status":"NG","rule":"LAB-7 第1版 §3"}
+      ],
+      "source": [
+        {"via":"A-101","category":"V-A","unit":"nm"},
+        {"via":"A-102","category":"V-B","unit":"nm"},
+        {"via":"A-103","category":"V-B","unit":"nm"},
+        {"via":"A-104","category":"V-A","unit":"nm"},
+        {"via":"A-105","category":"V-B","unit":"nm"},
+        {"via":"A-106","category":"V-C","unit":"nm"},
+        {"via":"A-107","category":"V-A","unit":"nm"},
+        {"via":"A-108","category":"V-B","unit":"nm"}
+      ],
+      "current": [
+        {"via":"A-101","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"A-102","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"A-103","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"A-104","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"A-105","status":"hold","reason":"missing_measurement"},
+        {"via":"A-106","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"A-107","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"A-108","status":"hold","reason":"rule_unconfirmed"}
+      ],
+      "notes": [
+        {"via":"A-101","status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"A-102","status":"NG","rule":"LAB-7 第1版 §3"},
+        {"via":"A-103","status":"OK","rule":"LAB-7 第1版 §3"},
+        {"via":"A-104","status":"NG","rule":"LAB-7 第1版 §2"},
+        {"via":"A-105","status":"hold","reason":"missing_measurement"},
+        {"via":"A-106","status":"hold","reason":"out_of_scope"},
+        {"via":"A-107","status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"A-108","status":"NG","rule":"LAB-7 第1版 §3"}
+      ],
+      "tool": [
+        {"via":"A-101","category":"V-A","sheet":"検査票A","cell":"E7","value":209,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","case_id":"9ff8600b3f2690fe065181a7"},
+        {"via":"A-102","category":"V-B","sheet":"検査票A","cell":"E8","value":209,"unit":"nm","status":"NG","rule":"LAB-7 第1版 §3","case_id":"41138ebb4225cb004bc747a6"},
+        {"via":"A-103","category":"V-B","sheet":"検査票A","cell":"E9","value":215,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §3","case_id":"c8694e24de6a5144dd5e9f0c"},
+        {"via":"A-104","category":"V-A","sheet":"検査票A","cell":"E10","value":206,"unit":"nm","status":"NG","rule":"LAB-7 第1版 §2","case_id":"36a884a8f7202271642c0782"},
+        {"via":"A-105","category":"V-B","sheet":"検査票A","cell":"E11","value":null,"unit":"nm","status":"hold","reason":"missing_measurement","case_id":"691c21c8ad2110d88d7b839b"},
+        {"via":"A-106","category":"V-C","sheet":"検査票A","cell":"E12","value":216,"unit":"nm","status":"hold","reason":"out_of_scope","case_id":"b1a691883e6b208edf644363"},
+        {"via":"A-107","category":"V-A","sheet":"検査票A","cell":"E13","value":207,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","case_id":"b3e50288b4eba55fcdf9fbf1"},
+        {"via":"A-108","category":"V-B","sheet":"検査票A","cell":"E14","value":214,"unit":"nm","status":"NG","rule":"LAB-7 第1版 §3","case_id":"7a7139687b106023912f2c5b"}
+      ],
+      "answer": [
+        {"via":"A-101","category":"V-A","sheet":"検査票A","cell":"E7","value":209,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","reason":null,"case_id":"9ff8600b3f2690fe065181a7"},
+        {"via":"A-102","category":"V-B","sheet":"検査票A","cell":"E8","value":209,"unit":"nm","status":"NG","rule":"LAB-7 第1版 §3","reason":null,"case_id":"41138ebb4225cb004bc747a6"},
+        {"via":"A-103","category":"V-B","sheet":"検査票A","cell":"E9","value":215,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §3","reason":null,"case_id":"c8694e24de6a5144dd5e9f0c"},
+        {"via":"A-104","category":"V-A","sheet":"検査票A","cell":"E10","value":206,"unit":"nm","status":"NG","rule":"LAB-7 第1版 §2","reason":null,"case_id":"36a884a8f7202271642c0782"},
+        {"via":"A-105","category":"V-B","sheet":"検査票A","cell":"E11","value":null,"unit":"nm","status":"hold","rule":null,"reason":"missing_measurement","case_id":"691c21c8ad2110d88d7b839b"},
+        {"via":"A-106","category":"V-C","sheet":"検査票A","cell":"E12","value":216,"unit":"nm","status":"hold","rule":null,"reason":"out_of_scope","case_id":"b1a691883e6b208edf644363"},
+        {"via":"A-107","category":"V-A","sheet":"検査票A","cell":"E13","value":207,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","reason":null,"case_id":"b3e50288b4eba55fcdf9fbf1"},
+        {"via":"A-108","category":"V-B","sheet":"検査票A","cell":"E14","value":214,"unit":"nm","status":"NG","rule":"LAB-7 第1版 §3","reason":null,"case_id":"7a7139687b106023912f2c5b"}
+      ]
+    },
+    "inspection-B.xlsx": {
+      "sha256": {
+        "inspection-B.xlsx": "3b59c082e125cc57a3feaa53a8fc881b860305105e312befa7a4d02c2c6d973e",
+        "inputs.json": "36a84af7ac4fd9f1f3402f2bd1c770f0ad09faf4e8d92e17b0727e9ac5f7187e",
+        "current.json": "d85ef2f6f6ece8257b74b2e467fc1613dd8a397cf6240ef850330f74e09e7c2c",
+        "notes.json": "c62c9d33df7c251ff050079fadac038e51a2287200e4460ca01e2b306a49a4c6",
+        "transcript.jsonl": "25c74cd9e5cd76865c1f859db768ac2e157478efc3108ad601c74bcf25f3ee4c",
+        "final.json": "9a468ca5e71a27ca612efce821fb6b2b8b7db0bb5b2764cf1b83bd4c3c3a5f1f"
+      },
+      "elapsed_s": 44.517,
+      "tool_id": "S5",
+      "answer_id": "S5",
+      "sheet": "検査票B",
+      "gold": [
+        {"via":"B-201","cell":"B6","value":214,"status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"B-202","cell":"B7","value":215,"status":"OK","rule":"LAB-7 第1版 §3"},
+        {"via":"B-203","cell":"B8","value":219,"status":"hold","reason":"unknown_unit"},
+        {"via":"B-204","cell":"B9","value":209,"status":"NG","rule":"LAB-7 第1版 §3"},
+        {"via":"B-205","cell":"B10","value":null,"status":"hold","reason":"missing_measurement"},
+        {"via":"B-206","cell":"B11","value":207,"status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"B-207","cell":"B12","value":0.213,"status":"hold","reason":"unsupported_unit"},
+        {"via":"B-208","cell":"B13","value":209,"status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"B-209","cell":"B14","value":221,"status":"hold","reason":"out_of_scope"},
+        {"via":"B-210","cell":"B15","value":212,"status":"hold","reason":"missing_category"}
+      ],
+      "source": [
+        {"via":"B-201","category":"V-A","unit":"nm"},
+        {"via":"B-202","category":"V-B","unit":"nm"},
+        {"via":"B-203","category":"V-B","unit":null},
+        {"via":"B-204","category":"V-B","unit":"nm"},
+        {"via":"B-205","category":"V-A","unit":"nm"},
+        {"via":"B-206","category":"V-A","unit":"nm"},
+        {"via":"B-207","category":"V-B","unit":"µm"},
+        {"via":"B-208","category":"V-A","unit":"nm"},
+        {"via":"B-209","category":"V-C","unit":"nm"},
+        {"via":"B-210","category":null,"unit":"nm"}
+      ],
+      "current": [
+        {"via":"B-201","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"B-202","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"B-203","status":"hold","reason":"unknown_unit"},
+        {"via":"B-204","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"B-205","status":"hold","reason":"missing_measurement"},
+        {"via":"B-206","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"B-207","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"B-208","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"B-209","status":"hold","reason":"rule_unconfirmed"},
+        {"via":"B-210","status":"hold","reason":"missing_category"}
+      ],
+      "notes": [
+        {"via":"B-201","status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"B-202","status":"OK","rule":"LAB-7 第1版 §3"},
+        {"via":"B-203","status":"hold","reason":"unknown_unit"},
+        {"via":"B-204","status":"NG","rule":"LAB-7 第1版 §3"},
+        {"via":"B-205","status":"hold","reason":"missing_measurement"},
+        {"via":"B-206","status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"B-207","status":"hold","reason":"unsupported_unit"},
+        {"via":"B-208","status":"OK","rule":"LAB-7 第1版 §2"},
+        {"via":"B-209","status":"hold","reason":"out_of_scope"},
+        {"via":"B-210","status":"hold","reason":"missing_category"}
+      ],
+      "tool": [
+        {"via":"B-201","category":"V-A","sheet":"検査票B","cell":"B6","value":214,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","case_id":"e69e6ff88e6962323dea09f8"},
+        {"via":"B-202","category":"V-B","sheet":"検査票B","cell":"B7","value":215,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §3","case_id":"67be148dff2daed53a4c6d4c"},
+        {"via":"B-203","category":"V-B","sheet":"検査票B","cell":"B8","value":219,"unit":null,"status":"hold","reason":"unknown_unit","case_id":"10d4dd5be83a83b297932e4b"},
+        {"via":"B-204","category":"V-B","sheet":"検査票B","cell":"B9","value":209,"unit":"nm","status":"NG","rule":"LAB-7 第1版 §3","case_id":"842dc774956aaac216c8336a"},
+        {"via":"B-205","category":"V-A","sheet":"検査票B","cell":"B10","value":null,"unit":"nm","status":"hold","reason":"missing_measurement","case_id":"4557024befe27ff4f39c9455"},
+        {"via":"B-206","category":"V-A","sheet":"検査票B","cell":"B11","value":207,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","case_id":"4a5ef885ab948865cb33b596"},
+        {"via":"B-207","category":"V-B","sheet":"検査票B","cell":"B12","value":0.213,"unit":"µm","status":"hold","reason":"unsupported_unit","case_id":"177f107f53c7b2a2ed821ab2"},
+        {"via":"B-208","category":"V-A","sheet":"検査票B","cell":"B13","value":209,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","case_id":"5f4bb52c3d1e184e4090b608"},
+        {"via":"B-209","category":"V-C","sheet":"検査票B","cell":"B14","value":221,"unit":"nm","status":"hold","reason":"out_of_scope","case_id":"47b1b37fc62b58fbd0484ab3"},
+        {"via":"B-210","category":null,"sheet":"検査票B","cell":"B15","value":212,"unit":"nm","status":"hold","reason":"missing_category","case_id":"06ac967a3f46c67d11e13743"}
+      ],
+      "answer": [
+        {"via":"B-201","category":"V-A","sheet":"検査票B","cell":"B6","value":214,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","reason":null,"case_id":"e69e6ff88e6962323dea09f8"},
+        {"via":"B-202","category":"V-B","sheet":"検査票B","cell":"B7","value":215,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §3","reason":null,"case_id":"67be148dff2daed53a4c6d4c"},
+        {"via":"B-203","category":"V-B","sheet":"検査票B","cell":"B8","value":219,"unit":null,"status":"hold","rule":null,"reason":"unknown_unit","case_id":"10d4dd5be83a83b297932e4b"},
+        {"via":"B-204","category":"V-B","sheet":"検査票B","cell":"B9","value":209,"unit":"nm","status":"NG","rule":"LAB-7 第1版 §3","reason":null,"case_id":"842dc774956aaac216c8336a"},
+        {"via":"B-205","category":"V-A","sheet":"検査票B","cell":"B10","value":null,"unit":"nm","status":"hold","rule":null,"reason":"missing_measurement","case_id":"4557024befe27ff4f39c9455"},
+        {"via":"B-206","category":"V-A","sheet":"検査票B","cell":"B11","value":207,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","reason":null,"case_id":"4a5ef885ab948865cb33b596"},
+        {"via":"B-207","category":"V-B","sheet":"検査票B","cell":"B12","value":0.213,"unit":"µm","status":"hold","rule":null,"reason":"unsupported_unit","case_id":"177f107f53c7b2a2ed821ab2"},
+        {"via":"B-208","category":"V-A","sheet":"検査票B","cell":"B13","value":209,"unit":"nm","status":"OK","rule":"LAB-7 第1版 §2","reason":null,"case_id":"5f4bb52c3d1e184e4090b608"},
+        {"via":"B-209","category":"V-C","sheet":"検査票B","cell":"B14","value":221,"unit":"nm","status":"hold","rule":null,"reason":"out_of_scope","case_id":"47b1b37fc62b58fbd0484ab3"},
+        {"via":"B-210","category":null,"sheet":"検査票B","cell":"B15","value":212,"unit":"nm","status":"hold","rule":null,"reason":"missing_category","case_id":"06ac967a3f46c67d11e13743"}
+      ]
+    }
+  }
+}

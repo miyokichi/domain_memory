@@ -4,19 +4,25 @@
 
 [開発指示書](docs/development-directive.md) ｜ [開発基準](AGENTS.md) ｜ [移行記録](docs/migration.md) ｜ [実験記録](experiments/via/README.md)
 
-[次に検証することと実装順](docs/next-steps.md) では、資料の受け取りから、訂正・撤回後に別の案件を判断するまでの試験と完了条件を整理しています。
+[到達点と開発の優先順位](docs/next-steps.md) ｜ [Excel 18件の独立採点](experiments/inspection/results.md) ｜ [規定改訂と撤回の比較](experiments/inspection/dates.md)
 
 ## little_agent から使う
 
-採用済みの合成モデルを [独立した stdio MCP サーバー](docs/little-agent.md) として呼び出せます。Windows で隣に `little_agent` がある場合は、このフォルダで次を実行します。Python 3.10 以上と Lean 4.19.0 が必要です。
+**Windows では [DomainMemory.cmd](DomainMemory.cmd) をダブルクリックし、合成票 [inspection-A.xlsx](examples/inspection/inspection-A.xlsx) を選びます。** little_agent のチャットが開いたら、次のように依頼できます。
+
+> inspection-A.xlsx を原票から判定して。2026-12-31 と 2027-01-01 で合否が変わる行と、その根拠も教えて。
+
+A-103 は検査票Aの E9 が実測 215 nm。規定の下限が変わり、OK から NG になります。D9 は設計値です。指摘を記録した行は同じ原票の再照会で保留し、[別の照合手順](docs/little-agent.md) で確かめます。
+
+前提は Python 3.10 以上、Lean 4.19.0、隣の `little_agent/.venv` とツールを使える LLM の設定です。**チャットの設定先に入力や抽出内容が送られ得ます。合成資料だけを使ってください。** 最初のコマンドは Python と Lean だけで動きます。
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/little_agent_chat.py
+.\.venv\Scripts\python.exe -B -X utf8 scripts/little_agent_chat.py --offline
+.\.venv\Scripts\python.exe -B -X utf8 scripts/little_agent_chat.py --check
+.\.venv\Scripts\python.exe -B -X utf8 scripts/little_agent_chat.py --gui --pick
 ```
 
-チャットで `/mcp` を入力し、`domain_model` が connected になっていれば使えます。例えば「合成規定 LAB-7 第1版で V-A と V-B の加工後実測径がどちらも 209 nm です。Domain Memory で判定し、モデル版と条項を教えて」と依頼します。期待値は V-A が OK、V-B が NG です。
-
-現在はモデルの照会と実行ができます。Excel の自動読取と、会話での訂正を別案件に引き継ぐ機能は今後の検証対象です。合成資料だけを使用してください。[外部 LLM を呼ばない接続試験と他の MCP クライアントへの登録](docs/little-agent.md)
+チャットで `/mcp` を入力して `domain_model` の接続を確認できます。[対応する Excel 書式](docs/inspection-format.md) ｜ [登録する7ツールと訂正方法](docs/little-agent.md) ｜ [独立配布版の起動](docs/runtime.md)
 
 ## 合成デモを直接動かす
 
@@ -31,15 +37,16 @@ printf '%s\n' '{"category":"V-B","measured_diameter_nm":209}' | lake env lean --
 {"status":"NG","rule":"LAB-7 第1版 §3","measured_diameter_nm":209}
 ```
 
-これは[合成の対話](evidence/dialogues/Q2.md)から作った検査例です。V-A は 207 nm 以上、V-B は 215 nm 以上で OK。同じ 209 nm でも V-A は OK になります。実務の規定としては使えません。
+これは[合成の対話](evidence/dialogues/Q2.md)から作った追補前の例です。V-A は 207 nm 以上、V-B は 215 nm 以上で OK。同じ 209 nm でも V-A は OK になります。実務の規定としては使えません。
 
 | 入力 | 扱い |
 | --- | --- |
 | `category` | 検査区分。未記入・未確認の区分は保留 |
+| `inspection_date` | 省略時は追補前の試算。YYYY-MM-DD、2026〜2027年。2027年は V-B のみ [218 nm に改訂](evidence/dialogues/Q3.md)。[2月1〜14日は根拠撤回のため保留](evidence/dialogues/Q4.md)。不正な日付は保留 |
 | `measured_diameter_nm` | 加工後の実測径。正の整数 nm を1件。代わりに `measured_diameter` と `unit: "nm"` の組も可 |
 | `via`、`design_diameter_nm`、`diameter_nm` | 識別名、設計径、意味が未確定の径。実測径を補うためには使わない |
 
-実測欠損、複数の実測候補、単位の矛盾などは `{"status":"hold","reason":"…"}` を返します。例えば区分 V-A と設計径だけなら `missing_measurement` です。重複キーや不正な JSON は入力エラーで処理を停止します。資料から入力への対応付けは実行する Codex が行います。
+実測欠損、複数の実測候補、単位の矛盾などは `{"status":"hold","reason":"…"}` を返します。例えば区分 V-A と設計径だけなら `missing_measurement` です。重複キーや不正な JSON は入力エラーで処理を停止します。直接実行は計算のみです。照合状態を含めた判定には `judge_workbook` または `--offline` を使います。
 
 ## 検査と再現
 
@@ -50,6 +57,8 @@ python scripts/validate.py
 python -m unittest discover -s tests/unit
 python scripts/evaluate.py
 python scripts/replay.py
+python experiments/inspection/score.py
+python experiments/inspection/check_dates.py
 ```
 
 - `validate.py` は現行モデルと根拠のハッシュ、Lean の型・性質・公理依存、合成の回帰事例を検査します。単体試験は採用拒否と採点の失敗経路も扱います。

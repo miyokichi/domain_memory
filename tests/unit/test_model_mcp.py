@@ -38,7 +38,8 @@ class ModelServerTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 server.export_runtime(root)
             self.assertEqual({p.name for p in root.iterdir()},
-                             {"scripts", "model", "lean-toolchain", "hypotheses", "evidence"})
+                             {"scripts", "model", "lean-toolchain", "hypotheses", "evidence", "examples",
+                              "tests", "README.md", "docs", "DomainMemory.cmd"})
             self.assertEqual([p.name for p in (root / "hypotheses").iterdir()], ["changes.json"])
             rows = [
                 {"via": "試験1", "category": "V-A", "measured_diameter_nm": 209},
@@ -55,7 +56,9 @@ class ModelServerTests(unittest.TestCase):
             init, tools, info, answer = exchange(root, start + [
                 request(2, "tools/list"), request(3, "tools/call", name="describe_model"), judge])
             self.assertEqual(init["result"]["protocolVersion"], "2025-06-18")
-            self.assertEqual([t["name"] for t in tools["result"]["tools"]], ["describe_model", "judge_vias"])
+            self.assertEqual([t["name"] for t in tools["result"]["tools"]],
+                             ["describe_model", "judge_vias", "list_workbooks", "judge_workbook",
+                              "report_discrepancy", "case_history", "compare_workbook"])
             result = answer["result"]
             self.assertFalse(result["isError"])
             data = json.loads(result["content"][0]["text"])

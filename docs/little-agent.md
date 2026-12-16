@@ -1,64 +1,95 @@
-# little_agent から Domain Memory を呼ぶ
+# little_agent で合成 Excel 検査票を判定する
 
-対象は合成規定 LAB-7 第1版の Via 検査。Domain Memory は独立したプロセスで、little_agent と改行区切りの JSON-RPC を標準入出力でやり取りする。サーバーの依存は Python 3.10 以上の標準ライブラリと Lean 4.19.0。little_agent のインストールや API キーが必要になるのは利用側だけ。旧 `server.py` と `examples/mcp.json` は旧 Python 版用。
+対象は **合成規定 LAB-7 第1版と追補1、モデル S7**。社内資料、個人情報、認証情報は入力しない。実業務への適用は未検証。
 
-## この PC で使う
+## 最初の1票
 
-[Lean の準備](../START_HERE.md)後、Domain Memory のルートで実行する。最初の行は外部 LLM を使わない接続試験、次の行は対話の起動。
+Windows の PowerShell で、プロジェクトまたは展開した配布物の直下から実行する。Python 3.10 以上と [Lean 4.19.0](../START_HERE.md) を用意し、`lean` を PATH から起動できるようにする。
 
-```powershell
-.\.venv\Scripts\python.exe scripts/little_agent_chat.py --check
-.\.venv\Scripts\python.exe scripts/little_agent_chat.py
-```
+~~~powershell
+$py = if (Test-Path .\.venv\Scripts\python.exe) { ".\.venv\Scripts\python.exe" } else { "python" }
+& $py scripts/little_agent_chat.py --offline --date 2026-12-31 examples/inspection/inspection-A.xlsx
+~~~
 
-隣の `..\little_agent\.venv` を使う。別の場所にある場合は `--agent-python` に little_agent をインストールした Python のパスを指定する。自然文からツールを選ぶには little_agent 側にツール呼び出し対応の LLM 設定が必要。対話ではその設定先に入力やツール結果が送られ得るため、合成資料だけを使う。
+`--offline` は little_agent や LLM を使わず、原票から判定し、端末にセル、値、結果、根拠、案件 ID を表示する。初回の A-103 は `検査票A!E9` の 215 nm を採用し、V-B、OK、`LAB-7 第1版 §3` となる。D9 の 210 nm は設計径。
 
-1. チャットで `/mcp` を入力し、`domain_model`、`connected`、`2 tool(s)` を確認する。
-2. 次の例を入力し、ツールの実行確認で引数を確認する。判定規則を変更する機能は公開していない。
-3. 応答にモデル版、行ごとの結果、条項または保留理由があるかを見る。終了は `/exit`。
+## チャットで依頼する
 
-> 合成の LAB-7 第1版です。Domain Memory の版を確認し、同じ版で次の3行を判定してください。1行目は V-A で加工後実測径 209 nm、2行目は V-B で加工後実測径 209 nm、3行目は V-A で設計径 240 nm のみです。根拠と保留理由も教えてください。
+隣の `..\little_agent\.venv` を自動で使う。別の場所なら各コマンドに `--agent-python` と little_agent をインストールした Python のパスを追加する。次のいずれかで起動する。
 
-| 行 | S5 の期待結果 | 根拠 |
-| --- | --- | --- |
-| 1 | OK | LAB-7 第1版 §2 |
-| 2 | NG | LAB-7 第1版 §3 |
-| 3 | 保留 | `missing_measurement`。設計径しかない |
+~~~powershell
+& $py scripts/little_agent_chat.py examples/inspection/inspection-A.xlsx
+& $py scripts/little_agent_chat.py --gui --pick
+~~~
 
-起動スクリプトは専用作業場所 `local_data/little-agent/` と一時的な MCP 設定を使う。既存の設定ファイルは変更しない。この起動では他の MCP サーバーを読み込まず、永続メモリ、作業ログ、work-review を無効にする。作業場所に置いたファイルは終了後も残る。モデルと根拠の更新は開発側で別途行う。
+`--pick` は起動前にファイル選択画面を開く。`--gui` は little_agent のチャット画面を開く。ファイルは複数指定できる。指定を省くと受取済みの票を使い、受取フォルダが空なら付属の2票を取り込む。対応範囲は [Excel の書式と制限](inspection-format.md) を参照。
 
-## 普段の little_agent や他のクライアントに登録する
+自然文での依頼には little_agent 側でツール呼び出しに対応した LLM と必要な認証情報を設定する。**依頼、ファイル名、抽出したセル値、照合メモなどが設定先の LLM に送られ得る。** 送信を避けたい場合は `--offline` を使う。
 
-```powershell
-.\.venv\Scripts\python.exe scripts/model_mcp.py --config
-```
+1. `/mcp` で `domain_model` が `connected`、`7 tool(s)` と表示されることを確認する。
+2. 「2026-12-31 の検査です。inspection-A.xlsx を原票から判定し、各行のセルと実測値、モデル版、条項か保留理由、案件 ID を示してください」と依頼する。
+3. 「同じ票で 2026-12-31 と 2027-01-01 の判定を比較し、A-103 の変化を説明してください」と依頼する。訂正や照合待ちがなければ、実測 215 nm のまま V-B の下限が 215 nm から 218 nm に変わり、**OK から NG** になる。比較は判定履歴に追加されない。
 
-出力された `mcpServers` の下の `domain_model` を使う。常設する場合は little_agent の作業場所にある `mcp.json` に既存のサーバーを残して追加し、再起動する。サーバーを制限するプロファイルでは `mcp_servers` に `domain_model` を含める。他の stdio 対応クライアントでは出力の `command` と `args` を使い、必要に応じて `cwd` と `env` を設定する。Lean が起動プロセスの PATH から使えることを確認する。設定には端末固有のパスが含まれる。
+little_agent の実行確認は同じ依頼内の後続ツールまで許可する場合がある。判定履歴や照合依頼の登録も含むので依頼の範囲を確認する。専用起動時は `inspection` プロファイルと一時的な作業場所を使い、チャットの永続メモリ、作業ログ、work-review を無効にする。
 
-| ツール | 引数と戻り値 |
+## 検査日と保留の見方
+
+- 検査日は 2026〜2027 年の `YYYY-MM-DD`。チャットでは依頼に含める。`--date` は `--offline` 専用。**日付省略は追補前の試算**。MCP で日付不明を明示するときは `inspection_date` を空文字にする。範囲外や無効な日付も `unconfirmed_inspection_date` で保留する。
+- V-A は全期間で 207 nm 以上。V-B は 2026 年が 215 nm 以上、2027 年が 218 nm 以上。ただし 2027-02-01 から 02-14 までは根拠撤回中のため `rule_withdrawn` で保留する。02-15 から再開する。
+- `hold` は保留。照合待ち等で併記される `calculation` は参考値で、結論には `status` を使う。`isError` が真なら処理失敗。原票の形式、モデルと根拠の整合、Lean の起動を確認する。
+
+## 指摘を次の会話に引き継ぐ
+
+チャットで「inspection-A.xlsx の A-103 は実測値に疑義があります。照合待ちにして」と依頼する。別の会話で同じ票を再判定すると、その行が `pending_review` になる。手入力の試算では照合状態を参照できない。
+
+原票のコピーは `local_data/inspection/inbox/`、判定と照合履歴は `local_data/inspection/inspections.sqlite3` に残る。`--data-dir` を使う場合は起動・照合・MCP のすべてで同じ保存先を指定する。同名で内容が違う票は別名で取り込む。
+
+案件 ID はファイル全体の SHA-256、シート名、行番号から決まる。同じバイト列なら改名しても同一案件。再保存で内容が変わると別案件になり、以前の指摘は自動移行しない。検査日を変えても同じ原票の同じ行には最新の照合状態が適用される。履歴の記録時刻は UTC。
+
+### 手元で照合する
+
+MCP からは指摘だけを登録できる。照合担当者は端末で `pending` の `case_id` と `id` を確認し、`history` で原票・過去の判定・指摘を照合する。
+
+~~~powershell
+& $py scripts/inspection.py pending
+$caseId = Read-Host "対象の case_id"
+& $py scripts/inspection.py history $caseId
+~~~
+
+以下は架空の照合例。根拠を確認できた場合だけ実行する。各操作の前に最新イベントの `id` を入力する。成功時に返る `event_id` が次の操作の対象になる。古い番号は拒否される。
+
+~~~powershell
+& $py scripts/inspection.py correct $caseId --event (Read-Host "最新の id") --nm 219 --evidence "合成再測定票 R1 第1版 E9" --note "加工後実測径を再確認"
+& $py scripts/inspection.py withdraw $caseId --event (Read-Host "最新の id") --evidence "合成撤回通知 W1 第1版 2行目" --note "再測定票の対象違い"
+& $py scripts/inspection.py confirm_original $caseId --event (Read-Host "最新の id") --evidence "合成照合票 R2 第1版 E9" --note "原票の実測値を再確認"
+~~~
+
+`correct` は当該行の実測値だけを正の整数 nm で訂正する。`withdraw` は訂正または原票確認を撤回し、照合待ちに戻す。照合待ちからは `correct` または `confirm_original` を選べる。**操作後は同じ原票を再判定する。** 過去の判定や原票は上書きしない。根拠の真偽や担当者の権限は自動検証しない。全案件に適用する規定の変更は別途モデルの検証と採用を要する。
+
+## 他のクライアントへの登録・配布
+
+~~~powershell
+& $py scripts/model_mcp.py --config
+~~~
+
+出力の `mcpServers.domain_model` を既存の `mcp.json` に追加して再起動する。他の stdio クライアントには `command`、`args`、`cwd`、必要な `env` を設定する。little_agent で利用サーバーを制限している場合は `mcp_servers` に `domain_model` を追加する。
+
+| MCP ツール | 用途 |
 | --- | --- |
-| `describe_model` | 引数なし。採用版 ID、モデルの SHA-256、適用範囲、変更根拠とハッシュ、未解決事項を返す |
-| `judge_vias` | `rows` に [入力欄](../README.md#合成デモを直接動かす) を1〜50行指定。`expected_model_sha256` に照会時のハッシュを渡すと版違いで停止する。行番号は1から、順序は入力順。結果は `results` に入る |
+| `describe_model` | 採用版、適用範囲、根拠、ハッシュを確認 |
+| `list_workbooks` | 受取済みの Excel 名を一覧表示 |
+| `judge_workbook` | `filename` の原票を読み、照合状態を反映して各行の判定を記録 |
+| `compare_workbook` | 同一票で `before_date` と `after_date` の差を試算。古い日を先に指定 |
+| `report_discrepancy` | `case_id` と `note` で照合待ちを登録 |
+| `case_history` | 案件の判定と照合履歴をそれぞれ直近20件まで取得 |
+| `judge_vias` | `rows` に手入力した1〜50行を試算。案件履歴は参照・更新しない |
 
-```json
-{"rows":[{"via":"試験1","category":"V-A","measured_diameter_nm":209},{"via":"試験2","category":"V-B","measured_diameter_nm":209},{"via":"試験3","category":"V-A","design_diameter_nm":240}]}
-```
+判定・比較時に `expected_model_sha256` へ照会時の `model_sha256` を渡すと、モデルが変わっていれば処理を止める。
 
-little_agent 内の名前には `mcp__domain_model__` が付く。モデルと記録した根拠の整合を呼び出しごとに検査し、判定は同じモデルのバイト列を一時フォルダでコンパイルして実行する。`hold` はモデルが保留した結果。`isError` が真なら判定は成立していない。版違いでは版を再確認し、根拠不整合では採用記録を照合し、Lean 実行エラーでは開発側で `scripts/validate.py` を確認する。
+配布用 ZIP は全体を展開して使う。開発用チェックアウトは不要。Python、Lean、チャット用の little_agent は別途用意する。開発側から固定版を新規フォルダに書き出すには `& $py scripts/model_mcp.py --export dist/domain-model-S7` を使う。採用モデルと根拠、実行スクリプト、接続試験、合成票を含み、受取済みファイルや DB は含めない。移動先で `--config` を再実行する。開発側の変更は自動配信されない。
 
-## 開発環境から切り離す
+## 確認範囲
 
-```powershell
-.\.venv\Scripts\python.exe scripts/model_mcp.py --export dist/domain-model-S5
-.\.venv\Scripts\python.exe dist/domain-model-S5/scripts/model_mcp.py --config
-```
+`& $py scripts/little_agent_chat.py --check` は一時環境で付属の合成票を使う。外部 API は呼ばず、ツール選択を固定して little_agent との接続、判定、指摘後の再照会を検査する。GUI の起動と `/mcp` での7ツール接続は確認した。ファイル選択画面での手操作と利用者の LLM 設定での自動選択は未確認。
 
-新規フォルダに採用済みのモデル、実行入口、ツールチェーン指定、採用履歴、参照された合成根拠、Python サーバーと共通処理を書き出す。既存フォルダは上書きしない。別の場所に移したら、その場所の Python で同じ `--config` を実行する。書き出した版は固定され、開発側で訂正しても自動更新されない。配布先にも Python と Lean が必要。信頼できるファイルだけを使う。ハッシュ照合では資料の正しさや配布者の身元までは確認できない。
-
-## 接続試験の記録
-
-2026-12-17 に [起動スクリプト](../scripts/little_agent_chat.py) と [サーバー](../scripts/model_mcp.py) を追加。little_agent 本体と旧サーバーは変更していない。
-
-- 実際の CLI で `/mcp` から2ツールの接続を確認。[会話試験](../tests/integration/check_little_agent.py) は LLM の呼び出し内容だけを固定し、ChatSession、実行確認、MCP 往復、Lean で上表の3行が一致。終了時に little_agent 側の標準出力・標準エラーのパイプについて ResourceWarning が出る。サーバープロセスは終了した。
-- [単体試験](../tests/unit/test_model_mcp.py) で独立フォルダからの起動、根拠改変、版違い、入力エラー、保留、実行失敗を検査。新方式14件、合成回帰39件、旧版の対象回帰47件が成功。
-- Excel 添付の自動解析、実際の LLM によるツール選択、会話をまたぐ反例の管理は未検証。次の仮説は、別書式では同名欄の対応付けが誤判定の主因になること。[次の試験と完了条件](next-steps.md) に沿って確かめる。
+開発リポジトリの記録は [Codex がツールを選ぶ試験](codex-turn.md)、[合成 Excel の比較結果](../experiments/inspection/results.md)、[検査日と撤回の検証](../experiments/inspection/dates.md) を参照。
