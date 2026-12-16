@@ -4,6 +4,8 @@
 
 ## 作業の入口
 
+- [優先順位と完了条件](docs/next-steps.md) に従う。little_agent が利用する独立した [stdio MCP](docs/little-agent.md) を維持し、次は合成 Excel からの判定、次いで訂正の引き継ぎと比較を進める。別業務への展開は比較後に判断する。
+- 現行の実行入口は `scripts/model_mcp.py`。旧 `server.py` は旧 Python 版専用。接続を変更したら `python scripts/little_agent_chat.py --check` で実際の little_agent と疎通を確認する。LLM の呼び出しを固定した試験と実際の資料読取試験を区別する。
 - [README](README.md) と [移行記録](docs/migration.md)、[合成実験の記録](experiments/via/README.md) で対象と現状を確認する。フェーズ開始時に具体的な計画を立て、終了時に実装、判断、変更ファイル、試験・実験結果、未解決点、次の仮説を日本語で残す。
 - まず LLM が Lean 4 のモデルを直接編集する。根拠は資料・版・場所・範囲とともに別に保持し、観測・仮説・確認済み規則を区別する。適用日と記録日時を分け、古い判断を上書きしない。
 - [Learn](skills/learn/SKILL.md) は候補と識別に必要な質問を作り、[Validate](skills/validate/SKILL.md) は証明と事例検証を別々に報告する。[Execute](skills/execute/SKILL.md) は採用済みの版を読み、不足を次の経験として返す。操作分類の専用エンジンや独自 DSL は導入しない。技術変更には問題と比較結果を記録する。

@@ -2,6 +2,10 @@
 
 [現在の開発手順](README.md)と[開発基準](AGENTS.md)を確認してください。最初の対象は Lean 4 で直接記述した合成の業務モデルです。旧実験の配布物や評価結果を準備する必要はありません。
 
+## little_agent で使う
+
+プロジェクト直下で `.\.venv\Scripts\python.exe scripts/little_agent_chat.py` を実行します。末尾に `--check` を付けると外部 LLM を使わず接続試験ができます。[前提と操作例](docs/little-agent.md)
+
 ## 合成の業務モデル
 
 Lean 4.19.0 と Lake を使える PowerShell で、プロジェクト直下から実行します。elan を利用する場合、`elan toolchain list` に `leanprover/lean4:v4.19.0` がなければ `elan toolchain install leanprover/lean4:v4.19.0` で用意します。既に `$HOME\.elan` にインストールしてあるのに認識されないときは、現在の端末だけで `$env:ELAN_HOME = Join-Path $HOME '.elan'` を設定します。

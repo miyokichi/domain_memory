@@ -4,7 +4,21 @@
 
 [開発指示書](docs/development-directive.md) ｜ [開発基準](AGENTS.md) ｜ [移行記録](docs/migration.md) ｜ [実験記録](experiments/via/README.md)
 
-## 合成デモを動かす
+[次に検証することと実装順](docs/next-steps.md) では、資料の受け取りから、訂正・撤回後に別の案件を判断するまでの試験と完了条件を整理しています。
+
+## little_agent から使う
+
+採用済みの合成モデルを [独立した stdio MCP サーバー](docs/little-agent.md) として呼び出せます。Windows で隣に `little_agent` がある場合は、このフォルダで次を実行します。Python 3.10 以上と Lean 4.19.0 が必要です。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/little_agent_chat.py
+```
+
+チャットで `/mcp` を入力し、`domain_model` が connected になっていれば使えます。例えば「合成規定 LAB-7 第1版で V-A と V-B の加工後実測径がどちらも 209 nm です。Domain Memory で判定し、モデル版と条項を教えて」と依頼します。期待値は V-A が OK、V-B が NG です。
+
+現在はモデルの照会と実行ができます。Excel の自動読取と、会話での訂正を別案件に引き継ぐ機能は今後の検証対象です。合成資料だけを使用してください。[外部 LLM を呼ばない接続試験と他の MCP クライアントへの登録](docs/little-agent.md)
+
+## 合成デモを直接動かす
 
 Lean 4.19.0 と Lake を使います。バージョンは [lean-toolchain](lean-toolchain) に固定しています。プロジェクト直下でモデルをビルドしてから、1行に1件の JSON オブジェクトを標準入力へ渡します。[Windows の準備と実行例](START_HERE.md)
 
