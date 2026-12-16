@@ -33,12 +33,14 @@ def lean(folder, *args, data=""):
     return result.stdout
 
 
-def predict(source, inputs, *, verify=False):
+def predict(source, inputs, *, verify=False, runner=None):
     """Compile exact bytes. Only requests, never expected answers, go to Main."""
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        for name in ("lean-toolchain", "model/Main.lean"):
-            (folder / Path(name).name).write_bytes((ROOT / name).read_bytes())
+        (folder / "lean-toolchain").write_bytes((ROOT / "lean-toolchain").read_bytes())
+        if runner is None:
+            runner = (ROOT / "model/Main.lean").read_bytes()
+        (folder / "Main.lean").write_bytes(runner)
         (folder / "Domain.lean").write_bytes(source)
         lean(folder, "-o", "Domain.olean", "Domain.lean")
         if verify:
@@ -54,21 +56,45 @@ def predict(source, inputs, *, verify=False):
         return rows
 
 
+def same_json(left, right):
+    # In Python, True == 1 and 207.0 == 207, but these are distinct input representations.
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
+
+
 def check_cases(source, cases):
     require(cases and len({c["id"] for c in cases}) == len(cases), "empty suite or duplicate ID")
     predictions = predict(source, [c["input"] for c in cases], verify=True)
     failures = []
     for case, got in zip(cases, predictions):
-        if json.dumps(got, sort_keys=True) != json.dumps(case["expect"], sort_keys=True):
+        if not same_json(got, case["expect"]):
             failures.append(f'{case["id"]}: got {got!r}, expected {case["expect"]!r}')
     require(not failures, "\n".join(failures))
     print(f"Validation PASS ({len(cases)} synthetic development cases)")
     print("Independent transfer, real-world validity: NOT CHECKED")
 
 
+def check_regression(previous, cases, reasons):
+    """An expected change must be named explicitly, never hidden by dropping its input."""
+    by_id = {case["id"]: case for case in cases}
+    changed = set()
+    for old in previous:
+        key = old["id"]
+        require(key in by_id, f"missing regression case: {key}")
+        new = by_id[key]
+        require(same_json(old["input"], new["input"]), f"changed regression input: {key}")
+        if not same_json(old["expect"], new["expect"]):
+            changed.add(key)
+    require(isinstance(reasons, dict) and set(reasons) == changed
+            and all(isinstance(r, str) and r.strip() for r in reasons.values()),
+            f"document expected changes for exactly these cases: {sorted(changed)}")
+
+
 def review(source, current=None):
     """Check provenance, not the truth or authority of a source."""
     history = json.loads(HISTORY.read_text(encoding="utf-8"))
+    if current is None and history and history[-1]["status"] in ("reviewed-demo", "proposed"):
+        # A pending or failed draft is never part of the live evidence chain.
+        history = history[:-1]
     require(history and len({r["id"] for r in history}) == len(history), "empty or duplicate history")
     for index, change in enumerate(history):
         draft = current is not None and index == len(history) - 1
@@ -78,8 +104,11 @@ def review(source, current=None):
             require(change["base_sha256"] == history[index - 1]["model_sha256"], "broken history")
         if draft:
             require(change["base_sha256"] == sha256(current).hexdigest(), "stale parent")
-        for key in ("reason", "operation", "affected_model", "scope", "validation", "evidence"):
-            require(change[key], f"missing {key}")
+        for key in ("reason", "operation", "affected_model", "scope"):
+            require(isinstance(change[key], str) and change[key].strip(), f"missing {key}")
+        require(isinstance(change["validation"], list) and change["validation"]
+                and all(isinstance(s, str) and s.strip() for s in change["validation"]), "missing validation")
+        require(isinstance(change["evidence"], dict) and change["evidence"], "missing evidence")
         require(isinstance(change["unresolved"], list), "record unresolved questions")
         for path, expected in change["evidence"].items():
             file = (ROOT / "evidence" / path).resolve()
@@ -87,6 +116,33 @@ def review(source, current=None):
             require(sha256(file.read_bytes()).hexdigest() == expected, f"evidence changed: {path}")
     require(history[-1]["model_sha256"] == sha256(source).hexdigest(), "model changed")
     return history
+
+
+def adopt(source, current, cases):
+    history = review(source, current)
+    change = history[-1]
+    parent = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    require(parent == change["before"], "review is not for this Git revision")
+    previous = subprocess.check_output(
+        ["git", "cat-file", "blob", f"{parent}:tests/regression/via.json"], cwd=ROOT)
+    check_regression(json.loads(previous), cases, change.get("expected_changes", {}))
+    change["status"] = "accepted-demo"
+    # Prepare both files before replacing either. Restore the draft on a failed second write.
+    with TemporaryDirectory(dir=MODEL.parent) as tmp:
+        next_history = Path(tmp) / "changes.json"
+        next_history.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n",
+                                encoding="utf-8", newline="\n")
+        backup = Path(tmp) / "previous.lean"
+        backup.write_bytes(current)
+        require(MODEL.read_bytes() == current and CANDIDATE.read_bytes() == source, "model changed")
+        CANDIDATE.replace(MODEL)
+        try:
+            next_history.replace(HISTORY)
+        except OSError:
+            MODEL.replace(CANDIDATE)
+            backup.replace(MODEL)
+            raise
+    print("Adopted in the synthetic demo only.")
 
 
 def main():
@@ -102,19 +158,14 @@ def main():
     if not args.candidate:
         review(source)
         print("Recorded model and evidence hashes PASS")
-    check_cases(source, json.loads(SUITE.read_text(encoding="utf-8")))
+    cases = json.loads(SUITE.read_text(encoding="utf-8"))
+    check_cases(source, cases)
     if args.adopt_demo:
-        history = review(source, current)
-        require(MODEL.read_bytes() == current and CANDIDATE.read_bytes() == source, "model changed")
-        CANDIDATE.replace(MODEL)
-        history[-1]["status"] = "accepted-demo"
-        HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n",
-                           encoding="utf-8", newline="\n")
-        print("Adopted in the synthetic demo only.")
+        adopt(source, current, cases)
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.TimeoutExpired) as exc:
+    except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.SubprocessError) as exc:
         sys.exit(f"FAIL: {exc}")

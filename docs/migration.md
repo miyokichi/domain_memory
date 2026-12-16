@@ -38,3 +38,9 @@ git archive --format=zip --output=../domain-memory-legacy-source.zip archive/pre
 - 変更は `README.md`、`README.legacy.md`、`AGENTS.md`、`START_HERE.md`、`.gitattributes`、`docs/{development-directive,migration,research,usage}.md`。旧ソース、実験ディレクトリ、既存試験を改変しない。
 - Windows / Python 3.15.2。合成の3モジュールで **47件成功**、205 nm のデモは UNKNOWN → OK（+5 nm）→ NG（−5 nm）。コマンドは [Windows の手順](../START_HERE.md)。旧 `test_evaluation` は旧最終事例を読むため対象外。全探索する `dev.py`、`dev.py --research`、旧評価の再実行は行わない。
 - ローカルの Lean 4.19.0 と Lake 5.0.0 を確認。Phase 0 では新方式の精度を測っていない。次の仮説は「空のモデルに資料を順に与えると、処理を暫定的に表し、確定していない判断を保留しつつ、確認後に実行できる」。技術的な障害が実測されるまでは Lean の直接編集で試す。
+
+## 移行後の再確認
+
+タグから上記の対象だけを一時フォルダーへ展開し、`research/` と `examples/` を含めずに旧デモの3判定を再現できた。旧版の合成47件も再度成功。移行前と移行後で `src`、`examples`、`research`、`research/results` の各 Git ツリー ID は同じ。正式評価の再採点や作業ツリー上の保護ファイルの内容確認はしていない。
+
+移行後の合成実験、技術選択と次の課題は [モデル形成実験](../experiments/via/README.md) にまとめた。

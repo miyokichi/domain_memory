@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "experiments/via"
 ARMS = ("current", "notes", "model")
 KEY_HASH = "a950e1267f296627ccd629cf218e857652dd05c945c05af02eb75a1eb3376938"
+SEAL_HASH = "093fd9aace79c258ebed5ba4df61e208d1eb705a89b8ccc96c0f44c4cc6defbc"
 
 
 def checked_bytes(path, expected):
@@ -43,13 +44,13 @@ def score(expected, predictions):
 
 
 def main():
-    lock = json.loads((PILOT / "seal.json").read_text(encoding="utf-8"))
+    lock = json.loads(checked_bytes(PILOT / "seal.json", SEAL_HASH))
     checked_bytes(ROOT / "tests/transfer/C.md", lock["document"])
     checked_bytes(PILOT / "task.md", lock["task"])
     fixed = {arm: json.loads(checked_bytes(PILOT / f"predictions/{arm}.json", lock[arm]))
              for arm in ARMS}
     gold = json.loads(checked_bytes(ROOT / "tests/transfer/expected.json", KEY_HASH))
-    print("Synthetic comparison at Stage 3; not a formal or blind evaluation.")
+    print("Synthetic comparison using Stage 3", lock["version"][:7], "(development only)")
     for arm in ARMS:
         print(arm, json.dumps(score(gold, fixed[arm]), ensure_ascii=False))
 

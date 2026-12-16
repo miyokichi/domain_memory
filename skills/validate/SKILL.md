@@ -11,3 +11,9 @@ description: Domain Memory の Lean モデル変更を採用する前に、証�
 - 開発用の候補は `python scripts/validate.py --candidate` で検査し、採用後は `python scripts/validate.py` で再検査する。実行エラーは不合格として報告する。各検証は成功・失敗・未確認を区別し、母数と対象外も残す。
 - 学習側には評価用の入力や正解を見せない。未知事例はモデル固定後に実行側だけに開示し、予測固定後に独立採点する。開発例での成功から業務妥当性や正式な転移性能を結論しない。
 - 採用対象に必要な確認が欠ける場合は候補に留める。根拠と回帰を確認してから合成実験の版を更新する。正式業務の承認、権限変更、旧評価の開示は行わない。
+
+## 合成実験の候補を反映するとき
+
+1. 信頼できる候補だけを対象にする。`hypotheses/Candidate.lean` と `model/Domain.lean` を比較し、`tests/unit/Properties.lean` と `tests/regression/via.json` に新しい性質と事例を追加する。既存の ID と入力は残し、意味のある期待値の変更には根拠を付ける。
+2. `--candidate` の検査と資料の照合を終えたら、[変更記録](../../hypotheses/changes.json)の末尾に今回の記録を追記する。`before` は変更前の `git rev-parse HEAD`、`base_sha256` と `model_sha256` は旧モデルと候補の SHA-256（小文字）。`evidence` は `evidence/` 以下の根拠の相対パスと SHA-256。ファイルは UTF-8・LF。既存事例の期待値を変更した場合は `expected_changes` に変更した ID ごとの理由を記す。検証した範囲に限り状態を `reviewed-demo` とする。未確認の案や保留は別記する。
+3. `python scripts/validate.py --candidate --adopt-demo` を実行する。再検査、親版、根拠、回帰の照合に成功した場合に限り候補を移し、状態を `accepted-demo` にする。採用後に再検査し、モデル・根拠・試験・変更記録だけを指定して Git に保存する。

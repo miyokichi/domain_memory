@@ -59,6 +59,54 @@ class VerificationTests(unittest.TestCase):
 
 
 class ReviewTests(unittest.TestCase):
+    def test_previous_inputs_are_preserved_and_changed_expectations_are_explained(self):
+        initial = dict(id="old", input={"code": 1}, expect={"status": "hold"})
+        updated = dict(initial, expect={"status": "OK"})
+        gate.check_regression([initial], [updated], {"old": "confirmed by a new source"})
+        for rows, reasons in (
+            ([], {}), ([dict(initial, input={"code": True})], {}), ([updated], {}),
+            ([updated], {"old": "  "}), ([initial], {"old": "unused"}),
+        ):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                gate.check_regression([initial], rows, reasons)
+
+    def test_reviewed_demo_and_failed_history_write(self):
+        original = gate.MODEL.read_bytes()
+        source = original + b"\n-- synthetic change\n"
+        accepted = json.loads(gate.HISTORY.read_text(encoding="utf-8"))
+        draft = dict(accepted[-1], id="test", status="reviewed-demo", before="revision",
+                     model_sha256=sha256(source).hexdigest(), base_sha256=sha256(original).hexdigest())
+        cases = json.loads(gate.SUITE.read_bytes())
+        for fail in (True, False):
+            with self.subTest(fail=fail), TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                parent, candidate, history = (folder / n for n in ("model", "draft", "record"))
+                parent.write_bytes(original)
+                candidate.write_bytes(source)
+                history.write_text(json.dumps([*accepted, draft]), encoding="utf-8")
+                replace = Path.replace
+
+                def publish(file, dest):
+                    if fail and dest == history:
+                        raise PermissionError("read-only history")
+                    return replace(file, dest)
+
+                with (patch.multiple(gate, MODEL=parent, CANDIDATE=candidate, HISTORY=history),
+                      patch.object(gate.subprocess, "check_output", side_effect=["revision", json.dumps(cases)]),
+                      patch.object(Path, "replace", publish), redirect_stdout(StringIO())):
+                    self.assertEqual(gate.review(original), accepted)
+                    if fail:
+                        with self.assertRaises(PermissionError):
+                            gate.adopt(source, original, cases)
+                        self.assertEqual(candidate.read_bytes(), source)
+                        self.assertEqual(gate.review(original), accepted)
+                    else:
+                        gate.adopt(source, original, cases)
+                        self.assertFalse(candidate.exists())
+                self.assertEqual(parent.read_bytes(), original if fail else source)
+                self.assertEqual(json.loads(history.read_bytes())[-1]["status"],
+                                 "reviewed-demo" if fail else "accepted-demo")
+
     def test_declines_unreviewed_or_unlinked_changes(self):
         current = gate.MODEL.read_bytes()
         accepted = json.loads(gate.HISTORY.read_text(encoding="utf-8"))
