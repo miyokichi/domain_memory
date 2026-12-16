@@ -20,5 +20,28 @@
       "型検査と全入力の保留の証明に成功。観測を規則と混同しないことを確認。",
       "開発4件成功。未完の証明、警告を抑制した未完の証明、未使用の公理の負例を各1件拒否。実務妥当性は未確認。"
     ]
+  },
+  {
+    "id": "S2",
+    "status": "accepted-demo",
+    "before": "402e4f9b96e9ed6e33828ad55757b4348fca8ebf",
+    "base_sha256": "93a6641c3b31888cb8c3d769a6f21a89b6d3b138c248fdd965259007d7df222e",
+    "model_sha256": "e9714f427e3099f2b2793f4d7e8f377b2dd366d9088f471a47b528c523a0e749",
+    "operation": "Split",
+    "affected_model": "model/Domain.lean — Inspection, readDiameter, readInspection",
+    "reason": "B 版1 C・D は同じ Via に異なる設計径と実測径を持つ。従来の1属性では両方を表せない。A の径は未分類のまま残す。",
+    "scope": "合成資料 A・B の入力表現のみ。規則を確定しない。",
+    "evidence": {
+      "documents/A.md": "2596fa91581767ae57325dccd7abdb59892a190d78b7b67964782cd835395eb1",
+      "documents/B.md": "ae99d1f66bcfba662d381d0a89ff4abd2c016e4004b83c9a9ec3defde69199a3"
+    },
+    "unresolved": [
+      "B の C・D は実測径 200 nm 以上という仮説と、設計径との差の絶対値 30 nm 以下という仮説の両方で説明できる。",
+      "設計径 250 nm・実測径 210 nm ならどちらか。正式な適用条件と基準、A の径の意味は何か。"
+    ],
+    "validation": [
+      "全件保留の証明、未分類・設計・実測の独立保持、未分類の代用禁止を確認。",
+      "開発7件成功。既存4件に退行なし。実務妥当性は未確認。"
+    ]
   }
 ]

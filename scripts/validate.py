@@ -66,20 +66,27 @@ def check_cases(source, cases):
     print("Independent transfer, real-world validity: NOT CHECKED")
 
 
-def review(source, current):
-    """A review links the exact candidate and parent to the disclosed evidence."""
+def review(source, current=None):
+    """Check provenance, not the truth or authority of a source."""
     history = json.loads(HISTORY.read_text(encoding="utf-8"))
-    change = history[-1]
-    require(change["status"] == "reviewed-demo", "no synthetic review")
-    require(change["base_sha256"] == sha256(current).hexdigest(), "stale parent")
-    require(change["model_sha256"] == sha256(source).hexdigest(), "candidate changed")
-    for key in ("reason", "operation", "affected_model", "scope", "validation", "evidence"):
-        require(change[key], f"missing {key}")
-    require(isinstance(change["unresolved"], list), "record unresolved questions")
-    for path, expected in change["evidence"].items():
-        file = (ROOT / "evidence" / path).resolve()
-        require(file.is_relative_to(ROOT / "evidence") and file.suffix == ".md", "invalid source")
-        require(sha256(file.read_bytes()).hexdigest() == expected, f"evidence changed: {path}")
+    require(history and len({r["id"] for r in history}) == len(history), "empty or duplicate history")
+    for index, change in enumerate(history):
+        draft = current is not None and index == len(history) - 1
+        expected_status = "reviewed-demo" if draft else "accepted-demo"
+        require(change["status"] == expected_status, "missing review or invalid status")
+        if index:
+            require(change["base_sha256"] == history[index - 1]["model_sha256"], "broken history")
+        if draft:
+            require(change["base_sha256"] == sha256(current).hexdigest(), "stale parent")
+        for key in ("reason", "operation", "affected_model", "scope", "validation", "evidence"):
+            require(change[key], f"missing {key}")
+        require(isinstance(change["unresolved"], list), "record unresolved questions")
+        for path, expected in change["evidence"].items():
+            file = (ROOT / "evidence" / path).resolve()
+            require(file.is_relative_to(ROOT / "evidence") and file.suffix == ".md", "invalid source")
+            require(sha256(file.read_bytes()).hexdigest() == expected, f"evidence changed: {path}")
+    require(history[-1]["model_sha256"] == sha256(source).hexdigest(), "model changed")
+    return history
 
 
 def main():
@@ -92,11 +99,17 @@ def main():
     current = MODEL.read_bytes()
     source = CANDIDATE.read_bytes() if args.candidate else current
     print("model sha256", sha256(source).hexdigest(), flush=True)
+    if not args.candidate:
+        review(source)
+        print("Recorded model and evidence hashes PASS")
     check_cases(source, json.loads(SUITE.read_text(encoding="utf-8")))
     if args.adopt_demo:
-        review(source, current)
+        history = review(source, current)
         require(MODEL.read_bytes() == current and CANDIDATE.read_bytes() == source, "model changed")
         CANDIDATE.replace(MODEL)
+        history[-1]["status"] = "accepted-demo"
+        HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n",
+                           encoding="utf-8", newline="\n")
         print("Adopted in the synthetic demo only.")
 
 

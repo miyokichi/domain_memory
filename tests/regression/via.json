@@ -2,5 +2,8 @@
   {"id":"A-1","input":{"via":"A","diameter_nm":240},"expect":{"status":"hold","reason":"unconfirmed_rule"}},
   {"id":"A-2","input":{"via":"B","diameter_nm":180},"expect":{"status":"hold","reason":"unconfirmed_rule"}},
   {"id":"unknown-input","input":{},"expect":{"status":"hold","reason":"unconfirmed_rule"}},
-  {"id":"no-label-leak","input":{"via":"A","diameter_nm":180,"status":"OK"},"expect":{"status":"hold","reason":"unconfirmed_rule"}}
+  {"id":"no-label-leak","input":{"via":"A","diameter_nm":180,"status":"OK"},"expect":{"status":"hold","reason":"unconfirmed_rule"}},
+  {"id":"B-1","input":{"via":"C","design_diameter_nm":240,"measured_diameter_nm":180},"expect":{"status":"hold","reason":"unconfirmed_rule"}},
+  {"id":"B-2","input":{"via":"D","design_diameter_nm":230,"measured_diameter_nm":210},"expect":{"status":"hold","reason":"unconfirmed_rule"}},
+  {"id":"conflicting-fields","input":{"via":"E","design_diameter_nm":180,"measured_diameter_nm":240,"diameter_nm":100},"expect":{"status":"hold","reason":"unconfirmed_rule"}}
 ]
