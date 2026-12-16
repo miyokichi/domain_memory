@@ -37,5 +37,13 @@
   {"id":"B-216","input":{"category":"V-B","measured_diameter_nm":216,"design_diameter_nm":100},"expect":{"status":"OK","rule":"LAB-7 第1版 §3","measured_diameter_nm":216}},
   {"id":"B-no-measurement","input":{"category":"V-B","diameter_nm":225,"design_diameter_nm":225},"expect":{"status":"hold","reason":"missing_measurement"}},
   {"id":"B-invalid-unit","input":{"category":"V-B","measured_diameter_nm":217,"unit":"µm"},"expect":{"status":"hold","reason":"conflicting_unit"}},
-  {"id":"B-same-numbers","input":{"category":"V-B","measured_diameter_nm":[211,211]},"expect":{"status":"hold","reason":"multiple_measurements"}}
+  {"id":"B-same-numbers","input":{"category":"V-B","measured_diameter_nm":[211,211]},"expect":{"status":"hold","reason":"multiple_measurements"}},
+  {"id":"prior-day","input":{"category":"V-B","measured_diameter_nm":216,"inspection_date":"2026-12-31"},"expect":{"status":"OK","rule":"LAB-7 第1版 §3","measured_diameter_nm":216}},
+  {"id":"supplement","input":{"category":"V-B","measured_diameter_nm":216,"inspection_date":"2027-01-01"},"expect":{"status":"NG","rule":"LAB-7 第1版 追補1 §3","measured_diameter_nm":216}},
+  {"id":"new-via","input":{"via":"D12","category":"V-B","measured_diameter_nm":218,"inspection_date":"2027-12-31"},"expect":{"status":"OK","rule":"LAB-7 第1版 追補1 §3","measured_diameter_nm":218}},
+  {"id":"dated-A","input":{"category":"V-A","measured_diameter_nm":207,"inspection_date":"2027-01-01"},"expect":{"status":"OK","rule":"LAB-7 第1版 §2","measured_diameter_nm":207}},
+  {"id":"no-date","input":{"category":"V-A","measured_diameter_nm":217,"inspection_date":null},"expect":{"status":"hold","reason":"unconfirmed_inspection_date"}},
+  {"id":"bad-date","input":{"category":"V-B","measured_diameter_nm":218,"inspection_date":"2027-02-29"},"expect":{"status":"hold","reason":"unconfirmed_inspection_date"}},
+  {"id":"outside-period","input":{"category":"V-B","measured_diameter_nm":220,"inspection_date":"2028-01-01"},"expect":{"status":"hold","reason":"unconfirmed_inspection_date"}},
+  {"id":"dated-no-cd","input":{"category":"V-B","inspection_date":"2027-01-22"},"expect":{"status":"hold","reason":"missing_measurement"}}
 ]

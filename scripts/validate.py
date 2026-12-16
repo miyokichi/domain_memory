@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "model/Domain.lean"
@@ -128,20 +128,29 @@ def adopt(source, current, cases):
     check_regression(json.loads(previous), cases, change.get("expected_changes", {}))
     change["status"] = "accepted-demo"
     # Prepare both files before replacing either. Restore the draft on a failed second write.
-    with TemporaryDirectory(dir=MODEL.parent) as tmp:
-        next_history = Path(tmp) / "changes.json"
+    # A file created under a private temporary directory can keep a restrictive
+    # Windows ACL after replace(). Stage the public history beside its target.
+    with NamedTemporaryFile(dir=HISTORY.parent, delete=False) as pending:
+        next_history = Path(pending.name)
+    try:
         next_history.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n",
                                 encoding="utf-8", newline="\n")
-        backup = Path(tmp) / "previous.lean"
-        backup.write_bytes(current)
-        require(MODEL.read_bytes() == current and CANDIDATE.read_bytes() == source, "model changed")
-        CANDIDATE.replace(MODEL)
+        with NamedTemporaryFile(dir=MODEL.parent, delete=False) as pending:
+            backup = Path(pending.name)
         try:
-            next_history.replace(HISTORY)
-        except OSError:
-            MODEL.replace(CANDIDATE)
-            backup.replace(MODEL)
-            raise
+            backup.write_bytes(current)
+            require(MODEL.read_bytes() == current and CANDIDATE.read_bytes() == source, "model changed")
+            CANDIDATE.replace(MODEL)
+            try:
+                next_history.replace(HISTORY)
+            except OSError:
+                MODEL.replace(CANDIDATE)
+                backup.replace(MODEL)
+                raise
+        finally:
+            backup.unlink(missing_ok=True)
+    finally:
+        next_history.unlink(missing_ok=True)
     print("Adopted in the synthetic demo only.")
 
 

@@ -81,7 +81,8 @@
     "evidence": {
       "dialogues/Q1.md": "7fd9338c7af50c84cb95578c5559e6c5a632d644e662a980de1075c879204c4d",
       "observations/O1.md": "4e7de6d45dd5f39029c6a15766a581ffa50dd13f74e37444498f5e136b1e74b0",
-      "dialogues/Q2.md": "2e9f2a22ac3b60871336a0b3436e3203327c9a0dda647b579126131382e584fa"
+      "dialogues/Q2.md": "2e9f2a22ac3b60871336a0b3436e3203327c9a0dda647b579126131382e584fa",
+      "dialogues/Q3.md": "3be2ab16582424d0a23d9aa6bbff9e89c584fef6bd3e2bad0c21592a4de36a02"
     },
     "unresolved": [
       "他区分・他版は未確認。資料 A の区分・径の意味は未解決。正式業務への採用は未検証。"
@@ -89,6 +90,30 @@
     "validation": [
       "型検査・11定理と入力検査2件、開発39件成功。旧31件のうちV-Bの3件だけ期待を変更。うち1件がOKからNG、2件が根拠条項の訂正。",
       "旧版との2408入力の比較で1808件不変、584件は根拠だけ、16件は判定も変更。後者は全てV-Bの207〜214 nm。O1 は NG、同じ実測の V-A は OK。"
+    ]
+  },
+  {
+    "id": "S6",
+    "status": "accepted-demo",
+    "before": "21aefe04264be1ed26c489ab4b7c6309e5b4e44f",
+    "base_sha256": "9023029850032b19078c456dc410231274968157dbfb2ed39652018d59ddac64",
+    "model_sha256": "fda228a7579b36ca8e868e453ef68d367183964c10e91a0d7d567f4e1646f00e",
+    "operation": "Specialize",
+    "affected_model": "model/Domain.lean — assessment by inspection date",
+    "reason": "Q3 版1 回答1〜3。S5 で未対応だった検査日を規定の適用条件に追加。記録日時は判定に使用しない。",
+    "scope": "合成 LAB-7 第1版。日付なしは追補前。V-A は §2、V-B は2026年まで §3、2027年は追補1 §3。明示した検査日は2026〜2027年に限る。",
+    "evidence": {
+      "dialogues/Q1.md": "7fd9338c7af50c84cb95578c5559e6c5a632d644e662a980de1075c879204c4d",
+      "observations/O1.md": "4e7de6d45dd5f39029c6a15766a581ffa50dd13f74e37444498f5e136b1e74b0",
+      "dialogues/Q2.md": "2e9f2a22ac3b60871336a0b3436e3203327c9a0dda647b579126131382e584fa",
+      "dialogues/Q3.md": "3be2ab16582424d0a23d9aa6bbff9e89c584fef6bd3e2bad0c21592a4de36a02"
+    },
+    "unresolved": [
+      "合成以外の適用、対象外の区分、2026年・2027年以外の規定は未確認。"
+    ],
+    "validation": [
+      "候補で型・公理依存・14定理と入力検査4件を確認。47件成功、従来39件の期待値変更なし。",
+      "検査日による切替、別の識別名、欠測、対象外の日付、V-A 不変を確認。"
     ]
   }
 ]

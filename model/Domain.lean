@@ -22,15 +22,18 @@ structure Inspection where
 inductive Rule where
   | section2
   | section3
+  | supplement
   deriving DecidableEq
 
 def Rule.minimumNm : Rule → Nat
   | .section2 => 207
   | .section3 => 215
+  | .supplement => 218
 
 def Rule.reference : Rule → String
   | .section2 => "LAB-7 第1版 §2"
   | .section3 => "LAB-7 第1版 §3"
+  | .supplement => "LAB-7 第1版 追補1 §3"
 
 inductive Assessment where
   | ok (rule : Rule) (measuredNm : Nat)
@@ -54,6 +57,27 @@ def assess (i : Inspection) : Assessment :=
   | some "V-A" => applyRule .section2
   | some "V-B" => applyRule .section3
   | _ => .hold "out_of_scope"
+
+-- Q3 版1。合成試験の2年はいずれも平年。期間外の年は受け付けない。
+def inspectionDay (text : String) : Option Nat := do
+  let [y, m, d] := text.splitOn "-" | none
+  guard (y.length == 4 && m.length == 2 && d.length == 2)
+  let year ← y.toNat?
+  let month ← m.toNat?
+  let day ← d.toNat?
+  guard (year == 2026 || year == 2027)
+  let lengths := #[0,31,28,31,30,31,30,31,31,30,31,30,31]
+  let limit ← lengths[month]?
+  guard (day > 0 && day ≤ limit)
+  return year * 10000 + month * 100 + day
+
+def assessOn (i : Inspection) (day : Nat) : Assessment :=
+  if day < 20270101 then assess i
+  else match i.category with
+    | some "V-B" => match i.measured with
+      | .nm n => judge .supplement n
+      | .unavailable reason => .hold reason
+    | _ => assess i
 
 private def readValue : Json → Measurement
   | .null => .unavailable "missing_measurement"
@@ -89,7 +113,7 @@ def readInspection (input : Json) : Except String Inspection := do
   let obj ← input.getObj?
   -- 未対応の欄に別の測定値がある可能性を除外できない。判定列は読み取らない。
   let known := ["via", "category", "diameter_nm", "design_diameter_nm",
-    "measured_diameter_nm", "measured_diameter", "unit", "status"]
+    "measured_diameter_nm", "measured_diameter", "unit", "status", "inspection_date"]
   return {
     via := (input.getObjValD "via").getStr?.toOption
     diameterNm := (input.getObjValD "diameter_nm").getNum?.toOption
@@ -108,6 +132,12 @@ def Assessment.toJson : Assessment → Json
   | .hold reason => Json.mkObj [("status", "hold"), ("reason", reason)]
 
 def run (input : Json) : Except String Json := do
-  return (assess (← readInspection input)).toJson
+  let i ← readInspection input
+  let decision := match input.getObjVal? "inspection_date" with
+    | .error _ => assess i
+    | .ok date => match date.getStr?.toOption.bind inspectionDay with
+      | some day => assessOn i day
+      | none => .hold "unconfirmed_inspection_date"
+  return decision.toJson
 
 end Domain

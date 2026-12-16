@@ -45,6 +45,21 @@ theorem split_interval (n : Nat) (lo : 207 ≤ n) (hi : n < 215) :
     judge .section2 n = .ok .section2 n ∧ judge .section3 n = .ng .section3 n :=
   ⟨at_or_above _ _ lo, below _ _ (by omega) hi⟩
 
+theorem prior_assessment (i : Inspection) (d : Nat) (h : d < 20270101) :
+    assessOn i d = assess i := by simp [assessOn, h]
+
+theorem a_not_revised (i : Inspection) (d : Nat) :
+    assessOn { i with category := some "V-A" } d =
+    assess { i with category := some "V-A" } := by simp [assessOn]
+
+theorem supplement_boundary (i : Inspection) (n : Nat) (lo : 215 ≤ n) (hi : n < 218) :
+    assessOn { i with category := some "V-B", measured := .nm n } 20261231 = .ok .section3 n ∧
+    assessOn { i with category := some "V-B", measured := .nm n } 20270101 = .ng .supplement n :=
+  ⟨at_or_above _ _ lo, below _ _ (by omega) hi⟩
+
+#guard inspectionDay "2027-02-29" == none
+#guard inspectionDay "2026-12-31" == some 20261231
+
 -- A single diameter in the source is not automatically a measurement.
 #guard match readInspection (Json.mkObj [("diameter_nm", 100), ("design_diameter_nm", 180),
                                         ("measured_diameter_nm", 240)]) with
