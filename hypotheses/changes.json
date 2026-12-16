@@ -81,8 +81,7 @@
     "evidence": {
       "dialogues/Q1.md": "7fd9338c7af50c84cb95578c5559e6c5a632d644e662a980de1075c879204c4d",
       "observations/O1.md": "4e7de6d45dd5f39029c6a15766a581ffa50dd13f74e37444498f5e136b1e74b0",
-      "dialogues/Q2.md": "2e9f2a22ac3b60871336a0b3436e3203327c9a0dda647b579126131382e584fa",
-      "dialogues/Q3.md": "3be2ab16582424d0a23d9aa6bbff9e89c584fef6bd3e2bad0c21592a4de36a02"
+      "dialogues/Q2.md": "2e9f2a22ac3b60871336a0b3436e3203327c9a0dda647b579126131382e584fa"
     },
     "unresolved": [
       "他区分・他版は未確認。資料 A の区分・径の意味は未解決。正式業務への採用は未検証。"
@@ -106,8 +105,7 @@
       "dialogues/Q1.md": "7fd9338c7af50c84cb95578c5559e6c5a632d644e662a980de1075c879204c4d",
       "observations/O1.md": "4e7de6d45dd5f39029c6a15766a581ffa50dd13f74e37444498f5e136b1e74b0",
       "dialogues/Q2.md": "2e9f2a22ac3b60871336a0b3436e3203327c9a0dda647b579126131382e584fa",
-      "dialogues/Q3.md": "3be2ab16582424d0a23d9aa6bbff9e89c584fef6bd3e2bad0c21592a4de36a02",
-      "dialogues/Q4.md": "94db2a1da90ae8ccde1a3bfe817e4617f81548592ecc234b84eec430e078e09e"
+      "dialogues/Q3.md": "3be2ab16582424d0a23d9aa6bbff9e89c584fef6bd3e2bad0c21592a4de36a02"
     },
     "unresolved": [
       "合成以外の適用、対象外の区分、2026年・2027年以外の規定は未確認。"

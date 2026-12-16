@@ -123,6 +123,11 @@ def adopt(source, current, cases):
     change = history[-1]
     parent = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     require(parent == change["before"], "review is not for this Git revision")
+    committed = json.loads(subprocess.check_output(
+        ["git", "cat-file", "blob", f"{parent}:hypotheses/changes.json"], cwd=ROOT))
+    if committed and committed[-1]["status"] in ("proposed", "reviewed-demo"):
+        committed = committed[:-1]
+    require(same_json(committed, history[:-1]), "accepted history changed")
     previous = subprocess.check_output(
         ["git", "cat-file", "blob", f"{parent}:tests/regression/via.json"], cwd=ROOT)
     check_regression(json.loads(previous), cases, change.get("expected_changes", {}))

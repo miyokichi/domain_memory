@@ -92,7 +92,8 @@ class ReviewTests(unittest.TestCase):
                     return replace(file, dest)
 
                 with (patch.multiple(gate, MODEL=parent, CANDIDATE=candidate, HISTORY=history),
-                      patch.object(gate.subprocess, "check_output", side_effect=["revision", json.dumps(cases)]),
+                      patch.object(gate.subprocess, "check_output", side_effect=[
+                          "revision", json.dumps(accepted), json.dumps(cases)]),
                       patch.object(Path, "replace", publish), redirect_stdout(StringIO())):
                     self.assertEqual(gate.review(original), accepted)
                     if fail:
@@ -119,6 +120,10 @@ class ReviewTests(unittest.TestCase):
                 gate.review(b"candidate", current)
 
             verify()
+            with (patch.object(gate.subprocess, "check_output",
+                               side_effect=[draft["before"], json.dumps(accepted[:-1])]),
+                  self.assertRaisesRegex(ValueError, "accepted history changed")):
+                gate.adopt(b"candidate", current, [])
             for changes in (
                 dict(status="proposed"), dict(evidence={}), dict(scope=""), dict(validation=[]),
                 dict(base_sha256="stale"), dict(model_sha256="changed"),
