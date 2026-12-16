@@ -2,29 +2,51 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>判断が変わるまで ｜ 業務記憶ハーネス</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#182f43;background:#f4f6f8;font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;line-height:1.72;font-size:15px}main{max-width:1060px;margin:auto;padding:36px 24px 56px}header,section{margin-bottom:38px}header{border-top:4px solid #123748;padding-top:20px}
-small,.tag,code,.num{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.05em;color:#136f68}header small{letter-spacing:.14em}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);line-height:1.45;margin:10px 0}h2{font-size:clamp(20px,3vw,25px);margin:6px 0 13px;line-height:1.5}p{color:#465d70}b{font-weight:700}.paper{background:white;border:1px solid #d5dfe6;border-radius:14px;padding:24px}.flow{display:grid;grid-template-columns:1fr 32px 1fr 32px 1fr;align-items:stretch}.node{padding:14px 16px;background:#eaf3fb;border:1px solid #c4d7e6;border-radius:9px;display:flex;flex-direction:column;justify-content:center}.node strong{font-size:17px}.node span{font-size:13px;color:#465d70}.node code{color:#265b8a}.flow i,.up{display:flex;align-items:center;justify-content:center;color:#47647c;font-size:23px;font-style:normal}.band{display:grid;grid-template-columns:1fr 32px 1fr 32px 1fr;margin:10px 0;align-items:center}.db{background:#133747;border-radius:9px;color:white;padding:15px;text-align:center;grid-column:3/6}.db small{color:#a3e0d9}.up{font-size:13px;line-height:1.75;text-align:center;grid-column:1}.learn .node{background:#e7f5f1;border-color:#bfdfd3}.learn code{color:#146e61}.rail{display:flex;justify-content:space-between;font-weight:bold;font-size:14px;gap:10px;align-items:center;margin-bottom:8px;color:#224e77}.rail em{font-style:normal;color:#146e61}.foot{font-size:13px;color:#576a78;margin-top:13px}.sub{font-size:14px;margin:0 0 16px}.split{display:grid;grid-template-columns: 1fr 1fr;gap:24px}.tabs{display:flex;gap:6px;margin-bottom:22px}button,select,input{font:inherit;accent-color:#11776c}button,select{border:1px solid #c5d3dd;border-radius:7px;color:#23415b;background:white;cursor:pointer;padding:8px 10px}button{flex:1;font-weight:600;font-size:14px}button[aria-pressed=true]{background:#143c50;border-color:#143c50;color:white}select{display:block;width:100%;font-size:14px}label{font-size:14px;display:block;margin-bottom:13px;font-weight:bold}label strong{float:right;color:#126d63}input[type=range]{display:block;width:100%;margin:12px 0}.verdict{background:#f3f6f9;border-radius:10px;padding:18px 22px;display:flex;flex-direction:column;justify-content:center}.score{font-size:32px;font-weight:700;margin-bottom:8px}.score.NG{color:#ad4129}.score.OK{color:#0c7562}.score.UNKNOWN{color:#905610}.verdict p{font-size:14px}.verdict b{display:block;margin:10px 0 5px}hr{width:100%;border:0;border-top:1px solid #d0dce3;margin:15px 0 5px}.steps{display:grid;grid-template-columns:32px 1fr;gap:16px 12px;align-items:start}.num{background:#e1f3ed;display:grid;place-content:center;border-radius:50%;height:32px}.steps p{font-size:14px}.steps code{white-space:normal;overflow-wrap:anywhere}details{border-top:1px solid #d6e1e7;padding:12px 0}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;word-wrap:break-word;background:#f3f6f9;padding:12px;border-radius:7px;font-size:12px}footer{font-size:13px;color:#526878}
-@media(max-width:720px){main{padding:18px 14px}.paper{padding:15px}.flow,.split,.band{display:flex;flex-direction:column}.band{align-items:stretch}.flow i{height:24px;transform:rotate(90deg)}.node{padding:10px 13px}.db{margin-top:10px}.split{gap:8px}.tabs button{font-size:12px;padding:7px 2px}.rail{font-size:12px}.node strong{font-size:16px}h1{font-size:25px}.verdict{padding:14px}section{margin-bottom:30px}.up{font-size:12px}}
+small,.tag,code,.num{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.05em;color:#136f68}header small{letter-spacing:.14em}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);line-height:1.45;margin:10px 0}h2{font-size:clamp(20px,3vw,25px);margin:6px 0 13px;line-height:1.5}p{color:#465d70}b{font-weight:700}.paper{background:white;border:1px solid #d5dfe6;border-radius:14px;padding:24px}.flow{display:grid;grid-template-columns:1fr 32px 1fr 32px 1fr;align-items:stretch}.node{padding:14px 16px;background:#eaf3fb;border:1px solid #c4d7e6;border-radius:9px;display:flex;flex-direction:column;justify-content:center}.node strong{font-size:17px}.node span{font-size:13px;color:#465d70}.node code{color:#265b8a}.flow i{display:flex;align-items:center;justify-content:center;color:#47647c;font-size:23px;font-style:normal}.learn .node{background:#e7f5f1;border-color:#bfdfd3}.learn code{color:#146e61}.rail{display:flex;justify-content:space-between;font-weight:bold;font-size:14px;gap:10px;align-items:center;margin-bottom:8px;color:#224e77}.rail em{font-style:normal;color:#146e61}.foot{font-size:13px;color:#576a78;margin-top:13px}.sub{font-size:14px;margin:0 0 16px}.split{display:grid;grid-template-columns: 1fr 1fr;gap:24px}.tabs{display:flex;gap:6px;margin-bottom:22px}button,select,input{font:inherit;accent-color:#11776c}button,select{border:1px solid #c5d3dd;border-radius:7px;color:#23415b;background:white;cursor:pointer;padding:8px 10px}button{flex:1;font-weight:600;font-size:14px}button[aria-pressed=true]{background:#143c50;border-color:#143c50;color:white}select{display:block;width:100%;font-size:14px}label{font-size:14px;display:block;margin-bottom:13px;font-weight:bold}label strong{float:right;color:#126d63}input[type=range]{display:block;width:100%;margin:12px 0}.verdict{background:#f3f6f9;border-radius:10px;padding:18px 22px;display:flex;flex-direction:column;justify-content:center}.score{font-size:32px;font-weight:700;margin-bottom:8px}.score.NG{color:#ad4129}.score.OK{color:#0c7562}.score.UNKNOWN{color:#905610}.verdict p{font-size:14px}.verdict b{display:block;margin:10px 0 5px}hr{width:100%;border:0;border-top:1px solid #d0dce3;margin:15px 0 5px}.steps{display:grid;grid-template-columns:32px 1fr;gap:16px 12px;align-items:start}.num{background:#e1f3ed;display:grid;place-content:center;border-radius:50%;height:32px}.steps p{font-size:14px}.steps code{white-space:normal;overflow-wrap:anywhere}details{border-top:1px solid #d6e1e7;padding:12px 0}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;word-wrap:break-word;background:#f3f6f9;padding:12px;border-radius:7px;font-size:12px}footer{font-size:13px;color:#526878}
+@media(max-width:720px){main{padding:18px 14px}.paper{padding:15px}.flow,.split{display:flex;flex-direction:column}.flow i{height:24px;transform:rotate(90deg)}.node{padding:10px 13px}.split{gap:8px}.tabs button{font-size:12px;padding:7px 2px}.rail{font-size:12px}.node strong{font-size:16px}h1{font-size:25px}.verdict{padding:14px}section{margin-bottom:30px}}
 @media print{body{background:white}main{padding:0}section{break-inside:avoid}*{print-color-adjust:exact}}
+.architecture{margin:0}
+.architecture .node{justify-content:flex-start;gap:3px}
+.bridge{margin:10px 0;text-align:center;font-size:13px;font-weight:700;color:#31566c}
+.bridge span{display:block;font-size:22px;line-height:1.1}
+.knowledge{background:#133747;border-radius:9px;padding:16px;color:white}
+.knowledge small{color:#a3e0d9}
+.knowledge h3{margin:2px 0 10px;font-size:17px}
+.knowledge-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.knowledge-item{background:#f0f7f7;border-radius:7px;padding:10px 12px;color:#182f43}
+.knowledge-item p{font-size:13px;margin-top:2px}
+.knowledge-note{margin-top:9px;color:#dcebee;font-size:13px}
+@media(max-width:720px){.knowledge-items{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <header><small>DOMAIN MEMORY　/　LITTLE AGENT　 +　 SQLITE</small><h1>AIは「実測径の欄」をどう覚えるか</h1><p>同じViaの実測値が、保留・合格・不合格に変わる過程を追います。数値と文書名は説明用の架空例です。</p></header>
-<section><div class="tag">01　/　ARCHITECTURE</div><h2>作業中は承認済みの知識を使い、訂正は別に検証する</h2>
-<div class="paper">
-<div class="rail"><span>作業時　｜　MCPで照会</span><span>入力から判定まで</span></div>
-<div class="flow">
-<div class="node"><code>little_agent</code><strong>資料から候補欄を抽出</strong><span>表の見出し・値・単位・位置</span></div><i>→</i>
-<div class="node"><code>context / check</code><strong>欄と規定を照合</strong><span>書式版、工程、ライン、基準日</span></div><i>→</i>
-<div class="node"><code>decide()</code><strong>判定と根拠を返す</strong><span>OK・NG・保留理由、参照セル</span></div>
-</div>
-<div class="band"><div class="up">訂正があれば振り返りへ ↓<br>Wikiにも別途、経緯を記録</div><div class="db"><small>SQLite　 /　 versions ↑ 参照　・　decisions ↓ 保存</small><br><b>承認された業務モデルと判定履歴</b><br><small>欄の対応表 ＋ 適用日付きの下限規定</small></div></div>
-<div class="rail"><em>学習時　｜　記録から更新候補を作成</em><em>合格・承認した版だけ ↑</em></div>
+<section aria-labelledby="memory-architecture"><div class="tag">01　/　ARCHITECTURE</div><h2 id="memory-architecture">記憶のアーキテクチャ</h2>
+<p class="sub">LLMの重みは固定したまま、案件をまたいで使える規定と実測欄の対応を、根拠付きの知識版としてSQLiteに保存します。</p>
+<figure class="paper architecture" aria-labelledby="memory-architecture">
+<h3 class="rail"><em>訂正から知識を更新する</em></h3>
 <div class="flow learn">
-<div class="node"><code>/work-review → import-db</code><strong>訂正の根拠を残す</strong><span>指定した記録の引用を照合</span></div><i>→</i>
-<div class="node"><code>suggest_header / propose</code><strong>変更を1件に絞る</strong><span>例　測定結果 / CD を実測に対応</span></div><i>→</i>
-<div class="node"><code>evaluate → approve</code><strong>再試験して人が承認</strong><span>不合格なら現行版を維持</span></div>
+<div class="node"><code>import-db / import-review</code><strong>訂正の根拠を取り込む</strong><span>引用、資料名・版・場所、元のログとの対応を保存</span></div><i aria-hidden="true">→</i>
+<div class="node"><code>suggest_header / propose</code><strong>変更案を登録する</strong><span>実測欄の対応、または下限規定の変更を候補として保存</span></div><i aria-hidden="true">→</i>
+<div class="node"><code>confirm-binding / evaluate / approve</code><strong>担当者が確認・承認する</strong><span>実測欄の根拠を確認し、同じ試験入力で現行版と候補版を比較。承認時にも再検証</span></div>
 </div>
-<p class="foot">青はエージェントから呼ぶ処理、緑は学習の処理。承認操作はCLIに限定しています。Wikiの登録完了だけで判定の内容は変わりません。</p>
-</div></section>
+<div class="bridge">検証を通過し、承認された変更を保存<span aria-hidden="true">↓</span></div>
+<div class="knowledge">
+<small>SQLite / versions</small><h3>版ごとに保存する知識</h3>
+<div class="knowledge-items">
+<div class="knowledge-item"><strong>下限規定 <code>rules</code></strong><p>製品・工程・項目・ラインごとの下限と適用開始日。基準日までに適用が始まった規定から、最も新しいものを選ぶ。</p></div>
+<div class="knowledge-item"><strong>見出し対応 <code>bindings</code></strong><p>製品・工程・項目・ラインに帳票と書式版を加え、親見出し込みの欄名を実測などの役割に対応付ける。</p></div>
+</div>
+<p class="knowledge-note">規定と見出し対応の両方に、出典の資料名・版・場所と訂正根拠のIDが付きます。</p>
+</div>
+<div class="bridge"><span aria-hidden="true">↓</span>次の案件で最新の承認済み版を参照</div>
+<h3 class="rail">承認済みの知識で判定する</h3>
+<div class="flow">
+<div class="node"><code>little_agent / CLI</code><strong>案件を構造化する</strong><span>適用範囲、基準日、セル候補を入力</span></div><i aria-hidden="true">→</i>
+<div class="node"><code>check / diagnose</code><strong>規定と欄を照合する</strong><span>実測欄を一意に特定し、単位をそろえて規定の下限と比較</span></div><i aria-hidden="true">→</i>
+<div class="node"><code>decide()</code><strong>判定と根拠を返す</strong><span>OK・NG・UNKNOWN。<code>check</code> は知識版、入力、結果を判定履歴に追記</span></div>
+</div>
+<figcaption class="foot">元の work-review DB は読み取り専用で開きます。担当者による確認と承認はCLIで行います。判定に必要な規定や実測欄が確定しない場合は UNKNOWN を返します。</figcaption>
+</figure></section>
 <section><div class="tag">02　/　REPLAY</div><h2>同じ資料で、記憶の版を切り替える</h2>
 <p class="sub">Pythonの判定処理を実行した結果を収録しています。初期値は設計240 nm、実測205 nm。v1から順に選ぶと、何を覚えたかが分かります。</p>
 <div class="paper">
@@ -46,11 +68,11 @@ small,.tag,code,.num{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-sp
 <div class="num">3</div><div><b>異なる入力で確かめる</b><p>列がM12に移動しても使えるか、設計値しかない場合に保留するかを確認。候補版でテストを再実行し、担当者が根拠と適用範囲を確認する。</p></div>
 <div class="num">4</div><div><b>次の案件で再利用する</b><p>確認後の判定は承認された版を参照する。規定改訂後は <code>impact</code> で過去の記録を再計算し、結論や参照先に差のある案件を抽出する。元の履歴は保持する。</p></div>
 </div></div></section>
-<section><div class="tag">04　/　STORAGE</div><h2>記録はどこに残るか</h2><div class="paper">
-<details open><summary>evidence　／　根拠</summary><p>振り返りの項目ID、引用、対象の資料と箇所。全文ログは既存の work-review.sqlite3 に残ります。</p></details>
-<details open><summary>drafts　／　変更と検証</summary><p>親の版、変更内容、保留・採用・棄却の状態を保存。採用時は試験入力と期待値、比較結果を保存します。</p></details>
-<details open><summary>versions　／　承認した知識</summary><p>欄の対応表と下限の一覧を版ごとに保存。規定の適用開始日とモデルの登録日時は独立しています。</p></details>
-<details open><summary>decisions　／　利用履歴</summary><p>判定ごとにモデルの版、入力、結果、根拠を保存します。案件の機密情報を含むため、信頼できる作業領域ごとにDBを分けます。</p></details>
+<section><div class="tag">04　/　STORAGE</div><h2>SQLiteに残る記録</h2><div class="paper">
+<details open><summary>訂正の根拠 ／ evidence・review_links</summary><p>振り返りの項目ID、引用、対象資料の版と場所、採用したログとの対応や構造化されたセル情報を保存します。元のレビューは work-review.sqlite3 に残ります。</p></details>
+<details open><summary>候補と確認 ／ drafts・binding_confirmations</summary><p>変更の起点となった知識版、変更内容、候補の状態を保存します。実測欄をCLIで確認した記録は候補ごとに残し、承認時は試験入力・期待値・比較結果も保存します。</p></details>
+<details open><summary>承認済みの知識 ／ versions</summary><p>下限規定と見出し対応の全体を版ごとに保存します。承認で知識版を作った日時と、個々の規定の適用開始日は別の項目です。</p></details>
+<details open><summary>判定の履歴 ／ decisions</summary><p><code>check</code> のたびに、判定に使った知識版、入力、結果、根拠を保存します。<code>diagnose --version N</code> は指定の版で再計算し、<code>impact</code> は記録済み入力を元の基準日のまま現行版で再計算します。元の判定履歴は保持されます。</p></details>
 </div></section>
 <footer>試作 v0.1 ｜ 入力は構造化済みのセル候補です。Excel・PPTの読取りは作業側が担当します。規定の意味の解釈と最終承認は担当者が行います。表示中の検証例は製品の基準を示すものではありません。</footer>
 </main>
