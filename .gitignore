@@ -20,3 +20,6 @@ mcp.json
 /dist/
 *.egg-info/
 /results/
+/.lake/
+*.olean
+*.ilean

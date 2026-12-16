@@ -1,0 +1,9 @@
+name = "domain_memory"
+defaultTargets = ["Domain"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Domain"
+srcDir = "model"
