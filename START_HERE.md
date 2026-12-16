@@ -1,16 +1,15 @@
 # Windows と VS Code で始める
 
-1. VS Codeで `README.md`、`dev.py`、`src/` が見えるプロジェクトフォルダーを開きます。
-2. VS CodeのPowerShellターミナルで `py -3 dev.py` を実行します。`py` がなければ `python dev.py` を使います。Python 3.10以上が必要です。
-3. `OK` と表示され、デモの判定が `UNKNOWN` → `OK` → `NG` と進むことを確認します。初回に `.venv` が作成されます。仮想環境の有効化やAPIキーの設定は不要です。
+[現在の開発手順](README.md)と[開発基準](AGENTS.md)を確認してください。最初の対象は Lean 4 で直接記述した合成の業務モデルです。旧実験の配布物や評価結果を準備する必要はありません。
 
-作成済みの環境でデモやCLIを直接動かす場合は、次のように実行します。
+## 旧 Python 版の合成試験だけを確認する場合
+
+Python 3.10 以上の標準ライブラリで実行できます。プロジェクト直下で次を実行します。作成済みの仮想環境を使う場合は `py -3` を `.\.venv\Scripts\python.exe` に置き換えます。
 
 ```powershell
-.\.venv\Scripts\python.exe demo.py
-.\.venv\Scripts\python.exe server.py --help
+$env:PYTHONUTF8 = '1'
+py -3 -B -m unittest tests.test_memory tests.test_binding_learning tests.test_mcp_learning
+py -3 -B demo.py
 ```
 
-VS CodeのPython拡張を使う場合は、インタープリターに `.venv\Scripts\python.exe` を選びます。
-
-次に、READMEの手順でデモDBを保存し、判定結果と根拠を確認できます。[判定結果と根拠を読む](README.md#2-判定結果と根拠を読む)
+実測 205 nm のデモは `UNKNOWN → OK (+5 nm) → NG (−5 nm)` と進みます。[旧版の手順](README.legacy.md)には当時の評価実験を含みます。新方式の検証には使用しません。
