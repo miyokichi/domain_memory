@@ -67,5 +67,28 @@
       "型検査、証明8件、3欄の入力検査2件、開発31件に成功。既存7件の保留理由を規則未確認から区分不足へ変更。合否への変更なし。",
       "Q1 の区分を明示すると B の2行に一致。独立した転移・実務妥当性は未確認。"
     ]
+  },
+  {
+    "id": "S5",
+    "status": "accepted-demo",
+    "before": "a293f083682ef66a692502d7bc07821b740a0f3c",
+    "base_sha256": "febb270a7ebc51879b0ab1763d942c6929d6fae9cdc4f25cc5ed4f0805990f5f",
+    "model_sha256": "9023029850032b19078c456dc410231274968157dbfb2ed39652018d59ddac64",
+    "operation": "Specialize",
+    "affected_model": "model/Domain.lean — Rule, Rule.minimumNm, Rule.reference, Assessment, judge, assess",
+    "reason": "O1 の食い違いを受けた Q2 版1の回答1〜3で、Q1 の §2 を適用する区分の誤りを確認。V-B には §3 を使う。測定条件と他の区分を変更しない。",
+    "scope": "合成規定 LAB-7 第1版で V-A は §2 の 207 nm 以上、V-B は §3 の 215 nm 以上。第1版の適用範囲の訂正。発効日の追加や履歴更新はない。",
+    "evidence": {
+      "dialogues/Q1.md": "7fd9338c7af50c84cb95578c5559e6c5a632d644e662a980de1075c879204c4d",
+      "observations/O1.md": "4e7de6d45dd5f39029c6a15766a581ffa50dd13f74e37444498f5e136b1e74b0",
+      "dialogues/Q2.md": "2e9f2a22ac3b60871336a0b3436e3203327c9a0dda647b579126131382e584fa"
+    },
+    "unresolved": [
+      "他区分・他版は未確認。資料 A の区分・径の意味は未解決。正式業務への採用は未検証。"
+    ],
+    "validation": [
+      "型検査・11定理と入力検査2件、開発39件成功。旧31件のうちV-Bの3件だけ期待を変更。うち1件がOKからNG、2件が根拠条項の訂正。",
+      "旧版との2408入力の比較で1808件不変、584件は根拠だけ、16件は判定も変更。後者は全てV-Bの207〜214 nm。O1 は NG、同じ実測の V-A は OK。"
+    ]
   }
 ]

@@ -11,9 +11,9 @@
   {"id":"Q1-contrast","input":{"category":"V-A","measured_diameter_nm":210,"design_diameter_nm":250},"expect":{"status":"OK","rule":"LAB-7 第1版 §2","measured_diameter_nm":210}},
   {"id":"A-boundary","input":{"category":"V-A","measured_diameter_nm":207},"expect":{"status":"OK","rule":"LAB-7 第1版 §2","measured_diameter_nm":207}},
   {"id":"A-below","input":{"category":"V-A","measured_diameter_nm":206,"design_diameter_nm":450,"status":"OK"},"expect":{"status":"NG","rule":"LAB-7 第1版 §2","measured_diameter_nm":206}},
-  {"id":"B-boundary","input":{"category":"V-B","measured_diameter_nm":207},"expect":{"status":"OK","rule":"LAB-7 第1版 §2","measured_diameter_nm":207}},
-  {"id":"B-below","input":{"category":"V-B","measured_diameter_nm":206},"expect":{"status":"NG","rule":"LAB-7 第1版 §2","measured_diameter_nm":206}},
-  {"id":"B-high","input":{"category":"V-B","measured_diameter_nm":250},"expect":{"status":"OK","rule":"LAB-7 第1版 §2","measured_diameter_nm":250}},
+  {"id":"B-boundary","input":{"category":"V-B","measured_diameter_nm":207},"expect":{"status":"NG","rule":"LAB-7 第1版 §3","measured_diameter_nm":207}},
+  {"id":"B-below","input":{"category":"V-B","measured_diameter_nm":206},"expect":{"status":"NG","rule":"LAB-7 第1版 §3","measured_diameter_nm":206}},
+  {"id":"B-high","input":{"category":"V-B","measured_diameter_nm":250},"expect":{"status":"OK","rule":"LAB-7 第1版 §3","measured_diameter_nm":250}},
   {"id":"A-small","input":{"category":"V-A","measured_diameter_nm":1},"expect":{"status":"NG","rule":"LAB-7 第1版 §2","measured_diameter_nm":1}},
   {"id":"wrong-category","input":{"category":"V-X","measured_diameter_nm":220},"expect":{"status":"hold","reason":"out_of_scope"}},
   {"id":"blank-category","input":{"category":"","measured_diameter_nm":220},"expect":{"status":"hold","reason":"missing_category"}},
@@ -29,5 +29,13 @@
   {"id":"wrong-unit","input":{"category":"V-A","measured_diameter":0.21,"unit":"um"},"expect":{"status":"hold","reason":"unsupported_unit"}},
   {"id":"nm-explicit","input":{"category":"V-A","measured_diameter":212,"unit":"nm"},"expect":{"status":"OK","rule":"LAB-7 第1版 §2","measured_diameter_nm":212}},
   {"id":"not-a-number","input":{"category":"V-A","measured_diameter_nm":"208"},"expect":{"status":"hold","reason":"unsupported_measurement"}},
-  {"id":"unexpected-field","input":{"category":"V-A","measured_diameter_nm":220,"other_result":190},"expect":{"status":"hold","reason":"unsupported_field"}}
+  {"id":"unexpected-field","input":{"category":"V-A","measured_diameter_nm":220,"other_result":190},"expect":{"status":"hold","reason":"unsupported_field"}},
+  {"id":"O1","input":{"via":"EX-17","category":"V-B","measured_diameter_nm":209,"design_diameter_nm":248},"expect":{"status":"NG","rule":"LAB-7 第1版 §3","measured_diameter_nm":209}},
+  {"id":"A-209","input":{"category":"V-A","measured_diameter_nm":209,"via":"EX-18","design_diameter_nm":248},"expect":{"status":"OK","rule":"LAB-7 第1版 §2","measured_diameter_nm":209}},
+  {"id":"B-214","input":{"category":"V-B","measured_diameter_nm":214},"expect":{"status":"NG","rule":"LAB-7 第1版 §3","measured_diameter_nm":214}},
+  {"id":"B-215","input":{"category":"V-B","measured_diameter_nm":215},"expect":{"status":"OK","rule":"LAB-7 第1版 §3","measured_diameter_nm":215}},
+  {"id":"B-216","input":{"category":"V-B","measured_diameter_nm":216,"design_diameter_nm":100},"expect":{"status":"OK","rule":"LAB-7 第1版 §3","measured_diameter_nm":216}},
+  {"id":"B-no-measurement","input":{"category":"V-B","diameter_nm":225,"design_diameter_nm":225},"expect":{"status":"hold","reason":"missing_measurement"}},
+  {"id":"B-invalid-unit","input":{"category":"V-B","measured_diameter_nm":217,"unit":"µm"},"expect":{"status":"hold","reason":"conflicting_unit"}},
+  {"id":"B-same-numbers","input":{"category":"V-B","measured_diameter_nm":[211,211]},"expect":{"status":"hold","reason":"multiple_measurements"}}
 ]

@@ -18,26 +18,41 @@ structure Inspection where
   category : Option String
   measured : Measurement
 
+-- Q2 版1 回答2・3。第1版の全期間について、Q1 の適用区分を訂正する。
+inductive Rule where
+  | section2
+  | section3
+  deriving DecidableEq
+
+def Rule.minimumNm : Rule → Nat
+  | .section2 => 207
+  | .section3 => 215
+
+def Rule.reference : Rule → String
+  | .section2 => "LAB-7 第1版 §2"
+  | .section3 => "LAB-7 第1版 §3"
+
 inductive Assessment where
-  | ok (measuredNm : Nat)
-  | ng (measuredNm : Nat)
+  | ok (rule : Rule) (measuredNm : Nat)
+  | ng (rule : Rule) (measuredNm : Nat)
   | hold (reason : String)
   deriving DecidableEq
 
--- Q1 版1 回答2・3。合成検査票での加工後の実測径だけを比較する。
-def judge (measuredNm : Nat) : Assessment :=
+def judge (rule : Rule) (measuredNm : Nat) : Assessment :=
   if measuredNm = 0 then .hold "nonpositive_measurement"
-  else if measuredNm ≥ 207 then .ok measuredNm
-  else .ng measuredNm
+  else if measuredNm ≥ rule.minimumNm then .ok rule measuredNm
+  else .ng rule measuredNm
 
--- Q1 版1 回答1・4。識別名から区分を補わない。
+-- Q2 版1 回答2。対象区分ごとに条項を選び、Q1 回答3の測定条件は共通とする。
 def assess (i : Inspection) : Assessment :=
+  let applyRule (rule : Rule) :=
+    match i.measured with
+    | .nm n => judge rule n
+    | .unavailable reason => .hold reason
   match i.category with
   | none | some "" => .hold "missing_category"
-  | some "V-A" | some "V-B" =>
-    match i.measured with
-    | .nm n => judge n
-    | .unavailable reason => .hold reason
+  | some "V-A" => applyRule .section2
+  | some "V-B" => applyRule .section3
   | _ => .hold "out_of_scope"
 
 private def readValue : Json → Measurement
@@ -84,12 +99,12 @@ def readInspection (input : Json) : Except String Inspection := do
       then readMeasurement input else .unavailable "unsupported_field"
   }
 
-private def decisionJson (status : String) (nm : Nat) : Json :=
-  Json.mkObj [("status", status), ("rule", "LAB-7 第1版 §2"), ("measured_diameter_nm", toJson nm)]
+private def decisionJson (status : String) (rule : Rule) (nm : Nat) : Json :=
+  Json.mkObj [("status", status), ("rule", rule.reference), ("measured_diameter_nm", toJson nm)]
 
 def Assessment.toJson : Assessment → Json
-  | .ok n => decisionJson "OK" n
-  | .ng n => decisionJson "NG" n
+  | .ok rule n => decisionJson "OK" rule n
+  | .ng rule n => decisionJson "NG" rule n
   | .hold reason => Json.mkObj [("status", "hold"), ("reason", reason)]
 
 def run (input : Json) : Except String Json := do
