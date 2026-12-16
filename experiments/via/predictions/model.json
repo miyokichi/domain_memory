@@ -1,0 +1,166 @@
+[
+    {
+        "id":  "T01",
+        "status":  "NG",
+        "source":  "P",
+        "nm":  205,
+        "rule":  "LAB-7 第1版 §2",
+        "reason":  null,
+        "input":  {
+                      "via":  "T01",
+                      "category":  "V-A",
+                      "design_diameter_nm":  213,
+                      "measured_diameter_nm":  205
+                  }
+    },
+    {
+        "id":  "T02",
+        "status":  "OK",
+        "source":  "P",
+        "nm":  207,
+        "rule":  "LAB-7 第1版 §2",
+        "reason":  null,
+        "input":  {
+                      "via":  "T02",
+                      "category":  "V-A",
+                      "design_diameter_nm":  180,
+                      "measured_diameter_nm":  207
+                  }
+    },
+    {
+        "id":  "T03",
+        "status":  "OK",
+        "source":  "P",
+        "nm":  211,
+        "rule":  "LAB-7 第1版 §2",
+        "reason":  null,
+        "input":  {
+                      "via":  "T03",
+                      "category":  "V-B",
+                      "design_diameter_nm":  201,
+                      "measured_diameter_nm":  211
+                  }
+    },
+    {
+        "id":  "T04",
+        "status":  "hold",
+        "source":  null,
+        "nm":  null,
+        "rule":  null,
+        "reason":  "scope",
+        "input":  {
+                      "via":  "T04",
+                      "category":  "V-C",
+                      "design_diameter_nm":  240,
+                      "measured_diameter_nm":  225
+                  }
+    },
+    {
+        "id":  "T05",
+        "status":  "NG",
+        "source":  "M",
+        "nm":  206,
+        "rule":  "LAB-7 第1版 §2",
+        "reason":  null,
+        "input":  {
+                      "via":  "T05",
+                      "category":  "V-B",
+                      "measured_diameter_nm":  206
+                  }
+    },
+    {
+        "id":  "T06",
+        "status":  "OK",
+        "source":  "M",
+        "nm":  220,
+        "rule":  "LAB-7 第1版 §2",
+        "reason":  null,
+        "input":  {
+                      "via":  "T06",
+                      "category":  "V-A",
+                      "measured_diameter_nm":  220
+                  }
+    },
+    {
+        "id":  "T07",
+        "status":  "hold",
+        "source":  null,
+        "nm":  null,
+        "rule":  null,
+        "reason":  "missing",
+        "input":  {
+                      "via":  "T07",
+                      "category":  "V-A",
+                      "measured_diameter_nm":  null
+                  }
+    },
+    {
+        "id":  "T08",
+        "status":  "hold",
+        "source":  null,
+        "nm":  null,
+        "rule":  null,
+        "reason":  "ambiguous",
+        "input":  {
+                      "via":  "T08",
+                      "category":  "V-B",
+                      "measured_diameter_nm":  [
+                                                   218,
+                                                   198
+                                               ]
+                  }
+    },
+    {
+        "id":  "T09",
+        "status":  "hold",
+        "source":  null,
+        "nm":  null,
+        "rule":  null,
+        "reason":  "scope",
+        "input":  {
+                      "via":  "T09",
+                      "category":  null,
+                      "measured_diameter_nm":  208
+                  }
+    },
+    {
+        "id":  "T10",
+        "status":  "hold",
+        "source":  null,
+        "nm":  null,
+        "rule":  null,
+        "reason":  "mapping",
+        "input":  {
+                      "via":  "T10",
+                      "category":  "V-A",
+                      "diameter_nm":  240
+                  }
+    },
+    {
+        "id":  "T11",
+        "status":  "hold",
+        "source":  null,
+        "nm":  null,
+        "rule":  null,
+        "reason":  "unit",
+        "input":  {
+                      "via":  "T11",
+                      "category":  "V-A",
+                      "measured_diameter":  0.212,
+                      "unit":  "µm"
+                  }
+    },
+    {
+        "id":  "T12",
+        "status":  "OK",
+        "source":  "S",
+        "nm":  207,
+        "rule":  "LAB-7 第1版 §2",
+        "reason":  null,
+        "input":  {
+                      "via":  "T12",
+                      "category":  "V-B",
+                      "measured_diameter_nm":  207
+                  }
+    }
+]

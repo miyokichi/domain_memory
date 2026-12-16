@@ -2,3 +2,6 @@ docs/development-directive.md -text
 *.lean text eol=lf
 lean-toolchain text eol=lf
 evidence/**/*.md text eol=lf
+tests/transfer/* text eol=lf
+experiments/via/task.md text eol=lf
+experiments/via/predictions/*.json -text whitespace=cr-at-eol
