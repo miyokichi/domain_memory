@@ -1,36 +1,41 @@
 # Domain Memory
 
-資料・人との対話・業務経験から、**継続的に更新される実行可能な業務モデル** を形成するプロジェクトです。新しい経験でモデルの不足を見つけ、修正の根拠を確かめ、次の案件で結果がどう変わるかを検証します。
+手順書と担当者との対話から、**次の案件で計算や判定に使える業務モデル** を作ります。用途、入力項目、意味、条件、式、検査例を業務ごとに記録します。現場と結果が違えばその案件を保留し、根拠を確かめてから改訂します。元の判断と採用版は履歴に残ります。
 
-[開発指示書](docs/development-directive.md) ｜ [開発基準](AGENTS.md) ｜ [移行記録](docs/migration.md) ｜ [最新の形成実験](experiments/discovery/results.md) ｜ [初期実験](experiments/via/README.md)
-
-[到達点と開発の優先順位](docs/next-steps.md) ｜ [Excel 18件の独立採点](experiments/inspection/results.md) ｜ [規定改訂と撤回の比較](experiments/inspection/dates.md)
+[操作手順](docs/business.md) ｜ [14業務の形成と再利用](experiments/continuity/results.md) ｜ [優先順位と課題](docs/next-steps.md) ｜ [開発指示書](docs/development-directive.md) ｜ [開発基準](AGENTS.md) ｜ [移行記録](docs/migration.md)
 
 ## 資料を渡して新しい業務を始める
 
-**Windows は [DomainMemory.cmd](DomainMemory.cmd) を開き、業務名を入力します。** little_agent のチャットに「資料を追加」と「学習を依頼」があります。仕事内容を直接書くこともできます。ルール、入出力、計算方法をあらかじめコードに埋め込む必要はありません。
+**Windows では [DomainMemory.cmd](DomainMemory.cmd) を開きます。** チャットには little_agent が必要です。新しい候補の生成には LLM を使います。設定先の持ち出し条件を確認するまでは合成資料で試してください。
 
-1. [台紙の資料](examples/discovery/folio-1.md)を追加して学習を依頼します。以前の会話や採用版と混ぜたくない場合は、新しい業務名を選んでください。
-2. 質問に「札付きは別教室の分で使えません。棚から札を引いた枚数を使い、足りれば追加0袋。札が棚を超えたら保留です」と回答します。
-3. 「候補を確認」で引用・範囲・検査例を確認します。「別の例で検査」では自分で選んだ入力と期待値を外部送信なしで試せます。合っていれば「確認した版を採用」を選びます。
-4. 「申込28人、出席21人、棚14枚、うち札4枚。追加袋数は？」と尋ねます。結果が現場の記録と違う場合は、そのままチャットに指摘します。
+1. 新しい業務名を選び、**資料を追加** で[教室の手順書](examples/discovery/folio-1.md)を登録します。「追加の袋数を求めたい。曖昧な点は質問して」と入力します。
+2. **送信内容** で送信先と最初の依頼内容を確認して送信します。合成例では「棚から別教室の札付きを引いた枚数が使えます。足りれば追加0袋。札が棚を超えたら保留」と答えます。入力欄の取り違えがあれば **項目から作る** で定義を先に修正できます。
+3. **候補を確認** で出典・単位・適用範囲・検査例と式を読みます。**別の例で検査** で手元で先に求めた答えと比較します。不一致や未確認事項を解消してから **確認した版を採用** を選びます。
+4. [次の教室の表](examples/discovery/incoming/folio.csv)を追加し、**表から試算** で見出しと原票を確認します。確認済みの版と同じ書式なら、次から推論なしで処理できます。食い違いは **結果を指摘** で履歴に結び付けます。
 
-**外部送信に注意**　通常のメッセージと学習依頼で、その業務の資料・対話・検査例が little_agent の LLM 設定先に送られます。合成資料で検証中です。実務での自動決裁や発注には使いません。
+資料の追加、独立した検査、列の確認、指摘は手元で行います。通常の発言や学習依頼では、その業務の資料・発言・公開試験・指摘などが little_agent の LLM 設定先に送られます。保存用 DB は平文です。[送信範囲と実務利用前の確認](docs/business.md#保存と送信を分ける)を参照してください。
 
-Python 3.11 以上で独立した stdio MCP とオフライン再生が動きます。チャットには別途 little_agent が必要です。以下はすべて外部 API を呼びません。
+### 独立した MCP とオフラインのデモ
+
+Python 3.11 以上で動きます。次の操作は外部 LLM を呼びません。実ホストの接続試験と GUI には little_agent の環境が必要です。
 
 ```powershell
 python scripts/business.py --demo
 python scripts/business.py --check
+python scripts/business.py --gui --offline
 python scripts/business.py --project 台紙 --config
-python scripts/business.py --export dist/business.zip
+python scripts/business.py --export dist/business-0.4.zip
 ```
 
-[チャット・独立MCP・資料形式と操作方法](docs/business.md) ｜ [業務形成と比較の実験記録](experiments/discovery/results.md)
+`--config` は stdio MCP **domain_learning** の設定例、`--export` は未使用の出力先に配布物を作ります。little_agent や LLM は同梱しません。1業務に1つの採用版を使い、案件だけを入れた一時 SQLite の制限付き SELECT で試算します。採用、独立検査、列の承認は MCP の外で利用者が行います。
 
-合成の台紙補充・貸出先の振り分け・空箱回収券の集計で、学習済みモデルと過去の資料・回答をそのまま与えた方式がともに48件中48件一致しました。正答率の優位は未確認です。学習済みモデルでは同じ様式の別案件を LLM なしで処理できました。4業務目の工程判定は初回の実接続で失敗し、行の扱いを補正した後、保存済みの応答での再検査に通りました。
+### どこまで動いたか
 
-**対応範囲**　LLM が資料から型付きの入力、必要なら複数行の明細、判断や計算を組み立てます。手元の SQLite で読み取り専用の SELECT を検査・実行します。引用元の存在や有限例の一致を調べられます。資料の権限、引用の意味、適用範囲の正しさは人が確認します。モデルの採用は MCP に公開していません。
+[今回の合成実験](experiments/continuity/results.md)では、14業務中8業務で担当者役の補助を含めて試算版を作れました。定義などが足りない6業務は未採用です。採用後の別表96件は計算・分類75件、保留21件が独立採点と一致し、うち62件が採用時の検査入力と異なりました。初回6業務で小型 LLM の候補が自己試験を通過したのは0件です。項目の確認、式の修正、列の選択が結果に影響します。
+
+[以前の外部 LLM 比較](experiments/discovery/results.md)では原文と回答を読み直す方法も採用版も48件中48件で同点でした。これらは合成の開発結果です。実務精度や自動決裁の可否、一般的な精度優位は確認していません。
+
+[初期実験](experiments/via/README.md) ｜ [検査票の Excel 18件](experiments/inspection/results.md) ｜ [規定改訂と撤回](experiments/inspection/dates.md)
 
 ## 従来の合成検査票を little_agent から使う
 

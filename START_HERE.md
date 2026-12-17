@@ -4,9 +4,20 @@
 
 ## little_agent で使う
 
-このPCでは [DomainMemory.cmd](DomainMemory.cmd) を開き、業務名を入力します。チャットの「資料を追加」で [教室の合成資料](examples/discovery/folio-1.md) を選び、「学習を依頼」で質問に答えます。メッセージや学習依頼は登録資料とともに設定先の LLM に送られます。[詳しい操作と制約](docs/business.md)
+この PC では [DomainMemory.cmd](DomainMemory.cmd) を開きます。新しい業務名を選び、**資料を追加** で[教室の合成資料](examples/discovery/folio-1.md)を登録します。**送信内容** で宛先と最初の依頼を確認します。通常のメッセージと学習依頼では、登録資料や対話などが設定先の LLM に送られます。
 
-送信せずに確認する場合、PowerShell で `.\.venv\Scripts\python.exe scripts/business.py --demo` を実行します。`--check` なら little_agent とも接続します。
+1. **学習を依頼** で必要な点に答えます。まず入力の意味を確かめる場合は **項目から作る** を選びます。
+2. **候補を確認** で原文と照合し、**別の例で検査** で自分で用意した答えと比べます。手元で採用した版を **表から試算** で使えます。相違は **結果を指摘** に記録できます。
+3. [具体的な回答例、表の操作、制約](docs/business.md)と[合成実験の結果](experiments/continuity/results.md)を確認してください。
+
+以下は外部 LLM を使いません。デモと独立 MCP 設定の出力は Domain Memory だけで動きます。実ホストでの接続試験と画面の操作には little_agent が必要です。オフラインの画面では新規の推論を行いません。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/business.py --demo
+.\.venv\Scripts\python.exe scripts/business.py --project 教室 --config
+.\.venv\Scripts\python.exe scripts/business.py --check
+.\.venv\Scripts\python.exe scripts/business.py --gui --offline
+```
 
 ## 従来の合成検査票
 

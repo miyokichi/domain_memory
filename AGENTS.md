@@ -6,8 +6,10 @@
 
 - 利用者の追加方針は **未知の業務を資料や利用者とのやり取りからモデル化すること**。Lean の採否は目的に含めない。空の業務からの形成、必要な質問、反例を使った修正、次の仕事での再利用を優先する。
 - 新しい入口は `scripts/business.py`、独立 MCP は `domain_learning`。手順は [業務の学習と利用](docs/business.md)。Python 3.11 以上で `python scripts/business.py --demo`、`python scripts/business.py --check`、`python -m unittest discover -s tests/unit` を実行する。GUI は [DomainMemory.cmd](DomainMemory.cmd) から little_agent の既存画面を利用する。
-- [形成実験](experiments/discovery/results.md) は合成の開発データ。再現は `python experiments/discovery/reproduce.py` と `python experiments/discovery/score.py`。再生と独立採点で外部 API を呼ばない。2026-12-17 の外部試験は合成のみ・最大20回の限定許可。別の実験に許可を転用しない。実際の発言・資料・試験用送信記録・DB・認証情報をコミットしない。
+- [形成実験](experiments/discovery/results.md) は合成の開発データ。再現は `python experiments/discovery/reproduce.py` と `python experiments/discovery/score.py`。再生と独立採点で外部 API を呼ばない。2026-12-17 の外部試験は合成のみ・最大20回の限定許可で既に使用済み。別の実験に許可を転用しない。実際の発言・資料・試験用送信記録・DB・認証情報をコミットしない。
+- [継続利用と比較実験](experiments/continuity/results.md) はすべて開示済みの合成課題。再生は `python experiments/continuity/reproduce.py` と `python experiments/continuity/fields.py`、独立採点は `python experiments/continuity/score.py`、検査入力との重複は `python experiments/continuity/overlap.py`。同書の追試もオフラインで実行できる。初回失敗、開示後の修正、担当者の補助、再生を区別する。
 - LLM は項目、意味、条件、SQL、根拠の引用、検査例を提案する。処理は案件だけを入れた一時 SQLite の制限された SELECT とし、資料やモデルから任意プログラムを実行しない。有限例の一致を形式証明や業務上の正しさと解釈しない。MCP の外で利用者が確認した版だけを試算に使う。
+- 手元の独立検査の正解や入力を学習者に渡さない。候補と試験を固定し、手元で照合する。未検査や不一致での採用、未確認の列による試算を許さない。正式な規則の改訂、案件の訂正、未確認の指摘を区別し、過去の判断を保存する。表示する詳細が100件でも、採用条件の影響検査は全対象を含める。
 
 ## 維持する検査票の初期実証
 
