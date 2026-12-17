@@ -119,7 +119,8 @@ def export_runtime(target):
     (target / "hypotheses/changes.json").write_text(
         json.dumps(accepted, ensure_ascii=False, indent=2), encoding="utf-8")
     for path in ("lean-toolchain", "model/Main.lean", "scripts/model_mcp.py", "scripts/validate.py",
-                 "scripts/inspection_xlsx.py", "scripts/inspection.py", "scripts/little_agent_chat.py"):
+                 "scripts/table_xlsx.py", "scripts/inspection_xlsx.py", "scripts/inspection.py",
+                 "scripts/little_agent_chat.py"):
         shutil.copyfile(ROOT / path, target / path)
     for name in {key for change in accepted for key in change["evidence"]}:
         relative = (ROOT / "evidence" / name).resolve().relative_to(ROOT / "evidence")
