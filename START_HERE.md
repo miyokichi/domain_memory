@@ -1,10 +1,16 @@
 # Windows と VS Code で始める
 
-[現在の開発手順](README.md)と[開発基準](AGENTS.md)を確認してください。最初の対象は Lean 4 で直接記述した合成の業務モデルです。旧実験の配布物や評価結果を準備する必要はありません。
+[現在の開発手順](README.md)と[開発基準](AGENTS.md)を確認してください。新しい業務では Python 3.11 以上を使います。旧実験の配布物や評価結果を準備する必要はありません。
 
 ## little_agent で使う
 
-このPCでは [DomainMemory.cmd](DomainMemory.cmd) をダブルクリックし、付属の合成 Excel を選ぶとチャットが開きます。PowerShell では `.\.venv\Scripts\python.exe scripts/little_agent_chat.py --gui --pick` を実行します。末尾の2つのオプションを `--offline` に替えると外部 LLM を使わずに原票を判定できます。`--check` では little_agent と接続試験をします。[前提と操作例](docs/little-agent.md)
+このPCでは [DomainMemory.cmd](DomainMemory.cmd) を開き、業務名を入力します。チャットの「資料を追加」で [教室の合成資料](examples/discovery/folio-1.md) を選び、「学習を依頼」で質問に答えます。メッセージや学習依頼は登録資料とともに設定先の LLM に送られます。[詳しい操作と制約](docs/business.md)
+
+送信せずに確認する場合、PowerShell で `.\.venv\Scripts\python.exe scripts/business.py --demo` を実行します。`--check` なら little_agent とも接続します。
+
+## 従来の合成検査票
+
+[Inspection.cmd](Inspection.cmd) から付属の合成 Excel を選ぶと検査票専用チャットが開きます。PowerShell では `.\.venv\Scripts\python.exe scripts/little_agent_chat.py --gui --pick` を実行します。末尾の2つのオプションを `--offline` に替えると外部 LLM を使わずに原票を判定できます。[前提と操作例](docs/little-agent.md)
 
 ## 合成の業務モデル
 

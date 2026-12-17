@@ -2,13 +2,39 @@
 
 資料・人との対話・業務経験から、**継続的に更新される実行可能な業務モデル** を形成するプロジェクトです。新しい経験でモデルの不足を見つけ、修正の根拠を確かめ、次の案件で結果がどう変わるかを検証します。
 
-[開発指示書](docs/development-directive.md) ｜ [開発基準](AGENTS.md) ｜ [移行記録](docs/migration.md) ｜ [実験記録](experiments/via/README.md)
+[開発指示書](docs/development-directive.md) ｜ [開発基準](AGENTS.md) ｜ [移行記録](docs/migration.md) ｜ [最新の形成実験](experiments/discovery/results.md) ｜ [初期実験](experiments/via/README.md)
 
 [到達点と開発の優先順位](docs/next-steps.md) ｜ [Excel 18件の独立採点](experiments/inspection/results.md) ｜ [規定改訂と撤回の比較](experiments/inspection/dates.md)
 
-## little_agent から使う
+## 資料を渡して新しい業務を始める
 
-**Windows では [DomainMemory.cmd](DomainMemory.cmd) をダブルクリックし、合成票 [inspection-A.xlsx](examples/inspection/inspection-A.xlsx) を選びます。** little_agent のチャットが開いたら、次のように依頼できます。
+**Windows は [DomainMemory.cmd](DomainMemory.cmd) を開き、業務名を入力します。** little_agent のチャットに「資料を追加」と「学習を依頼」があります。仕事内容を直接書くこともできます。ルール、入出力、計算方法をあらかじめコードに埋め込む必要はありません。
+
+1. [台紙の資料](examples/discovery/folio-1.md)を追加して学習を依頼します。以前の会話や採用版と混ぜたくない場合は、新しい業務名を選んでください。
+2. 質問に「札付きは別教室の分で使えません。棚から札を引いた枚数を使い、足りれば追加0袋。札が棚を超えたら保留です」と回答します。
+3. 「候補を確認」で引用・範囲・検査例を確認します。「別の例で検査」では自分で選んだ入力と期待値を外部送信なしで試せます。合っていれば「確認した版を採用」を選びます。
+4. 「申込28人、出席21人、棚14枚、うち札4枚。追加袋数は？」と尋ねます。結果が現場の記録と違う場合は、そのままチャットに指摘します。
+
+**外部送信に注意**　通常のメッセージと学習依頼で、その業務の資料・対話・検査例が little_agent の LLM 設定先に送られます。合成資料で検証中です。実務での自動決裁や発注には使いません。
+
+Python 3.11 以上で独立した stdio MCP とオフライン再生が動きます。チャットには別途 little_agent が必要です。以下はすべて外部 API を呼びません。
+
+```powershell
+python scripts/business.py --demo
+python scripts/business.py --check
+python scripts/business.py --project 台紙 --config
+python scripts/business.py --export dist/business.zip
+```
+
+[チャット・独立MCP・資料形式と操作方法](docs/business.md) ｜ [業務形成と比較の実験記録](experiments/discovery/results.md)
+
+合成の台紙補充・貸出先の振り分け・空箱回収券の集計で、学習済みモデルと過去の資料・回答をそのまま与えた方式がともに48件中48件一致しました。正答率の優位は未確認です。学習済みモデルでは同じ様式の別案件を LLM なしで処理できました。4業務目の工程判定は初回の実接続で失敗し、行の扱いを補正した後、保存済みの応答での再検査に通りました。
+
+**対応範囲**　LLM が資料から型付きの入力、必要なら複数行の明細、判断や計算を組み立てます。手元の SQLite で読み取り専用の SELECT を検査・実行します。引用元の存在や有限例の一致を調べられます。資料の権限、引用の意味、適用範囲の正しさは人が確認します。モデルの採用は MCP に公開していません。
+
+## 従来の合成検査票を little_agent から使う
+
+**Windows では [Inspection.cmd](Inspection.cmd) をダブルクリックし、合成票 [inspection-A.xlsx](examples/inspection/inspection-A.xlsx) を選びます。** little_agent のチャットが開いたら、次のように依頼できます。
 
 > inspection-A.xlsx を原票から判定して。2026-12-31 と 2027-01-01 で合否が変わる行と、その根拠も教えて。
 
@@ -67,7 +93,9 @@ python experiments/inspection/check_dates.py
 
 初回の別書式12件では、採用欄・値・規定・保留理由までの一致は現在資料だけで4件、自然言語の記録を加えて12件、実行可能モデルで12件でした。**自然言語方式に対する優位は未確認**です。これは訂正前の版に対する合成の比較であり、正式な転移成績には含めません。
 
-## 新しい開発方針
+## 技術選択と検査票の初期実証
+
+未知業務の形成では、業務ごとに専用の入力ツールを実装せずに試せる方法を優先しています。以下は検査票で初期仮説を検証した Lean 版の構成です。採用済みの版、根拠、試験は保存しています。
 
 | 役割 | 初期の方法 |
 | --- | --- |
