@@ -97,13 +97,14 @@ class StudySession(ChatSession):
         super().__init__(agent)
         self.domain = domain
         self.last_review = None
+        self.last_mapping = None
 
     def send(self, text, on_progress=None):
         return self.study(text, on_progress=on_progress, save=True)
 
     def study(self, request, on_progress=None, *, save=False):
         try:
-            self.last_review = None
+            self.last_review = self.last_mapping = None
             if save:
                 self.domain.source("対話", request, "user")
             self.agent.llm.begin(request, on_progress)

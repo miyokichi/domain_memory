@@ -111,7 +111,13 @@ def window(root, worker, name):
             session = self.context.session
             if session.last_review:
                 try:
-                    return ExampleForm(root, session.domain, *session.last_review)
+                    def recorded(info):
+                        session.last_review = (info["version"], info["token"]) if info["current"] else None
+                        ready = info["current"] and info["independent"]["ready"]
+                        self.append("system", "手元の検査を保存しました。" +
+                                    ("確認した版を採用できます。" if ready else "候補の確認を続けてください。"))
+                        self._set_busy(False)
+                    return ExampleForm(root, session.domain, *session.last_review, on_record=recorded)
                 except Problem as exc:
                     self.append("error", failure(exc.report()))
 

@@ -8,7 +8,27 @@ REASONS = {
     "out_of_scope": "適用範囲外の値です",
     "withdrawn_evidence": "採用版の根拠が撤回されました",
     "open_question": "利用者への確認が残っています",
-    "disputed_case": "同じ入力について指摘を確認中です",
+    "disputed_case": "この案件の指摘を確認中です",
+    "superseded_input": "訂正前の入力です。訂正済みの案件を確認してください",
+    "pending_revision": "追加された規定・文書の影響を確認中です",
+    "unaddressed_revision": "改訂の疑いがある資料を根拠に含め、適用範囲を確認してください",
+    "unknown_revision": "指定された資料に未確認の改訂はありません",
+    "invalid_revision_scope": "対象条件または適用期間と採用版の入力定義を照合してください",
+    "revision_examples_required": "変更の対象になる例でも検査してください",
+    "different_case": "指摘と別の案件です",
+    "invalid_case_id": "案件番号を確認してください。前後の空白は使えません",
+    "case_id_not_in_source": "指定の案件番号が原文で見つかりません",
+    "unlinked_correction": "案件番号がないため、訂正元の指摘番号を指定して再提出してください",
+    "need_new_sourced_case": "訂正後の原文を付け、同じ案件の入力を再提出してください",
+    "correction_still_held": "ほかの保留理由があります。訂正は未確定です",
+    "independent_example_required": "利用者が用意した別の例で、結果が出るケースを検査してください",
+    "independent_mismatch": "手元の正解に合わない例が残っています",
+    "already_a_test": "候補の試験と同じ入力です。別の例を選んでください",
+    "already_checked": "この入力には手元の正解が登録済みです",
+    "unconfirmed_binding": "手元で確認済みの列対応が必要です",
+    "stale_mapping": "確認待ちの列対応がないか、別の候補に変わりました",
+    "obsolete_binding": "以前の列対応は無効です。新しい対応を確認してください",
+    "changed_headers": "見出しか表の前提が変わりました。列対応を再確認してください",
     "unconfirmed_mapping": "入力値を引用内で確認できません",
     "confirm_header_unit": "見出しの単位と入力単位の対応を確認してください",
     "model_error": "モデルを実行できませんでした",
@@ -72,6 +92,34 @@ def show_state(state):
         lines.append(f"未採用の候補 {draft['id']}（{status}）　/review で確認できます。")
     for item in state["questions"] + state["issues"]:
         lines.append(f"{item['id']}　{item['question']}")
+    for item in state.get("revisions", []):
+        lines.append(f"改訂を確認　{item['source']}　{item['reason']}　対象 {encode(item['scope']) if item['scope'] else '全件'}")
+    if state.get("mapping"):
+        lines.append(f"列の対応を確認　/mapping {state['mapping']['id']}")
+    return "\n".join(lines)
+
+
+def mapping_text(data):
+    binding = data["binding"]
+    lines = [f"列の対応を確認　{data['id']}　試算前",
+             f"{binding['source']} {data['title']}　採用版 {binding['version']}　{data['cases']}件",
+             "案件の識別欄　" + binding.get("key", "指定なし。同じ入力の別案件は識別できません")]
+    for f in data["fields"]:
+        unit = f"（{f['unit']}）" if f["unit"] else ""
+        title = "明細" if f["group"] == "items" else "案件"
+        lines.append(f"・{title} {f['meaning']}{unit} ← {f['header'] or '対応なし'}")
+    if data["unmapped"]:
+        lines.append("使わない列　" + "、".join(data["unmapped"]))
+    lines.append("原表の先頭の例")
+    for row in data["sample"]:
+        lines.append(f"{row['row']}行　" + "　".join(f"{k}={v if v is not None else '空欄'}"
+                                                 for k, v in row["values"].items()))
+    lines.append("意味が違うときは、正しい見出しを伝えて再提出してください。")
+    if "token" in data:
+        lines.extend(["確認するとこの表を試算し、同じ書式の次の表でも再利用できます。",
+                      f"/confirm {data['id']} {data['token']}"])
+    else:
+        lines.append(f"手元で /mapping {data['id']} を開いてください。")
     return "\n".join(lines)
 
 
@@ -84,18 +132,20 @@ def summary(action, data):
                           "読み取った内容", *["・" + s for s in data["concepts"]],
                           *[f"仮説 {n}　{h}" for n, h in enumerate(data["hypotheses"], 1)]])
     if action == "report_error":
-        return f"指摘 {data['id']} を {data['run']} に記録しました。同じ条件での計算を保留します。\n{data['question']}"
+        return f"指摘 {data['id']} を {data['run']} に記録しました。対象を保留します。\n{data['question']}"
     if action == "propose_model":
         checks = data["checks"]
         if not checks["passed"]:
             return f"候補 {data['id']} は検査に失敗しました。採用版は変更していません。\n" + failure(checks)
         repair = (f"元の案 {data['repair_of']} で行の定義が全試験と不一致だったため、"
                   "列を明細に対応付けて再検査しました。\n") if data.get("repair_of") else ""
-        return (repair + f"候補 {data['id']} の検査を通過しました。まだ採用していません。\n"
+        return (repair + f"候補 {data['id']} の自己検査を通過しました。独立検査と採用はこれからです。\n"
                 f"新規 {checks['new']}件、旧版 {checks['replayed']}件（変更 {len(checks['replaced'])}件）、"
                 f"必須入力の欠損 {len(checks['missing_checked'])}件。\n"
                 "「候補を確認」または /review で根拠と試験内容を確認してください。")
     if action == "run_table":
+        if data.get("status") == "awaiting_mapping":
+            return mapping_text(data)
         lines = [f"表の試算 {data['id']}　採用版 {data['binding']['version']}　{len(data['runs'])}件",
                  "列の対応　" + encode(data["binding"]), "適用範囲　" + data["scope"]]
         for run in data["runs"]:
@@ -104,7 +154,8 @@ def summary(action, data):
             value = (str(out["result"]) + "　" + out["basis"] if out["result"] is not None else
                      ("実行失敗 " if run["status"] == "error" else "保留 ") +
                      REASONS.get(why, why) + " " + out.get("field", ""))
-            lines.append(f"{run['key']}　行 {encode(run['rows'])}　{run['id']}　{value}")
+            lines.append(f"{run['key']}　行 {encode(run['rows'])}　{run['id']}　{value}" +
+                         ("　" + "、".join(out["sources"]) if out.get("sources") else ""))
         for rule in data["rules"]:
             refs = "、".join(ref["source"] for ref in rule["citations"])
             lines.append(f"{rule['id']}　{rule['claim']}　根拠 {refs}")
@@ -115,12 +166,16 @@ def summary(action, data):
         lines = [f"実行 {data['id']}　採用版 {data['version']}　" +
                  ("手入力試算" if data["mapping"] == "manual" else "引用付き試算")]
         lines.append(data["purpose"])
+        if data.get("case_id"):
+            lines.append("案件番号　" + data["case_id"])
         if out["result"] is not None:
             lines.append("結果　" + str(out["result"]))
         else:
             why = out["reason"]
             lines.append(("実行失敗　" if data["status"] == "error" else "保留　")
                          + REASONS.get(why, why) + "　" + out.get("field", ""))
+            if out.get("sources"):
+                lines.append("確認する資料　" + "、".join(out["sources"]))
         lines.extend(("適用範囲　" + data["scope"], "入力　" + encode(data["inputs"])))
         extra = {k: v for k, v in out.items() if k not in ("result", "basis", "field", "reason")}
         if extra:
@@ -178,10 +233,22 @@ def review_text(review, state):
         if "test" in ref:
             lines.append(f"　入力を補足した確認例　{ref['test']}")
     lines.append("\n実行する SQL\n" + arg["model"]["sql"])
-    if review["current"]:
+    check = review.get("independent")
+    if check:
+        lines.append("\n利用者の独立検査（端末内に保存、学習者には非開示）")
+        for r in check["results"]:
+            lines.append(f"{r['id']}　{'一致' if r['matched'] else '不一致'}　{encode(r['input'])}　"
+                         f"期待 {encode(r['expected'])}　実行 {encode(r['actual'])}")
+        if check["failed"]:
+            lines.append("不一致が残っているため採用できません。修正を依頼してください。")
+        if check["uncovered"]:
+            lines.append("改訂範囲の確認が必要　" + "、".join(check["uncovered"]))
+    if review["current"] and check and check["ready"]:
         lines.extend(["\n引用が規則を裏付けるか、意味・単位・適用範囲・例外・権限を確認してください。",
                       "有限例の検査です。この業務の手元の試算にのみ採用します。",
                       f"/adopt {version} {review['token']}"])
+    elif review["current"]:
+        lines.append("手元で「別の例で検査」を開くか /test で、候補にない入力と正解を確認してください。")
     else:
         lines.append("現在の採用対象ではありません。")
     return "\n".join(lines)

@@ -59,7 +59,8 @@ class BusinessServer(unittest.TestCase):
         operator = Domain(self.db)
         review = operator.review()
         self.assertIn("中継", review_text(review, operator.inspect()))
-        operator.adopt("p2", review["token"])
+        operator.verify_example("p2", review["token"], {"n": 7}, 14)
+        operator.adopt("p2", operator.review()["token"])
         result = self.run_rpc([tool(9, "run_case", version="p2", inputs={"n": 3})])
         self.assertEqual(result[0]["result"]["structuredContent"]["output"]["result"], 6)
 

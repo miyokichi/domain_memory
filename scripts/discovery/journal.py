@@ -7,7 +7,8 @@ import sqlite3
 from .common import decode, digest, encode, require, text
 
 PREFIX = {"source": "s", "question": "q", "proposal": "p", "adoption": "a", "run": "u",
-          "issue": "i", "withdrawal": "w", "input_correction": "c", "batch": "b"}
+          "issue": "i", "withdrawal": "w", "input_correction": "c", "batch": "b", "mapping": "m",
+          "revision_scope": "d", "dismiss_revision": "x"}
 
 
 class Journal:
@@ -65,11 +66,18 @@ class Stream:
     def state(self, *, for_learner=False):
         state = {"sources": [], "active": None, "questions": [], "issues": []}
         withdrawn = set()
+        pending_changes = {}
         processed = set()
         for key, event in self.events.items():
             kind, data = event["type"], event["data"]
             if kind == "source":
                 state["sources"].append(dict(id=key, **data))
+                if data.get("review_reason"):
+                    pending_changes[key] = {"source": key, "reason": data["review_reason"], "scope": {}}
+            elif kind == "revision_scope":
+                pending_changes[data["source"]] = data
+            elif kind == "dismiss_revision":
+                pending_changes.pop(data["source"], None)
             elif kind == "question":
                 state["questions"].append(dict(id=key, **data))
             elif kind == "proposal":
@@ -89,13 +97,21 @@ class Stream:
                                    "tests": proposal["report"]["tests"]}
                 state["questions"].clear()
                 state["issues"].clear()
+                for ref in proposal["report"]["evidence"]:
+                    pending_changes.pop(ref, None)
                 state.pop("pending", None)
             elif kind == "run":
                 if data.get("source"):
                     processed.add(data["source"])
                 state["last_run"] = {"id": key, "version": data["version"], "input": data["inputs"],
                                      "output": data["output"], "source": data.get("source")}
+                if data.get("case_id"):
+                    state["last_run"]["case_id"] = data["case_id"]
+            elif kind == "mapping":
+                state["mapping"] = {"id": key, "binding": data["binding"], "status": "awaiting_mapping"}
             elif kind == "batch":
+                if data.get("confirmation") and data["confirmation"] == state.get("mapping", {}).get("id"):
+                    state.pop("mapping")
                 state["last_batch"] = {"id": key, "binding": data["binding"],
                                        "cases": [{"key": r["key"], "run": r["id"], "output": r["output"]}
                                                  for r in data["runs"]]}
@@ -103,6 +119,9 @@ class Stream:
                 state["issues"].append(dict(id=key, **data))
             elif kind == "input_correction":
                 state["issues"] = [i for i in state["issues"] if i["id"] != data["issue"]]
+                if data.get("case_id"):
+                    state.setdefault("superseded", []).append({"case_id": data["case_id"],
+                        "signature": data["old_signature"], "replacement": data["replacement"]})
             elif kind == "withdrawal":
                 withdrawn.add(data["source"])
         if withdrawn:
@@ -112,13 +131,21 @@ class Stream:
                 lost = withdrawn.intersection(self.get(active["id"])["report"]["evidence"])
                 if lost:
                     active["withdrawn"] = sorted(lost)
+        if state.get("mapping") and (state["mapping"]["binding"]["source"] in withdrawn
+                                     or state["mapping"]["binding"]["version"] != state["active"]["id"]):
+            state.pop("mapping")
+        changes = [v for k, v in pending_changes.items() if k not in withdrawn]
+        if changes:
+            state["revisions"] = changes
         if for_learner:
+            state.pop("superseded", None)
             self._select_sources(state, processed, withdrawn)
         return state
 
     def _select_sources(self, state, processed, withdrawn):
         """Avoid resending old case payloads. Keep evidence and work still under review."""
         keep = set()
+        keep.update(r["source"] for r in state.get("revisions", []))
         for key in ("active", "pending"):
             proposal = state.get(key)
             if proposal and "model" in proposal:

@@ -182,6 +182,8 @@ def validate(state, arg):
         for ref in rule["citations"]:
             cite(state, obj(ref, ("source", "quote")))
             sources.add(ref["source"])
+    for revision in state.get("revisions", []):
+        require(revision["source"] in sources, "unaddressed_revision", revision["source"])
     _match_pending(state, arg["answers"], "questions", "question", sources)
     _match_pending(state, arg.get("resolutions", []), "issues", "issue", sources)
     tests, changed = _merge_tests(state, arg, sources)

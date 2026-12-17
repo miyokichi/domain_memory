@@ -24,7 +24,8 @@ class ModelLifecycle(unittest.TestCase):
         version = self.dm.propose_model(**draft())["id"]
         review = self.dm.review(version)
         self.assertTrue(review["report"]["passed"])
-        self.dm.adopt(version, review["token"])
+        self.dm.verify_example(version, review["token"], {"n": 11}, 22)
+        self.dm.adopt(version, self.dm.review()["token"])
         return version
 
     def test_approval_boundary_and_concurrent_new_material(self):

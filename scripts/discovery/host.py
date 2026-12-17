@@ -16,11 +16,11 @@ from little_agent.mcp.manager import McpManager
 
 from scripts import business
 from scripts.discovery.bridge import StudyAdapter, StudySession
-from scripts.discovery.common import Problem, encode, require
+from scripts.discovery.common import Problem, decode, encode, require
 from scripts.discovery.domain import Domain
 from scripts.discovery.materials import receive
 from scripts.discovery.mcp import SERVER, SCHEMAS
-from scripts.discovery.present import failure, review_text, show_state, summary
+from scripts.discovery.present import failure, mapping_text, review_text, show_state, summary
 
 NOTICE = ("資料と発言は選んだ業務に保存します。通常の送信と /learn で、その業務の資料・対話・モデルを "
           "little_agent の設定先へ送信します。1送信につき検査後の再提出を含め最大2回です。"
@@ -60,6 +60,38 @@ def commands(workspace):
         session.last_review = None
         return f"{data['version']} を手元の試算に採用しました。新しい案件を入力できます。"
 
+    def verify(session, arg):
+        require(session.last_review, "review_token_mismatch", "先に /review を開いてください")
+        result = business.verify_local(session.domain, *session.last_review, decode(arg))
+        label = "一致" if result["matched"] else "不一致"
+        return f"{result['id']}　{label}　{encode(result['actual'])}\n" + review(session, "")
+
+    def mapping(session, arg):
+        session.last_mapping = None
+        info = session.domain.review_mapping(arg)
+        session.last_mapping = info["id"], info["token"]
+        return mapping_text(info)
+
+    def confirm(session, arg):
+        parts = tuple(arg.split())
+        require(len(parts) == 2 and parts == session.last_mapping,
+                "review_token_mismatch", "先に /mapping を開いてください")
+        data = session.domain.confirm_mapping(*parts)
+        session.last_mapping = session.last_review = None
+        return summary("run_table", data)
+
+    def resolve(session, arg, action):
+        parts = arg.split(maxsplit=1)
+        require(len(parts) == 2, "usage", "対象の番号と理由または確認範囲を入力します")
+        if action == "retire":
+            result = session.domain.retire_example(*parts)
+        elif action == "scope":
+            result = business.scope_local(session.domain, parts[0], decode(parts[1]))
+        else:
+            result = session.domain.dismiss_revision(*parts)
+        session.last_review = None
+        return "手元で記録しました　" + encode(result)
+
     def source(session, arg):
         names = receive(session.domain, [Path(arg.strip('"'))])
         session.last_review = None
@@ -76,7 +108,8 @@ def commands(workspace):
         parts = arg.split()
         require(len(parts) == 2, "usage", "/correct i番号 u番号")
         data = session.domain.correct_input(*parts)
-        return f"{data['issue']} を入力の誤りとして {data['replacement']} に関連付けました。規則は保持します。"
+        return (f"{data['issue']} を入力の誤りとして {data['replacement']} に関連付けました。規則は保持します。\n"
+                f"訂正後　{data['confirmed_run']}　{encode(data['output'])}")
 
     def reuse(session, arg):
         parts = arg.split()
@@ -91,6 +124,12 @@ def commands(workspace):
     local("state", "登録資料、質問、採用版を表示", lambda s, a: show_state(s.domain.inspect()))
     local("history", "履歴を表示　/history [記録ID]", lambda s, a: encode(s.domain.history(a)))
     local("review", "候補と根拠を確認　/review [p番号]", review)
+    local("test", '別の例を保存・検査　/test {"input":{...},"expected":値}', verify)
+    local("retire", "検査例の終了　/retire v番号 理由", lambda s, a: resolve(s, a, "retire"))
+    local("mapping", "表の列対応を確認　/mapping [m番号]", mapping)
+    local("confirm", "表示した列の対応を確認して実行　/confirm m番号 確認文字列", confirm)
+    local("scope", '改訂の対象　/scope s番号 {"scope":{...},"reason":"根拠"}', lambda s, a: resolve(s, a, "scope"))
+    local("dismiss", "変更不要を記録　/dismiss s番号 理由", lambda s, a: resolve(s, a, "dismiss"))
     local("adopt", "表示して確認した候補を採用　/adopt p番号 確認文字列", adopt)
     local("withdraw", "資料の撤回　/withdraw s番号 理由", withdraw)
     local("correct", "入力ミスとして訂正　/correct i番号 再計算したu番号", correct)

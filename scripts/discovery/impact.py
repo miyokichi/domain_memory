@@ -18,7 +18,8 @@ def impact(stream, state, candidate):
             continue
         # Pending disputes and withdrawn evidence are operator holds, not model predictions.
         if data["status"] == "error" or data["output"].get("reason") in (
-                "open_question", "disputed_case", "withdrawn_evidence", "unconfirmed_mapping"):
+                "open_question", "disputed_case", "withdrawn_evidence", "unconfirmed_mapping",
+                "pending_revision", "superseded_input"):
             continue
         key = digest(data["inputs"])
         if key not in unique and len(previous) < LIMIT:

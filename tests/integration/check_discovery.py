@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from scripts.discovery.common import decode
-from scripts.discovery.demo import install, response, story
+from scripts.discovery.demo import install, response, story, synthetic_check
 from scripts.discovery.host import Host
 from scripts.discovery.mcp import SERVER
 
@@ -90,6 +90,7 @@ class HostTest(unittest.TestCase):
                 self.assertEqual(self.provider.prompts[-1]["correction"]["report"]["error"], "stale_version")
             if turn.get("reviewed"):
                 self.assertIn("保留", self.local("/adopt p4 invented"))
+                synthetic_check(self.host.domain, example)
                 display = self.local("/review")
                 self.assertIn("実行する SQL", display)
                 self.assertIn("手元の試算に採用しました", self.local(display.splitlines()[-1]))
@@ -121,6 +122,7 @@ class HostTest(unittest.TestCase):
         self.assertEqual(len(self.provider.prompts), 1)
         self.assertIsNone(self.host.domain.inspect()["active"])
         self.assertFalse(self.host.domain.review("p3")["report"]["passed"])
+        synthetic_check(self.host.domain, example)
         show = self.local("/review")
         self.assertIn("元の SELECT", show)
         self.assertIn("手元の試算に採用", self.local(show.splitlines()[-1]))

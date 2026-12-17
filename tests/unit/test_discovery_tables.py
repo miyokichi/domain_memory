@@ -8,6 +8,7 @@ from scripts.discovery.domain import Domain
 from scripts.discovery.mcp import call
 from scripts.discovery.present import summary
 from scripts.discovery.tables import extract
+from test_discovery_guardrails import confirmed
 
 
 class TableTests(unittest.TestCase):
@@ -23,7 +24,7 @@ class TableTests(unittest.TestCase):
         text = "ID,棚,申込,札,来場者\n01,6,10,1,3\n02,6,18,2,\n03,1,4,2,4"
         first = dm.source("案件.csv", text)["id"]
         args = dict(version="p11", key="ID", columns={"shelf": "棚", "tags": "札", "attendance": "来場者"})
-        batch = dm.run_table(source=first, **args)
+        batch = confirmed(dm, dm.run_table(source=first, **args))
         self.assertEqual([r["output"]["result"] for r in batch["runs"]], [1, None, None])
         self.assertEqual(batch["runs"][1]["output"]["reason"], "missing_input")
         self.assertEqual(batch["runs"][2]["output"]["basis"], "r2")
@@ -47,7 +48,7 @@ class TableTests(unittest.TestCase):
                            "木\t受取\tR\t8\n金\t受取\tQ\t5\n木\t受取\tR\t8")["id"]
         arg = dict(version="p2", source=source, key="日", columns={},
                    item_columns={"action": "動作", "store_code": "店", "box_count": "箱"})
-        out = call(dm, "run_table", arg)["structuredContent"]
+        out = confirmed(dm, call(dm, "run_table", arg)["structuredContent"])
         self.assertEqual([r["rows"] for r in out["runs"]], [[2, 4, 6], [3, 5]])
         self.assertEqual([r["output"]["result"] for r in out["runs"]], [4, None])
         self.assertEqual(out["runs"][1]["output"]["basis"], "r2")

@@ -1,17 +1,18 @@
-"""An optional local example check in Little Agent's existing review flow."""
-from decimal import Decimal, InvalidOperation
+"""Collect an independent expected result before running the local example."""
+import re
 import sqlite3
 import tkinter as tk
 from tkinter import ttk
 
-from .common import Problem, encode, require
+from .common import Problem, decode, encode, require
 from .present import REASONS, failure
 from .tables import _type
 
 
 class ExampleForm:
-    def __init__(self, parent, domain, version, token):
+    def __init__(self, parent, domain, version, token, on_record=None):
         self.domain, self.version, self.token = domain, version, token
+        self.on_record = on_record
         draft = domain.review(version)
         require(draft["current"] and draft["token"] == token, "stale_candidate")
         require(draft["report"]["passed"], "failed_checks")
@@ -25,7 +26,7 @@ class ExampleForm:
         win.columnconfigure(0, weight=1)
         win.rowconfigure(1, weight=1)
         ttk.Label(win, padding=(16, 12), wraplength=660,
-                  text=f"未採用の候補 {version} を手元で検査します。入力と結果は保存・送信しません。\n"
+                  text=f"候補 {version} の試験にない例と正解を入力します。手元に保存し、学習者には送信しません。\n"
                        + model["purpose"]).grid(row=0, column=0, sticky="ew")
         panel = tk.Canvas(win, highlightthickness=0)
         bar = ttk.Scrollbar(win, orient="vertical", command=panel.yview)
@@ -52,7 +53,7 @@ class ExampleForm:
         footer = ttk.Frame(win, padding=16)
         footer.grid(row=2, column=0, sticky="ew")
         footer.columnconfigure(1, weight=1)
-        ttk.Label(footer, text="手元の正解（任意）").grid(row=0, column=0, sticky="w")
+        ttk.Label(footer, text="手元の正解").grid(row=0, column=0, sticky="w")
         self.expected = ttk.Entry(footer)
         self.expected.grid(row=0, column=1, sticky="ew", padx=8)
         self.hold = tk.BooleanVar(win, False)
@@ -60,7 +61,7 @@ class ExampleForm:
         self.message = tk.StringVar(win, "空欄は未入力として扱います。")
         ttk.Label(footer, textvariable=self.message, wraplength=600,
                   padding=(0, 10)).grid(row=1, column=0, columnspan=3, sticky="w")
-        ttk.Button(footer, text="検査する", command=self.check).grid(row=2, column=0, sticky="w")
+        ttk.Button(footer, text="保存して検査", command=self.check).grid(row=2, column=0, sticky="w")
         ttk.Button(footer, text="閉じる", command=win.destroy).grid(row=2, column=2, sticky="e")
         win.bind("<Escape>", lambda _: win.destroy())
         win.grab_set()
@@ -130,27 +131,32 @@ class ExampleForm:
         if expected and self.hold.get():
             self.message.set("正解の値を消すか「保留が正解」を外してください。")
             return
+        if not expected and not self.hold.get():
+            self.message.set("手元の正解を入力するか「保留が正解」を選んでください。")
+            return
         try:
-            output = self.domain.check_example(self.version, self.token, inputs)
+            if self.hold.get():
+                expected = None
+            elif expected.startswith('"') or re.fullmatch(r"-?(?:0|[1-9]\d*)(?:\.\d+)?", expected):
+                expected = decode(expected)
+            record = self.domain.verify_example(self.version, self.token, inputs, expected)
+            review = self.domain.review(self.version)
+            self.token = review["token"]
+            if self.on_record:
+                self.on_record(review)
         except Problem as exc:
             self.message.set(failure(exc.report()))
             return
         except (OSError, sqlite3.Error):
             self.message.set("業務の保存先を確認してください。")
             return
+        output = record["actual"]
+        if "error" in output:
+            self.message.set(f"不一致　{record['id']}　実行失敗　" + failure(output))
+            return
         actual = output["result"]
         reason = output.get("reason", "")
         result = (f"保留　{REASONS.get(reason, reason)} {output.get('field', '')}" if actual is None else
                   f"結果　{actual}　根拠 {output.get('basis', '')}")
-        if expected or self.hold.get():
-            if self.hold.get():
-                match = actual is None
-            elif type(actual) in (int, float):
-                try:
-                    match = Decimal(str(actual)) == Decimal(expected)
-                except InvalidOperation:
-                    match = False
-            else:
-                match = actual == expected
-            result = ("一致" if match else "不一致　採用前に確認してください") + "\n" + result
-        self.message.set(result)
+        label = "一致" if record["matched"] else "不一致　このままでは採用できません"
+        self.message.set(f"{label}　{record['id']}\n{result}")

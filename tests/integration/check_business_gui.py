@@ -60,11 +60,18 @@ def check(tmp):
             assert "実行する SQL" in transcript
             prior = host.domain.history()["head"]
             form = chat.probe()
-            for field, value in dict(attendance="3", shelf="6", tags="1").items():
+            for field, value in dict(attendance="5", shelf="4", tags="1").items():
                 form.job[field][0].insert(0, value)
             form.expected.insert(0, "0")
             form.check()
             assert form.message.get().startswith("不一致")
+            assert not host.domain.review()["independent"]["ready"]
+            form.window.destroy()
+            host.domain.retire_example("v1", "合成誤記を訂正")
+            chat.context.session.last_review = ("p4", host.domain.review()["token"])
+            form = chat.probe()
+            for field, value in dict(attendance="5", shelf="4", tags="1").items():
+                form.job[field][0].insert(0, value)
             form.expected.delete(0, "end")
             form.expected.insert(0, "1")
             form.check()
@@ -77,11 +84,16 @@ def check(tmp):
             other.source("対話", turn["request"], "user")
             other.propose_model(**turn["replies"][0]["action"]["arguments"])
             form = ExampleForm(root, other, "p4", other.review()["token"])
+            form.hold.set(True)
             form.check()
             assert "保留" in form.message.get()
+            form.hold.set(False)
             form.empty.set(True)
+            form.expected.insert(0, "原稿待ち")
             form.check()
-            assert "原稿待ち" in form.message.get()
+            assert "候補の試験と同じ" in form.message.get()
+            form.expected.delete(0, "end")
+            form.expected.insert(0, "印刷へ")
             for seq, action in [("4", "確認"), ("2", "差替")]:
                 form.detail["seq_no"][0].insert(0, seq)
                 form.detail["record"][0].set(action)

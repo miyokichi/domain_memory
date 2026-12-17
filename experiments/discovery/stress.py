@@ -78,7 +78,8 @@ def check_reuse(name, domain, trials):
     # Reuse bindings learned from the first form. Change only subsequent *input*
     # data, preserving headings. Check the result and the row origin of every case.
     original = next(t for t in trials if t["name"] == name + "_m")
-    batch = domain.run_table(**parse_action(original["raw"])["arguments"])
+    from experiments.discovery.reproduce import confirm_recorded
+    batch = confirm_recorded(domain, name, domain.run_table(**parse_action(original["raw"])["arguments"]))
     template = (EXAMPLES / "incoming" / f"{name}.csv").read_text(encoding="utf-8").splitlines()
     columns = template[0]
     times = []

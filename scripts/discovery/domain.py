@@ -6,7 +6,9 @@ import unicodedata
 from .common import Problem, digest, encode, identifier, many, obj, require, text
 from .engine import calculate
 from .impact import impact
+from .independent import OperatorChecks, signature
 from .journal import Journal
+from .revisions import affected, check_scope, covers, suspect
 from .verify import bind_detail_rows, cite, question, validate
 
 
@@ -70,10 +72,36 @@ def _origins(state, arg):
 
 def _review(stream, version):
     proposal = stream.get(version, "proposal")
+    checks = OperatorChecks(stream)
+    independent = (checks.report(version, proposal["arguments"]["model"])
+                   if proposal["report"]["passed"] else None)
+    if independent:
+        independent["uncovered"] = [
+            revision["source"] for revision in stream.state().get("revisions", [])
+            if not any(v["matched"] and v["version"] == version and covers(revision["scope"], v["input"])
+                       and "basis" in v["actual"] for v in independent["results"])]
+        independent["ready"] = independent["ready"] and not independent["uncovered"]
     return {"version": version, **proposal,
-            "token": digest(stream.events[version])[:16],
+            "independent": independent,
+            "token": digest([stream.events[version], checks.tail])[:16],
             "current": version == stream.last("source", "proposal", "adoption", "issue", "run",
-                                              "question", "withdrawal", "input_correction")}
+                                              "question", "withdrawal", "input_correction", "mapping",
+                                              "revision_scope", "dismiss_revision")}
+
+
+def _same_case(issue, arg):
+    if issue.get("case_id") and arg.get("case_id"):
+        return issue["case_id"] == arg["case_id"]
+    # Legacy, manual and anonymous rows have no persistent identity. In that
+    # case be conservative about permutations, preserving duplicate counts.
+    return signature(issue["input"]) == signature(arg["inputs"])
+
+
+def _document(state, key):
+    text(key, "source", 32)
+    doc = next((s for s in state["sources"] if s["id"] == key), None)
+    require(doc, "unknown_or_withdrawn_source", key)
+    return doc
 
 
 class Domain:
@@ -84,7 +112,27 @@ class Domain:
         require(kind in ("document", "user", "relay"), "invalid_source_kind")
         data = {"kind": kind, "title": text(title, "title", 200), "text": text(body, "text", 64000)}
         with self.journal.open() as stream:
-            return {"id": stream.append("source", data), "sha256": digest(data), "kind": kind}
+            risk = suspect(stream.state(), data)
+            if risk:
+                data["review_reason"] = risk
+            return {"id": stream.append("source", data), "sha256": digest(data), "kind": kind,
+                    **({"pending_revision": risk} if risk else {})}
+
+    def scope_revision(self, source, reason, scope):
+        with self.journal.open() as stream:
+            state = stream.state()
+            _document(state, source)
+            require(state["active"], "no_adopted_model")
+            data = {"source": source, "reason": text(reason, "reason", 1000),
+                    "scope": check_scope(state["active"]["model"], scope)}
+            return {"id": stream.append("revision_scope", data), **data}
+
+    def dismiss_revision(self, source, reason):
+        with self.journal.open() as stream:
+            state = stream.state()
+            require(any(r["source"] == source for r in state.get("revisions", [])), "unknown_revision")
+            data = {"source": source, "reason": text(reason, "reason", 1000)}
+            return {"id": stream.append("dismiss_revision", data), **data}
 
     def inspect(self, *, for_learner=False):
         with self.journal.open() as stream:
@@ -143,13 +191,25 @@ class Domain:
             return _review(stream, version or stream.last("proposal") or "none")
 
     def check_example(self, version, token, inputs):
-        """Operator-only, ephemeral validation of an independently chosen example."""
+        """A diagnostic preview alone cannot qualify a model for adoption."""
         with self.journal.open() as stream:
             candidate = _review(stream, version)
             require(candidate["current"], "stale_candidate")
             require(candidate["token"] == token, "review_token_mismatch")
             require(candidate["report"]["passed"], "failed_checks")
             return calculate(candidate["arguments"]["model"], inputs)
+
+    def verify_example(self, version, token, inputs, expected):
+        with self.journal.open() as stream:
+            candidate = _review(stream, version)
+            require(candidate["current"], "stale_candidate")
+            require(candidate["token"] == token, "review_token_mismatch")
+            require(candidate["report"]["passed"], "failed_checks")
+            return OperatorChecks(stream).record(candidate, inputs, expected)
+
+    def retire_example(self, key, reason):
+        with self.journal.open() as stream:
+            return {"id": OperatorChecks(stream).retire(key, reason), "retired": key}
 
     def adopt(self, version, token):
         """The human operator is responsible for checking authority, meaning and scope."""
@@ -159,9 +219,17 @@ class Domain:
             require(candidate["token"] == token, "review_token_mismatch")
             report = candidate["report"]
             require(report["passed"], "failed_checks")
+            independent = candidate["independent"]
+            require(not independent["failed"], "independent_mismatch", ", ".join(independent["failed"]))
+            require(not independent["uncovered"], "revision_examples_required",
+                    ", ".join(independent["uncovered"]))
+            require(independent["ready"], "independent_example_required")
             require(digest(self._validate(stream, stream.state(), candidate["arguments"])) == digest(report),
                     "checks_changed")
-            return {"id": stream.append("adoption", {"version": version, "token": token}),
+            private = OperatorChecks(stream)
+            adoption = {"version": version, "token": token,
+                        "operator_seal": {"seq": private.count, "checksum": private.tail}}
+            return {"id": stream.append("adoption", adoption),
                     "version": version, "status": "locally_adopted"}
 
     def withdraw(self, source, reason):
@@ -175,16 +243,24 @@ class Domain:
     def _run(stream, state, arg, origins, unsupported, mapping):
         active = state["active"]
         inputs, model = arg["inputs"], active["model"]
-        disputed = [i["id"] for i in state["issues"] if digest(i["input"]) == digest(inputs)]
+        disputed = [i["id"] for i in state["issues"]
+                    if _same_case(i, arg) or i["id"] == arg.get("correction_for")]
+        obsolete = [v["replacement"] for v in state.get("superseded", [])
+                    if v["case_id"] == arg.get("case_id") and v["signature"] == signature(inputs)]
+        revisions = [r["source"] for r in state.get("revisions", []) if affected(r["scope"], inputs)]
         if active.get("withdrawn"):
             outcome = {"result": None, "reason": "withdrawn_evidence", "sources": active["withdrawn"]}
+        elif revisions:
+            outcome = {"result": None, "reason": "pending_revision", "sources": revisions}
         elif state["questions"]:
             outcome = {"result": None, "reason": "open_question",
                        "questions": [q["id"] for q in state["questions"]]}
-        elif disputed:
-            outcome = {"result": None, "reason": "disputed_case", "issues": disputed}
         elif unsupported:
             outcome = {"result": None, "reason": "unconfirmed_mapping", "fields": unsupported}
+        elif disputed:
+            outcome = {"result": None, "reason": "disputed_case", "issues": disputed}
+        elif obsolete:
+            outcome = {"result": None, "reason": "superseded_input", "replacements": obsolete}
         else:
             try:
                 outcome = calculate(model, inputs)
@@ -206,43 +282,94 @@ class Domain:
         return active["model"]
 
     def run_case(self, **arg):
-        obj(arg, ("version", "inputs"), ("source", "origins"))
+        obj(arg, ("version", "inputs"), ("source", "origins", "case_id", "correction_for"))
         with self.journal.open() as stream:
             state = stream.state()
             self._current(state, arg["version"])
             origins, unsupported = _origins(state, arg)
+            if "case_id" in arg:
+                key = text(arg["case_id"], "case_id", 160)
+                require(key.strip() == key, "invalid_case_id")
+                if "source" in arg:
+                    body = _document(state, arg["source"])["text"]
+                    require(re.search(r"(?<![a-zA-Z0-9_-])" + re.escape(key) + r"(?![a-zA-Z0-9_-])", body),
+                            "case_id_not_in_source", key)
+            if "correction_for" in arg:
+                issue = next((i for i in state["issues"] if i["id"] == arg["correction_for"]), None)
+                require(issue and origins, "need_new_sourced_case")
+                require(issue.get("case_id") == arg.get("case_id"), "different_case")
             return self._run(stream, state, arg, origins, unsupported, "quoted" if "source" in arg else "manual")
 
     def run_table(self, **arg):
-        """Apply one binding atomically; preserve the exact row numbers and raw source for each result."""
-        from .tables import extract
+        """Unreviewed column choices yield a preview only. Reuse is explicit."""
+        from .tables import extract, layout, preview
         obj(arg, ("version", "source"), ("columns", "item_columns", "key", "header_row", "reuse"))
         with self.journal.open() as stream:
             state = stream.state()
             model = self._current(state, arg["version"])
-            documents = {s["id"]: s for s in state["sources"]}
-            source = text(arg["source"], "source", 32)
-            require(source in documents, "unknown_or_withdrawn_source", source)
-            old = None
-            if "reuse" in arg:
-                obj(arg, ("version", "source", "reuse"))
-                old = stream.get(arg["reuse"], "batch")
-                require(old["binding"]["version"] == arg["version"] and
-                        old["binding"]["source"] in documents, "obsolete_binding")
-                arg = dict(old["binding"], source=source)
-            headers, cases = extract(model, documents[source], arg)
-            require(not old or old["headers"] == headers, "changed_headers")
-            runs = []
-            for case in cases:
-                inputs = {"version": arg["version"], "inputs": case["inputs"], "source": source}
-                origin = {"source": source, "lines": case["lines"], "rows": case["rows"],
-                          "columns": arg["columns"], "item_columns": arg.get("item_columns", {})}
-                run = self._run(stream, state, inputs, [origin], [], "table")
-                runs.append({"key": case["key"], "rows": case["rows"], "id": run["id"],
-                             "output": run["output"], "status": run["status"]})
-            info = {"binding": arg, "headers": headers, "runs": runs}
-            key = stream.append("batch", info)
-            return {"id": key, **info, "rules": model["rules"], "scope": model["scope"]}
+            doc = _document(state, arg["source"])
+            if "reuse" not in arg:
+                headers, cases = extract(model, doc, arg)
+                data = preview(model, doc, arg, headers, cases)
+                return {"id": stream.append("mapping", data), **data}
+            obj(arg, ("version", "source", "reuse"))
+            old = stream.get(arg["reuse"], "batch")
+            require(old.get("confirmation"), "unconfirmed_binding")
+            review = stream.get(old["confirmation"], "mapping")
+            sources = {s["id"] for s in state["sources"]}
+            require(old["binding"]["version"] == arg["version"] and old["binding"]["source"] in sources
+                    and review["binding"]["source"] in sources, "obsolete_binding")
+            binding = dict(review["binding"], source=arg["source"])
+            headers, cases = extract(model, doc, binding)
+            require(review["headers"] == headers and
+                    review["layout"] == layout(doc, binding.get("header_row", 1)), "changed_headers")
+            # A later correction to the same layout invalidates earlier choices.
+            for e in reversed(stream.events.values()):
+                if e["type"] == "batch" and e["data"].get("confirmation"):
+                    latest = stream.get(e["data"]["confirmation"], "mapping")
+                    if latest["layout"] == review["layout"] and latest["binding"]["version"] == arg["version"]:
+                        require(e["data"]["confirmation"] == old["confirmation"], "obsolete_binding")
+                        break
+            return self._batch(stream, state, binding, headers, cases, old["confirmation"])
+
+    @staticmethod
+    def _mapping(stream, state, key):
+        key = key or state.get("mapping", {}).get("id")
+        require(key and key == state.get("mapping", {}).get("id"), "stale_mapping")
+        return {"id": key, **stream.get(key, "mapping"), "token": digest(stream.events[key])[:16]}
+
+    def review_mapping(self, key=None):
+        with self.journal.open() as stream:
+            return self._mapping(stream, stream.state(), key)
+
+    def confirm_mapping(self, key, token):
+        """Operator-only. Re-read the exact immutable source in this transaction."""
+        from .tables import extract
+        with self.journal.open() as stream:
+            state = stream.state()
+            review = self._mapping(stream, state, key)
+            require(token == review["token"], "review_token_mismatch")
+            binding = review["binding"]
+            model = self._current(state, binding["version"])
+            doc = _document(state, binding["source"])
+            headers, cases = extract(model, doc, binding)
+            return self._batch(stream, state, binding, headers, cases, key)
+
+    def _batch(self, stream, state, binding, headers, cases, confirmation):
+        model = state["active"]["model"]
+        runs = []
+        for case in cases:
+            inputs = {"version": binding["version"], "inputs": case["inputs"], "source": binding["source"]}
+            if "key" in binding:
+                inputs["case_id"] = case["key"]
+            origin = {"source": binding["source"], "lines": case["lines"], "rows": case["rows"],
+                      "columns": binding["columns"], "item_columns": binding.get("item_columns", {})}
+            run = self._run(stream, state, inputs, [origin], [], "table")
+            runs.append({"key": case["key"], "rows": case["rows"], "id": run["id"],
+                         "output": run["output"], "status": run["status"]})
+        info = {"binding": binding, "headers": headers, "runs": runs, "confirmation": confirmation}
+        key = stream.append("batch", info)
+        return {"id": key, **info, "rules": model["rules"], "scope": model["scope"]}
 
     def report_error(self, **arg):
         obj(arg, ("run", "source", "quote", "question"))
@@ -257,6 +384,8 @@ class Domain:
             cite(state, arg, after=arg["run"])
             text(arg["question"], "question", 1500)
             info = dict(arg, input=run["inputs"], previous=run["output"])
+            if run.get("case_id"):
+                info["case_id"] = run["case_id"]
             return {"id": stream.append("issue", info), **info}
 
     def correct_input(self, issue, replacement):
@@ -266,9 +395,23 @@ class Domain:
             entry = stream.get(issue, "issue")
             require(any(i["id"] == issue for i in state["issues"]), "closed_issue")
             run = stream.get(replacement, "run")
-            require(run["status"] == "calculated" and run.get("source") in {s["id"] for s in state["sources"]}
+            require(run.get("source") in {s["id"] for s in state["sources"]}
                     and int(run["source"][1:]) > int(entry["run"][1:]) and
-                    int(replacement[1:]) > int(issue[1:]) and run["inputs"] != entry["input"],
+                    int(replacement[1:]) > int(issue[1:]) and signature(run["inputs"]) != signature(entry["input"]),
                     "need_new_sourced_case")
-            key = stream.append("input_correction", {"issue": issue, "replacement": replacement})
-            return {"id": key, "status": "input_corrected", "issue": issue, "replacement": replacement}
+            self._current(state, run["version"])
+            require(entry.get("case_id") == run.get("case_id"), "different_case")
+            require(entry.get("case_id") or run.get("correction_for") == issue
+                    or (run["source"] == entry["source"] and run["mapping"] == "quoted"),
+                    "unlinked_correction")
+            require(run["status"] == "calculated" or run["output"].get("reason") == "disputed_case",
+                    "need_new_sourced_case")
+            # Re-evaluate with only this issue removed. No unrelated hold may be bypassed.
+            clean = dict(state, issues=[i for i in state["issues"] if i["id"] != issue])
+            arg = {k: run[k] for k in ("inputs", "source", "case_id", "version") if k in run}
+            result = self._run(stream, clean, arg, run["origins"], [], run["mapping"])
+            require(result["status"] == "calculated", "correction_still_held")
+            data = {"issue": issue, "replacement": replacement, "confirmed_run": result["id"],
+                    "old_signature": signature(entry["input"]), "case_id": entry.get("case_id")}
+            key = stream.append("input_correction", data)
+            return {"id": key, "status": "input_corrected", "output": result["output"], **data}

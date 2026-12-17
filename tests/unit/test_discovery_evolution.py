@@ -16,6 +16,7 @@ class Evolution(unittest.TestCase):
         self.dm = Domain(self.path)
         self.dm.source("配点表", "得点は本数の2倍")
         self.dm.propose_model(**draft())
+        self.dm.verify_example("p2", self.dm.review()["token"], {"n": 8}, 16)
         self.dm.adopt("p2", self.dm.review()["token"])
 
     def test_new_attribute_fixes_original_but_cannot_swap_case(self):
@@ -47,6 +48,9 @@ class Evolution(unittest.TestCase):
         result = invoke(self.dm, "propose_model", arg)
         self.assertTrue(result["checks"]["passed"])
         self.assertEqual(result["checks"]["impact"]["changes"][0]["kind"], "now_held")
+        self.assertEqual(self.dm.review()["independent"]["failed"], ["v1"])
+        self.dm.retire_example("v1", "会員区分を含まない旧例。確認した一般の例へ移行")
+        self.dm.verify_example(result["id"], self.dm.review()["token"], {"n": 8, "kind": "一般"}, 16)
         self.dm.adopt(result["id"], self.dm.review()["token"])
         dm = Domain(self.path)
         self.assertEqual(dm.history(run["id"])["data"]["output"]["result"], 6)

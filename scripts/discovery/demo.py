@@ -23,6 +23,15 @@ def install(domain, example):
         domain.source(material["title"], body)
 
 
+def synthetic_check(domain, example):
+    """An additional disclosed development example, never part of the learner prompt."""
+    review = domain.review()
+    checks = decode((EXAMPLES / "operator.json").read_bytes())
+    spec = checks[example["materials"][0]["file"]][review["version"]]
+    result = domain.verify_example(review["version"], review["token"], spec["input"], spec["expected"])
+    require(result["matched"], "demo_example_failed", result["id"])
+
+
 def response(reply):
     raw = json.dumps(reply["action"], ensure_ascii=False, separators=(",", ":"))
     if reply.get("fenced"):
@@ -55,6 +64,7 @@ def replay(domain, example, show=lambda message: None, observe=None):
         results.append(output)
         if turn.get("reviewed"):
             require(act["action"] == "propose_model" and output["status"] == "candidate", "demo_not_checked")
+            synthetic_check(domain, example)
             review = domain.review(output["id"])
             domain.adopt(review["version"], review["token"])
             show("【合成デモの確認操作を再生】 " + review["version"] + " を一時領域で採用")

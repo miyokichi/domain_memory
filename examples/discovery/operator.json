@@ -1,0 +1,15 @@
+{
+  "folio-1.md": {
+    "p4": {"input": {"attendance": 5, "shelf": 4, "tags": 1}, "expected": 1},
+    "p11": {"input": {"attendance": 24, "shelf": 8, "tags": 0}, "expected": 6}
+  },
+  "route-1.md": {
+    "p2": {"input": {"material_type": "複製", "destination": "館内", "publication": "非公開", "circulation_slip": "無"}, "expected": "権利係"}
+  },
+  "market-1.md": {
+    "p2": {"input": {"items": [{"store_code": "D", "action": "受取", "box_count": 16}, {"store_code": "F", "action": "受取", "box_count": 6}]}, "expected": 4}
+  },
+  "proof-1.md": {
+    "p4": {"input": {"items": [{"seq_no": 8, "record": "確認"}, {"seq_no": 4, "record": "差替"}, {"seq_no": 9, "record": "校正"}]}, "expected": "印刷へ"}
+  }
+}

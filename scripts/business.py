@@ -13,11 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
 
-from scripts.discovery.common import Problem, decode, require
+from scripts.discovery.common import Problem, decode, obj, require
 from scripts.discovery.domain import Domain
 from scripts.discovery.materials import receive
 from scripts.discovery.mcp import SERVER, serve
-from scripts.discovery.present import failure, review_text, show_state, summary
+from scripts.discovery.present import failure, mapping_text, review_text, show_state, summary
 
 DATA = ROOT / "local_data" / "business"
 
@@ -39,6 +39,20 @@ def client_config(directory, name, python=None, *, confirm=True):
                       "--data-dir", str(directory.resolve()), "--project", name],
              "require_confirmation": confirm}
     return {"mcpServers": {SERVER: entry}}
+
+
+def read_json(value):
+    return decode(sys.stdin.buffer.read(128001) if value == "-" else value)
+
+
+def verify_local(domain, version, token, spec):
+    obj(spec, ("input", "expected"))
+    return domain.verify_example(version, token, spec["input"], spec["expected"])
+
+
+def scope_local(domain, key, spec):
+    obj(spec, ("reason", "scope"))
+    return domain.scope_revision(key, spec["reason"], spec["scope"])
 
 
 def host(args, name):
@@ -71,8 +85,14 @@ def main(argv=None):
     mode.add_argument("--source", type=Path, nargs="+", help="指定した資料だけを登録")
     mode.add_argument("--review", nargs="?", const="", metavar="VERSION", help="候補と根拠を確認")
     mode.add_argument("--adopt", nargs=2, metavar=("VERSION", "TOKEN"), help="確認した版を手元に採用")
+    mode.add_argument("--verify", nargs=3, metavar=("VERSION", "TOKEN", "JSON"), help="別の入力と正解を手元で検査。- で標準入力")
+    mode.add_argument("--retire", nargs=2, metavar=("EXAMPLE", "REASON"), help="理由を残し手元の検査例を終了")
+    mode.add_argument("--mapping", nargs="?", const="", metavar="ID", help="列の対応を確認")
+    mode.add_argument("--confirm", nargs=2, metavar=("ID", "TOKEN"), help="確認した列の対応で表を試算")
+    mode.add_argument("--scope", nargs=2, metavar=("SOURCE", "JSON"), help="改訂の確認範囲を指定")
+    mode.add_argument("--dismiss", nargs=2, metavar=("SOURCE", "REASON"), help="旧版の変更が不要な理由を記録")
     mode.add_argument("--withdraw", nargs=2, metavar=("SOURCE", "REASON"), help="資料を撤回")
-    mode.add_argument("--correct-input", nargs=2, metavar=("ISSUE", "RUN"), help="入力ミスを別案件で訂正")
+    mode.add_argument("--correct-input", nargs=2, metavar=("ISSUE", "RUN"), help="同一案件の入力ミスを訂正")
     mode.add_argument("--run", metavar="JSON", help="採用版で試算。入力は JSON または - で標準入力")
     mode.add_argument("--reuse", nargs=2, metavar=("SOURCE", "BATCH"), help="同じ列の並びで新しい表を試算")
     mode.add_argument("--history", nargs="?", const="", metavar="ID", help="履歴一覧または特定の記録")
@@ -109,12 +129,30 @@ def main(argv=None):
             return 0
         elif args.adopt:
             data = domain.adopt(*args.adopt)
+        elif args.verify:
+            version, token, raw = args.verify
+            data = verify_local(domain, version, token, read_json(raw))
+            if not data["matched"]:
+                print(json.dumps(data, ensure_ascii=False, indent=2))
+                return 1
+        elif args.retire:
+            data = domain.retire_example(*args.retire)
+        elif args.mapping is not None:
+            print(mapping_text(domain.review_mapping(args.mapping)))
+            return 0
+        elif args.confirm:
+            print(summary("run_table", domain.confirm_mapping(*args.confirm)))
+            return 0
+        elif args.scope:
+            data = scope_local(domain, args.scope[0], read_json(args.scope[1]))
+        elif args.dismiss:
+            data = domain.dismiss_revision(*args.dismiss)
         elif args.withdraw:
             data = domain.withdraw(*args.withdraw)
         elif args.correct_input:
             data = domain.correct_input(*args.correct_input)
         elif args.run:
-            inputs = decode(sys.stdin.buffer.read(128001) if args.run == "-" else args.run)
+            inputs = read_json(args.run)
             active = domain.inspect()["active"]
             require(active, "no_adopted_model")
             print(summary("run_case", domain.run_case(version=active["id"], inputs=inputs)))

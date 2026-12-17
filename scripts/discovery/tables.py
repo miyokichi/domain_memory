@@ -7,7 +7,7 @@ import csv
 import re
 import unicodedata
 
-from .common import Problem, decode, encode, many, obj, require, text
+from .common import Problem, decode, digest, encode, many, obj, require, text
 
 
 def _rows(source, header_row):
@@ -90,6 +90,8 @@ def extract(model, source, arg):
     require(header and all(type(v) is str and v.strip() for v in header.values()), "missing_header")
     headings = {v: k for k, v in header.items()}
     require(1 <= len(headings) == len(header) <= 64, "duplicate_or_invalid_header")
+    require(len({unicodedata.normalize("NFKC", h).strip().casefold() for h in headings}) == len(headings),
+            "duplicate_or_invalid_header")
     job = _binding(model["inputs"], arg["columns"], headings)
     details = _binding(model.get("items", []), arg.get("item_columns", {}), headings)
     require(job or details, "empty_mapping")
@@ -111,6 +113,7 @@ def extract(model, source, arg):
             value = values.get(headings[key])
             require(value is not None, "empty_table_key", str(n))
             label = text(str(value), "key value", 160)
+            require(label == label.strip(), "invalid_case_id", str(n))
         case = _record(job, values)
         entry = records.setdefault(label, {"key": label, "rows": [], "lines": [], "inputs": case})
         require(details or not entry["rows"], "duplicate_table_key", label)
@@ -123,3 +126,36 @@ def extract(model, source, arg):
     cases = list(records.values())
     require(len(encode(cases)) <= 180000, "table_too_large")
     return list(headings), cases
+
+
+def layout(source, start):
+    """A heading match alone is insufficient when a sheet or scope note changes."""
+    raw = source["text"].split("\n")
+    if source["title"].lower().endswith(".xlsx") and raw[0].startswith("シート "):
+        line = next((line for row, line, _ in _rows(source, start) if row == start), None)
+        require(line, "missing_header")
+        return digest(["xlsx", raw[:line]])
+    return digest(["text", raw[:start]])
+
+
+def preview(model, source, binding, headers, cases):
+    start = binding.get("header_row", 1)
+    rows = list(_rows(source, start))
+    columns = next(data for n, _, data in rows if n == start)
+    sample = []
+    for n, _, row in rows:
+        if n > start:
+            sample.append({"row": n, "values": {title: row.get(pos) for pos, title in columns.items()}})
+            if len(sample) == 3:
+                break
+    fields = []
+    for group, key in (("inputs", "columns"), ("items", "item_columns")):
+        for field in model.get(group, []):
+            fields.append({"group": group, "field": field["name"], "meaning": field["meaning"],
+                           "unit": field.get("unit"), "optional": field.get("optional", False),
+                           "header": binding.get(key, {}).get(field["name"])})
+    selected = {f["header"] for f in fields}
+    return {"status": "awaiting_mapping", "binding": binding, "title": source["title"],
+            "headers": headers, "layout": layout(source, start), "cases": len(cases),
+            "unmapped": [h for h in headers if h not in selected and h != binding.get("key")],
+            "fields": fields, "sample": sample}
