@@ -35,6 +35,7 @@ REASONS = {
     "correction_still_held": "ほかの保留理由があります。訂正は未確定です",
     "independent_example_required": "利用者が用意した別の例で、結果が出るケースを検査してください",
     "independent_mismatch": "手元の正解に合わない例が残っています",
+    "full_table_required": "有効な入力が限られているため、全組合せに手元の正解を入力してください",
     "already_a_test": "候補の試験と同じ入力です。別の例を選んでください",
     "already_checked": "この入力には手元の正解が登録済みです",
     "unconfirmed_binding": "手元で確認済みの列対応が必要です",
@@ -192,6 +193,8 @@ def mapping_text(data):
         unit = f"（{f['unit']}）" if f["unit"] else ""
         title = "明細" if f["group"] == "items" else "案件"
         lines.append(f"・{title} {f['meaning']}{unit} ← {f['header'] or '対応なし'}")
+        if f["header"] in data.get("reasons", {}):
+            lines.append("　仮の対応　" + data["reasons"][f["header"]])
         if f.get("relation"):
             lines.append("　" + f["relation"])
     if data["unmapped"]:
@@ -245,6 +248,11 @@ def summary(action, data):
                 f"必須入力の欠損 {len(checks['missing_checked'])}件。\n"
                 "「候補を確認」または /review で根拠と試験内容を確認してください。")
     if action == "run_table":
+        if data.get("status") == "needs_mapping":
+            proposal = {k: v for k, v in data["binding"].items() if k != "version"}
+            return ("列を区別できないため試算していません。確認する項目　" + "、".join(data["missing"]) +
+                    "\n見出し　" + "、".join(data["headers"]) +
+                    "\n「表から試算」で選ぶか /map で修正してください。\n対応案　" + encode(proposal))
         if data.get("status") == "awaiting_mapping":
             return mapping_text(data)
         lines = [f"表の試算 {data['id']}　採用版 {data['binding']['version']}　{len(data['runs'])}件",
@@ -352,12 +360,19 @@ def review_text(review, state):
             lines.append("不一致が残っているため採用できません。修正を依頼してください。")
         if check["uncovered"]:
             lines.append("改訂範囲の確認が必要　" + "、".join(check["uncovered"]))
+        if check.get("closed"):
+            table = check["closed"]
+            lines.append(f"全組合せの照合　{table['total']}通り。残り {len(table['remaining'])}通り")
+            lines.extend("　" + encode(case) for case in table["remaining"])
     if review["current"] and check and check["ready"]:
         lines.extend(["\n引用が規則を裏付けるか、意味・単位・適用範囲・例外・権限を確認してください。",
                       "有限例の検査です。この業務の手元の試算にのみ採用します。",
                       f"/adopt {version} {review['token']}"])
     elif review["current"]:
-        lines.append("手元で「別の例で検査」を開くか /test で、候補にない入力と正解を確認してください。")
+        if check and check.get("closed"):
+            lines.append("「別の例で検査」または /test で、全組合せの正解を資料から独立に入力してください。")
+        else:
+            lines.append("手元で「別の例で検査」を開くか /test で、候補にない入力と正解を確認してください。")
         lines.append(f"コマンドからの検査　--verify {version} {review['token']} -")
         lines.append("検査後は再度 --review で結果と最新の確認番号を表示してください。")
     else:

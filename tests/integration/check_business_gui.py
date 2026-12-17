@@ -24,6 +24,27 @@ def buttons(parent, label):
         yield from buttons(widget, label)
 
 
+def verify_all(root, tmp):
+    domain = Domain(Path(tmp) / "two.sqlite3")
+    note = "提出済みは1、未提出は0。"
+    source = domain.source("合成", note)["id"]
+    candidate = domain.propose_model(
+        base="new", answers=[], reason="提出を集計",
+        model={"purpose": "提出済みの件数", "scope": "各人",
+               "inputs": [dict(name="sent", type="boolean", meaning="提出済み")],
+               "rules": [dict(id="r", claim=note, citations=[dict(source=source, quote=note)])],
+               "sql": "SELECT sent AS result, 'r' AS basis FROM job"},
+        tests=[dict(id=f"t{i}", input=dict(sent=bool(i)), expect=dict(result=i, basis="r")) for i in (0, 1)])
+    form = ExampleForm(root, domain, candidate["id"], domain.review()["token"])
+    for index, value in enumerate(("false", "true")):
+        assert form.job["sent"][0].get() == value and not form.expected.get()
+        form.expected.insert(0, str(index))
+        form.check()
+        assert f"残り {1-index} 通り" in form.message.get(), form.message.get()
+        assert domain.review()["independent"]["ready"] == bool(index)
+    form.window.destroy()
+
+
 class Offline:
     def __init__(self):
         self.queue = [response(t["replies"][0]) for t in story()["turns"][:2]]
@@ -110,6 +131,7 @@ def check(tmp):
             form.check()
             assert "印刷へ" in form.message.get()
             form.window.destroy()
+            verify_all(root, tmp)
             with patch("tkinter.messagebox.askyesno", return_value=False):
                 chat.controls[-1].invoke()
             assert not host.domain.inspect()["active"]

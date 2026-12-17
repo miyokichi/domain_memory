@@ -68,10 +68,11 @@ TOOLS = [
          {"version": STR, "inputs": OBJ, "source": STR, "case_id": STR, "correction_for": STR,
           "origins": array(record({"field": STR, "quote": STR}))},
          ["version", "inputs"]),
-    tool("run_table", "初回は列の確認案のみ。columns は項目名から見出しへの対応。明細は item_columns、案件識別は key。"
+    tool("run_table", "初回は列の確認案のみ。version,source,suggest=true で手元の候補を取得できる。"
+         "needs_mapping の場合は利用者に不明な列を確認。columns は項目名から見出しへの対応。明細は item_columns、案件識別は key。"
          "同書式で利用者が確認した対応を再利用する場合は version,source,reuse=b番号 だけを指定。",
          {"version": STR, "source": STR, "columns": OBJ, "item_columns": OBJ, "key": STR,
-          "header_row": {"type": "integer"}, "reuse": STR}, ["version", "source"]),
+          "header_row": {"type": "integer"}, "reuse": STR, "suggest": {"const": True}}, ["version", "source"]),
     tool("report_error", "案件への指摘を記録し同じ案件を保留。許可なく規則を一般化しない。",
          {"run": STR, **REF, "question": STR, "category": STR}),
     tool("domain_history", "直近の履歴。event に記録IDを指定すると過去の入力・出力や版を参照できる。",
@@ -86,7 +87,8 @@ SCHEMAS["ask_user"]["oneOf"] = [
 ]
 for key, size in (("hypotheses", 2), ("concepts", 1), ("observations", 1)):
     SCHEMAS["ask_user"]["properties"][key]["minItems"] = size
-SCHEMAS["propose_model"]["properties"]["tests"].update(minItems=2, maxItems=40)
+SCHEMAS["propose_model"]["properties"]["tests"].update(
+    maxItems=40, description="新規2例以上。必須の単票入力が32通り以下で、旧例と合わせ全通り検査する場合だけ少数も可。")
 
 
 def _proposal_feedback(args):

@@ -81,7 +81,7 @@ class TableForm:
             self.message.set(failure(exc.report()) if isinstance(exc, Problem) else str(exc))
             return
         self.reuse = data.get("reuse")
-        binding = previous or data.get("binding", {})
+        binding = previous or data.get("binding") or data["suggestion"]["binding"]
         self.area.columnconfigure(1, weight=1)
 
         def entry(group, name, label, selected):
@@ -113,7 +113,10 @@ class TableForm:
                 if concept:
                     desc += "\n" + concept["relation"]
                 entry(key, name, desc, binding.get(key, {}).get(name, ""))
-        text = (f"確認済みの対応 {self.reuse} と同じ書式です。" if self.reuse else "新しい列の対応は確認後に試算します。")
+        text = (f"確認済みの対応 {self.reuse} と同じ書式です。" if self.reuse
+                else "見出しや先頭の区分からの仮の対応です。")
+        if not self.reuse and not previous and data["suggestion"]["missing"]:
+            text += "　選択が必要　" + "、".join(data["suggestion"]["missing"])[:80]
         self.message.set(text + "　右端は表の先頭の例です。意味と単位を照合してください。")
         self.repeat.configure(state="normal" if self.can_repeat() else "disabled")
 

@@ -166,6 +166,16 @@ class HostTest(unittest.TestCase):
             self.assertIn("切り替え", self.local("/switch 合成2"))
             self.assertIn("送信・保存しません", self.ctx.session.send("切り替え後も送らない"))
             self.assertFalse(self.host.domain.inspect()["sources"])
+            from scripts.discovery.demo import replay
+            replay(self.host.domain, story("folio"))
+            src = self.host.domain.source("明日.csv", "ID,attendance,shelf,tags\nA,4,2,0")["id"]
+            result = self.local("/suggest " + src)
+            self.assertIn("試算前", result)
+            self.assertIn("仮の対応", result)
+            self.assertIn("/confirm", result.splitlines()[-1])
+            self.assertNotIn("last_batch", self.host.domain.inspect())
+            self.assertIn("表の試算", self.local(result.splitlines()[-1]))
+            self.assertFalse(self.provider.prompts)
 
     def test_cannot_change_a_malformed_question_to_an_unsupported_rule(self):
         self.provider.queue = ['{"action":"ask_user","arguments":{"observations":[]}}',

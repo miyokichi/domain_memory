@@ -49,6 +49,20 @@ def scope_local(domain, key, spec):
     return domain.scope_revision(key, spec["reason"], spec["scope"])
 
 
+def table_selection(parts):
+    require(1 <= len(parts) <= 2 and (len(parts) == 1 or
+            (parts[1].isascii() and parts[1].isdigit() and len(parts[1]) <= 3)),
+            "usage", "表のs番号と必要なら見出し行番号を指定してください")
+    return parts[0], int(parts[1]) if len(parts) == 2 else 1
+
+
+def suggest_local(domain, parts):
+    source, start = table_selection(parts)
+    active = domain.inspect()["active"]
+    require(active, "no_adopted_model")
+    return domain.run_table(version=active["id"], source=source, header_row=start, suggest=True)
+
+
 def host(args, name):
     interpreter = args.agent_python or (
         ROOT.parent / "little_agent/.venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
@@ -89,6 +103,7 @@ def main(argv=None):
     mode.add_argument("--retire", nargs=2, metavar=("EXAMPLE", "REASON"), help="理由を残し手元の検査例を終了")
     mode.add_argument("--mapping", nargs="?", const="", metavar="ID", help="列の対応を確認")
     mode.add_argument("--map", metavar="JSON", help="表の列対応を手元で提案。- で標準入力")
+    mode.add_argument("--suggest", metavar="TABLE", nargs="+", help="表のs番号と任意の見出し行から列の候補を表示")
     mode.add_argument("--confirm", nargs=2, metavar=("ID", "TOKEN"), help="確認した列の対応で表を試算")
     mode.add_argument("--scope", nargs=2, metavar=("SOURCE", "JSON"), help="改訂の確認範囲を指定")
     mode.add_argument("--dismiss", nargs=2, metavar=("SOURCE", "REASON"), help="旧版の変更が不要な理由を記録")
@@ -149,6 +164,12 @@ def main(argv=None):
             data = domain.retire_example(*args.retire)
         elif args.mapping is not None:
             print(mapping_text(domain.review_mapping(args.mapping)))
+            return 0
+        elif args.suggest:
+            data = suggest_local(domain, args.suggest)
+            if data["status"] == "awaiting_mapping":
+                data.update(domain.review_mapping(data["id"]))
+            print(summary("run_table", data))
             return 0
         elif args.map:
             value = obj(read_json(args.map), ("source", "columns"), ("key", "item_columns", "header_row"))

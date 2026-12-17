@@ -17,16 +17,19 @@ class ExampleForm:
         require(draft["current"] and draft["token"] == token, "stale_candidate")
         require(draft["report"]["passed"], "failed_checks")
         model = draft["arguments"]["model"]
+        closed = draft["independent"].get("closed")
         self.rows = []
         win = self.window = tk.Toplevel(parent)
-        win.title("別の例で検査 — " + version)
+        win.title(("全組合せを検査 — " if closed else "別の例で検査 — ") + version)
         win.transient(parent)
         win.geometry("760x610")
         win.minsize(570, 400)
         win.columnconfigure(0, weight=1)
         win.rowconfigure(1, weight=1)
+        intro = (f"全{closed['total']}通りの正解を資料から独立に入力します。" if closed else
+                 f"候補 {version} の試験にない例と正解を入力します。")
         ttk.Label(win, padding=(16, 12), wraplength=660,
-                  text=f"候補 {version} の試験にない例と正解を入力します。手元に保存し、学習者には送信しません。\n"
+                  text=intro + "手元に保存し、学習者には送信しません。\n"
                        + model["purpose"]).grid(row=0, column=0, sticky="ew")
         panel = tk.Canvas(win, highlightthickness=0)
         bar = ttk.Scrollbar(win, orient="vertical", command=panel.yview)
@@ -58,13 +61,31 @@ class ExampleForm:
         self.expected.grid(row=0, column=1, sticky="ew", padx=8)
         self.hold = tk.BooleanVar(win, False)
         ttk.Checkbutton(footer, text="保留が正解", variable=self.hold).grid(row=0, column=2)
-        self.message = tk.StringVar(win, "空欄は未入力として扱います。")
+        self.message = tk.StringVar(win, f"全組合せの照合　残り {len(closed['remaining'])} 通り" if closed else
+                                    "空欄は未入力として扱います。")
         ttk.Label(footer, textvariable=self.message, wraplength=600,
                   padding=(0, 10)).grid(row=1, column=0, columnspan=3, sticky="w")
         ttk.Button(footer, text="保存して検査", command=self.check).grid(row=2, column=0, sticky="w")
         ttk.Button(footer, text="閉じる", command=win.destroy).grid(row=2, column=2, sticky="e")
         win.bind("<Escape>", lambda _: win.destroy())
         win.grab_set()
+        if closed:
+            self.next_case(closed)
+
+    def next_case(self, table):
+        if not table["remaining"]:
+            return
+        case = table["remaining"][0]
+        for key, (entry, _) in self.job.items():
+            value = str(case[key]).lower() if type(case[key]) is bool else str(case[key])
+            if isinstance(entry, ttk.Combobox):
+                entry.set(value)
+            else:
+                entry.delete(0, "end")
+                entry.insert(0, value)
+        self.expected.delete(0, "end")
+        self.hold.set(False)
+        self.expected.focus_set()
 
     @staticmethod
     def fields(form, specs):
@@ -74,7 +95,7 @@ class ExampleForm:
             row.pack(fill="x", pady=3)
             choices = spec.get("choices")
             if spec["type"] == "boolean":
-                choices = ["true", "false"]
+                choices = [str(v).lower() for v in (choices or [True, False])]
             if choices:
                 entry = ttk.Combobox(row, values=["", *map(str, choices)], state="readonly", width=18)
             else:
@@ -159,4 +180,10 @@ class ExampleForm:
         result = (f"保留　{REASONS.get(reason, reason)} {output.get('field', '')}" if actual is None else
                   f"結果　{actual}　根拠 {output.get('basis', '')}")
         label = "一致" if record["matched"] else "不一致　このままでは採用できません"
-        self.message.set(f"{label}　{record['id']}\n{result}")
+        note = ""
+        table = review["independent"].get("closed")
+        if table:
+            note = f"　全組合せの照合　残り {len(table['remaining'])} 通り"
+            if record["matched"]:
+                self.next_case(table)
+        self.message.set(f"{label}　{record['id']}\n{result}" + note)

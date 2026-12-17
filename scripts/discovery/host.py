@@ -77,12 +77,17 @@ def commands(workspace):
         return mapping_text(info)
 
     def match(session, arg):
-        parts = arg.split()
-        require(1 <= len(parts) <= 2 and (len(parts) == 1 or
-                (parts[1].isascii() and parts[1].isdigit() and len(parts[1]) <= 3)),
-                "usage", "/match s番号 [見出し行番号]")
-        start = int(parts[1]) if len(parts) == 2 else 1
-        return session.study("この表の列と業務の項目を対応付けてください。", table=(parts[0], start))
+        return session.study("この表の列と業務の項目を対応付けてください。",
+                             table=business.table_selection(arg.split()))
+
+    def suggest(session, arg):
+        session.last_mapping = None
+        data = business.suggest_local(session.domain, arg.split())
+        if data["status"] == "awaiting_mapping":
+            info = session.domain.review_mapping(data["id"])
+            session.last_mapping = info["id"], info["token"]
+            data.update(info)
+        return summary("run_table", data)
 
     def map_table(session, arg):
         value = decode(arg)
@@ -152,6 +157,7 @@ def commands(workspace):
     local("retire", "検査例の終了　/retire v番号 理由", lambda s, a: resolve(s, a, "retire"))
     local("mapping", "表の列対応を確認　/mapping [m番号]", mapping)
     local("match", "見出しと採用版を送信し対応を提案　/match s番号 [見出し行番号]", match)
+    local("suggest", "送信せずに列の候補を表示　/suggest s番号 [見出し行番号]", suggest)
     local("map", "表の列対応を手元で指定　/map JSON", map_table)
     local("confirm", "表示した列の対応を確認して実行　/confirm m番号 確認文字列", confirm)
     local("scope", '改訂の対象　/scope s番号 {"scope":{...},"reason":"根拠"}', lambda s, a: resolve(s, a, "scope"))

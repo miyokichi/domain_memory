@@ -6,7 +6,7 @@ from .common import digest, encode, identifier, many, number, obj, require, text
 from .engine import calculate, check_shape
 from .grounding import check_choices
 from .hypotheses import compare
-from .independent import signature
+from .independent import covered_table, signature
 
 
 def bind_detail_rows(arg, report):
@@ -167,7 +167,8 @@ def _merge_tests(state, arg, citations):
         if "input" in change:
             tests[name]["input"] = change["input"]
         require(encode(tests[name]) != encode(changed[name]), "unchanged_test", name)
-    additions = many(arg["tests"], "tests", 2, 40)
+    additions = many(arg["tests"], "tests", 0, 40)
+    replayed = list(tests.values())
     for test in additions:
         obj(test, ("id", "input", "expect"))
         name = identifier(test["id"], "test.id")
@@ -176,7 +177,8 @@ def _merge_tests(state, arg, citations):
     require(len(tests) <= 256, "too_many_tests")
     new_inputs = {digest(t["input"]) for t in additions}
     require(len(new_inputs) == len(additions), "need_distinct_cases")
-    replayed = list(tests.values())[:-len(additions)]
+    require(len(additions) >= 2 or covered_table(arg["model"], tests.values()),
+            "invalid_list", "tests (2..40) または列挙可能な全入力を網羅する試験")
     require(not any(digest(t["input"]) in new_inputs for t in replayed), "repeated_old_case")
     return list(tests.values()), changed
 

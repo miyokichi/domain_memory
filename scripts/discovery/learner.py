@@ -78,6 +78,7 @@ EVOLUTION = """
 CONTINUITY = """
 
 追加の確認手順
+・新規試験2件が原則。明細・任意欄なしで必須入力が32通り以内に限られ、旧例と新規例で全組合せを検査する場合だけ、新規例は不足分だけでもよい。全件が旧例にあれば tests は空配列。変更した期待値は changes で根拠とともに提出。
 ・判断条件自体に情報が足りない場合は仮説・witness・probe を省き、ask_user で missing に不足点を明記する。type=text の choices は引用元の原文にある区分名だけに限る。区分の創作や仮の符号への置き換えは禁止。
 ・複数の解釈を計算できるときは ask_user の witness の代わりに次の probe を使う。
 "probe":{"inputs":[列定義],"items":[明細の列定義],"sql":["仮説1のSELECT","仮説2のSELECT"],"cases":[入力1,入力2],"observed":[{"input":入力,"result":既知の結果,"source":"s番号","quote":"原文"}]}

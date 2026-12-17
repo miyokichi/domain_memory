@@ -21,6 +21,7 @@ type は integer, number, text, date, boolean。任意で unit, min, max, choice
 複数行の集計なら model.inputs=[] とし model.items に明細の列定義を置き、FROM items で集計。試験も "input":{"items":[行1,行2]}。
 SQLite の読み取り専用 SELECT 1文。値を埋め込まず列名から計算し、常に1行だけ返す。result は数か文字列。basis は適用した規則idの文字列。文字列は単一引用符。保留のとき result は NULL、reason 列に理由。
 全規則と境界を最低2件の異なる入力で検査する。正解は資料から別に計算する。tests と answers は model の外に置く。
+有効な全入力をすでに検査した小さな単票は、利用者が全通りを手元でも照合する。
 紛らわしい見出しの違いを確認できたら model.concepts に [{"field":"列名またはitems.列名","relation":"関係","distinct":["別の意味の欄"],"citations":[{"source":"s番号","quote":"原文"}]}] を追加できる。
 """
 

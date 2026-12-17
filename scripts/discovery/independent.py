@@ -4,9 +4,38 @@ A check is bound to one already fixed candidate. Still applicable examples,
 including earlier failures, are rerun before a revision can be adopted.
 """
 from datetime import datetime, timezone
+from itertools import product
 
 from .common import Problem, decode, digest, encode, number, require, text
-from .engine import calculate
+from .engine import calculate, input_problem
+
+
+def covered_table(model, tests):
+    """Return every declared valid input only if the public tests already cover all of them."""
+    if model.get("items") or not model["inputs"]:
+        return []
+    choices, size = {}, 1
+    for field in model["inputs"]:
+        if field.get("optional") or field["type"] == "number":
+            return []
+        if field.get("choices"):
+            values = field["choices"]
+        elif field["type"] == "boolean":
+            values = (False, True)
+        elif field["type"] == "integer" and "min" in field and "max" in field:
+            if field["max"] - field["min"] >= 32:
+                return []
+            values = range(field["min"], field["max"] + 1)
+        else:
+            return []
+        size *= len(values)
+        if size > 32:
+            return []
+        choices[field["name"]] = values
+    cases = [dict(zip(choices, row, strict=True)) for row in product(*choices.values())]
+    valid = [case for case in cases if not input_problem(model, case)]
+    known = {digest(t["input"]) for t in tests}
+    return valid if all(digest(c) in known for c in valid) else []
 
 
 def signature(case):
@@ -44,6 +73,10 @@ class OperatorChecks:
                 require(record["retire"] in self.active, "history_changed")
                 del self.active[record["retire"]]
             else:
+                if "rechecks" in record:
+                    previous = self.active.pop(record["rechecks"], None)
+                    require(previous and digest(previous["input"]) == digest(record["input"])
+                            and previous["expected"] == record["expected"], "history_changed")
                 self.active[f"v{seq}"] = record
             self.tail, self.count = checksum, seq
         # Detect an accidentally truncated private log, including after a backup restore.
@@ -77,18 +110,26 @@ class OperatorChecks:
         require(isinstance(inputs, dict) and len(encode(inputs)) <= 64000, "invalid_case")
         require(expected is None or number(expected) or
                 (type(expected) is str and expected.strip() and len(expected) <= 1024), "invalid_expected_value")
-        require(len(self.active) < 128, "too_many_operator_checks")
         fingerprint = signature(inputs)
-        require(not any(signature(t["input"]) == fingerprint for t in candidate["report"]["tests"]),
+        closed = candidate["independent"].get("closed")
+        require(closed or not any(signature(t["input"]) == fingerprint for t in candidate["report"]["tests"]),
                 "already_a_test")
-        require(not any(signature(r["input"]) == fingerprint for r in self.active.values()),
-                "already_checked")
+        link = {}
+        for key, item in self.active.items():
+            if signature(item["input"]) != fingerprint:
+                continue
+            # Reaffirming an unchanged answer cannot erase an earlier mismatch.
+            require(closed and item["version"] != candidate["version"] and
+                    digest(item["input"]) == digest(inputs) and item["expected"] == expected,
+                    "already_checked")
+            link["rechecks"] = key
+        require(link or len(self.active) < 128, "too_many_operator_checks")
         result = self.compare(candidate["arguments"]["model"], inputs, expected)
         key = self._append({"version": candidate["version"], "input": inputs,
-                            "expected": expected, **result})
+                            "expected": expected, **link, **result})
         return {"id": key, **result}
 
-    def report(self, version, model):
+    def report(self, version, model, tests):
         results = []
         for key, item in self.active.items():
             check = self.compare(model, item["input"], item["expected"])
@@ -97,4 +138,11 @@ class OperatorChecks:
         fresh = sum(r["version"] == version and r["matched"] and r["expected"] is not None
                     for r in results)
         failed = [r["id"] for r in results if not r["matched"]]
-        return {"results": results, "fresh": fresh, "failed": failed, "ready": fresh > 0 and not failed}
+        report = {"results": results, "fresh": fresh, "failed": failed, "ready": fresh > 0 and not failed}
+        possible = covered_table(model, tests)
+        if possible:
+            verified = {digest(r["input"]) for r in results if r["matched"] and r["version"] == version}
+            remaining = [case for case in possible if digest(case) not in verified]
+            report["closed"] = {"total": len(possible), "remaining": remaining}
+            report["ready"] = report["ready"] and not remaining
+        return report

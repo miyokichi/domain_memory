@@ -19,6 +19,60 @@ class TableTests(unittest.TestCase):
         replay(domain, story(name))
         return domain
 
+    def test_suggestions_require_confirmation_and_avoid_ambiguous_matches(self):
+        dm = self.model("route")
+        header = "受付番号,資料名,場所,状態,持参"
+        rows = "\nA,原版,館外,公開,有\nB,複製,館内,非公開,無"
+        src = dm.source("表.csv", header + rows)["id"]
+        offered = call(dm, "run_table", dict(version="p2", source=src, suggest=True))["structuredContent"]
+        self.assertEqual(offered.get("status"), "awaiting_mapping", offered)
+        self.assertEqual(offered["binding"]["columns"]["publication"], "状態")
+        self.assertNotIn("runs", offered)
+        self.assertNotIn("token", offered)
+        self.assertNotIn("last_run", dm.inspect())
+        self.assertIn("確認", summary("run_table", offered))
+        self.assertEqual(confirmed(dm, offered)["runs"][0]["output"]["result"], "巡回担当")
+        added = dm.source("新しい表.csv", header + ",記録\nA,原版,館外,公開,有,非公開\nB,複製,館内,非公開,無,公開")
+        head = dm.history()["head"]
+        ambiguous = dm.run_table(version="p2", source=added["id"], suggest=True)
+        self.assertEqual(ambiguous["status"], "needs_mapping")
+        self.assertNotIn("publication", ambiguous["binding"]["columns"])
+        self.assertNotIn("runs", ambiguous)
+        self.assertEqual(head, dm.history()["head"])
+        self.assertIn("区別", summary("run_table", ambiguous))
+        with self.assertRaises(Problem):
+            dm.run_table(version="p2", source=src, suggest=True, reuse="b1")
+
+    def test_suggestion_never_guesses_a_key_or_reuses_automatically(self):
+        dm = self.model("route")
+        src = dm.source("表.csv", "元番号,先番号,資料名,場所,状態,持参\nA,X,原版,館外,公開,有\nB,Y,複製,館内,非公開,無")["id"]
+        response = dm.run_table(version="p2", source=src, suggest=True)
+        self.assertEqual(response["status"], "needs_mapping")
+        self.assertNotIn("key", response["binding"])
+        self.assertNotIn("last_run", dm.inspect())
+
+    def test_previous_operator_choice_wins_over_a_new_guess_without_running(self):
+        dm = self.model("folio")
+        text = "番号,棚,実績,札,来場者\n01,6,3,1,10"
+        first = dm.source("当日.csv", text)["id"]
+        user = dict(version="p11", key="番号", columns={"shelf": "棚", "tags": "札", "attendance": "実績"})
+        b = confirmed(dm, dm.run_table(source=first, **user))
+        src = dm.source("翌日.csv", text)["id"]
+        view = dm.run_table(version="p11", source=src, suggest=True)
+        self.assertEqual(view["status"], "awaiting_mapping")
+        self.assertEqual(view["binding"], dict(user, source=src))
+        self.assertIn(b["id"], dm.review_mapping()["reasons"]["実績"])
+        self.assertEqual(dm.inspect()["last_batch"]["id"], b["id"])
+
+    def test_old_labels_and_codes_do_not_substitute_for_current_input(self):
+        dm = self.model("route")
+        for header in ("以前の状態", "参考情報", "previous status", "前回の公開区分"):
+            text = f"番号,資料名,場所,{header},持参\nA,原版,館外,公開,有\nB,複製,館内,非公開,無"
+            src = dm.source("新.csv", text)["id"]
+            offer = dm.run_table(version="p2", source=src, suggest=True)
+            self.assertEqual(offer["status"], "needs_mapping")
+            self.assertNotIn("publication", offer["binding"]["columns"])
+
     def test_per_row_preserves_missing_and_reuse_is_strict(self):
         dm = self.model("folio")
         text = "ID,棚,申込,札,来場者\n01,6,10,1,3\n02,6,18,2,\n03,1,4,2,4"

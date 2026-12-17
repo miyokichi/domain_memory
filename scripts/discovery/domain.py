@@ -101,7 +101,7 @@ def _origins(state, arg):
 def _review(stream, version):
     proposal = stream.get(version, "proposal")
     checks = OperatorChecks(stream)
-    independent = (checks.report(version, proposal["arguments"]["model"])
+    independent = (checks.report(version, proposal["arguments"]["model"], proposal["report"]["tests"])
                    if proposal["report"]["passed"] else None)
     if independent:
         independent["uncovered"] = [
@@ -287,6 +287,7 @@ class Domain:
             require(report["passed"], "failed_checks")
             independent = candidate["independent"]
             require(not independent["failed"], "independent_mismatch", ", ".join(independent["failed"]))
+            require(not independent.get("closed", {}).get("remaining"), "full_table_required")
             require(not independent["uncovered"], "revision_examples_required",
                     ", ".join(independent["uncovered"]))
             require(independent["ready"], "independent_example_required")
@@ -368,6 +369,7 @@ class Domain:
 
     def table_options(self, source, header_row=1):
         """Read-only local form. Only reuse a confirmed mapping for an unchanged layout."""
+        from .selector import suggest
         from .tables import read_header, layout
         with self.journal.open() as stream:
             state = stream.state()
@@ -397,12 +399,26 @@ class Domain:
                 if batch["binding"]["source"] in valid:
                     info.update(reuse=event["id"], binding=dict(view["binding"], source=source))
                     break
+            info["suggestion"] = suggest(info)
             return info
 
     def run_table(self, **arg):
         """Unreviewed column choices yield a preview only. Reuse is explicit."""
+        obj(arg, ("version", "source"), ("columns", "item_columns", "key", "header_row", "reuse", "suggest"))
+        if "suggest" in arg:
+            obj(arg, ("version", "source", "suggest"), ("header_row",))
+            require(arg["suggest"] is True, "invalid_suggestion")
+            info = self.table_options(arg["source"], arg.get("header_row", 1))
+            require(info["version"] == arg["version"], "stale_version")
+            draft = info["suggestion"]
+            if draft["missing"]:
+                return {"status": "needs_mapping", "headers": info["headers"], **draft}
+            # A successful suggestion creates a preview via the normal validation route.
+            return self._bind(draft["binding"], draft["reasons"])
+        return self._bind(arg)
+
+    def _bind(self, arg, reasons=None):
         from .tables import extract, layout, preview
-        obj(arg, ("version", "source"), ("columns", "item_columns", "key", "header_row", "reuse"))
         with self.journal.open() as stream:
             state = stream.state()
             model = self._current(state, arg["version"])
@@ -410,6 +426,8 @@ class Domain:
             if "reuse" not in arg:
                 headers, cases = extract(model, doc, arg)
                 data = preview(model, doc, arg, headers, cases)
+                if reasons:
+                    data["reasons"] = reasons
                 return {"id": stream.append("mapping", data), **data}
             obj(arg, ("version", "source", "reuse"))
             old = stream.get(arg["reuse"], "batch")
