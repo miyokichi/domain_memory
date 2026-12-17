@@ -7,7 +7,7 @@ from .common import Problem, digest, encode, identifier, many, obj, require, tex
 from .engine import calculate
 from .impact import impact
 from .journal import Journal
-from .verify import cite, question, validate
+from .verify import bind_detail_rows, cite, question, validate
 
 
 def _supported(value, quote, spec=None):
@@ -107,7 +107,18 @@ class Domain:
                 report = {"passed": False, **problem.report()}
             data = {"arguments": arg, "report": report}
             version = stream.append("proposal", data)
+            revised = bind_detail_rows(arg, report)
+            if revised is not None:
+                try:
+                    second = self._validate(stream, state, revised)
+                except Problem as exc:
+                    second = {"passed": False, **exc.report()}
+                if second["passed"]:
+                    data = {"arguments": revised, "report": second, "repair_of": version}
+                    version = stream.append("proposal", data)
+                    report = second
             return {"id": version, "status": "candidate" if report["passed"] else "failed",
+                    **({"repair_of": data["repair_of"]} if "repair_of" in data else {}),
                     "checks": {k: v for k, v in report.items() if k != "tests"}}
 
     @staticmethod

@@ -14,8 +14,8 @@ FILES = (
     "DomainMemory.cmd", "scripts/business.py", "scripts/table_xlsx.py",
     "tests/integration/check_discovery.py", "tests/integration/check_business_gui.py",
     *(f"scripts/discovery/{name}.py" for name in MODULES),
-    *(f"examples/discovery/{name}-1.md" for name in ("folio", "market", "route")),
-    "examples/discovery/folio.json",
+    *(f"examples/discovery/{name}-1.md" for name in ("folio", "market", "route", "proof")),
+    "examples/discovery/folio.json", "examples/discovery/proof.json",
     *(f"examples/discovery/incoming/{name}.csv" for name in ("folio", "market", "route")),
 )
 

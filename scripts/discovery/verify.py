@@ -1,8 +1,43 @@
 """Check the learner's claims and replay earlier examples before an operator reviews a change."""
 from copy import deepcopy
+import re
 
 from .common import digest, encode, identifier, many, number, obj, require, text
 from .engine import calculate, check_shape
+
+
+def bind_detail_rows(arg, report):
+    """Try one lossless column binding for a new, collection-only draft.
+
+    Only the test envelope and declared column names are considered. Do not
+    invent columns, move individual values, rewrite the calculation or alter
+    expectations. An ambiguous or mixed set of examples is not repairable here.
+    """
+    if arg.get("base") != "new" or not report.get("failures"):
+        return None
+    model = arg["model"]
+    if model.get("items") or not re.match(r"(?i)^\s*select\b", model["sql"]):
+        return None
+    failures = report["failures"]
+    if len(failures) != len(arg["tests"]) or not all(
+            f["actual"] == {"result": None, "reason": "unknown_input", "field": "items"} for f in failures):
+        return None
+    columns = {field["name"] for field in model["inputs"]}
+    sizes = []
+    for test in arg["tests"]:
+        case = test["input"]
+        if set(case) != {"items"} or not isinstance(case["items"], list):
+            return None
+        if not all(isinstance(row, dict) and set(row) == columns for row in case["items"]):
+            return None
+        sizes.append(len(case["items"]))
+    if max(sizes) < 2:
+        return None
+    updated = deepcopy(arg)
+    model = updated["model"]
+    model["items"], model["inputs"] = model["inputs"], []
+    model["sql"] = "WITH job AS (SELECT * FROM items)\n" + model["sql"]
+    return updated
 
 
 def cite(state, ref, *, after=None):

@@ -111,6 +111,21 @@ class HostTest(unittest.TestCase):
         self.assertFalse(self.ctx.registry.custom)
         self.assertNotIn("add_directory", self.ctx.registry.builtins)
 
+    def test_history_collection(self):
+        example = story("proof")
+        install(self.host.domain, example)
+        turn = example["turns"][0]
+        self.provider.queue.append(response(turn["replies"][0]))
+        answer = self.ctx.session.send(turn["request"])
+        self.assertIn("元の案 p3", answer)
+        self.assertEqual(len(self.provider.prompts), 1)
+        self.assertIsNone(self.host.domain.inspect()["active"])
+        self.assertFalse(self.host.domain.review("p3")["report"]["passed"])
+        show = self.local("/review")
+        self.assertIn("元の SELECT", show)
+        self.assertIn("手元の試算に採用", self.local(show.splitlines()[-1]))
+        self.assertEqual(self.host.domain.inspect()["active"]["id"], "p4")
+
 
 if __name__ == "__main__":
     _, _, directory, name, python = sys.argv

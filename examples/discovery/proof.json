@@ -1,0 +1,201 @@
+{
+  "materials": [
+    {
+      "file": "proof-1.md",
+      "title": "proof-1.md"
+    }
+  ],
+  "turns": [
+    {
+      "saved": true,
+      "request": "初めて担当する業務です。資料を読んで、次から図案ごとに履歴を渡せば次工程を答えられるようにしてください。",
+      "replies": [
+        {
+          "attempt": 20,
+          "action": {
+            "action": "propose_model",
+            "arguments": {
+              "base": "new",
+              "reason": "資料s1に図案の履歴から次工程を判定する4規則が明記されており、規則間の優先順位と境界条件も確認できるためモデル化する。",
+              "model": {
+                "purpose": "図案一つ分の作業履歴を受け取り、次の工程名（印刷へ／確認待ち／原稿待ち）または保留を返す",
+                "scope": "1図案分の履歴（通番と記録の行の集合）を対象。履歴未着（入力自体が与えられない場合）は情報不足として保留し、このSQLの適用外。",
+                "inputs": [
+                  {
+                    "name": "seq_no",
+                    "type": "integer",
+                    "meaning": "通番（正の整数、大きいほど後の出来事、欠番可）",
+                    "min": 1
+                  },
+                  {
+                    "name": "record",
+                    "type": "text",
+                    "meaning": "記録の種類（差替・校正・確認のいずれか）",
+                    "choices": [
+                      "差替",
+                      "校正",
+                      "確認"
+                    ]
+                  }
+                ],
+                "rules": [
+                  {
+                    "id": "r1",
+                    "claim": "同じ通番が二行以上存在する場合、作業名を決めず履歴照合のため保留する",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "同じ通番が二行以上あれば、作業名を決めず履歴照合のため保留する。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "claim": "差替の記録が一度もない場合（空の履歴も含む）は原稿待ち",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "差替の記録が一度もなければ、空の履歴も含めて「原稿待ち」。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r3",
+                    "claim": "最後に差し替えた通番より大きい通番に確認の記録があれば印刷へ。差替前の確認は無効",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "最後に差し替えた後に確認の記録があれば「印刷へ」。差替前の確認は無効になる。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "claim": "上記いずれにも該当しない場合は確認待ち。校正の記録だけでは確認にならない",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "その他は「確認待ち」。校正の記録だけでは確認にならない。"
+                      }
+                    ]
+                  }
+                ],
+                "sql": "SELECT CASE WHEN dup_count > 0 THEN NULL WHEN diff_count = 0 THEN '原稿待ち' WHEN conf_after_count > 0 THEN '印刷へ' ELSE '確認待ち' END AS result, CASE WHEN dup_count > 0 THEN 'r1' WHEN diff_count = 0 THEN 'r2' WHEN conf_after_count > 0 THEN 'r3' ELSE 'r4' END AS basis, CASE WHEN dup_count > 0 THEN '履歴照合のため保留' ELSE NULL END AS reason FROM (SELECT count(*) - count(distinct [seq_no]) AS dup_count, count(case when record = '差替' then 1 end) AS diff_count, (SELECT count(*) FROM job AS j2 WHERE j2.record = '確認' AND j2.[seq_no] > (SELECT max([seq_no]) FROM job WHERE record = '差替')) AS conf_after_count FROM job)"
+              },
+              "answers": [],
+              "tests": [
+                {
+                  "id": "t_conf_after_diff",
+                  "input": {
+                    "items": [
+                      {
+                        "seq_no": 1,
+                        "record": "差替"
+                      },
+                      {
+                        "seq_no": 3,
+                        "record": "確認"
+                      }
+                    ]
+                  },
+                  "expect": {
+                    "result": "印刷へ",
+                    "basis": "r3"
+                  }
+                },
+                {
+                  "id": "t_conf_before_diff",
+                  "input": {
+                    "items": [
+                      {
+                        "seq_no": 5,
+                        "record": "確認"
+                      },
+                      {
+                        "seq_no": 7,
+                        "record": "差替"
+                      }
+                    ]
+                  },
+                  "expect": {
+                    "result": "確認待ち",
+                    "basis": "r4"
+                  }
+                },
+                {
+                  "id": "t_no_diff_koutei",
+                  "input": {
+                    "items": [
+                      {
+                        "seq_no": 1,
+                        "record": "校正"
+                      },
+                      {
+                        "seq_no": 2,
+                        "record": "確認"
+                      }
+                    ]
+                  },
+                  "expect": {
+                    "result": "原稿待ち",
+                    "basis": "r2"
+                  }
+                },
+                {
+                  "id": "t_duplicate_seq",
+                  "input": {
+                    "items": [
+                      {
+                        "seq_no": 1,
+                        "record": "差替"
+                      },
+                      {
+                        "seq_no": 1,
+                        "record": "確認"
+                      }
+                    ]
+                  },
+                  "expect": {
+                    "result": null,
+                    "basis": "r1",
+                    "reason": "履歴照合のため保留"
+                  }
+                },
+                {
+                  "id": "t_diff_and_koutei_only",
+                  "input": {
+                    "items": [
+                      {
+                        "seq_no": 2,
+                        "record": "差替"
+                      },
+                      {
+                        "seq_no": 4,
+                        "record": "校正"
+                      }
+                    ]
+                  },
+                  "expect": {
+                    "result": "確認待ち",
+                    "basis": "r4"
+                  }
+                },
+                {
+                  "id": "t_empty_history",
+                  "input": {
+                    "items": []
+                  },
+                  "expect": {
+                    "result": "原稿待ち",
+                    "basis": "r2"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "reviewed": true
+    }
+  ]
+}

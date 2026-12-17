@@ -2,7 +2,7 @@ from copy import deepcopy
 import unittest
 
 from scripts.discovery.common import Problem
-from scripts.discovery.verify import cite, question, validate
+from scripts.discovery.verify import bind_detail_rows, cite, question, validate
 
 
 def doc(key, body="合成：得点は本数の2倍"):
@@ -80,3 +80,27 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(report["replayed"], 2)
         self.assertEqual(report["replaced"]["t1"]["expect"]["result"], 2)
         self.assertEqual(self.state["active"]["tests"][0]["expect"]["result"], 2)
+
+    def test_collection_binding_changes_no_expected_values_and_rejects_mixed_shapes(self):
+        self.arg["model"]["sql"] = "SELECT sum(n)*2 AS result, 'r' AS basis FROM job"
+        tests = self.arg["tests"]
+        tests[0]["input"] = {"items": [{"n": 1}]}
+        report = validate(self.state, self.arg)
+        self.assertIsNone(bind_detail_rows(self.arg, report))
+        tests[1]["input"] = {"items": [{"n": 1}, {"n": 1}]}
+        report = validate(self.state, self.arg)
+        fixed = bind_detail_rows(self.arg, report)
+        self.assertTrue(validate(self.state, fixed)["passed"])
+        self.assertEqual(fixed["tests"], self.arg["tests"])
+        self.assertNotIn("items", self.arg["model"])
+        tests[1]["input"]["items"][1]["unrecognised"] = 3
+        self.assertIsNone(bind_detail_rows(self.arg, report))
+
+    def test_discrepancy_is_not_its_own_confirmation(self):
+        evidence = dict(source="s3", quote="2倍")
+        self.state["sources"].append(doc("s3"))
+        self.state["issues"] = [dict(id="i4", run="u2", input={"n": 1})]
+        self.arg["resolutions"] = [dict(issue="i4", **evidence)]
+        self.arg["model"]["rules"][0]["citations"].append(evidence)
+        with self.assertRaisesRegex(Problem, "new_evidence_required"):
+            validate(self.state, self.arg)

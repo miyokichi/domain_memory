@@ -45,7 +45,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def main(name, request_hash):
+def main(name, request_hash, *, through_session=None):
     require(re.fullmatch("[a-z0-9_]{2,50}", name), "invalid_case")
     data = (BASE / "outbox" / (name + ".json")).read_bytes()
     require(sha256(data).hexdigest() == request_hash and len(data) <= 65000, "unverified_input")
@@ -73,7 +73,10 @@ def main(name, request_hash):
     print("Synthetic trial attempt", index, name, flush=True)
     start = time.monotonic()
     try:
-        response = client.complete(config.model, messages, ToolRegistry())
+        if through_session:
+            response = through_session(client, config.model, messages, body)
+        else:
+            response = client.complete(config.model, messages, ToolRegistry())
         answer = response["content"]
         require(isinstance(answer, str) and answer.strip(), "empty_response")
         result = BASE / f"response-{index:02d}.txt"

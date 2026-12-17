@@ -88,7 +88,9 @@ def summary(action, data):
         checks = data["checks"]
         if not checks["passed"]:
             return f"候補 {data['id']} は検査に失敗しました。採用版は変更していません。\n" + failure(checks)
-        return (f"候補 {data['id']} の検査を通過しました。まだ採用していません。\n"
+        repair = (f"元の案 {data['repair_of']} で行の定義が全試験と不一致だったため、"
+                  "列を明細に対応付けて再検査しました。\n") if data.get("repair_of") else ""
+        return (repair + f"候補 {data['id']} の検査を通過しました。まだ採用していません。\n"
                 f"新規 {checks['new']}件、旧版 {checks['replayed']}件（変更 {len(checks['replaced'])}件）、"
                 f"必須入力の欠損 {len(checks['missing_checked'])}件。\n"
                 "「候補を確認」または /review で根拠と試験内容を確認してください。")
@@ -136,6 +138,10 @@ def summary(action, data):
 def review_text(review, state):
     version, arg, report = review["version"], review["arguments"], review["report"]
     lines = [f"候補 {version}　変更元 {arg.get('base', '不明')}"]
+    if review.get("repair_of"):
+        lines.append(f"元の案 {review['repair_of']} で全試験が明細行を使っていました。"
+                     "入力定義を明細に移し、元の SELECT の job が明細を読むように補っています。"
+                     "業務がこの単位で扱えるか確認してください。")
     if report.get("impact"):
         impact = report["impact"]
         lines.append(f"旧版の異なる入力を直近 {impact['checked']}件再試算。"

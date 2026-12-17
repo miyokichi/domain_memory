@@ -1,0 +1,19 @@
+{
+  "name": "proof_live",
+  "number": 20,
+  "output_sha256": "a1b8c12eeddc1664067b22a0da70d1cc77a7a30702511266b60865232cff1e9a",
+  "prompt_sha256": "c53b3944cbf12f22bce76b0e34b2caf8052236191610b1152ea54b32ef823682",
+  "seconds": 162.583,
+  "usage": {
+    "completion_tokens": 3276,
+    "prompt_tokens": 2060,
+    "total_tokens": 5336
+  },
+  "connection": {
+    "requests": 1,
+    "attempted": 2,
+    "mcp": "failed",
+    "checks": false,
+    "adopted": false
+  }
+}
