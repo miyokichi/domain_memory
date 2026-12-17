@@ -115,11 +115,12 @@ def main(argv=None):
     mode.add_argument("--dismiss", nargs=2, metavar=("SOURCE", "REASON"), help="旧版の変更が不要な理由を記録")
     mode.add_argument("--withdraw", nargs=2, metavar=("SOURCE", "REASON"), help="資料を撤回")
     mode.add_argument("--correct-input", nargs=2, metavar=("ISSUE", "RUN"), help="同一案件の入力ミスを訂正")
+    mode.add_argument("--flag", nargs=3, metavar=("RUN", "CATEGORY", "NOTE"), help="試算への指摘を手元に登録")
     mode.add_argument("--run", metavar="JSON", help="採用版で試算。入力は JSON または - で標準入力")
     mode.add_argument("--reuse", nargs=2, metavar=("SOURCE", "BATCH"), help="同じ列の並びで新しい表を試算")
     mode.add_argument("--history", nargs="?", const="", metavar="ID", help="履歴一覧または特定の記録")
     mode.add_argument("--demo", action="store_true", help="一時領域に合成業務を再現。API 不使用")
-    mode.add_argument("--export", type=Path, help="個人データを含まない配布用ディレクトリを作成")
+    mode.add_argument("--export", type=Path, help="プログラム、説明と合成例だけを新しい ZIP またはディレクトリに出力")
     args = parser.parse_args(argv)
     try:
         if args.export:
@@ -199,6 +200,8 @@ def main(argv=None):
             data = domain.withdraw(*args.withdraw)
         elif args.correct_input:
             data = domain.correct_input(*args.correct_input)
+        elif args.flag:
+            data = domain.flag(*args.flag)
         elif args.run:
             inputs = read_json(args.run)
             active = domain.inspect()["active"]

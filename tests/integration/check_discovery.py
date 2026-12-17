@@ -235,6 +235,11 @@ class HostTest(unittest.TestCase):
             self.assertIn("/confirm", result.splitlines()[-1])
             self.assertNotIn("last_batch", self.host.domain.inspect())
             self.assertIn("表の試算", self.local(result.splitlines()[-1]))
+            row = self.host.domain.recent_runs()[0]
+            self.assertIn("手元に記録", self.local(f"/flag {row['id']} unknown 票と控えが一致しません"))
+            issue = self.host.domain.inspect()["issues"][0]
+            self.assertEqual(issue["case_id"], "A")
+            self.assertEqual(issue["run"], row["id"])
             self.assertFalse(self.provider.prompts)
 
     def test_cannot_change_a_malformed_question_to_an_unsupported_rule(self):

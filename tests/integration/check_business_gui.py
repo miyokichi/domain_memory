@@ -194,6 +194,15 @@ def check(tmp):
             chat.shortcuts["変更の影響"].invoke()
         elif stage == 8:
             assert "最初の版です" in transcript
+            dialog = chat.flag()
+            assert dialog.rows[0]["case_id"] == "B"
+            assert "案件番号　B" in dialog.details.get("1.0", "end")
+            dialog.record()
+            assert not host.domain.inspect()["issues"]
+            dialog.note.insert(0, "控えと違う。原因は未確認。")
+            dialog.record()
+            assert host.domain.inspect()["issues"][0]["case_id"] == "B"
+            assert "まだ送信していません" in chat.transcript.get("1.0", "end")
             with patch("scripts.discovery.window.choose_project", return_value="別の合成業務"):
                 chat.shortcuts["業務を選ぶ"].invoke()
         elif stage == 9:

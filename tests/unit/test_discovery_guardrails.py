@@ -115,6 +115,33 @@ class Guardrails(unittest.TestCase):
         self.assertEqual(repeat["runs"][0]["output"]["result"], 1)
         self.assertEqual(dm.history(repeat["runs"][0]["id"])["data"]["case_id"], "F07")
 
+    def test_local_feedback_is_atomic_and_only_pauses_the_selected_case(self):
+        self.prepare()
+        dm = self.dm
+        def run(key, n):
+            return dm.run_case(version="p2", inputs={"n": n}, case_id=key)
+        a = run("A", 5)
+        b = run("B", 5)
+        before = dm.history()["head"]
+        self.assertEqual([row["case_id"] for row in dm.recent_runs()], ["B", "A"])
+        self.assertEqual(dm.history()["head"], before)
+        self.assertTrue(call(dm, "flag", {})["isError"])
+        for key, category in (("u999", "unknown"), ("s1", "input"), (a["id"], "wrong")):
+            with self.assertRaises(Problem):
+                dm.flag(key, category, "無効な指摘")
+            self.assertEqual(dm.history()["head"], before)
+        entry = dm.flag(a["id"], "exception", "特例に該当するか要確認")
+        self.assertEqual(dm.history(entry["source"])["data"]["kind"], "user")
+        self.assertEqual([row["id"] for row in dm.recent_runs()], [b["id"]])
+        again = dm.history()["head"]
+        with self.assertRaisesRegex(Problem, "already_reported"):
+            dm.flag(a["id"], "interpretation", "同じ試算")
+        self.assertEqual(dm.history()["head"], again)
+        self.assertEqual(run("A", 6)["output"]["reason"], "disputed_case")
+        self.assertEqual(run("B", 5)["output"]["result"], 10)
+        self.assertEqual(dm.history(a["id"])["data"]["output"]["result"], 10)
+        self.assertEqual(dm.inspect()["active"]["id"], "p2")
+
     def test_only_the_right_case_can_resolve_a_dispute(self):
         self.prepare()
         dm = self.dm

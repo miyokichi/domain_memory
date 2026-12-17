@@ -13,6 +13,20 @@ from .revisions import affected, check_scope, covers, expand_sql_edit, suspect
 from .verify import bind_detail_rows, cite, question, validate
 
 
+ISSUE_CATEGORIES = {
+    "unknown": ("原因は未確認", "原票、規定、実際の結果のどこが異なりますか？"),
+    "input": ("入力や転記", "原票で確認した正しい値と単位は何ですか？"),
+    "exception": ("例外の可能性", "例外に該当する条件とその根拠は何ですか？"),
+    "revision": ("規定の改訂", "改訂の根拠と対象、適用期間を確認できますか？"),
+    "interpretation": ("解釈の違い", "どの記載をどう解釈すべきか確認できますか？"),
+}
+
+
+def _reviewable(run):
+    return run["status"] == "calculated" or (run["status"] == "held" and
+                                             ("basis" in run["output"] or "field" in run["output"]))
+
+
 def _supported(value, quote, spec=None):
     if value is None:
         return True
@@ -553,25 +567,57 @@ class Domain:
         rules = [] if state["active"].get("withdrawn") else model["rules"]
         return {"id": key, **info, "rules": rules, "scope": model["scope"]}
 
-    def report_error(self, **arg):
-        obj(arg, ("run", "source", "quote", "question"), ("category",))
-        require(arg.get("category", "unknown") in ("input", "exception", "revision", "interpretation", "unknown"),
-                "invalid_issue_category")
+    def recent_runs(self, limit=100):
+        """Local picker. A typed ID also works for older decisions of this version."""
+        require(type(limit) is int and 1 <= limit <= 100, "invalid_limit")
         with self.journal.open() as stream:
             state = stream.state()
-            run = stream.get(arg["run"], "run")
-            require(run["version"] == state["active"]["id"], "stale_version")
-            require(run["status"] == "calculated" or
-                    (run["status"] == "held" and ("basis" in run["output"] or "field" in run["output"])),
-                    "no_result_to_dispute")
-            require(not any(i["run"] == arg["run"] or _same_case(i, run) for i in state["issues"]),
-                    "already_reported")
-            cite(state, arg, after=arg["run"])
-            text(arg["question"], "question", 1500)
-            info = dict(arg, input=run["inputs"], previous=run["output"])
-            if run.get("case_id"):
-                info["case_id"] = run["case_id"]
-            return {"id": stream.append("issue", info), **info}
+            active = state["active"]
+            require(active, "no_adopted_model")
+            choices = []
+            for event in reversed(stream.events.values()):
+                run = event["data"]
+                if event["type"] != "run" or run["version"] != active["id"] or not _reviewable(run):
+                    continue
+                if any(_same_case(issue, run) for issue in state["issues"]):
+                    continue
+                item = {k: run[k] for k in ("version", "case_id", "source", "inputs", "output") if k in run}
+                choices.append(dict(id=event["id"], **item))
+                if len(choices) == limit:
+                    break
+            return choices
+
+    def flag(self, run, category, note):
+        """Record a local observation and open the associated dispute in one transaction."""
+        require(type(category) is str and category in ISSUE_CATEGORIES, "invalid_issue_category")
+        text(note, "note", 1500)
+        with self.journal.open() as stream:
+            data = self._source_data(stream.state(), "担当者の指摘", note, "user")
+            source = stream.append("source", data)
+            arg = dict(run=run, source=source, quote=note, category=category, question=ISSUE_CATEGORIES[category][1])
+            return self._report(stream, arg)
+
+    def report_error(self, **arg):
+        obj(arg, ("run", "source", "quote", "question"), ("category",))
+        category = arg.get("category", "unknown")
+        require(type(category) is str and category in ISSUE_CATEGORIES, "invalid_issue_category")
+        with self.journal.open() as stream:
+            return self._report(stream, arg)
+
+    @staticmethod
+    def _report(stream, arg):
+        state = stream.state()
+        run = stream.get(arg["run"], "run")
+        require(run["version"] == state["active"]["id"], "stale_version")
+        require(_reviewable(run), "no_result_to_dispute")
+        require(not any(i["run"] == arg["run"] or _same_case(i, run) for i in state["issues"]),
+                "already_reported")
+        cite(state, arg, after=arg["run"])
+        text(arg["question"], "question", 1500)
+        info = dict(arg, input=run["inputs"], previous=run["output"])
+        if run.get("case_id"):
+            info["case_id"] = run["case_id"]
+        return {"id": stream.append("issue", info), **info}
 
     def correct_input(self, issue, replacement):
         """Resolve an input mistake by linking a new sourced run, without changing a rule."""

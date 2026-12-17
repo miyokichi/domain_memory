@@ -44,7 +44,8 @@ def preview_request(domain, draft):
         return table_prompt(domain.inspect(table=selection[0]), MATCH_INTENT, selection)
     if action == "/learn":
         return prompt(domain.inspect(for_learner=True), argument.strip() or INTENT)
-    require(not action.startswith("/"), "usage", "通常の発言、/learn または /match の内容を確認できます")
+    require(not action.startswith("/"), "usage",
+            "通常の発言、/learn、/match、/outline、/compose、/repair の内容を確認できます")
     return prompt(domain.preview_message(body), body)
 
 
@@ -236,6 +237,14 @@ def commands(workspace):
         return (f"{data['issue']} を入力の誤りとして {data['replacement']} に関連付けました。規則は保持します。\n"
                 f"訂正後　{data['confirmed_run']}　{encode(data['output'])}")
 
+    def flag(session, arg):
+        parts = arg.split(maxsplit=2)
+        require(len(parts) == 3, "usage", "/flag u番号 unknown 指摘したい内容")
+        result = session.domain.flag(*parts)
+        session.last_review = None
+        session.can_adopt = False
+        return summary("report_error", result) + "\n指摘を手元に記録しました。まだ送信していません。"
+
     def reuse(session, arg):
         parts = arg.split()
         require(len(parts) == 2, "usage", "/reuse 新しい表のs番号 以前のb番号")
@@ -245,7 +254,7 @@ def commands(workspace):
             version=active["id"], source=parts[0], reuse=parts[1]))
 
     local("source", "資料を追加　/source ファイルパス", source)
-    local("preview", "送信内容を確認　/preview [発言、/learn、/match、/outline、/compose]", outgoing)
+    local("preview", "送信内容を確認　/preview [発言、/learn、/match、/outline、/compose、/repair]", outgoing)
     local("note", "担当者の回答を手元に追加　/note 回答内容", note)
     local("outline", "初版の入力項目の提案を依頼　/outline [目的]", outline)
     local("compose", "確認した項目から初版の式と検査例を別々に作成　/compose [項目案JSON]", compose)
@@ -270,6 +279,7 @@ def commands(workspace):
     local("adopt", "表示して確認した候補を採用　/adopt p番号 確認文字列", adopt)
     local("withdraw", "資料の撤回　/withdraw s番号 理由", withdraw)
     local("correct", "入力ミスとして訂正　/correct i番号 再計算したu番号", correct)
+    local("flag", "試算に対する指摘を手元に登録　/flag u番号 unknown 指摘したい内容", flag)
     local("reuse", "同じ並びの新しい表をオフライン試算　/reuse s番号 b番号", reuse)
     local("projects", "業務を端末内で検索　/projects [依頼文]",
           lambda s, a: catalog_text(catalog(s.domain.journal.path.parent.parent, a)))

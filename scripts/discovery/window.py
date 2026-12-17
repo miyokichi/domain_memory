@@ -113,7 +113,8 @@ def window(root, worker, name):
             extra.grid(row=0, column=1, columnspan=2, sticky="e")
             for label, handler in (("業務を選ぶ", self.switch), ("変更の影響", lambda: self.submit("/impact")),
                                    ("列の確認", self.mapping), ("表から試算", self.table),
-                                   ("項目から作る", self.draft), ("送信内容", self.preview)):
+                                   ("結果を指摘", self.flag), ("項目から作る", self.draft),
+                                   ("送信内容", self.preview)):
                 button = ttk.Button(extra, text=label, command=handler, state="disabled")
                 button.pack(side="left", padx=(8, 0))
                 self.shortcuts[label] = button
@@ -194,6 +195,23 @@ def window(root, worker, name):
             ttk.Button(actions, text="戻って修正", command=adjust).pack(side="left", padx=8)
             ttk.Button(actions, text="対応を確認して試算", command=accept).pack(side="right")
             win.bind("<Escape>", lambda _: win.destroy())
+
+        def flag(self):
+            from .issue_form import IssueForm
+            from .present import summary
+            session = self.context.session
+            def recorded(result):
+                session.last_review = None
+                session.can_adopt = False
+                self._set_busy(False)
+                self.append("system", summary("report_error", result) +
+                            "\n手元に記録しました。まだ送信していません。追加の根拠を確認してください。")
+            try:
+                return IssueForm(root, session.domain, recorded)
+            except Problem as exc:
+                self.append("error", failure(exc.report()))
+            except (OSError, sqlite3.Error) as exc:
+                self.append("error", str(exc))
 
         def draft(self):
             from .outline_form import OutlineForm
