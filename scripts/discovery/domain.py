@@ -1,14 +1,15 @@
 """Learn, check, adopt locally and run. There is no business-specific code here."""
+from copy import deepcopy
 from decimal import Decimal
 import re
 import unicodedata
 
-from .common import Problem, digest, encode, identifier, many, obj, require, text
+from .common import Problem, digest, encode, identifier, many, number, obj, require, text
 from .engine import calculate
 from .impact import difference, impact
 from .independent import OperatorChecks, signature
 from .journal import Journal
-from .revisions import affected, check_scope, covers, suspect
+from .revisions import affected, check_scope, covers, expand_sql_edit, suspect
 from .verify import bind_detail_rows, cite, question, validate
 
 
@@ -162,8 +163,11 @@ class Domain:
             data = {"source": source, "reason": text(reason, "reason", 1000)}
             return {"id": stream.append("dismiss_revision", data), **data}
 
-    def inspect(self, *, for_learner=False):
+    def inspect(self, *, for_learner=False, table=None):
         with self.journal.open() as stream:
+            if table is not None:
+                state = stream.state()
+                return {"active": state["active"], "sources": [_document(state, table)]}
             return stream.state(for_learner=for_learner)
 
     def history(self, event=None, limit=30):
@@ -184,11 +188,16 @@ class Domain:
         require(len(encode(arg)) <= 180000, "proposal_too_large")
         with self.journal.open() as stream:
             state = stream.state()
+            original = arg
             try:
+                arg = expand_sql_edit(state["active"], arg)
+                require(len(encode(arg)) <= 180000, "proposal_too_large")
                 report = self._validate(stream, state, arg)
             except Problem as problem:
                 report = {"passed": False, **problem.report()}
             data = {"arguments": arg, "report": report}
+            if arg is not original:
+                data["sql_edit"] = original["model"]["sql"]
             version = stream.append("proposal", data)
             revised = bind_detail_rows(arg, report)
             if revised is not None:
@@ -233,6 +242,38 @@ class Domain:
     def review(self, version=None):
         with self.journal.open() as stream:
             return _review(stream, version or stream.last("proposal") or "none")
+
+    def amend_test(self, version, test, expected, source, quote, reason):
+        """Correct one public test after consulting its source. Keep the rejected proposal."""
+        text(reason, "reason", 1000)
+        identifier(test, "test")
+        require(number(expected) or isinstance(expected, str) and text(expected, "expected", 1024),
+                "invalid_expected_value")
+        with self.journal.open() as stream:
+            current = _review(stream, version)
+            require(current["current"], "stale_candidate")
+            state = stream.state()
+            report = current["report"]
+            require(not report["passed"] and any(f["id"] == test for f in report.get("failures", [])),
+                    "not_a_failed_test", test)
+            require(source in report["evidence"], "missing_rule_evidence", source)
+            cite(state, {"source": source, "quote": quote})
+            arg = deepcopy(current["arguments"])
+            row = next((t for t in arg["tests"] + arg.get("changes", []) if t["id"] == test), None)
+            # A regression inherited unchanged must go through a fresh, cited change.
+            require(row, "inherited_test", test)
+            before = row["expect"]["result"]
+            require(before is not None and expected != before, "unchanged_test", test)
+            row["expect"]["result"] = expected
+            note = {"version": version, "test": test, "before": before, "expected": expected,
+                    "source": source, "quote": quote, "reason": reason}
+            result = self._validate(stream, state, arg)
+            data = {"arguments": arg, "report": result, "test_amendment": note}
+            if current.get("sql_edit"):
+                data["sql_edit"] = current["sql_edit"]
+            key = stream.append("proposal", data)
+            return {"id": key, "status": "candidate" if result["passed"] else "failed",
+                    "checks": {k: v for k, v in result.items() if k != "tests"}}
 
     def changes(self, version=None):
         """Local, full comparison against decisions available at proposal time."""

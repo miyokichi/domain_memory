@@ -78,6 +78,7 @@ class Stream:
         corrections = {}
         obsolete = {}
         pending_changes = {}
+        dismissed = set()
         processed = set()
         for key, event in self.events.items():
             kind, data = event["type"], event["data"]
@@ -87,8 +88,10 @@ class Stream:
                     pending_changes[key] = {"source": key, "reason": data["review_reason"], "scope": {}}
             elif kind == "revision_scope":
                 pending_changes[data["source"]] = data
+                dismissed.discard(data["source"])
             elif kind == "dismiss_revision":
                 pending_changes.pop(data["source"], None)
+                dismissed.add(data["source"])
             elif kind == "question":
                 state["questions"].append(dict(id=key, **data))
             elif kind == "proposal":
@@ -168,13 +171,15 @@ class Stream:
             state["superseded"] = [{"case_id": k, "signature": signature, "replacement": value}
                                     for (k, signature), value in obsolete.items()]
         if for_learner:
-            self._select_sources(state, processed, withdrawn)
+            self._select_sources(state, processed, withdrawn, dismissed)
         return state
 
-    def _select_sources(self, state, processed, withdrawn):
+    def _select_sources(self, state, processed, withdrawn, dismissed):
         """Avoid resending old case payloads. Keep evidence and work still under review."""
         keep = set()
         keep.update(r["source"] for r in state.get("revisions", []))
+        if "mapping" in state:
+            keep.add(state["mapping"]["binding"]["source"])
         for key in ("active", "pending"):
             proposal = state.get(key)
             if proposal and "model" in proposal:
@@ -193,6 +198,11 @@ class Stream:
                 else:
                     keep.add(source)
         archive = processed - keep - withdrawn
+        reviewed = dismissed - keep - withdrawn - archive
+        excluded = archive | reviewed
+        if excluded:
+            state["sources"] = [s for s in state["sources"] if s["id"] not in excluded]
         if archive:
-            state["sources"] = [s for s in state["sources"] if s["id"] not in archive]
             state["earlier_cases"] = {"count": len(archive), "note": "過去案件の原文は必要に応じて履歴で確認する。"}
+        if reviewed:
+            state["dismissed_sources"] = {"count": len(reviewed), "note": "利用者が変更不要と確認した資料を省略。"}

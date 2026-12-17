@@ -44,6 +44,11 @@ def verify_local(domain, version, token, spec):
     return domain.verify_example(version, token, spec["input"], spec["expected"])
 
 
+def amend_local(domain, spec):
+    obj(spec, ("version", "test", "expected", "source", "quote", "reason"))
+    return domain.amend_test(**spec)
+
+
 def scope_local(domain, key, spec):
     obj(spec, ("reason", "scope"))
     return domain.scope_revision(key, spec["reason"], spec["scope"])
@@ -101,6 +106,7 @@ def main(argv=None):
     mode.add_argument("--adopt", nargs=2, metavar=("VERSION", "TOKEN"), help="確認した版を手元に採用")
     mode.add_argument("--verify", nargs=3, metavar=("VERSION", "TOKEN", "JSON"), help="別の入力と正解を手元で検査。- で標準入力")
     mode.add_argument("--retire", nargs=2, metavar=("EXAMPLE", "REASON"), help="理由を残し手元の検査例を終了")
+    mode.add_argument("--amend", metavar="JSON", help="不一致の公開試験を原文に基づき訂正して再提出。- で標準入力")
     mode.add_argument("--mapping", nargs="?", const="", metavar="ID", help="列の対応を確認")
     mode.add_argument("--map", metavar="JSON", help="表の列対応を手元で提案。- で標準入力")
     mode.add_argument("--suggest", metavar="TABLE", nargs="+", help="表のs番号と任意の見出し行から列の候補を表示")
@@ -162,6 +168,10 @@ def main(argv=None):
                 return 1
         elif args.retire:
             data = domain.retire_example(*args.retire)
+        elif args.amend:
+            data = amend_local(domain, read_json(args.amend))
+            print(summary("propose_model", data))
+            return 0
         elif args.mapping is not None:
             print(mapping_text(domain.review_mapping(args.mapping)))
             return 0

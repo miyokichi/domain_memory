@@ -5,6 +5,7 @@ import unittest
 
 from scripts.discovery.common import Problem
 from scripts.discovery.domain import Domain
+from scripts.discovery.mcp import SCHEMAS, invoke
 from scripts.discovery.present import review_text
 from test_discovery_verify import draft
 
@@ -74,6 +75,41 @@ class Closed(unittest.TestCase):
             arg["tests"].pop()
             self.assertFalse(self.dm.propose_model(**arg)["checks"]["passed"])
 
+    def test_one_exact_edit_is_expanded_then_subjected_to_all_existing_checks(self):
+        dm = self.dm
+        dm.propose_model(**self.arg)
+        self.check(1, 2)
+        self.check(2, 4)
+        self.adopt()
+        starting = dm.inspect()["active"]
+        self.arg.update(base="p2", tests=[])
+        def submit(before, after):
+            self.arg["model"]["sql"] = dict(before=before, after=after)
+            return invoke(dm, "propose_model", self.arg)
+        for before, after in (("AS", "as"), ("n*2", "n * 2"), ("job", "job")):
+            result = submit(before, after)
+            self.assertEqual(result["checks"].get("error"), "ambiguous_sql_edit")
+        self.assertEqual(submit("n * 2", "n * 3")["checks"]["failures"][0]["id"], "t1")
+        failed = review_text(dm.review(), dm.inspect())
+        self.assertIn("n * 2 → n * 3", failed)
+        self.assertIn('t1　入力 {"n":1}', failed)
+        self.assertIn("本数の2倍", failed)
+        self.assertNotIn("/adopt", failed)
+        self.assertEqual(submit("job", "job; DELETE FROM job")["status"], "failed")
+        self.assertEqual(dm.inspect()["active"], starting)
+        success = submit("n * 2", "n + n")
+        self.assertTrue(success["checks"]["passed"])
+        self.assertEqual(dm.review()["sql_edit"]["before"], "n * 2")
+        self.assertIn("n + n", dm.review()["arguments"]["model"]["sql"])
+        with self.assertRaisesRegex(Problem, "full_table_required"):
+            self.adopt()
+        self.check(1, 2)
+        self.check(2, 4)
+        self.adopt()
+        self.assertEqual(dm.inspect()["active"]["id"], success["id"])
+        self.assertIn("n * 2", dm.review("p2")["arguments"]["model"]["sql"])
+        self.assertEqual(submit("n + n", "n * 2")["checks"]["error"], "stale_base")
+
     def test_boolean_combinations_and_missing_values(self):
         arg = self.arg
         arg["model"]["inputs"] = [dict(name="n", type="boolean", meaning="旗あり")]
@@ -86,3 +122,29 @@ class Closed(unittest.TestCase):
         self.assertFalse(self.dm.review()["independent"]["ready"])
         self.check(True, 2)
         self.adopt()
+
+    def test_public_correction_is_cited_versioned_and_does_not_count_as_private(self):
+        dm = self.dm
+        self.arg["tests"][0]["expect"]["result"] = "2"
+        bad = dm.propose_model(**self.arg)["id"]
+        self.assertNotIn("amend_test", SCHEMAS)
+        with self.assertRaisesRegex(Problem, "not_a_failed_test"):
+            dm.amend_test(bad, "t2", 7, "s1", "本数の2倍", "変更")
+        with self.assertRaisesRegex(Problem, "quote_not_found"):
+            dm.amend_test(bad, "t1", 2, "s1", "誤った転記", "変更")
+        fix = dm.amend_test(bad, "t1", 2, "s1", "本数の2倍", "本数から数値で算出する")
+        self.assertEqual(fix["status"], "candidate")
+        self.assertIn("公開試験 t1", review_text(dm.review(), dm.inspect()))
+        self.assertEqual(dm.review(bad)["report"]["failures"][0]["expected"]["result"], "2")
+        self.assertEqual(dm.review(bad)["arguments"]["model"], dm.review()["arguments"]["model"])
+        self.assertFalse(dm.review()["independent"]["ready"])
+        with self.assertRaisesRegex(Problem, "stale_candidate"):
+            dm.amend_test(bad, "t1", 2, "s1", "本数の2倍", "やり直し")
+        self.check(1, 2)
+        self.check(2, 4)
+        self.adopt()
+        self.arg.update(tests=[], base=fix["id"])
+        self.arg["model"]["sql"] = dict(before="n * 2", after="n * 3")
+        mismatch = dm.propose_model(**self.arg)["id"]
+        with self.assertRaisesRegex(Problem, "inherited_test"):
+            dm.amend_test(mismatch, "t1", 3, "s1", "本数の2倍", "元の試験を変更")

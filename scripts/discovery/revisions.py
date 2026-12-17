@@ -14,6 +14,22 @@ def _normalize(value):
     return unicodedata.normalize("NFKC", value).strip().casefold()
 
 
+def expand_sql_edit(active, arg):
+    """Accept a single, unambiguous text edit. Persist the fully expanded model."""
+    model = arg.get("model")
+    if not isinstance(model, dict) or not isinstance(model.get("sql"), dict):
+        return arg
+    require(active and arg.get("base") == active["id"], "stale_base")
+    edit = obj(model["sql"], ("before", "after"), field="sql")
+    before = text(edit["before"], "before", 12000)
+    after = text(edit["after"], "after", 12000)
+    sql = active["model"]["sql"]
+    start = sql.find(before)
+    require(start >= 0 and sql.find(before, start + 1) < 0 and before != after, "ambiguous_sql_edit")
+    rewritten = sql[:start] + after + sql[start + len(before):]
+    return dict(arg, model=dict(model, sql=rewritten))
+
+
 def suspect(state, data):
     active = state["active"]
     if not active:
@@ -24,6 +40,12 @@ def suspect(state, data):
                  r"適用開始|旧版|失効|矛盾|改正|supersed|repeal|abolish|replace[sd]? (?:the )?(?:old|previous)",
                  title + "\n" + body):
         return "改廃または矛盾を示す記述"
+    if re.search(r"(?:特例|例外|基準|上限|下限|計算式|換算|単位|倍率|料率|配点|判定条件|対象範囲)"
+                 r"[^。\n]{0,24}(?:変更|終了|見直|差し替|切り替|切替|追加|撤廃|引き上げ|引き下げ)|"
+                 r"(?:(?:今日|本日|明日|来(?:週|月|年|期)|次回|\d+[年月日])(?:から|より|以降)|今後|以後)"
+                 r"[^。\n]{0,32}(?:一律|変更|新設|改め|適用|対象外|無料|有料|倍|廃止|免除|ではなく|とする)",
+                 title + "\n" + body):
+        return "適用条件や計算方法の変更を示す記述"
     for rule in active["model"]["rules"]:
         for ref in rule["citations"]:
             quote = _normalize(ref["quote"])

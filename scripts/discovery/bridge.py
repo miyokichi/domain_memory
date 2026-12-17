@@ -38,7 +38,7 @@ class StudyAdapter:
         if not tools.names():
             return _answer('{"skills":[]}')
         if messages[-1].role == "user":
-            return self._tool("inspect_domain", {})
+            return self._tool("inspect_domain", {"table": self.table[0]} if self.table else {})
         require(messages[-1].role == "tool", "unexpected_host_message")
         _, _, line = messages[-1].content.partition("\n")
         if not line.startswith(("OK: ", "ERROR: ")):

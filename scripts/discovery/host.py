@@ -70,6 +70,12 @@ def commands(workspace):
         label = "一致" if result["matched"] else "不一致"
         return f"{result['id']}　{label}　{encode(result['actual'])}\n" + review(session, "")
 
+    def amend(session, arg):
+        result = business.amend_local(session.domain, decode(arg))
+        session.last_review = None
+        session.can_adopt = False
+        return summary("propose_model", result)
+
     def mapping(session, arg):
         session.last_mapping = None
         info = session.domain.review_mapping(arg)
@@ -153,6 +159,7 @@ def commands(workspace):
           lambda s, a: changes_text(s.domain.changes(a)))
     local("history", "履歴を表示　/history [記録ID]", lambda s, a: encode(s.domain.history(a)))
     local("review", "候補と根拠を確認　/review [p番号]", review)
+    local("amend", "不一致の公開試験の正解を訂正　/amend JSON　訂正内容は履歴に残ります", amend)
     local("test", '別の例を保存・検査　/test {"input":{...},"expected":値}', verify)
     local("retire", "検査例の終了　/retire v番号 理由", lambda s, a: resolve(s, a, "retire"))
     local("mapping", "表の列対応を確認　/mapping [m番号]", mapping)

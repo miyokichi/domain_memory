@@ -52,6 +52,10 @@ REASONS = {
     "model_error": "モデルを実行できませんでした",
     "stale_version": "採用版が異なります",
     "stale_base": "更新元の版が異なります",
+    "ambiguous_sql_edit": "変更前の文字列は現行SQLの中に一箇所だけある範囲を正確に指定してください",
+    "not_a_failed_test": "現在の候補で不一致の試験を指定してください",
+    "inherited_test": "採用版から引き継いだ試験は、新しい根拠に基づく規則の変更が必要です",
+    "unchanged_test": "保留以外の試験に、元の値と異なる正解を指定してください",
     "no_adopted_model": "採用済みモデルがありません",
     "stale_candidate": "候補の提出後に状況が変わりました。現在の資料で再検証してください",
     "unknown_event": "指定の記録がありません",
@@ -303,6 +307,14 @@ def summary(action, data):
 def review_text(review, state):
     version, arg, report = review["version"], review["arguments"], review["report"]
     lines = [f"候補 {version}　変更元 {arg.get('base', '不明')}"]
+    if review.get("sql_edit"):
+        edit = review["sql_edit"]
+        lines.append(f"計算式の一箇所を変更　{edit['before']} → {edit['after']}")
+    if review.get("test_amendment"):
+        note = review["test_amendment"]
+        lines.append(f"手元で候補 {note['version']} の公開試験 {note['test']} の期待値を訂正　"
+                     f"{encode(note['before'])} → {encode(note['expected'])}　{note['reason']}　"
+                     f"{note['source']}「{note['quote']}」")
     if review.get("repair_of"):
         lines.append(f"元の案 {review['repair_of']} で全試験が明細行を使っていました。"
                      "入力定義を明細に移し、元の SELECT の job が明細を読むように補っています。"
@@ -322,7 +334,26 @@ def review_text(review, state):
             lines.append(f"{change['run']}　{change.get('case_id', '')}　{marker}（{kinds[change['kind']]}）"
                          f"{encode(change['before'])} → {encode(change['after'])}")
     if not report["passed"]:
-        return "\n".join([*lines, "検査失敗", failure(report)])
+        lines.extend(["検査失敗", failure(report)])
+        if report.get("failures"):
+            model = arg["model"]
+            lines.extend(["", "期待値と計算式の両方を原文と照合してください。", model["purpose"]])
+            cases = {}
+            if state.get("active") and state["active"]["id"] == arg.get("base"):
+                cases.update((t["id"], t["input"]) for t in state["active"]["tests"])
+            for t in arg["tests"] + arg.get("changes", []):
+                if "input" in t:
+                    cases[t["id"]] = t["input"]
+            for f in report["failures"][:10]:
+                if f["id"] in cases:
+                    lines.append(f"{f['id']}　入力 {encode(cases[f['id']])}")
+            lines.append("候補の計算式　" + model["sql"])
+            lines.append("候補の試験の期待値だけが誤っていれば、根拠を確認して /amend で訂正できます。")
+            for rule in model["rules"]:
+                lines.append(f"{rule['id']}　{rule['claim']}")
+                for ref in rule["citations"]:
+                    lines.append(f"  {ref['source']}「{ref['quote']}」")
+        return "\n".join(lines)
     lines.extend([arg["reason"], *model_lines(arg["model"]), "", "規則ごとの根拠"])
     for rule in arg["model"]["rules"] + arg["model"].get("concepts", []):
         for ref in rule["citations"]:

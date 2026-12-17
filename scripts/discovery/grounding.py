@@ -50,6 +50,12 @@ _TOKENS = re.compile(
     r"(?<![a-zA-Z0-9_])(\d+(?:\.\d+)?)(?![a-zA-Z0-9_])", re.DOTALL)
 
 
+def unique_literals(sql):
+    """Text hints for an edit, never automatically select or substitute a value."""
+    return [m[0] for m in _TOKENS.finditer(sql)
+            if (m[1] or m[0].startswith("'")) and sql.count(m[0]) == 1][:80]
+
+
 def review_notes(state, model, tests):
     documents = _records(state, model)
     numbers = {m[1] for m in _TOKENS.finditer(model["sql"]) if m[1] and m[1] not in ("0", "1")}

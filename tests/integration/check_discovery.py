@@ -8,7 +8,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from scripts.discovery.common import decode
+from scripts.discovery.common import decode, encode
 from scripts.discovery.demo import install, response, story, synthetic_check
 from scripts.discovery.host import Host
 from scripts.discovery.mcp import SERVER
@@ -112,6 +112,26 @@ class HostTest(unittest.TestCase):
         self.assertFalse(self.ctx.registry.custom)
         self.assertNotIn("add_directory", self.ctx.registry.builtins)
 
+    def test_correct_failed_public_expectation_in_host(self):
+        dm = self.host.domain
+        note = "得点は本数の2倍"
+        ref = dict(source=dm.source("合成", note)["id"], quote=note)
+        args = dict(base="new", answers=[], reason="確認", model=dict(
+            purpose="集計", inputs=[dict(name="n", type="integer", meaning="本数")], scope="合成",
+            sql="SELECT n*2 AS result, 'r' AS basis FROM job",
+            rules=[dict(id="r", claim=note, citations=[ref])]), tests=[
+            dict(id="one", input={"n": 1}, expect=dict(basis="r", result="2")),
+            dict(id="two", input={"n": 2}, expect=dict(basis="r", result=4))])
+        version = dm.propose_model(**args)["id"]
+        self.assertIn("検査失敗", self.local("/review"))
+        amended = self.local("/amend " + encode(
+            dict(version=version, test="one", expected=2, reason="数字の表記を訂正", **ref)))
+        self.assertIn("自己検査を通過", amended)
+        self.assertIn("数字の表記を訂正", self.local("/review"))
+        self.assertFalse(self.ctx.session.can_adopt)
+        self.assertFalse(self.provider.prompts)
+        self.assertIsNone(self.host.domain.inspect()["active"])
+
     def test_header_only_does_not_send_a_case_key_even_on_retry(self):
         from scripts.discovery.common import encode
         from scripts.discovery.demo import replay
@@ -154,6 +174,24 @@ class HostTest(unittest.TestCase):
         self.assertIn("前の業務だけ", self.local("/switch " + first))
         self.assertNotIn("新しい業務で質問", self.local("/state"))
         self.assertFalse(self.ctx.session.history)
+
+    def test_explicit_match_allows_previously_archived_table(self):
+        from scripts.discovery.demo import replay
+        dm = self.host.domain
+        replay(dm, story("folio"))
+        rows = []
+        for n in range(2):
+            key = dm.source(f"{n}.csv", f"ID,attendance,shelf,tags\nsecret-{n},4,2,0")["id"]
+            preview = self.local("/suggest " + key)
+            rows.append(key)
+            self.assertIn("表の試算", self.local(preview.splitlines()[-1]))
+        self.assertNotIn(rows[0], {s["id"] for s in dm.inspect(for_learner=True)["sources"]})
+        self.provider.queue = [encode({"action": "explain", "arguments": {"message": "確認中"}})]
+        self.assertIn("確認中", self.local("/match " + rows[0]))
+        self.assertNotIn("secret-", encode(self.provider.prompts))
+        dm.withdraw(rows[0], "失効")
+        self.assertNotIn("確認中", self.local("/match " + rows[0]))
+        self.assertEqual(len(self.provider.prompts), 1)
 
     def test_offline_does_not_consult_provider_config_or_send(self):
         self.host.close()

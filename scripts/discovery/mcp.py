@@ -35,7 +35,9 @@ MODEL = record({"purpose": STR, "scope": STR, "inputs": array(FIELD), "items": a
                                           "distinct": array(STR), "citations": array(record(REF))},
                                          ["field", "relation", "citations"])),
                 "rules": array(record({"id": STR, "claim": STR, "citations": array(record(REF))})),
-                "sql": STR}, ["purpose", "scope", "inputs", "rules", "sql"])
+                "sql": {"oneOf": [STR, record({"before": STR, "after": STR})],
+                        "description": "SELECT 全文。改訂時だけ現行 SQL 中の一意の before を after に置換する指定も可。"}},
+               ["purpose", "scope", "inputs", "rules", "sql"])
 EXPECT = record({"result": {"type": ["number", "string", "null"]}, "basis": STR, "reason": STR},
                 ["result", "basis"])
 TEST = {"id": STR, "input": OBJ, "expect": EXPECT}
@@ -47,7 +49,8 @@ def tool(name, description, fields, required=None):
 
 
 TOOLS = [
-    tool("inspect_domain", "この業務の有効な資料、未解決の質問と指摘、採用版、前回実行を取得。", {}),
+    tool("inspect_domain", "この業務の有効な資料、未解決の質問と指摘、採用版、前回実行を取得。"
+         "表の照合専用に table=s番号 を指定するとその資料と採用版だけを取得。", {"table": STR}, []),
     tool("learning_guide", "モデルの書き方、SQLite制約、検証、引用の手順を確認。", {}),
     tool("provide_material", "利用者が提供した資料や発言を原文のまま登録。中継記録であり未確認。s番号が返る。",
          {"title": STR, "text": STR}),
@@ -118,7 +121,7 @@ def invoke(domain, name, args):
     schema = SCHEMAS[name]
     obj(args, schema["required"], schema["properties"], name)
     if name == "inspect_domain":
-        return domain.inspect(for_learner=True)
+        return domain.inspect(for_learner=True, **args)
     if name == "learning_guide":
         return {"instructions": GUIDE, "format": prompt({}, "")[0]}
     if name == "provide_material":

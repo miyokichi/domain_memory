@@ -170,3 +170,25 @@ class ModelLifecycle(unittest.TestCase):
         with self.assertRaisesRegex(Problem, "review_token_mismatch"):
             self.dm.check_example(version, "x", {"n": 2})
         self.assertIsNone(self.dm.inspect()["active"])
+
+    def test_dismissed_material_returns_on_reopening_or_use_as_evidence(self):
+        self.adopt()
+        memo = self.dm.source("旧手引", "過去の記事。")["id"]
+        self.dm.dismiss_revision(memo, "別の部署のもの")
+        self.assertNotIn("過去の記事", encode(self.dm.inspect(for_learner=True)))
+        self.assertIn("過去の記事", encode(self.dm.inspect()))
+        self.dm.scope_revision(memo, "経緯の再検討", {})
+        self.assertIn("過去の記事", encode(self.dm.inspect(for_learner=True)))
+        self.dm.dismiss_revision(memo, "年代を再確認")
+        question = ask()
+        question.update(observations=[dict(source=memo, quote="過去の記事")])
+        self.dm.ask_user(**question)
+        self.assertIn("過去の記事。", encode(self.dm.inspect(for_learner=True)["sources"]))
+
+    def test_change_signals_are_not_automatic_updates(self):
+        version = self.adopt()
+        note = self.dm.source("対話", "来月から一律3倍に変更します", "user")
+        self.assertIn("pending_revision", note)
+        self.assertEqual(self.dm.run_case(version=version, inputs={"n": 8})["status"], "held")
+        self.dm.dismiss_revision(note["id"], "別の規定の例")
+        self.assertEqual(self.dm.run_case(version=version, inputs={"n": 8})["output"]["result"], 16)
