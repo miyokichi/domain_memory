@@ -1,11 +1,12 @@
-"""Compare an edit with recent decisions without replacing or relabelling the originals."""
+"""Compare an edit to historical decisions without replacing or relabelling the originals."""
 from .common import Problem, digest
 from .engine import calculate
 
 LIMIT = 100
 
 
-def impact(stream, state, candidate, *, before=None, limit=LIMIT):
+def impact(stream, state, candidate, *, before=None, limit=LIMIT, overflow=None):
+    """Check every distinct case. Only limit the returned detail, never the safety checks."""
     active = state["active"]
     if not active:
         return None
@@ -24,17 +25,23 @@ def impact(stream, state, candidate, *, before=None, limit=LIMIT):
                 "pending_revision", "superseded_input"):
             continue
         key = digest([data.get("case_id"), data["inputs"]])
-        if key not in unique and (limit is None or len(previous) < limit):
+        if key not in unique:
             previous.append((event["id"], data))
         unique.add(key)
     changes = []
     issues = {i["run"] for i in state["issues"]}
-    for run, data in previous:
+    extra = 0
+    computed = {}
+    for index, (run, data) in enumerate(previous):
         old = data["output"]
-        try:
-            new = calculate(candidate, data["inputs"])
-        except Problem as exc:
-            new = {"result": None, "error": exc.code}
+        # Different case numbers can share the same SQL input. Keep all their identities.
+        key = digest(data["inputs"])
+        if key not in computed:
+            try:
+                computed[key] = calculate(candidate, data["inputs"])
+            except Problem as exc:
+                computed[key] = {"result": None, "error": exc.code}
+        new = computed[key]
         if digest(old) == digest(new):
             continue
         if "error" in new:
@@ -47,9 +54,19 @@ def impact(stream, state, candidate, *, before=None, limit=LIMIT):
             kind = "now_decisive"
         else:
             kind = "changed"
-        changes.append({"run": run, "before": old, "after": new, "kind": kind, "reported": run in issues,
-                        **({"case_id": data["case_id"]} if data.get("case_id") else {})})
-    return {"checked": len(previous), "omitted": len(unique) - len(previous), "changes": changes}
+        info = {"run": run, "kind": kind, "reported": run in issues}
+        if limit is not None and index >= limit:
+            extra += 1
+            if overflow is not None:
+                overflow.append(info)
+        else:
+            changes.append(dict(info, before=old, after=new,
+                                **({"case_id": data["case_id"]} if data.get("case_id") else {})))
+    shown = min(len(previous), limit) if limit is not None else len(previous)
+    result = {"checked": shown, "omitted": len(previous) - shown, "changes": changes}
+    if result["omitted"]:
+        result.update(checked_total=len(previous), changes_total=len(changes) + extra)
+    return result
 
 
 def difference(old, new):

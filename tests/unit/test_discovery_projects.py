@@ -61,6 +61,8 @@ class ProjectViews(unittest.TestCase):
         proposal = dm.propose_model(**arg)
         limited = proposal["checks"]["impact"]
         self.assertEqual((limited["checked"], limited["omitted"]), (100, 20))
+        self.assertEqual((limited["checked_total"], limited["changes_total"]), (120, 120))
+        self.assertIn("全120件再試算", review_text(dm.review(), dm.inspect()))
         self.assertIn("/impact", review_text(dm.review(), dm.inspect()))
         version = proposal["id"]
         head = dm.history()["head"]
@@ -111,3 +113,24 @@ class ProjectViews(unittest.TestCase):
         self.assertFalse(report["impact"]["changes"])
         self.assertEqual(report["outside"], [oldest["id"]])
         self.assertIn("範囲外　first", changes_text(dm.changes()))
+
+    def test_error_outside_preview_blocks_even_without_declared_scope(self):
+        dm = Domain(database(self.base, "未指定"))
+        dm.source("規定", "得点は本数の2倍")
+        dm.propose_model(**draft())
+        checked(dm)
+        oldest = dm.run_case(version="p2", inputs={"n": 51}, case_id="first")
+        rows = "番号,本数\n" + "\n".join(f"case{i},8" for i in range(100))
+        table = dm.source("試験.csv", rows)
+        confirmed(dm, dm.run_table(version="p2", source=table["id"], key="番号", columns={"n": "本数"}))
+        arg = draft()
+        arg.update(base="p2", tests=[dict(id=f"new{i}", input={"n": i},
+                                          expect=dict(result=i*2, basis="r")) for i in (5, 6)])
+        arg["model"]["sql"] = "SELECT iif(n=51, NULL, n*2) AS result, 'r' AS basis FROM job"
+        report = dm.propose_model(**arg)["checks"]
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["error"], "previous_case_error")
+        self.assertEqual(report["failed_runs"], [oldest["id"]])
+        self.assertIn(oldest["id"], review_text(dm.review(), dm.inspect()))
+        self.assertEqual(dm.changes()["impact"]["changes"][0]["kind"], "error")
+        self.assertEqual(dm.inspect()["active"]["id"], "p2")

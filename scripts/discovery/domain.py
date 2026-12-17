@@ -180,7 +180,10 @@ class Domain:
         with self.journal.open() as stream:
             if table is not None:
                 state = stream.state()
-                return {"active": state["active"], "sources": [_document(state, table)]}
+                active = state["active"]
+                if for_learner and active and active.get("withdrawn"):
+                    active = stream.state(for_learner=True)["active"]
+                return {"active": active, "sources": [_document(state, table)]}
             return stream.state(for_learner=for_learner)
 
     def history(self, event=None, limit=30):
@@ -230,18 +233,19 @@ class Domain:
     def _validate(stream, state, arg):
         report = validate(state, arg)
         if report["passed"] and state["active"]:
-            comparison = impact(stream, state, arg["model"])
+            overflow = []
+            comparison = impact(stream, state, arg["model"], overflow=overflow)
             report["impact"] = comparison
             scopes = [r["scope"] for r in state.get("revisions", [])]
-            # The display is capped, but a named change period must also protect older cases.
             restricted = scopes and all(scopes)
-            checked = (impact(stream, state, arg["model"], limit=None)
-                       if restricted and comparison["omitted"] else comparison)
-            if any(c["kind"] == "error" for c in checked["changes"]):
-                report.update(passed=False, error="previous_case_error")
+            changes = comparison["changes"] + overflow
+            failures = [c["run"] for c in changes if c["kind"] == "error"]
+            if failures:
+                report.update(passed=False, error="previous_case_error", failed_runs=failures[:100],
+                              detail="、".join(failures[:10]))
             elif restricted:
                 outside = []
-                for change in checked["changes"]:
+                for change in changes:
                     if change["reported"] or change["kind"] == "detail":
                         continue
                     case = stream.get(change["run"], "run")["inputs"]
@@ -540,7 +544,8 @@ class Domain:
                          "output": run["output"], "status": run["status"]})
         info = {"binding": binding, "headers": headers, "runs": runs, "confirmation": confirmation}
         key = stream.append("batch", info)
-        return {"id": key, **info, "rules": model["rules"], "scope": model["scope"]}
+        rules = [] if state["active"].get("withdrawn") else model["rules"]
+        return {"id": key, **info, "rules": rules, "scope": model["scope"]}
 
     def report_error(self, **arg):
         obj(arg, ("run", "source", "quote", "question"), ("category",))

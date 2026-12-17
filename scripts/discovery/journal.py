@@ -172,7 +172,37 @@ class Stream:
                                     for (k, signature), value in obsolete.items()]
         if for_learner:
             self._select_sources(state, processed, withdrawn, dismissed)
+            if withdrawn:
+                self._omit_quotes(state, withdrawn)
         return state
+
+    def _omit_quotes(self, state, withdrawn):
+        """Remove direct copies in routine context. Do not rewrite the underlying audit trail."""
+        def reference(ref):
+            if ref["source"] not in withdrawn:
+                return ref
+            return dict({k: v for k, v in ref.items() if k != "quote"}, withdrawn=True)
+
+        active = state["active"]
+        if active and active.get("withdrawn"):
+            model = dict(active["model"])
+            for group in ("rules", "concepts"):
+                if group in model:
+                    model[group] = [dict(r, citations=[reference(ref) for ref in r["citations"]])
+                                    for r in model[group]]
+            active["model"] = model
+        draft = state.get("pending")
+        if draft and draft["checked"]:
+            lost = withdrawn.intersection(self.get(draft["id"])["report"]["evidence"])
+            if lost:
+                state["pending"] = {"id": draft["id"], "checked": False, "withdrawn": sorted(lost),
+                                    "note": "根拠が撤回されたため再提出が必要です。"}
+        for query in state["questions"]:
+            query["observations"] = [reference(ref) for ref in query["observations"]]
+            if "observed" in query.get("probe", {}):
+                observed = [reference(ref) for ref in query["probe"]["observed"]]
+                query["probe"] = dict(query["probe"], observed=observed)
+        state["issues"] = [reference(issue) for issue in state["issues"]]
 
     def _select_sources(self, state, processed, withdrawn, dismissed):
         """Avoid resending old case payloads. Keep evidence and work still under review."""

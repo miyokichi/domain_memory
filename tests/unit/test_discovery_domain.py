@@ -79,6 +79,42 @@ class ModelLifecycle(unittest.TestCase):
         self.assertEqual(hold["output"]["reason"], "unconfirmed_mapping")
         self.assertEqual(self.dm.run_case(version=version, inputs={})["output"]["reason"], "missing_input")
 
+    def test_withdrawn_quotations_are_not_resent_in_learner_views(self):
+        version = self.adopt()
+        dm = self.dm
+        table = dm.source("原票.csv", "番号,本数\na,3")["id"]
+        preview = dm.run_table(version=version, source=table, columns={"n": "本数"}, key="番号")
+        current = dm.review_mapping(preview["id"])
+        batch = dm.confirm_mapping(current["id"], current["token"])
+        term = "本数の2倍"
+        note = "出典の再確認を希望する"
+        source = dm.source("照会", note, "user")["id"]
+        dm.report_error(run=batch["runs"][0]["id"], source=source, quote=note, question="転記誤り？")
+        query = ask()
+        query["observations"][0]["quote"] = term
+        dm.ask_user(**query)
+        dm.withdraw("s1", "原本を差し替える")
+        dm.withdraw(source, "照会の取り下げ")
+        state = dm.inspect(for_learner=True)
+        self.assertIn("s1", state["active"]["withdrawn"])
+        self.assertNotIn(term, encode(state))
+        self.assertNotIn(term, encode(dm.inspect(for_learner=True, table=table)))
+        self.assertNotIn(note, encode(state))
+        self.assertNotIn(term, encode(dm.preview_message("見直しを依頼")))
+        later = dm.run_table(version=version, source=table, reuse=batch["id"])
+        self.assertNotIn(term, encode(later))
+        self.assertEqual(later["runs"][0]["output"]["reason"], "withdrawn_evidence")
+        self.assertIn(term, encode(dm.history(version)))
+        self.assertIn(note, encode(dm.history(source)))
+
+    def test_withdrawing_a_source_hides_the_dependent_draft_from_the_next_turn(self):
+        self.dm.propose_model(**draft())
+        self.dm.withdraw("s1", "誤添付")
+        pending = self.dm.inspect(for_learner=True)["pending"]
+        self.assertNotIn("model", pending)
+        self.assertEqual(pending["withdrawn"], ["s1"])
+        self.assertIn("model", self.dm.inspect()["pending"])
+
     def test_counterexample_pauses_case_only_and_input_correction_keeps_rule(self):
         version = self.adopt()
         case = dict(version=version, inputs={"n": 1})

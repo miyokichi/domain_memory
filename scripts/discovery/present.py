@@ -343,8 +343,12 @@ def review_text(review, state):
         if state.get("active") and state["active"]["id"] == arg.get("base"):
             lines.extend(_edits(difference(state["active"]["model"], arg["model"])))
         impact = report["impact"]
-        lines.append(f"旧版の異なる案件と入力を直近 {impact['checked']}件再試算。"
-                     f"変更 {len(impact['changes'])}件、上限のため未確認 {impact['omitted']}件。")
+        if "checked_total" in impact:
+            lines.append(f"旧版の異なる案件と入力を全{impact['checked_total']}件再試算。"
+                         f"変更 {impact['changes_total']}件。直近{impact['checked']}件のうち変更した案件を表示します。")
+        else:
+            lines.append(f"旧版の異なる案件と入力を {impact['checked']}件再試算。"
+                         f"変更 {len(impact['changes'])}件。")
         if impact["omitted"]:
             lines.append(f"/impact {version} で上限なく確認できます。")
         kinds = {"changed": "結果変更", "detail": "根拠・詳細変更", "now_held": "新たに保留",
