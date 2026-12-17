@@ -1,0 +1,113 @@
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+
+from scripts.discovery.common import Problem, encode
+from scripts.discovery.domain import Domain
+from scripts.discovery.learner import parse_action
+from test_discovery_verify import ask, draft
+
+
+class ModelLifecycle(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.path = Path(work.name) / "store.sqlite3"
+        self.dm = Domain(self.path)
+        self.dm.source("合成", "規定\n得点は本数の2倍")
+
+    def adopt(self):
+        version = self.dm.propose_model(**draft())["id"]
+        review = self.dm.review(version)
+        self.assertTrue(review["report"]["passed"])
+        self.dm.adopt(version, review["token"])
+        return version
+
+    def test_approval_boundary_and_concurrent_new_material(self):
+        version = self.dm.propose_model(**draft())["id"]
+        review = self.dm.review()
+        with self.assertRaisesRegex(Problem, "no_adopted_model"):
+            self.dm.run_case(version=version, inputs={"n": 2})
+        with self.assertRaisesRegex(Problem, "review_token_mismatch"):
+            self.dm.adopt(version, "fake")
+        Domain(self.path).source("変更", "この資料の内容は保留")
+        with self.assertRaisesRegex(Problem, "stale_candidate"):
+            self.dm.adopt(version, review["token"])
+        self.assertIsNone(self.dm.inspect()["active"])
+        bad = draft()
+        bad["model"]["rules"][0]["citations"][0]["quote"] = "架空引用"
+        self.assertEqual(self.dm.propose_model(**bad)["checks"]["error"], "quote_not_found")
+        review = self.dm.review()
+        with self.assertRaisesRegex(Problem, "failed_checks"):
+            self.dm.adopt(review["version"], review["token"])
+
+    def test_reopen_then_withdrawal_leaves_old_decision(self):
+        version = self.adopt()
+        dm = Domain(self.path)
+        self.assertEqual(dm.inspect()["active"]["id"], version)
+        body = dict(version=version, inputs={"n": 3})
+        run = dm.run_case(**body)
+        self.assertEqual(run["output"]["result"], 6)
+        self.assertEqual(run["rules"][0]["citations"][0]["line"], 2)
+        dm.withdraw("s1", "新しい版を確認中")
+        self.assertEqual(dm.run_case(**body)["output"]["reason"], "withdrawn_evidence")
+        self.assertEqual(dm.history(run["id"])["data"]["output"]["result"], 6)
+        with self.assertRaisesRegex(Problem, "stale_version"):
+            dm.run_case(version="p999", inputs={"n": 1})
+
+    def test_source_mapping_invalid_and_missing(self):
+        version = self.adopt()
+        source = self.dm.source("案件", "３本 12箱", "user")["id"]
+        arg = dict(version=version, inputs={"n": 3}, source=source)
+        with self.assertRaisesRegex(Problem, "missing_origins"):
+            self.dm.run_case(**arg, origins=[])
+        with self.assertRaisesRegex(Problem, "quote_not_found"):
+            self.dm.run_case(**arg, origins=[dict(field="n", quote="3本")])
+        out = self.dm.run_case(**arg, origins=[dict(field="n", quote="３本")])
+        self.assertEqual(out["output"]["result"], 6)
+        arg["inputs"]["n"] = 2
+        hold = self.dm.run_case(**arg, origins=[dict(field="n", quote="12箱")])
+        self.assertEqual(hold["output"]["reason"], "unconfirmed_mapping")
+        self.assertEqual(self.dm.run_case(version=version, inputs={})["output"]["reason"], "missing_input")
+
+    def test_counterexample_pauses_case_only_and_input_correction_keeps_rule(self):
+        version = self.adopt()
+        case = dict(version=version, inputs={"n": 1})
+        run = self.dm.run_case(**case)
+        source = self.dm.source("対話", "本数は3でした", "user")["id"]
+        issue = self.dm.report_error(run=run["id"], source=source, quote="本数は3でした", question="転記誤り？")
+        self.assertEqual(Domain(self.path).run_case(**case)["output"]["reason"], "disputed_case")
+        other = self.dm.run_case(version=version, inputs={"n": 3})
+        self.assertEqual(other["output"]["result"], 6)
+        with self.assertRaisesRegex(Problem, "need_new_sourced_case"):
+            self.dm.correct_input(issue["id"], other["id"])
+        replacement = self.dm.run_case(version=version, inputs={"n": 3}, source=source,
+                                       origins=[dict(field="n", quote="本数は3")])
+        self.dm.correct_input(issue["id"], replacement["id"])
+        self.assertEqual(self.dm.run_case(**case)["output"]["result"], 2)
+        self.assertEqual(self.dm.inspect()["active"]["id"], version)
+        self.assertFalse(self.dm.inspect()["issues"])
+
+    def test_question_and_constrained_action_recovery(self):
+        self.assertEqual(parse_action(encode(ask())), dict(action="ask_user", arguments=ask()))
+        with self.assertRaises(Problem):
+            parse_action(encode(dict(action="adopt", arguments={})))
+        version = self.adopt()
+        self.dm.ask_user(**ask())
+        self.assertEqual(self.dm.run_case(version=version, inputs={"n": 1})["output"]["reason"],
+                         "open_question")
+        with self.assertRaisesRegex(Problem, "already_asked"):
+            self.dm.ask_user(**ask())
+
+    def test_ordered_writes_and_detect_modified_entry(self):
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            ids = list(pool.map(lambda i: Domain(self.path).source("資料", str(i))["id"], range(12)))
+        self.assertEqual(len(set(ids)), 12)
+        self.assertEqual(len(self.dm.history()["events"]), 13)
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE events SET body='{}' WHERE seq=1")
+        with self.assertRaisesRegex(Problem, "history_changed"):
+            self.dm.inspect()

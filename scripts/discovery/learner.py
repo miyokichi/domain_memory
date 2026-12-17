@@ -1,6 +1,6 @@
 """Single-turn, domain-independent learner. Its only output is a proposed MCP call.
 
-Only the selected synthetic evidence and the public task state enter the prompt.
+Only the selected evidence and the task state enter the prompt.
 The caller owns the LLM, its credentials, the budget and the review boundary.
 """
 from .common import decode, encode, obj, require
@@ -47,19 +47,43 @@ source は資料id、quote はその本文からそのまま連続した文字�
 失敗情報が付いていたら原因を直して再提出する。採用や承認を行う権限はない。"""
 
 ACTIONS = ("ask_user", "propose_model", "run_case", "report_error", "explain")
+FORMAT = """
+
+必ず一番外側を {"action":"propose_model","arguments":{...}} のように包む（他の操作も同様）。
+質問の witness は出力の異なる例だけを短く書く。新規 tests の id は過去の全試験と異なるものにする。
+更新で試験の入力自体を移行する必要があるときは changes に input と expect の両方を明記する。
+明示的な訂正がない限り、既存の規則、入力名、結果の意味、規則idを維持する。"""
+REFERENCES = """
+採用版の識別子は state.active.id をそのまま version または base に転記する。全記録で通し番号のため推測禁止。
+last_run.id、questions[].id、issues[].id、sources[].id もそれぞれの値を転記する。"""
+
+ARG_KEYS = {
+    "ask_user": {"purpose", "concepts", "observations", "hypotheses", "witness", "question"},
+    "propose_model": {"base", "reason", "model", "answers", "tests"},
+    "run_case": {"version", "inputs", "source", "origins"},
+    "report_error": {"run", "source", "quote", "question"},
+    "explain": {"message"},
+}
 
 
 def prompt(context, request, retry=None):
     task = {"request": request, "state": context}
     if retry:
         task["correction"] = retry
-    return INSTRUCTIONS, encode(task)
+    return INSTRUCTIONS + FORMAT + REFERENCES, encode(task)
 
 
 def parse_action(raw):
     raw = raw.strip()
     if raw.startswith("\x60\x60\x60") and raw.endswith("\x60\x60\x60"):
         raw = raw.partition("\n")[2][:-3].strip()
-    action = obj(decode(raw), ("action", "arguments"))
+    value = decode(raw)
+    # Some providers copy a single argument example. Recover only an unambiguous
+    # envelope, never fill in a missing field, citation, rule or expected result.
+    if isinstance(value, dict) and not {"action", "arguments"}.intersection(value):
+        matches = [key for key, required in ARG_KEYS.items() if required <= value.keys()]
+        if len(matches) == 1:
+            value = {"action": matches[0], "arguments": value}
+    action = obj(value, ("action", "arguments"))
     require(action["action"] in ACTIONS and isinstance(action["arguments"], dict), "invalid_action")
     return action
