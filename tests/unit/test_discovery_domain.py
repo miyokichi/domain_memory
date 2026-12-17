@@ -91,6 +91,7 @@ class ModelLifecycle(unittest.TestCase):
         with self.assertRaisesRegex(Problem, "need_new_sourced_case"):
             self.dm.correct_input(issue["id"], other["id"])
         replacement = self.dm.run_case(version=version, inputs={"n": 3}, source=source,
+                                       correction_for=issue["id"],
                                        origins=[dict(field="n", quote="本数は3")])
         self.dm.correct_input(issue["id"], replacement["id"])
         self.assertEqual(self.dm.run_case(**case)["output"]["result"], 2)

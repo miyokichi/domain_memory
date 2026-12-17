@@ -5,7 +5,7 @@ import unittest
 
 from scripts.discovery.common import Problem, encode
 from scripts.discovery.domain import Domain
-from scripts.discovery.learner import parse_action
+from scripts.discovery.learner import full_prompt, normalize_submission, parse_action, prompt
 from scripts.discovery.mcp import invoke
 from scripts.discovery.present import review_text, summary
 from test_discovery_guardrails import checked
@@ -58,6 +58,19 @@ class Learning(unittest.TestCase):
         checked(self.dm, {"n": 8}, 16)
         self.assertFalse(self.dm.inspect()["questions"])
 
+    def test_initial_guidance_is_distinct_from_running_an_approved_business(self):
+        empty = self.dm.inspect()
+        cold, cold_input = prompt(empty, "仕事を学ぶ")
+        full, full_input = full_prompt(empty, "仕事を学ぶ")
+        self.assertNotIn("run_table", cold)
+        self.assertIn("propose_model", cold)
+        self.assertIn("ask_user", cold)
+        self.assertLess(len(cold), len(full))
+        self.assertEqual(cold_input, full_input)
+        self.assertIn("run_table", prompt({"active": {"id": "p2"}}, "既存の仕事")[0])
+        self.dm.ask_user(**comparison())
+        self.assertIn("回答で解消", prompt(self.dm.inspect(), "回答")[0])
+
     def test_irrelevant_redundant_or_impossible_questions_never_open(self):
         probe = comparison()
         probe["probe"]["sql"].pop()
@@ -77,6 +90,19 @@ class Learning(unittest.TestCase):
             self.dm.ask_user(**probe)
         self.assertFalse(self.dm.inspect()["questions"])
 
+    def test_only_unambiguous_envelopes_can_move(self):
+        arg = draft()
+        raw = dict(action="propose_model", arguments=arg)
+        arg["model"]["tests"] = arg.pop("tests")
+        arg["model"]["answers"] = arg.pop("answers")
+        self.assertEqual(normalize_submission(raw)["arguments"], draft())
+        self.assertIn("tests", raw["arguments"]["model"])
+        arg["tests"] = []
+        self.assertEqual(normalize_submission(raw), raw)
+        arg.pop("tests")
+        arg["model"]["answers"] = "説明"
+        self.assertEqual(normalize_submission(raw), raw)
+
     def test_same_answers_with_different_reason_are_not_witnesses(self):
         arg = comparison()
         arg["probe"]["observed"] = []
@@ -84,6 +110,26 @@ class Learning(unittest.TestCase):
                                for s in "abc"]
         with self.assertRaisesRegex(Problem, "indistinguishable_hypotheses"):
             self.dm.ask_user(**arg)
+
+    def test_missing_definition_is_a_real_pending_question_without_invented_formula(self):
+        ref = dict(source="s1", quote="0本は0点")
+        ask = dict(purpose="得点", concepts=["本数"], observations=[ref], missing="0以外の配点",
+                   question="何本なら何点になりますか？")
+        act = dict(action="ask_user", arguments=ask)
+        flat = ["source", "s1", "quote", "0本は0点"]
+        duplicate = dict(action="ask_user", arguments=dict(ask, observations=[ref, *flat]))
+        self.assertEqual(normalize_submission(duplicate), act)
+        duplicate["arguments"]["observations"][-1] = "別資料"
+        self.assertEqual(normalize_submission(duplicate), duplicate)
+        q = invoke(self.dm, "ask_user", ask)
+        self.assertIn("まだ分からない点", summary("ask_user", q))
+        self.assertNotIn("仮説", summary("ask_user", q))
+        next_doc = self.dm.source("回答", "得点は本数の2倍", "user")
+        arg = draft()
+        arg["model"]["rules"][0]["citations"][0]["source"] = next_doc["id"]
+        self.assertEqual(self.dm.propose_model(**arg)["checks"]["error"], "unresolved_questions")
+        arg["answers"] = [dict(question=q["id"], source=next_doc["id"], quote="本数の2倍")]
+        self.assertTrue(self.dm.propose_model(**arg)["checks"]["passed"])
 
     def concept(self):
         self.dm.source("定義", "得点は本数の2倍。確定本数は実績欄。予約分は含めない。")

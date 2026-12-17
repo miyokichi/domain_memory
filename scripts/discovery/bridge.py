@@ -8,7 +8,8 @@ from little_agent.session import ChatSession
 from little_agent.tools.base import ToolRegistry
 
 from .common import Problem, decode, obj, require, text
-from .learner import ARG_KEYS, parse_action, prompt
+from .learner import ARG_KEYS, normalize_submission, parse_action, prompt
+from .matching import table_prompt, verify_selection
 from .mcp import SERVER
 from .present import failure, summary
 
@@ -21,8 +22,9 @@ class StudyAdapter:
     def __init__(self, provider):
         self.provider = provider
 
-    def begin(self, request, progress):
+    def begin(self, request, progress, table=None):
         self.request = request
+        self.table = table
         self.progress = progress or (lambda message: None)
         self.state = self.action = self.outcome = None
         self.count = 0
@@ -59,7 +61,9 @@ class StudyAdapter:
 
     def _learn(self, model, retry=None):
         while self.count < 2:
-            system, task = prompt(self.state, self.request, retry)
+            self.outcome = self.action = None
+            system, task = (table_prompt(self.state, self.request, self.table, retry) if self.table
+                            else prompt(self.state, self.request, retry))
             require(len(task.encode("utf-8")) <= 128000, "context_too_large")
             self.count += 1
             if retry:
@@ -74,8 +78,16 @@ class StudyAdapter:
                 return _answer("設定先の LLM が応答できませんでした。資料と採用版は手元に残っています。")
             try:
                 raw = text(response.get("content"), "response", 180000)
-                action = parse_action(raw)
+                original = parse_action(raw)
+                action = normalize_submission(original)
+                if action != original:
+                    self.progress("完全に重複した出典をまとめて検査します。" if action["action"] == "ask_user" else
+                                  "候補内に入っていた試験・回答などを提出欄に移して検査します。内容は変えていません。")
                 name, args = action["action"], action["arguments"]
+                if self.table:
+                    verify_selection(action, self.table, self.state["active"])
+                if retry and retry.get("previous", {}).get("action") == "ask_user":
+                    require(name in ("ask_user", "explain"), "question_needs_answer")
                 if name == "explain":
                     obj(args, ("message",))
                     text(args["message"], "message", 2400)
@@ -98,16 +110,20 @@ class StudySession(ChatSession):
         self.domain = domain
         self.last_review = None
         self.last_mapping = None
+        self.can_adopt = False
 
     def send(self, text, on_progress=None):
         return self.study(text, on_progress=on_progress, save=True)
 
-    def study(self, request, on_progress=None, *, save=False):
+    def study(self, request, on_progress=None, *, save=False, table=None):
+        if self.agent.llm.provider is None:
+            return "オフラインのため送信・保存しません。/model、/mapping、/reuse など手元の操作を使えます。"
         try:
             self.last_review = self.last_mapping = None
+            self.can_adopt = False
             if save:
                 self.domain.source("対話", request, "user")
-            self.agent.llm.begin(request, on_progress)
+            self.agent.llm.begin(request, on_progress, table)
             return super().send(request, on_progress=on_progress)
         except Problem as exc:
             return "処理を保留しました。\n" + failure(exc.report())

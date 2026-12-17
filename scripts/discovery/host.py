@@ -16,16 +16,18 @@ from little_agent.mcp.manager import McpManager
 
 from scripts import business
 from scripts.discovery.bridge import StudyAdapter, StudySession
+from scripts.discovery.catalog import catalog, catalog_text
 from scripts.discovery.common import Problem, decode, encode, require
 from scripts.discovery.domain import Domain
 from scripts.discovery.materials import receive
 from scripts.discovery.mcp import SERVER, SCHEMAS
-from scripts.discovery.present import failure, mapping_text, review_text, show_state, summary
+from scripts.discovery.present import changes_text, failure, mapping_text, review_text, show_model, show_state, summary
 
 NOTICE = ("資料と発言は選んだ業務に保存します。通常の送信と /learn で、その業務の資料・対話・モデルを "
-          "little_agent の設定先へ送信します。1送信につき検査後の再提出を含め最大2回です。"
+          "little_agent の設定先へ送信します。/match は見出しと採用版（引用・試験含む）を送ります。1送信につき最大2回です。"
           "送信できる内容だけを登録してください。")
 INTENT = "この資料から、次の案件で使えるように業務を学習してください。不確かな点があれば質問してください。"
+LOCAL_NOTICE = "オフライン　外部送信なし。手元の資料登録・モデル確認・表の試算を利用できます。"
 
 
 def commands(workspace):
@@ -46,10 +48,12 @@ def commands(workspace):
 
     def review(session, arg):
         session.last_review = None
+        session.can_adopt = False
         info = session.domain.review(arg)
         result = review_text(info, session.domain.inspect())
         if info["current"] and info["report"]["passed"]:
             session.last_review = info["version"], info["token"]
+            session.can_adopt = info["independent"]["ready"]
         return result
 
     def adopt(session, arg):
@@ -71,6 +75,23 @@ def commands(workspace):
         info = session.domain.review_mapping(arg)
         session.last_mapping = info["id"], info["token"]
         return mapping_text(info)
+
+    def match(session, arg):
+        parts = arg.split()
+        require(1 <= len(parts) <= 2 and (len(parts) == 1 or
+                (parts[1].isascii() and parts[1].isdigit() and len(parts[1]) <= 3)),
+                "usage", "/match s番号 [見出し行番号]")
+        start = int(parts[1]) if len(parts) == 2 else 1
+        return session.study("この表の列と業務の項目を対応付けてください。", table=(parts[0], start))
+
+    def map_table(session, arg):
+        value = decode(arg)
+        require(type(value) is dict and {"source", "columns"} <= value.keys() and
+                value.keys() <= {"source", "columns", "key", "item_columns", "header_row"}, "invalid_column_mapping")
+        active = session.domain.inspect()["active"]
+        require(active, "no_adopted_model")
+        candidate = session.domain.run_table(version=active["id"], **value)
+        return mapping(session, candidate["id"])
 
     def confirm(session, arg):
         parts = tuple(arg.split())
@@ -122,11 +143,16 @@ def commands(workspace):
     local("source", "資料を追加　/source ファイルパス", source)
     local("learn", "登録済み資料で学習を依頼　/learn [目的]", lambda s, a: s.study(a or INTENT))
     local("state", "登録資料、質問、採用版を表示", lambda s, a: show_state(s.domain.inspect()))
+    local("model", "採用済みの業務モデルと根拠を表示", lambda s, a: show_model(s.domain.inspect()))
+    local("impact", "モデルの変更と過去案件への影響を確認　/impact [p番号]",
+          lambda s, a: changes_text(s.domain.changes(a)))
     local("history", "履歴を表示　/history [記録ID]", lambda s, a: encode(s.domain.history(a)))
     local("review", "候補と根拠を確認　/review [p番号]", review)
     local("test", '別の例を保存・検査　/test {"input":{...},"expected":値}', verify)
     local("retire", "検査例の終了　/retire v番号 理由", lambda s, a: resolve(s, a, "retire"))
     local("mapping", "表の列対応を確認　/mapping [m番号]", mapping)
+    local("match", "見出しと採用版を送信し対応を提案　/match s番号 [見出し行番号]", match)
+    local("map", "表の列対応を手元で指定　/map JSON", map_table)
     local("confirm", "表示した列の対応を確認して実行　/confirm m番号 確認文字列", confirm)
     local("scope", '改訂の対象　/scope s番号 {"scope":{...},"reason":"根拠"}', lambda s, a: resolve(s, a, "scope"))
     local("dismiss", "変更不要を記録　/dismiss s番号 理由", lambda s, a: resolve(s, a, "dismiss"))
@@ -134,26 +160,68 @@ def commands(workspace):
     local("withdraw", "資料の撤回　/withdraw s番号 理由", withdraw)
     local("correct", "入力ミスとして訂正　/correct i番号 再計算したu番号", correct)
     local("reuse", "同じ並びの新しい表をオフライン試算　/reuse s番号 b番号", reuse)
+    local("projects", "業務を端末内で検索　/projects [依頼文]",
+          lambda s, a: catalog_text(catalog(s.domain.journal.path.parent.parent, a)))
+
+    def switch(ctx, arg):
+        try:
+            return DispatchResult(output=ctx.activate(arg.strip()))
+        except Problem as exc:
+            return DispatchResult(output="切り替えを保留しました。\n" + failure(exc.report()))
+        except (OSError, sqlite3.Error, RuntimeError):
+            return DispatchResult(output="業務を開けません。保存先か接続を確認してください。")
+
+    registry.builtins["switch"] = BuiltinCommand("switch", "業務を選択または新規作成　/switch 業務名", switch)
     return registry
 
 
 class Host:
-    def __init__(self, directory, name, python, provider=None):
+    def __init__(self, directory, name, python, provider=None, *, offline=False):
         self.directory, self.name = Path(directory), name
         self.domain = Domain(business.database(self.directory, name))
         self.python = python
         self.provider = provider
+        self.offline = offline
         self.temp = tempfile.TemporaryDirectory(prefix="study ")
         self.workspace = Path(self.temp.name)
         self.manager = None
         self.stop = StopController("<ctrl>+<alt>+q")
 
     def create(self, confirm):
+        session = self._connect(confirm)
+        ctx = CommandContext(session, commands(self.workspace), active_agent=self.name)
+
+        def activate(name):
+            if name == self.name:
+                return f"現在の業務は「{name}」です。"
+            # Build and verify a completely new agent and stdio process first.
+            # A failed switch must leave the current session and its MCP usable.
+            fresh = Host(self.directory, name, self.python, self.provider, offline=self.offline)
+            fresh.stop = self.stop
+            try:
+                new_session = fresh._connect(confirm)
+                registry = commands(fresh.workspace)
+                state = fresh.domain.inspect()
+            except Exception:
+                fresh.close()
+                raise
+            self.close()
+            self.name, self.domain = name, fresh.domain
+            self.offline = fresh.offline
+            self.temp, self.workspace, self.manager = fresh.temp, fresh.workspace, fresh.manager
+            ctx.session, ctx.registry, ctx.active_agent = new_session, registry, name
+            return f"業務を「{name}」に切り替えました。\n" + show_state(state)
+
+        ctx.activate = activate
+        return ctx
+
+    def _connect(self, confirm):
         cfg_path = self.workspace / "mcp.json"
         cfg_path.write_text(encode(business.client_config(self.directory, self.name, self.python,
                                                           confirm=False)), encoding="utf-8")
-        real = AgentConfig.from_env() if self.provider is None else None
-        require(not real or real.openai_api_key, "little_agent の LLM が未設定です。--demo で動作を試せます")
+        real = AgentConfig.from_env() if self.provider is None and not self.offline else None
+        if real and not real.openai_api_key:
+            self.offline, real = True, None
         config = AgentConfig(
             model=real.model if real else "replay", workspace=self.workspace,
             openai_api_key=real.openai_api_key if real else None,
@@ -171,9 +239,8 @@ class Host:
         required = {f"mcp__{SERVER}__{key}" for key in SCHEMAS}
         require({s for s in agent.tools.names() if s.startswith("mcp__")} == required,
                 "MCP に接続できません。Python と保存先を確認してください")
-        agent.llm = StudyAdapter(self.provider or agent.llm)
-        session = StudySession(agent, self.domain)
-        return CommandContext(session, commands(self.workspace), active_agent=self.name)
+        agent.llm = StudyAdapter(None if self.offline else self.provider or agent.llm)
+        return StudySession(agent, self.domain)
 
     def close(self):
         if self.manager is not None:
@@ -183,14 +250,15 @@ class Host:
 
 
 def main(mode, directory, name, python):
-    host = Host(directory, name, python)
-    if mode == "gui":
+    host = Host(directory, name, python, offline=mode.endswith("-offline"))
+    if mode.startswith("gui"):
         from scripts.discovery.window import launch
         return launch(host)
     try:
         from little_agent.cli import _repl
         ctx = host.create(lambda *_: False)
-        print(f"Domain Memory　業務 {name}\n{NOTICE}\n/source パス で資料を登録、/state で状況、/help で一覧")
+        notice = LOCAL_NOTICE if host.offline else NOTICE
+        print(f"Domain Memory　業務 {name}\n{notice}\n/source パス で資料を登録、/state で状況、/help で一覧")
         _repl(ctx)
     except Problem as exc:
         print(failure(exc.report()), file=sys.stderr)

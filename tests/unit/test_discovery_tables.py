@@ -87,6 +87,8 @@ class TableTests(unittest.TestCase):
         self.assertEqual(dm.run_case(**case)["output"]["result"], "権利係")
         fields["publication"] = "公開"
         self.assertEqual(dm.run_case(**case)["output"]["reason"], "unconfirmed_mapping")
+        origins[2]["quote"] = "公開"
+        self.assertEqual(dm.run_case(**case)["output"]["reason"], "unconfirmed_mapping")
 
     def test_conflicting_explicit_units_reject_binding(self):
         dm = self.model("folio")

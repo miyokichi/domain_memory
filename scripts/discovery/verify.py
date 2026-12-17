@@ -4,6 +4,7 @@ import re
 
 from .common import digest, encode, identifier, many, number, obj, require, text
 from .engine import calculate, check_shape
+from .grounding import check_choices
 from .hypotheses import compare
 from .independent import signature
 
@@ -59,15 +60,21 @@ def cite(state, ref, *, after=None):
 
 
 def question(state, arg):
-    obj(arg, ("purpose", "concepts", "observations", "hypotheses", "question"), ("witness", "probe"))
+    obj(arg, ("purpose", "concepts", "observations", "question"), ("hypotheses", "witness", "probe", "missing"))
     for name in ("purpose", "question"):
         text(arg[name], name, 1500)
-    for name in ("concepts", "hypotheses"):
-        values = [text(v, name, 1200) for v in many(arg[name], name, 2 if name == "hypotheses" else 1)]
+    if "missing" in arg:
+        text(arg["missing"], "missing", 1200)
+        require(not {"probe", "witness", "hypotheses"}.intersection(arg), "mixed_question")
+    for name in (("concepts",) if "missing" in arg else ("concepts", "hypotheses")):
+        values = [text(v, name, 1200) for v in many(arg.get(name), name, 2 if name == "hypotheses" else 1)]
         require(len(set(values)) == len(values), "duplicates", name)
-    for ref in many(arg["observations"], "observations"):
-        cite(state, obj(ref, ("source", "quote")))
+    for i, ref in enumerate(many(arg["observations"], "observations")):
+        cite(state, obj(ref, ("source", "quote"), field=f"observations[{i}]"))
     require(all(q["question"].strip() != arg["question"].strip() for q in state["questions"]), "already_asked")
+    if "missing" in arg:
+        require(all(q.get("missing") != arg["missing"] for q in state["questions"]), "already_asked")
+        return arg
     if "probe" not in arg:
         text(arg.get("witness"), "witness", 1500)
         return arg
@@ -92,7 +99,7 @@ def _match_pending(state, entries, kind, key, citations):
         require(name in pending, "unknown_or_duplicate_" + key, name)
         # A discrepancy alone is an observation. Correcting a rule requires
         # follow-up evidence recorded after this question or dispute was opened.
-        cite(state, ref, after=name)
+        cite(state, ref, after=pending[name].get("reopened", name))
         require(ref["source"] in citations, "missing_rule_evidence", ref["source"])
         if key == "issue":
             if "cause" in ref:
@@ -216,6 +223,7 @@ def validate(state, arg):
         for ref in rule["citations"]:
             cite(state, obj(ref, ("source", "quote")))
             sources.add(ref["source"])
+    check_choices(state, model)
     if active:
         previous = {c["field"]: c for c in active["model"].get("concepts", [])}
         current = {c["field"]: c for c in model.get("concepts", [])}

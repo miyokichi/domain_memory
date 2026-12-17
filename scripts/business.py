@@ -3,7 +3,6 @@ import argparse
 import json
 import os
 from pathlib import Path
-import re
 import sqlite3
 import subprocess
 import sys
@@ -14,22 +13,17 @@ if not __package__:
     sys.path.insert(0, str(ROOT))
 
 from scripts.discovery.common import Problem, decode, obj, require
+from scripts.discovery.catalog import catalog, catalog_text, project_path
 from scripts.discovery.domain import Domain
 from scripts.discovery.materials import receive
 from scripts.discovery.mcp import SERVER, serve
-from scripts.discovery.present import failure, mapping_text, review_text, show_state, summary
+from scripts.discovery.present import changes_text, failure, mapping_text, review_text, show_model, show_state, summary
 
 DATA = ROOT / "local_data" / "business"
 
 
 def database(directory, name):
-    require(re.fullmatch(r"[\w-]{1,48}", name) and
-            not re.fullmatch("(?i)con|prn|aux|nul|com[0-9]|lpt[0-9]", name), "invalid_project",
-            "業務名には48字以内の文字・数字・_・- が使えます")
-    location = directory.resolve()
-    path = (location / name / "journal.sqlite3").resolve()
-    require(path.is_relative_to(location), "invalid_project_directory")
-    return path
+    return project_path(directory, name)
 
 
 def client_config(directory, name, python=None, *, confirm=True):
@@ -63,6 +57,8 @@ def host(args, name):
     with tempfile.TemporaryDirectory(prefix="domain learning ") as tmp:
         entry = ROOT / "scripts/discovery/host.py"
         mode = "gui" if args.gui else "chat"
+        if args.offline:
+            mode += "-offline"
         if args.check:
             entry = ROOT / "tests/integration/check_discovery.py"
             mode = "check"
@@ -76,18 +72,23 @@ def main(argv=None):
     parser.add_argument("--data-dir", type=Path, default=DATA, help="業務ごとのローカル保存場所")
     parser.add_argument("--project", help="業務名。既定は default。GUI 起動時は省略で選択")
     parser.add_argument("--agent-python", type=Path, help="little_agent の Python")
+    parser.add_argument("--offline", action="store_true", help="チャットで外部 LLM を使用しない")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--config", action="store_true", help="この業務用の mcp.json を表示")
     mode.add_argument("--chat", action="store_true", help="little_agent の対話端末")
     mode.add_argument("--gui", action="store_true", help="little_agent のチャット画面")
     mode.add_argument("--check", action="store_true", help="実ホストと接続して再生試験。API 不使用")
     mode.add_argument("--state", action="store_true", help="業務と質問の概要")
+    mode.add_argument("--model", action="store_true", help="現在使う規則と引用を表示")
+    mode.add_argument("--impact", nargs="?", const="", metavar="VERSION", help="変更内容と過去案件への影響を全件比較")
+    mode.add_argument("--projects", nargs="?", const="", metavar="目的", help="業務を端末内で検索")
     mode.add_argument("--source", type=Path, nargs="+", help="指定した資料だけを登録")
     mode.add_argument("--review", nargs="?", const="", metavar="VERSION", help="候補と根拠を確認")
     mode.add_argument("--adopt", nargs=2, metavar=("VERSION", "TOKEN"), help="確認した版を手元に採用")
     mode.add_argument("--verify", nargs=3, metavar=("VERSION", "TOKEN", "JSON"), help="別の入力と正解を手元で検査。- で標準入力")
     mode.add_argument("--retire", nargs=2, metavar=("EXAMPLE", "REASON"), help="理由を残し手元の検査例を終了")
     mode.add_argument("--mapping", nargs="?", const="", metavar="ID", help="列の対応を確認")
+    mode.add_argument("--map", metavar="JSON", help="表の列対応を手元で提案。- で標準入力")
     mode.add_argument("--confirm", nargs=2, metavar=("ID", "TOKEN"), help="確認した列の対応で表を試算")
     mode.add_argument("--scope", nargs=2, metavar=("SOURCE", "JSON"), help="改訂の確認範囲を指定")
     mode.add_argument("--dismiss", nargs=2, metavar=("SOURCE", "REASON"), help="旧版の変更が不要な理由を記録")
@@ -108,6 +109,9 @@ def main(argv=None):
             from scripts.discovery.demo import demonstrate
             demonstrate()
             return 0
+        if args.projects is not None:
+            print(catalog_text(catalog(args.data_dir, args.projects)))
+            return 0
         if args.gui and not args.project:
             from scripts.discovery.window import choose_project
             args.project = choose_project(args.data_dir)
@@ -121,6 +125,12 @@ def main(argv=None):
             data = client_config(args.data_dir, name)
         elif args.state:
             print(show_state(domain.inspect()))
+            return 0
+        elif args.model:
+            print(show_model(domain.inspect()))
+            return 0
+        elif args.impact is not None:
+            print(changes_text(domain.changes(args.impact)))
             return 0
         elif args.source:
             data = {"received": receive(domain, args.source)}
@@ -139,6 +149,13 @@ def main(argv=None):
             data = domain.retire_example(*args.retire)
         elif args.mapping is not None:
             print(mapping_text(domain.review_mapping(args.mapping)))
+            return 0
+        elif args.map:
+            value = obj(read_json(args.map), ("source", "columns"), ("key", "item_columns", "header_row"))
+            active = domain.inspect()["active"]
+            require(active, "no_adopted_model")
+            data = domain.run_table(version=active["id"], **value)
+            print(mapping_text(domain.review_mapping(data["id"])))
             return 0
         elif args.confirm:
             print(summary("run_table", domain.confirm_mapping(*args.confirm)))

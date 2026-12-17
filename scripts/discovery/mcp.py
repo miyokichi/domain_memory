@@ -51,10 +51,10 @@ TOOLS = [
     tool("learning_guide", "モデルの書き方、SQLite制約、検証、引用の手順を確認。", {}),
     tool("provide_material", "利用者が提供した資料や発言を原文のまま登録。中継記録であり未確認。s番号が返る。",
          {"title": STR, "text": STR}),
-    tool("ask_user", "複数の仮説のSELECTを probe で比較し、区別できる一例を選んで質問を記録。"
-         "入力定義が未確定なら文章の witness を使う。",
+    tool("ask_user", "判断条件や計算法が不明なら missing に不足点を明記して質問。"
+         "複数の仮説がある場合は hypotheses と probe または witness を指定し、区別できる一例を選ぶ。",
          {"purpose": STR, "concepts": array(STR), "observations": array(record(REF)),
-          "hypotheses": array(STR), "witness": STR, "question": STR,
+          "hypotheses": array(STR), "witness": STR, "question": STR, "missing": STR,
           "probe": record({"inputs": array(FIELD), "items": array(FIELD), "sql": array(STR),
                            "cases": array(OBJ), "observed": array(record({"input": OBJ, "result": {}, **REF}))},
                           ["inputs", "sql", "cases"])}),
@@ -78,6 +78,15 @@ TOOLS = [
          {"event": STR, "limit": {"type": "integer"}}, []),
 ]
 SCHEMAS = {t["name"]: t["inputSchema"] for t in TOOLS}
+# Publish the alternatives enforced by question(). Keep the root an object for MCP clients.
+SCHEMAS["ask_user"]["oneOf"] = [
+    {"required": ["missing"], "not": {"anyOf": [{"required": [k]} for k in ("hypotheses", "witness", "probe")]}},
+    {"required": ["hypotheses"], "not": {"required": ["missing"]},
+     "anyOf": [{"required": ["witness"]}, {"required": ["probe"]}]},
+]
+for key, size in (("hypotheses", 2), ("concepts", 1), ("observations", 1)):
+    SCHEMAS["ask_user"]["properties"][key]["minItems"] = size
+SCHEMAS["propose_model"]["properties"]["tests"].update(minItems=2, maxItems=40)
 
 
 def _proposal_feedback(args):

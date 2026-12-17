@@ -82,9 +82,7 @@ def _record(binding, values):
     return {name: _type(spec, values.get(col)) for name, (spec, col) in binding.items()}
 
 
-def extract(model, source, arg):
-    obj(arg, ("version", "source", "columns"), ("header_row", "key", "item_columns"))
-    start = arg.get("header_row", 1)
+def read_header(source, start=1):
     require(type(start) is int and 1 <= start <= 256, "invalid_header_row")
     dataset = list(_rows(source, start))
     header = next((row for n, _, row in dataset if n == start), None)
@@ -93,6 +91,13 @@ def extract(model, source, arg):
     require(1 <= len(headings) == len(header) <= 64, "duplicate_or_invalid_header")
     require(len({unicodedata.normalize("NFKC", h).strip().casefold() for h in headings}) == len(headings),
             "duplicate_or_invalid_header")
+    return headings, dataset
+
+
+def extract(model, source, arg):
+    obj(arg, ("version", "source", "columns"), ("header_row", "key", "item_columns"))
+    start = arg.get("header_row", 1)
+    headings, dataset = read_header(source, start)
     job = _binding(model["inputs"], arg["columns"], headings)
     details = _binding(model.get("items", []), arg.get("item_columns", {}), headings)
     for group, fields, key_name in (("inputs", job, "columns"), ("items", details, "item_columns")):
@@ -107,10 +112,11 @@ def extract(model, source, arg):
     rows = [(n, line, row) for n, line, row in dataset if n > start]
     many(rows, "data rows", 1, 200)
     records = {}
+    positions = set(headings.values())
     for n, line, values in rows:
-        require(values.keys() <= header.keys(), "unlabelled_data", str(n))
+        require(values.keys() <= positions, "unlabelled_data", str(n))
         if type(next(iter(values))) is int:
-            require(len(values) == len(header), "ragged_table", str(n))
+            require(len(values) == len(positions), "ragged_table", str(n))
         if key is None:
             label = "all" if details else str(n)
         else:

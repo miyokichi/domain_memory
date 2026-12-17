@@ -7,6 +7,7 @@ from scripts.discovery.common import Problem, encode
 from scripts.discovery.demo import replay, story
 from scripts.discovery.domain import Domain
 from scripts.discovery.mcp import call
+from scripts.discovery.present import review_text
 from test_discovery_verify import draft
 
 
@@ -44,12 +45,17 @@ class Guardrails(unittest.TestCase):
         result = dm.propose_model(**bad)
         self.assertTrue(result["checks"]["passed"])  # Only the author's own cases agree.
         token = dm.review()["token"]
+        instructions = review_text(dm.review(), dm.inspect())
+        self.assertIn("計算式の数値　3", instructions)
+        self.assertIn(f"--verify p2 {token} -", instructions)
+        self.assertNotIn("/adopt", instructions)
         with self.assertRaisesRegex(Problem, "independent_example_required"):
             dm.adopt("p2", token)
         with self.assertRaisesRegex(Problem, "already_a_test"):
             dm.verify_example("p2", token, {"n": 1}, 3)
         outcome = dm.verify_example("p2", token, {"n": 12789}, 25578)
         self.assertFalse(outcome["matched"])
+        self.assertNotIn(token, review_text(dm.review(), dm.inspect()))
         self.assertEqual(outcome["actual"]["result"], 38367)
         dm = Domain(self.path)
         with self.assertRaisesRegex(Problem, "independent_mismatch"):
@@ -86,6 +92,14 @@ class Guardrails(unittest.TestCase):
         batch = confirmed(dm, preview)
         self.assertEqual(batch["runs"][0]["output"]["reason"], "missing_input")
         src2 = dm.source("別日.csv", body.replace("25,,", "25,2,"))["id"]
+        head = dm.history()["head"]
+        options = dm.table_options(src2)
+        self.assertEqual(options["binding"]["columns"]["attendance"], "当日の来場実人数")
+        self.assertEqual(options["reuse"], batch["id"])
+        self.assertEqual(options["sample"][0]["当日の来場実人数"], "2")
+        self.assertEqual(dm.history()["head"], head)
+        other = dm.source("さらに別日.csv", body.replace("当日の来場実人数", "来場実人数"))["id"]
+        self.assertNotIn("reuse", dm.table_options(other))
         repeat = dm.run_table(version="p11", source=src2, reuse=batch["id"])
         self.assertEqual(repeat["runs"][0]["output"]["result"], 1)
         self.assertEqual(dm.history(repeat["runs"][0]["id"])["data"]["case_id"], "F07")
@@ -115,6 +129,18 @@ class Guardrails(unittest.TestCase):
         self.assertFalse(Domain(self.path).inspect()["issues"])
         self.assertEqual(table("A,4")[0]["output"]["reason"], "superseded_input")
         self.assertEqual(dm.history(ab[0]["id"])["data"]["output"]["result"], 8)
+        amendment = dm.history(replacement["id"])["data"]["source"]
+        dm.withdraw(amendment, "訂正票の出所が違う")
+        self.assertEqual(table("A,6")[0]["output"]["reason"], "disputed_case")
+        self.assertEqual(table("B,6")[0]["output"]["result"], 12)
+        again = table("A,4")[0]
+        dm.correct_input(issue["id"], again["id"])
+        self.assertEqual(table("A,4")[0]["output"]["result"], 8)
+        self.assertEqual(table("A,6")[0]["output"]["reason"], "superseded_input")
+        dm.withdraw(dm.history(again["id"])["data"]["source"], "訂正原票の差替")
+        same = table("A,4")[0]
+        dm.correct_input(issue["id"], same["id"])
+        self.assertEqual(table("A,4")[0]["output"]["result"], 8)
 
     def test_reordered_items_stay_disputed(self):
         dm = self.dm
@@ -181,6 +207,14 @@ class Guardrails(unittest.TestCase):
         arg["model"]["sql"] = f"SELECT n*iif({inside},3,2) AS result, iif({inside},'march','r') AS basis FROM job"
         arg["tests"] = [dict(id="march" + str(i), input={"n": 2, "day": d}, expect=dict(result=6, basis="march"))
                         for i, d in enumerate(dates[1:3])]
+        correct_sql = arg["model"]["sql"]
+        arg["model"]["sql"] = correct_sql.replace("2026-03-31", "2026-04-01")
+        leak = dm.propose_model(**arg)
+        self.assertEqual(leak["checks"].get("error"), "outside_revision_scope")
+        self.assertEqual(len(leak["checks"]["outside"]), 1)
+        self.assertEqual(dm.changes()["outside"], leak["checks"]["outside"])
+        self.assertEqual(dm.inspect()["active"]["id"], "p2")
+        arg["model"]["sql"] = correct_sql
         version = dm.propose_model(**arg)["id"]
         with self.assertRaisesRegex(Problem, "revision_examples_required"):
             checked(dm, {"n": 7, "day": "2026-04-01"}, 14)
@@ -202,6 +236,15 @@ class Guardrails(unittest.TestCase):
         updated = dm.run_case(**args, correction_for=issue["id"])
         self.assertEqual(updated["status"], "held")
         self.assertEqual(dm.correct_input(issue["id"], updated["id"])["output"]["result"], 8)
+
+    def test_partial_numeric_quote_is_not_a_quantity(self):
+        self.prepare()
+        for body, quote in (("13本", "3本"), ("ー１３本", "３本"), ("−3本", "3本"),
+                            ("3.25本", "3"), ("3,000本", "3"), ("30本", "3")):
+            ref = self.dm.source("対話", body, "user")
+            run = self.dm.run_case(version="p2", source=ref["id"], inputs={"n": 3},
+                                   origins=[dict(field="n", quote=quote)])
+            self.assertEqual(run["output"].get("reason"), "unconfirmed_mapping", body)
 
     def test_adding_or_retiring_private_checks_invalidates_old_review(self):
         dm = self.dm

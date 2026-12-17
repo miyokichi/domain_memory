@@ -29,6 +29,26 @@ class ValidationTests(unittest.TestCase):
         self.state = dict(sources=[doc("s1")], questions=[], issues=[], active=None)
         self.arg = draft()
 
+    def test_named_categories_must_come_from_cited_documents(self):
+        self.state["sources"][0]["text"] = "本数の2倍。非公開と番号AB。"
+        self.state["sources"].append(doc("s2", "掲載　公開。番号A。"))
+        field = {"name": "label", "meaning": "種別", "type": "text", "choices": ["公開", "非公開"]}
+        self.arg["model"]["inputs"].append(field)
+        for test in self.arg["tests"]:
+            test["input"]["label"] = "公開"
+        with self.assertRaisesRegex(Problem, "ungrounded_choice.*公開"):
+            validate(self.state, self.arg)
+        field["choices"] = ["A", "AB"]
+        with self.assertRaisesRegex(Problem, "ungrounded_choice.*A"):
+            validate(self.state, self.arg)
+        self.arg["model"]["rules"][0]["citations"].append({"source": "s2", "quote": "番号A"})
+        for test in self.arg["tests"]:
+            test["input"]["label"] = "AB"
+        self.assertTrue(validate(self.state, self.arg)["passed"])
+        field["choices"].append("X")
+        with self.assertRaisesRegex(Problem, "ungrounded_choice.*X"):
+            validate(self.state, self.arg)
+
     def test_evidence_and_test_coverage(self):
         validated = validate(self.state, self.arg)
         self.assertEqual(validated["missing_checked"], ["n"])

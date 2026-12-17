@@ -1,10 +1,12 @@
 """One append-only record of the evidence, edits, decisions and cases of a business."""
 from contextlib import closing, contextmanager
 from datetime import datetime, timezone
+from hashlib import sha256
+import json
 from pathlib import Path
 import sqlite3
 
-from .common import decode, digest, encode, require, text
+from .common import Problem, encode, require, text
 
 PREFIX = {"source": "s", "question": "q", "proposal": "p", "adoption": "a", "run": "u",
           "issue": "i", "withdrawal": "w", "input_correction": "c", "batch": "b", "mapping": "m",
@@ -34,10 +36,17 @@ class Stream:
         self.tail = ""
         self.events = {}
         for seq, body, checksum in db.execute("SELECT seq,body,checksum FROM events ORDER BY seq"):
-            event = decode(body)
-            require(seq == len(self.events) + 1 and digest(event) == checksum
-                    and event["prev"] == self.tail and event["id"] == PREFIX.get(event["type"], "") + str(seq),
-                    "history_changed", str(seq))
+            # The writer already stores canonical UTF-8. Verify those exact bytes
+            # on every read without serializing each historical case twice.
+            try:
+                intact = (seq == len(self.events) + 1 and
+                          sha256(body.encode("utf-8")).hexdigest() == checksum)
+                require(intact, "history_changed", str(seq))
+                event = json.loads(body)
+                require(event["prev"] == self.tail and event["id"] == PREFIX[event["type"]] + str(seq)
+                        and isinstance(event["data"], dict), "history_changed", str(seq))
+            except (AttributeError, ValueError, RecursionError, TypeError, KeyError) as exc:
+                raise Problem("history_changed", str(seq)) from exc
             self.events[event["id"]] = event
             self.tail = checksum
 
@@ -48,7 +57,7 @@ class Stream:
                  "prev": self.tail, "data": data}
         body = encode(event)
         require(len(body) <= 600000, "event_too_large")
-        self.tail = digest(event)
+        self.tail = sha256(body.encode("utf-8")).hexdigest()
         self.db.execute("INSERT INTO events VALUES (?,?,?)", (seq, body, self.tail))
         self.events[event["id"]] = event
         return event["id"]
@@ -66,6 +75,8 @@ class Stream:
     def state(self, *, for_learner=False):
         state = {"sources": [], "active": None, "questions": [], "issues": []}
         withdrawn = set()
+        corrections = {}
+        obsolete = {}
         pending_changes = {}
         processed = set()
         for key, event in self.events.items():
@@ -119,11 +130,27 @@ class Stream:
                 state["issues"].append(dict(id=key, **data))
             elif kind == "input_correction":
                 state["issues"] = [i for i in state["issues"] if i["id"] != data["issue"]]
-                if data.get("case_id"):
-                    state.setdefault("superseded", []).append({"case_id": data["case_id"],
-                        "signature": data["old_signature"], "replacement": data["replacement"]})
+                case_id = data.get("case_id")
+                if data.get("confirmed_run"):
+                    corrections[case_id or data["issue"]] = data
+                if case_id:
+                    obsolete.pop((case_id, data.get("new_signature")), None)
+                    if data["old_signature"] != data.get("new_signature"):
+                        obsolete[case_id, data["old_signature"]] = data["replacement"]
             elif kind == "withdrawal":
                 withdrawn.add(data["source"])
+                # The last correction for a case loses its basis. Restore the
+                # question at the withdrawal date, never silently revert a result.
+                for correction in corrections.values():
+                    replacement = self.get(correction["confirmed_run"], "run")
+                    if replacement["source"] != data["source"]:
+                        continue
+                    issue = correction["issue"]
+                    old = self.get(issue, "issue")
+                    if not any(i["id"] == issue or (
+                            old.get("case_id") and old["case_id"] == i.get("case_id")) for i in state["issues"]):
+                        state["issues"].append(dict(old, id=issue, reopened=key, input=replacement["inputs"],
+                                                    previous=replacement["output"]))
         if withdrawn:
             state["sources"] = [s for s in state["sources"] if s["id"] not in withdrawn]
             active = state["active"]
@@ -137,8 +164,10 @@ class Stream:
         changes = [v for k, v in pending_changes.items() if k not in withdrawn]
         if changes:
             state["revisions"] = changes
+        if obsolete and not for_learner:
+            state["superseded"] = [{"case_id": k, "signature": signature, "replacement": value}
+                                    for (k, signature), value in obsolete.items()]
         if for_learner:
-            state.pop("superseded", None)
             self._select_sources(state, processed, withdrawn)
         return state
 

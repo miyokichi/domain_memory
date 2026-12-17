@@ -112,6 +112,69 @@ class HostTest(unittest.TestCase):
         self.assertFalse(self.ctx.registry.custom)
         self.assertNotIn("add_directory", self.ctx.registry.builtins)
 
+    def test_header_only_does_not_send_a_case_key_even_on_retry(self):
+        from scripts.discovery.common import encode
+        from scripts.discovery.demo import replay
+        domain = self.host.domain
+        replay(domain, story("folio"))
+        domain.source("無関係", "他資料の内容", "user")
+        key = domain.source("秘密の表.csv", "番号,当日,棚,札\nprivate-01,21,14,4\nprivate-01,7,8,1")["id"]
+        args = dict(version="p11", source=key, key="番号",
+                    columns={"attendance": "当日", "tags": "札", "shelf": "棚"})
+        self.provider.queue = [encode({"action": "run_table", "arguments": args})] * 2
+        self.assertIn("duplicate_table_key", self.local("/match " + key))
+        for data in self.provider.prompts:
+            self.assertEqual(data["state"]["table"]["headers"], ["番号", "当日", "棚", "札"])
+            for secret in ("private-01", "他資料の内容", "秘密の表"):
+                self.assertNotIn(secret, encode(data))
+        self.assertEqual(len(self.provider.prompts), 2)
+        self.provider.queue = [encode({"action": "run_table", "arguments": dict(args, source="s1")}),
+                               encode({"action": "run_case", "arguments": {}})]
+        before = domain.history()["head"]
+        self.assertIn("応答の形式", self.local("/match " + key))
+        self.assertEqual(domain.history()["head"], before)
+        self.assertIn("保留", self.local("/match s1 bad"))
+
+    def test_switch_creates_an_isolated_session_and_keeps_old_business(self):
+        first = self.host.name
+        old_session = self.ctx.session
+        old_session.domain.source("資料", "前の業務だけにある合成の文字列")
+        self.assertIn("保留", self.local("/switch ../escape"))
+        self.assertIs(self.ctx.session, old_session)
+        self.assertIn("切り替え", self.local("/switch 合成の別業務"))
+        self.assertIsNot(self.ctx.session, old_session)
+        self.assertIsNone(self.ctx.session.last_review)
+        self.assertIsNone(self.ctx.session.last_mapping)
+        self.assertIsNotNone(self.processes[-2].poll())
+        self.assertIn(first, self.local("/projects"))
+        self.assertFalse(self.provider.prompts)
+        self.provider.queue = ['{"action":"explain","arguments":{"message":"準備中"}}']
+        self.ctx.session.send("新しい業務で質問")
+        self.assertNotIn("前の業務だけ", str(self.provider.prompts[-1]))
+        self.assertIn("前の業務だけ", self.local("/switch " + first))
+        self.assertNotIn("新しい業務で質問", self.local("/state"))
+        self.assertFalse(self.ctx.session.history)
+
+    def test_offline_does_not_consult_provider_config_or_send(self):
+        self.host.close()
+        self.host = Host(directory, "オフライン", python, offline=True)
+        with patch("scripts.discovery.host.AgentConfig.from_env", side_effect=AssertionError("Read config")):
+            self.ctx = self.host.create(lambda *_: False)
+            self.assertIn("送信・保存しません", self.ctx.session.send("送らない"))
+            self.assertIn("オフライン", self.local("/learn"))
+            self.assertFalse(self.host.domain.inspect()["sources"])
+            self.assertIn("切り替え", self.local("/switch 合成2"))
+            self.assertIn("送信・保存しません", self.ctx.session.send("切り替え後も送らない"))
+            self.assertFalse(self.host.domain.inspect()["sources"])
+
+    def test_cannot_change_a_malformed_question_to_an_unsupported_rule(self):
+        self.provider.queue = ['{"action":"ask_user","arguments":{"observations":[]}}',
+                               response(story()["turns"][1]["replies"][0])]
+        result = self.ctx.session.send("何を使うか分からない")
+        self.assertIn("形式", result)
+        self.assertEqual(len(self.provider.prompts), 2)
+        self.assertNotIn("pending", self.host.domain.inspect())
+
     def test_history_collection(self):
         example = story("proof")
         install(self.host.domain, example)

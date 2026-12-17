@@ -1,8 +1,11 @@
 """Public Japanese summaries. Only this code reports the result of a model run."""
 from .common import encode
+from .grounding import review_notes
+from .impact import difference
 from .verify import cite
 
 REASONS = {
+    "no_proposal": "まだ比較する候補がありません",
     "already_asked": "同じ内容の質問が残っています",
     "indistinguishable_hypotheses": "答えが変わる具体例がありません",
     "contradicts_observation": "既知の例と合わない仮説を見直してください",
@@ -12,6 +15,7 @@ REASONS = {
     "concept_change_requires_evidence": "概念の変更には新たな根拠が必要です",
     "missing_input": "値が足りません",
     "unknown_input": "未定義の項目があります",
+    "ungrounded_choice": "引用元の資料にない区分があります。実際の名称と判断条件を確認してください",
     "out_of_scope": "適用範囲外の値です",
     "withdrawn_evidence": "採用版の根拠が撤回されました",
     "open_question": "利用者への確認が残っています",
@@ -22,6 +26,7 @@ REASONS = {
     "unknown_revision": "指定された資料に未確認の改訂はありません",
     "invalid_revision_scope": "対象条件または適用期間と採用版の入力定義を照合してください",
     "revision_examples_required": "変更の対象になる例でも検査してください",
+    "outside_revision_scope": "指定した改訂範囲外でも試算結果が変わります。/impact で対象を確認してください",
     "different_case": "指摘と別の案件です",
     "invalid_case_id": "案件番号を確認してください。前後の空白は使えません",
     "case_id_not_in_source": "指定の案件番号が原文で見つかりません",
@@ -33,8 +38,13 @@ REASONS = {
     "already_a_test": "候補の試験と同じ入力です。別の例を選んでください",
     "already_checked": "この入力には手元の正解が登録済みです",
     "unconfirmed_binding": "手元で確認済みの列対応が必要です",
+    "wrong_table_selection": "指定した表・見出し行・採用版に対する列の対応だけを提案できます",
     "stale_mapping": "確認待ちの列対応がないか、別の候補に変わりました",
     "obsolete_binding": "以前の列対応は無効です。新しい対応を確認してください",
+    "no_table": "「資料を追加」で表を登録してください",
+    "reload_header": "資料と見出し行を確認し「読み直す」を押してください",
+    "invalid_header_row": "見出し行は1～256の整数です",
+    "empty_mapping": "業務の入力に使う列を選択してください",
     "changed_headers": "見出しか表の前提が変わりました。列対応を再確認してください",
     "unconfirmed_mapping": "入力値を引用内で確認できません",
     "confirm_header_unit": "見出しの単位と入力単位の対応を確認してください",
@@ -113,6 +123,66 @@ def show_state(state):
     return "\n".join(lines)
 
 
+def show_model(state):
+    active = state["active"]
+    if not active:
+        return "採用版がありません。資料を追加して学習を依頼してください。"
+    model = active["model"]
+    lines = ["手元の試算に使う業務モデル　" + active["id"], *model_lines(model)]
+    if active.get("withdrawn"):
+        lines.insert(1, "根拠撤回により停止中　" + "、".join(active["withdrawn"]))
+    lines.append("\n規則と出典")
+    sources = {s["id"]: s for s in state["sources"]}
+    for rule in model["rules"]:
+        for ref in rule["citations"]:
+            if ref["source"] in sources:
+                pos = cite(state, ref)
+                lines.append(f"{rule['id']}　{ref['source']} {pos['title']} {pos['line']}行「{ref['quote']}」")
+    lines.append(f"回帰試験 {len(active['tests'])}件")
+    for change in state.get("revisions", []):
+        lines.append(f"改訂を確認中　{change['source']}　{change['reason']}　{encode(change['scope'])}")
+    for item in state["questions"] + state["issues"]:
+        lines.append(f"{item['id']}　{item['question']}")
+    return "\n".join(lines)
+
+
+def _edits(changes, *, sql=False):
+    groups = {"inputs": "項目", "items": "明細", "rules": "規則", "concepts": "概念",
+              "scope": "対象範囲", "purpose": "目的", "sql": "計算式"}
+    def describe(value):
+        if value is None:
+            return "なし"
+        if not isinstance(value, dict):
+            return value
+        if "claim" in value:
+            return value["claim"] + "（" + "、".join(c["source"] for c in value["citations"]) + "）"
+        return encode(value)
+    for edit in changes:
+        group = edit["group"]
+        if group == "sql" and not sql:
+            yield "計算式の変更あり。下のSQLと /impact で変更前後を照合してください。"
+        else:
+            yield (f"{groups[group]} {edit['name']}　{describe(edit['before'])} → "
+                   f"{describe(edit['after'])}")
+
+
+def changes_text(data):
+    status = "採用履歴あり" if data["adopted"] else "未採用"
+    lines = [f"モデルの変更　{data['base']} → {data['version']}（{status}）", data["reason"],
+             "これまでの採用版　" + ("、".join(data["versions"]) or "なし")]
+    if "impact" not in data:
+        return "\n".join(lines + ["最初の版です。比較する旧版はありません。"])
+    lines.extend(_edits(data["changes"], sql=True))
+    result = data["impact"]
+    lines.append(f"提出前の旧版の試算を再計算　対象 {result['checked']}件、変化 {len(result['changes'])}件")
+    for row in result["changes"]:
+        label = row.get("case_id", "番号なし")
+        note = "範囲外　" if row["run"] in data.get("outside", []) else ""
+        lines.append(f"{note}{label}　{row['run']}　{encode(row['before'])} → {encode(row['after'])}")
+    lines.append("原記録は変更していません。同じ案件番号・入力の繰り返しは直近の1回にまとめています。")
+    return "\n".join(lines)
+
+
 def mapping_text(data):
     binding = data["binding"]
     lines = [f"列の対応を確認　{data['id']}　試算前",
@@ -143,6 +213,10 @@ def summary(action, data):
     if "error" in data:
         return "処理を保留しました。\n" + failure(data)
     if action == "ask_user":
+        if "missing" in data:
+            return "\n".join([f"確認したい点　{data['id']}", data["question"], "",
+                              "まだ分からない点　" + data["missing"], "読み取った内容",
+                              *["・" + s for s in data["concepts"]]])
         score = data.get("comparison")
         details = ([f"試算した候補 {score['tested']}件のうち、結果が分かれたのは {score['informative']}件。"
                     f"この例で仮説の組の {score['different_pairs']}/{score['pairs']} を区別できます。"]
@@ -226,14 +300,18 @@ def review_text(review, state):
                      "入力定義を明細に移し、元の SELECT の job が明細を読むように補っています。"
                      "業務がこの単位で扱えるか確認してください。")
     if report.get("impact"):
+        if state.get("active") and state["active"]["id"] == arg.get("base"):
+            lines.extend(_edits(difference(state["active"]["model"], arg["model"])))
         impact = report["impact"]
-        lines.append(f"旧版の異なる入力を直近 {impact['checked']}件再試算。"
+        lines.append(f"旧版の異なる案件と入力を直近 {impact['checked']}件再試算。"
                      f"変更 {len(impact['changes'])}件、上限のため未確認 {impact['omitted']}件。")
+        if impact["omitted"]:
+            lines.append(f"/impact {version} で上限なく確認できます。")
         kinds = {"changed": "結果変更", "detail": "根拠・詳細変更", "now_held": "新たに保留",
                  "now_decisive": "保留を解除", "error": "処理失敗"}
         for change in impact["changes"]:
             marker = "指摘済み" if change["reported"] else "影響を確認"
-            lines.append(f"{change['run']}　{marker}（{kinds[change['kind']]}）"
+            lines.append(f"{change['run']}　{change.get('case_id', '')}　{marker}（{kinds[change['kind']]}）"
                          f"{encode(change['before'])} → {encode(change['after'])}")
     if not report["passed"]:
         return "\n".join([*lines, "検査失敗", failure(report)])
@@ -260,6 +338,10 @@ def review_text(review, state):
         if "test" in ref:
             lines.append(f"　入力を補足した確認例　{ref['test']}")
     lines.append("\n実行する SQL\n" + arg["model"]["sql"])
+    notes = review_notes(state, arg["model"], report["tests"])
+    if notes:
+        lines.append("\n引用元の本文に同じ表記がありません。換算や導出の根拠を確認してください。")
+        lines.extend(notes)
     check = review.get("independent")
     if check:
         lines.append("\n利用者の独立検査（端末内に保存、学習者には非開示）")
@@ -276,6 +358,8 @@ def review_text(review, state):
                       f"/adopt {version} {review['token']}"])
     elif review["current"]:
         lines.append("手元で「別の例で検査」を開くか /test で、候補にない入力と正解を確認してください。")
+        lines.append(f"コマンドからの検査　--verify {version} {review['token']} -")
+        lines.append("検査後は再度 --review で結果と最新の確認番号を表示してください。")
     else:
         lines.append("現在の採用対象ではありません。")
     return "\n".join(lines)

@@ -5,7 +5,7 @@ import unicodedata
 
 from .common import Problem, digest, encode, identifier, many, obj, require, text
 from .engine import calculate
-from .impact import impact
+from .impact import difference, impact
 from .independent import OperatorChecks, signature
 from .journal import Journal
 from .revisions import affected, check_scope, covers, suspect
@@ -47,6 +47,33 @@ def _supported(value, quote, spec=None):
     return any(Decimal(q) == Decimal(str(value)) for q in quantities)
 
 
+def _whole_value(value, spec, location, body):
+    """A substring can be an exact quote and still cut through the actual token."""
+    if not spec or value is None:
+        return True
+    normalize = lambda s: unicodedata.normalize("NFKC", s).replace("−", "-")
+    start, quote = location["offset"], location["quote"]
+    end = start + len(quote)
+    left = normalize(body[max(0, start-1024):start])
+    right = normalize(body[end:end+1024])
+    piece = normalize(quote)
+    if type(value) in (int, float):
+        if re.match(r"^[0-9]", piece) and re.search(r"(?:[0-9+-]|[0-9][.,])$", left):
+            return False
+        if re.search(r"[0-9]$", piece) and re.match(r"(?:[0-9]|[.,][0-9])", right):
+            return False
+    if spec["type"] == "text" and spec.get("choices") and type(value) is str:
+        token = normalize(value)
+        context = left + piece + right
+        for alternative in spec["choices"]:
+            longer = normalize(alternative)
+            if longer != token and token in longer:
+                for match in re.finditer(re.escape(longer), context):
+                    if match.start() < len(left) + len(piece) and match.end() > len(left):
+                        return False
+    return True
+
+
 def _origins(state, arg):
     inputs = arg["inputs"]
     require(isinstance(inputs, dict) and len(encode(inputs)) <= 64000, "invalid_case")
@@ -54,7 +81,7 @@ def _origins(state, arg):
     if "source" not in arg:
         return [], []
     source = arg["source"]
-    require(any(s["id"] == source for s in state["sources"]), "unknown_or_withdrawn_source")
+    body = _document(state, source)["text"]
     origins, unsupported, seen = [], [], set()
     fields = {f["name"]: f for f in state["active"]["model"]["inputs"]}
     for origin in many(arg["origins"], "origins", 0, 33):
@@ -64,7 +91,8 @@ def _origins(state, arg):
         seen.add(name)
         location = cite(state, dict(source=source, quote=origin["quote"]))
         origins.append(dict(location, field=name))
-        if not _supported(inputs[name], origin["quote"], fields.get(name)):
+        if (not _supported(inputs[name], origin["quote"], fields.get(name)) or
+                not _whole_value(inputs[name], fields.get(name), location, body)):
             unsupported.append(name)
     require(seen == set(inputs), "missing_origins", ", ".join(sorted(set(inputs) - seen)))
     return origins, unsupported
@@ -182,13 +210,51 @@ class Domain:
         if report["passed"] and state["active"]:
             comparison = impact(stream, state, arg["model"])
             report["impact"] = comparison
-            if any(c["kind"] == "error" for c in comparison["changes"]):
+            scopes = [r["scope"] for r in state.get("revisions", [])]
+            # The display is capped, but a named change period must also protect older cases.
+            restricted = scopes and all(scopes)
+            checked = (impact(stream, state, arg["model"], limit=None)
+                       if restricted and comparison["omitted"] else comparison)
+            if any(c["kind"] == "error" for c in checked["changes"]):
                 report.update(passed=False, error="previous_case_error")
+            elif restricted:
+                outside = []
+                for change in checked["changes"]:
+                    if change["reported"] or change["kind"] == "detail":
+                        continue
+                    case = stream.get(change["run"], "run")["inputs"]
+                    if not any(affected(scope, case) for scope in scopes):
+                        outside.append(change["run"])
+                if outside:
+                    report.update(passed=False, error="outside_revision_scope",
+                                  outside=outside, detail="、".join(outside[:10]))
         return report
 
     def review(self, version=None):
         with self.journal.open() as stream:
             return _review(stream, version or stream.last("proposal") or "none")
+
+    def changes(self, version=None):
+        """Local, full comparison against decisions available at proposal time."""
+        with self.journal.open() as stream:
+            key = version or stream.last("proposal")
+            require(key, "no_proposal")
+            proposal = stream.get(key, "proposal")
+            require(proposal["report"]["passed"] or "impact" in proposal["report"], "failed_checks")
+            arg = proposal["arguments"]
+            adopted = [e["data"]["version"] for e in stream.events.values() if e["type"] == "adoption"]
+            result = {"version": key, "base": arg["base"], "reason": arg["reason"],
+                      "adopted": key in adopted, "versions": adopted, "changes": []}
+            if arg["base"] == "new":
+                return result
+            prior = stream.get(arg["base"], "proposal")["arguments"]["model"]
+            issues = [stream.get(i["issue"], "issue") for i in arg.get("resolutions", [])]
+            state = {"active": {"id": arg["base"]}, "issues": issues}
+            result["changes"] = difference(prior, arg["model"])
+            result["impact"] = impact(stream, state, arg["model"], before=key, limit=None)
+            if "outside" in proposal["report"]:
+                result["outside"] = proposal["report"]["outside"]
+            return result
 
     def check_example(self, version, token, inputs):
         """A diagnostic preview alone cannot qualify a model for adoption."""
@@ -300,6 +366,39 @@ class Domain:
                 require(issue.get("case_id") == arg.get("case_id"), "different_case")
             return self._run(stream, state, arg, origins, unsupported, "quoted" if "source" in arg else "manual")
 
+    def table_options(self, source, header_row=1):
+        """Read-only local form. Only reuse a confirmed mapping for an unchanged layout."""
+        from .tables import read_header, layout
+        with self.journal.open() as stream:
+            state = stream.state()
+            active = state["active"]
+            require(active, "no_adopted_model")
+            model = self._current(state, active["id"])
+            doc = _document(state, source)
+            headings, rows = read_header(doc, header_row)
+            stamp = layout(doc, header_row)
+            valid = {s["id"] for s in state["sources"]}
+            info = {"version": active["id"], "source": source, "header_row": header_row,
+                    "model": model, "headers": list(headings), "sample": []}
+            for index, _, values in rows:
+                if index > header_row:
+                    info["sample"].append({h: values.get(pos) for h, pos in headings.items()})
+                    if len(info["sample"]) >= 3:
+                        break
+            for event in reversed(stream.events.values()):
+                batch = event["data"]
+                if event["type"] != "batch" or not batch.get("confirmation"):
+                    continue
+                view = stream.get(batch["confirmation"], "mapping")
+                if view["layout"] != stamp or view["binding"]["version"] != active["id"]:
+                    continue
+                if view["binding"]["source"] not in valid:
+                    break
+                if batch["binding"]["source"] in valid:
+                    info.update(reuse=event["id"], binding=dict(view["binding"], source=source))
+                    break
+            return info
+
     def run_table(self, **arg):
         """Unreviewed column choices yield a preview only. Reuse is explicit."""
         from .tables import extract, layout, preview
@@ -382,7 +481,8 @@ class Domain:
             require(run["status"] == "calculated" or
                     (run["status"] == "held" and ("basis" in run["output"] or "field" in run["output"])),
                     "no_result_to_dispute")
-            require(not any(i["run"] == arg["run"] for i in state["issues"]), "already_reported")
+            require(not any(i["run"] == arg["run"] or _same_case(i, run) for i in state["issues"]),
+                    "already_reported")
             cite(state, arg, after=arg["run"])
             text(arg["question"], "question", 1500)
             info = dict(arg, input=run["inputs"], previous=run["output"])
@@ -394,26 +494,28 @@ class Domain:
         """Resolve an input mistake by linking a new sourced run, without changing a rule."""
         with self.journal.open() as stream:
             state = stream.state()
-            entry = stream.get(issue, "issue")
-            require(any(i["id"] == issue for i in state["issues"]), "closed_issue")
+            entry = next((i for i in state["issues"] if i["id"] == issue), None)
+            require(entry, "closed_issue")
             run = stream.get(replacement, "run")
             require(run.get("source") in {s["id"] for s in state["sources"]}
-                    and int(run["source"][1:]) > int(entry["run"][1:]) and
-                    int(replacement[1:]) > int(issue[1:]) and signature(run["inputs"]) != signature(entry["input"]),
+                    and int(run["source"][1:]) > int(entry.get("reopened", entry["run"])[1:]) and
+                    int(replacement[1:]) > int(entry.get("reopened", issue)[1:]) and
+                    ("reopened" in entry or signature(run["inputs"]) != signature(entry["input"])),
                     "need_new_sourced_case")
             self._current(state, run["version"])
             require(entry.get("case_id") == run.get("case_id"), "different_case")
-            require(entry.get("case_id") or run.get("correction_for") == issue
-                    or (run["source"] == entry["source"] and run["mapping"] == "quoted"),
+            require(entry.get("case_id") or run.get("correction_for") == issue,
                     "unlinked_correction")
             require(run["status"] == "calculated" or run["output"].get("reason") == "disputed_case",
                     "need_new_sourced_case")
             # Re-evaluate with only this issue removed. No unrelated hold may be bypassed.
             clean = dict(state, issues=[i for i in state["issues"] if i["id"] != issue])
+            clean["superseded"] = [s for s in state.get("superseded", []) if s["case_id"] != entry.get("case_id")]
             arg = {k: run[k] for k in ("inputs", "source", "case_id", "version") if k in run}
             result = self._run(stream, clean, arg, run["origins"], [], run["mapping"])
             require(result["status"] == "calculated", "correction_still_held")
             data = {"issue": issue, "replacement": replacement, "confirmed_run": result["id"],
-                    "old_signature": signature(entry["input"]), "case_id": entry.get("case_id")}
+                    "old_signature": signature(entry["input"]), "new_signature": signature(run["inputs"]),
+                    "case_id": entry.get("case_id")}
             key = stream.append("input_correction", data)
             return {"id": key, "status": "input_corrected", "output": result["output"], **data}

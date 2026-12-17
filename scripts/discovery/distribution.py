@@ -7,9 +7,9 @@ from .common import require
 from .materials import ROOT
 
 MODULES = (
-    "independent", "revisions", "concepts", "hypotheses",
+    "independent", "revisions", "concepts", "hypotheses", "formation", "catalog", "grounding", "matching",
     "__init__", "common", "engine", "verify", "journal", "domain", "learner", "mcp", "materials",
-    "present", "tables", "demo", "bridge", "host", "window", "distribution", "impact", "example_form",
+    "present", "tables", "demo", "bridge", "host", "window", "distribution", "impact", "example_form", "table_form",
 )
 FILES = (
     "DomainMemory.cmd", "scripts/business.py", "scripts/table_xlsx.py",

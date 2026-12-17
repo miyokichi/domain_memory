@@ -17,6 +17,13 @@ from scripts.discovery.host import Host
 from scripts.discovery.window import window
 
 
+def buttons(parent, label):
+    for widget in parent.winfo_children():
+        if widget.winfo_class() == "TButton" and widget.cget("text") == label:
+            yield widget
+        yield from buttons(widget, label)
+
+
 class Offline:
     def __init__(self):
         self.queue = [response(t["replies"][0]) for t in story()["turns"][:2]]
@@ -58,6 +65,7 @@ def check(tmp):
             chat.controls[2].invoke()
         elif stage == 3:
             assert "実行する SQL" in transcript
+            assert chat.controls[-1].instate(["disabled"])
             prior = host.domain.history()["head"]
             form = chat.probe()
             for field, value in dict(attendance="5", shelf="4", tags="1").items():
@@ -76,6 +84,7 @@ def check(tmp):
             form.expected.insert(0, "1")
             form.check()
             assert form.message.get().startswith("一致")
+            assert not chat.controls[-1].instate(["disabled"])
             form.window.destroy()
             assert host.domain.history()["head"] == prior
             other = Domain(Path(tmp) / "extra.sqlite3")
@@ -106,16 +115,60 @@ def check(tmp):
             assert not host.domain.inspect()["active"]
             with patch("tkinter.messagebox.askyesno", return_value=True):
                 chat.controls[-1].invoke()
-        else:
+        elif stage == 4:
             assert "手元の試算に採用しました" in transcript, transcript
             assert host.domain.inspect()["active"]["id"] == "p4"
+            chat.controls[1].invoke()
+        elif stage == 5:
+            assert "規則と出典" in transcript
+            sheet = host.domain.source("合成.csv", "票,出席,棚,札\nA,4,2,0")
+            chat.shortcuts["表から試算"].invoke()
+            sheet_form = chat.table_dialog
+            assert sheet_form.info["source"] == sheet["id"]
+            assert not sheet_form.can_repeat()
+            sheet_form.fields["key", ""].set("票")
+            for field, label in (("attendance", "出席"), ("shelf", "札"), ("tags", "棚")):
+                sheet_form.fields["columns", field].set(label)
+            sheet_form.preview()
+            next(buttons(root, "戻って修正")).invoke()
+            assert not host.domain.inspect().get("last_batch")
+            sheet_form = chat.table_dialog
+            assert sheet_form.fields["columns", "shelf"].get() == "札"
+            sheet_form.fields["columns", "shelf"].set("棚")
+            sheet_form.fields["columns", "tags"].set("札")
+            sheet_form.preview()
+            next(buttons(root, "対応を確認して試算")).invoke()
+        elif stage == 6:
+            assert "表の試算" in transcript
+            assert host.domain.inspect()["last_batch"]["cases"][0]["output"]["result"] == 1
+            host.domain.source("翌日.csv", "票,出席,棚,札\nB,14,4,1")
+            dialog = chat.table()
+            assert dialog.can_repeat()
+            dialog.header.set("2")
+            assert not dialog.can_repeat()
+            dialog.header.set("1")
+            dialog.calculate()
+        elif stage == 7:
+            assert host.domain.inspect()["last_batch"]["cases"][0]["key"] == "B"
+            chat.shortcuts["変更の影響"].invoke()
+        elif stage == 8:
+            assert "最初の版です" in transcript
+            with patch("scripts.discovery.window.choose_project", return_value="別の合成業務"):
+                chat.shortcuts["業務を選ぶ"].invoke()
+        elif stage == 9:
+            assert chat.name == "別の合成業務" and "表の試算" not in transcript
+            assert not host.domain.inspect()["sources"] and not chat.context.session.last_review
+            chat.submit("/switch 合成の教室")
+        else:
+            assert chat.name == "合成の教室" and "採用版 p4" in transcript
+            assert not host.provider.queue
             done.append(True)
             chat.close()
             return
         root.after(30, drive, stage + 1)
 
     root.after(100, drive)
-    root.after(15000, root.quit)
+    root.after(60000, root.quit)
     try:
         root.mainloop()
     finally:
@@ -124,7 +177,7 @@ def check(tmp):
     if errors:
         raise errors[0]
     assert done and not worker.thread.is_alive()
-    print("GUI OK　資料追加 → 質問 → 回答 → 確認 → 別例・明細検査 → キャンセル → 採用 → 終了（合成再生）")
+    print("GUI OK　資料追加 → 質問 → 回答 → 別例・明細検査 → 採用 → 列確認 → 試算 → 影響 → 業務切替（合成再生）")
 
 
 if __name__ == "__main__":
