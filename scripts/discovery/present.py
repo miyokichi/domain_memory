@@ -21,6 +21,7 @@ REASONS = {
     "unresolved_questions": "未回答の質問があります",
     "unresolved_issues": "未解決の指摘があります",
     "failed_checks": "検査に失敗した候補は採用できません",
+    "previous_case_error": "旧版で処理した入力の再試算で実行エラーがありました",
     "review_token_mismatch": "確認した候補と一致しません",
     "unsupported_file": "対応していないファイル形式です",
     "utf8_required": "テキストを UTF-8 で保存してください",
@@ -64,6 +65,10 @@ def show_state(state):
         lines.extend(model_lines(active["model"]))
     else:
         lines.append("未採用です。資料を追加するか、仕事内容をチャットに書いてください。")
+    if state.get("pending"):
+        draft = state["pending"]
+        status = "検査通過" if draft["checked"] else "未合格"
+        lines.append(f"未採用の候補 {draft['id']}（{status}）　/review で確認できます。")
     for item in state["questions"] + state["issues"]:
         lines.append(f"{item['id']}　{item['question']}")
     return "\n".join(lines)
@@ -131,6 +136,16 @@ def summary(action, data):
 def review_text(review, state):
     version, arg, report = review["version"], review["arguments"], review["report"]
     lines = [f"候補 {version}　変更元 {arg.get('base', '不明')}"]
+    if report.get("impact"):
+        impact = report["impact"]
+        lines.append(f"旧版の異なる入力を直近 {impact['checked']}件再試算。"
+                     f"変更 {len(impact['changes'])}件、上限のため未確認 {impact['omitted']}件。")
+        kinds = {"changed": "結果変更", "detail": "根拠・詳細変更", "now_held": "新たに保留",
+                 "now_decisive": "保留を解除", "error": "処理失敗"}
+        for change in impact["changes"]:
+            marker = "指摘済み" if change["reported"] else "影響を確認"
+            lines.append(f"{change['run']}　{marker}（{kinds[change['kind']]}）"
+                         f"{encode(change['before'])} → {encode(change['after'])}")
     if not report["passed"]:
         return "\n".join([*lines, "検査失敗", failure(report)])
     lines.extend([arg["reason"], *model_lines(arg["model"]), "", "規則ごとの根拠"])

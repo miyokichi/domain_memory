@@ -5,11 +5,12 @@ import unicodedata
 
 from .common import Problem, digest, encode, identifier, many, obj, require, text
 from .engine import calculate
+from .impact import impact
 from .journal import Journal
 from .verify import cite, question, validate
 
 
-def _supported(value, quote):
+def _supported(value, quote, spec=None):
     if value is None or isinstance(value, bool):
         # The meaning of a categorical mapping (including yes/no) needs human review.
         return True
@@ -19,8 +20,21 @@ def _supported(value, quote):
         return all(_supported(v, quote) for v in value)
     normalized = unicodedata.normalize("NFKC", quote).replace("−", "-")
     if isinstance(value, str):
-        return unicodedata.normalize("NFKC", value) in normalized
+        target = unicodedata.normalize("NFKC", value)
+        if target not in normalized:
+            return False
+        if spec and spec["type"] == "text" and spec.get("choices"):
+            # A short category can occur inside a longer category with opposite
+            # meaning. Match the longest tokens first and hold mixed quotations.
+            labels = sorted((unicodedata.normalize("NFKC", label) for label in spec["choices"]),
+                            key=len, reverse=True)
+            found = set(re.findall("|".join(re.escape(label) for label in labels), normalized))
+            return found == {target}
+        return True
+    normalized = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", normalized)
     quantities = re.findall(r"[-+]?[0-9]+(?:\.[0-9]+)?", normalized)
+    if spec and len(set(quantities)) > 1:
+        return False
     return any(Decimal(q) == Decimal(str(value)) for q in quantities)
 
 
@@ -33,6 +47,7 @@ def _origins(state, arg):
     source = arg["source"]
     require(any(s["id"] == source for s in state["sources"]), "unknown_or_withdrawn_source")
     origins, unsupported, seen = [], [], set()
+    fields = {f["name"]: f for f in state["active"]["model"]["inputs"]}
     for origin in many(arg["origins"], "origins", 0, 33):
         obj(origin, ("field", "quote"))
         name = identifier(origin["field"], "origin.field")
@@ -40,7 +55,7 @@ def _origins(state, arg):
         seen.add(name)
         location = cite(state, dict(source=source, quote=origin["quote"]))
         origins.append(dict(location, field=name))
-        if not _supported(inputs[name], origin["quote"]):
+        if not _supported(inputs[name], origin["quote"], fields.get(name)):
             unsupported.append(name)
     require(seen == set(inputs), "missing_origins", ", ".join(sorted(set(inputs) - seen)))
     return origins, unsupported
@@ -50,7 +65,7 @@ def _review(stream, version):
     proposal = stream.get(version, "proposal")
     return {"version": version, **proposal,
             "token": digest(stream.events[version])[:16],
-            "current": version == stream.last("source", "proposal", "adoption", "issue",
+            "current": version == stream.last("source", "proposal", "adoption", "issue", "run",
                                               "question", "withdrawal", "input_correction")}
 
 
@@ -87,13 +102,23 @@ class Domain:
         with self.journal.open() as stream:
             state = stream.state()
             try:
-                report = validate(state, arg)
+                report = self._validate(stream, state, arg)
             except Problem as problem:
                 report = {"passed": False, **problem.report()}
             data = {"arguments": arg, "report": report}
             version = stream.append("proposal", data)
             return {"id": version, "status": "candidate" if report["passed"] else "failed",
                     "checks": {k: v for k, v in report.items() if k != "tests"}}
+
+    @staticmethod
+    def _validate(stream, state, arg):
+        report = validate(state, arg)
+        if report["passed"] and state["active"]:
+            comparison = impact(stream, state, arg["model"])
+            report["impact"] = comparison
+            if any(c["kind"] == "error" for c in comparison["changes"]):
+                report.update(passed=False, error="previous_case_error")
+        return report
 
     def review(self, version=None):
         with self.journal.open() as stream:
@@ -107,7 +132,7 @@ class Domain:
             require(candidate["token"] == token, "review_token_mismatch")
             report = candidate["report"]
             require(report["passed"], "failed_checks")
-            require(digest(validate(stream.state(), candidate["arguments"])) == digest(report),
+            require(digest(self._validate(stream, stream.state(), candidate["arguments"])) == digest(report),
                     "checks_changed")
             return {"id": stream.append("adoption", {"version": version, "token": token}),
                     "version": version, "status": "locally_adopted"}

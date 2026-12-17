@@ -74,3 +74,15 @@ class TableTests(unittest.TestCase):
         self.assertEqual(cases[0]["inputs"], {"shelf": 8, "tags": 2, "attendance": 5})
         self.assertIsNone(cases[1]["inputs"]["tags"])
         self.assertEqual(cases[1]["rows"], [6])
+
+    def test_misread_shorter_category_is_held(self):
+        dm = self.model("route")
+        raw = "原版、館外、非公開、巡回票は有"
+        source = dm.source("案件", raw, "user")["id"]
+        fields = {"material_type": "原版", "destination": "館外", "publication": "非公開",
+                  "circulation_slip": "有"}
+        origins = [dict(field=k, quote=v) for k, v in fields.items()]
+        case = dict(version="p2", source=source, inputs=fields, origins=origins)
+        self.assertEqual(dm.run_case(**case)["output"]["result"], "権利係")
+        fields["publication"] = "公開"
+        self.assertEqual(dm.run_case(**case)["output"]["reason"], "unconfirmed_mapping")

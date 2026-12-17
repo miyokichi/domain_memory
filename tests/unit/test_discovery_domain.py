@@ -8,6 +8,7 @@ import unittest
 from scripts.discovery.common import Problem, encode
 from scripts.discovery.domain import Domain
 from scripts.discovery.learner import parse_action
+from scripts.discovery.present import review_text
 from test_discovery_verify import ask, draft
 
 
@@ -31,6 +32,7 @@ class ModelLifecycle(unittest.TestCase):
         review = self.dm.review()
         with self.assertRaisesRegex(Problem, "no_adopted_model"):
             self.dm.run_case(version=version, inputs={"n": 2})
+        self.assertEqual(Domain(self.path).inspect()["pending"]["id"], version)
         with self.assertRaisesRegex(Problem, "review_token_mismatch"):
             self.dm.adopt(version, "fake")
         Domain(self.path).source("変更", "この資料の内容は保留")
@@ -70,6 +72,9 @@ class ModelLifecycle(unittest.TestCase):
         self.assertEqual(out["output"]["result"], 6)
         arg["inputs"]["n"] = 2
         hold = self.dm.run_case(**arg, origins=[dict(field="n", quote="12箱")])
+        self.assertEqual(hold["output"]["reason"], "unconfirmed_mapping")
+        arg["inputs"]["n"] = 12
+        hold = self.dm.run_case(**arg, origins=[dict(field="n", quote="３本 12箱")])
         self.assertEqual(hold["output"]["reason"], "unconfirmed_mapping")
         self.assertEqual(self.dm.run_case(version=version, inputs={})["output"]["reason"], "missing_input")
 
@@ -111,3 +116,24 @@ class ModelLifecycle(unittest.TestCase):
             db.execute("UPDATE events SET body='{}' WHERE seq=1")
         with self.assertRaisesRegex(Problem, "history_changed"):
             self.dm.inspect()
+
+    def test_impact_finds_changes_outside_model_generated_tests(self):
+        version = self.adopt()
+        old = self.dm.run_case(version=version, inputs={"n": 99})
+        self.dm.run_case(version=version, inputs={"n": 2})
+        arg = draft()
+        arg.update(base=version, tests=[dict(id=f"new{i}", input={"n": i},
+                                             expect=dict(result=2*i, basis="r")) for i in (3, 4)])
+        arg["model"]["sql"] = "SELECT CASE n WHEN 99 THEN NULL ELSE n*2 END AS result, 'r' AS basis FROM job"
+        rejected = self.dm.propose_model(**arg)
+        self.assertEqual(rejected["checks"]["error"], "previous_case_error")
+        arg["model"]["sql"] = "SELECT CASE n WHEN 99 THEN 0 ELSE n*2 END AS result, 'r' AS basis FROM job"
+        details = self.dm.propose_model(**arg)["checks"]["impact"]
+        self.assertEqual(details["checked"], 2)
+        self.assertEqual([c["run"] for c in details["changes"]], [old["id"]])
+        review = self.dm.review()
+        self.assertIn("影響を確認", review_text(review, self.dm.inspect()))
+        self.assertEqual(self.dm.history(old["id"])["data"]["output"]["result"], 198)
+        self.dm.run_case(version=version, inputs={"n": 68})
+        with self.assertRaisesRegex(Problem, "stale_candidate"):
+            self.dm.adopt(review["version"], review["token"])

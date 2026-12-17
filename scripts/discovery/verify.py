@@ -40,9 +40,9 @@ def _match_pending(state, entries, kind, key, citations):
         obj(ref, (key, "source", "quote"))
         name = identifier(ref[key], key)
         require(name in pending, "unknown_or_duplicate_" + key, name)
-        # The original error report may itself cite the corrected rule.
-        after = name if key == "question" else pending[name]["run"]
-        cite(state, ref, after=after)
+        # A discrepancy alone is an observation. Correcting a rule requires
+        # follow-up evidence recorded after this question or dispute was opened.
+        cite(state, ref, after=name)
         require(ref["source"] in citations, "missing_rule_evidence", ref["source"])
         del pending[name]
     require(not pending, "unresolved_" + kind, ", ".join(pending))

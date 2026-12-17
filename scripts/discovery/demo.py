@@ -37,7 +37,7 @@ def replay(domain, example, show=lambda message: None, observe=None):
     for index, turn in enumerate(example["turns"]):
         request = turn["request"]
         show("\n利用者　" + request)
-        if index:
+        if index or turn.get("saved"):
             domain.source("対話", request, "user")
         retry = None
         for position, reply in enumerate(turn["replies"]):

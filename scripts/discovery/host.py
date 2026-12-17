@@ -62,12 +62,14 @@ def commands(workspace):
 
     def source(session, arg):
         names = receive(session.domain, [Path(arg.strip('"'))])
+        session.last_review = None
         return f"資料を登録しました　{names[0][1]} {names[0][0]}\n/learn で学習を始められます。"
 
     def withdraw(session, arg):
         parts = arg.split(maxsplit=1)
         require(len(parts) == 2, "usage", "/withdraw s番号 理由")
         ref = session.domain.withdraw(*parts)
+        session.last_review = None
         return f"{ref['source']} を撤回しました。この資料に依存する版の計算は保留します。"
 
     def correct(session, arg):

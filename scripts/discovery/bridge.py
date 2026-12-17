@@ -103,6 +103,7 @@ class StudySession(ChatSession):
 
     def study(self, request, on_progress=None, *, save=False):
         try:
+            self.last_review = None
             if save:
                 self.domain.source("対話", request, "user")
             self.agent.llm.begin(request, on_progress)

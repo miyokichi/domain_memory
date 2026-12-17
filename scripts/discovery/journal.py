@@ -71,6 +71,15 @@ class Stream:
                 state["sources"].append(dict(id=key, **data))
             elif kind == "question":
                 state["questions"].append(dict(id=key, **data))
+            elif kind == "proposal":
+                # A user can refine the latest draft in a later chat. It is
+                # never resolved by run_case or treated as evidence.
+                arg, report = data["arguments"], data["report"]
+                state["pending"] = {
+                    "id": key, "base": arg.get("base"), "model": arg.get("model"),
+                    "tests": arg.get("tests"), "reason": arg.get("reason"),
+                    "checked": report["passed"], "error": report.get("error"),
+                    "note": "未採用。利用者が修正を求めたら採用版を base に改めて全体を提出する。"}
             elif kind == "adoption":
                 version = data["version"]
                 proposal = self.get(version, "proposal")
@@ -78,9 +87,14 @@ class Stream:
                                    "tests": proposal["report"]["tests"]}
                 state["questions"].clear()
                 state["issues"].clear()
+                state.pop("pending", None)
             elif kind == "run":
                 state["last_run"] = {"id": key, "version": data["version"], "input": data["inputs"],
                                      "output": data["output"], "source": data.get("source")}
+            elif kind == "batch":
+                state["last_batch"] = {"id": key, "binding": data["binding"],
+                                       "cases": [{"key": r["key"], "run": r["id"], "output": r["output"]}
+                                                 for r in data["runs"]]}
             elif kind == "issue":
                 state["issues"].append(dict(id=key, **data))
             elif kind == "input_correction":
