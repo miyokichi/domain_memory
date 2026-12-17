@@ -19,6 +19,8 @@ type=text の choices は引用元の資料で確認した名称だけ。仮の�
 業務固有の項目と処理を自分で決める。name と id は英小文字で始まり英小文字、数字、_ のみ。
 type は integer, number, text, date, boolean。任意で unit, min, max, choices（値の配列）。必須値の欠損、型違い、範囲外は自動保留。使わない項目は作らない。
 複数行の集計なら model.inputs=[] とし model.items に明細の列定義を置き、FROM items で集計。試験も "input":{"items":[行1,行2]}。
+明細0行の場合の扱いが未確認なら model.min_items=1 として保留する。0件を計算するなら根拠と試験を示す。
+主結果の種類が定まれば model.result_type に integer、number、text のいずれかを指定できる。
 SQLite の読み取り専用 SELECT 1文。値を埋め込まず列名から計算し、常に1行だけ返す。result は数か文字列。basis は適用した規則idの文字列。文字列は単一引用符。保留のとき result は NULL、reason 列に理由。
 全規則と境界を最低2件の異なる入力で検査する。正解は資料から別に計算する。tests と answers は model の外に置く。
 有効な全入力をすでに検査した小さな単票は、利用者が全通りを手元でも照合する。

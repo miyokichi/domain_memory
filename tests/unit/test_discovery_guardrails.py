@@ -35,6 +35,17 @@ class Guardrails(unittest.TestCase):
         self.dm.propose_model(**draft())
         checked(self.dm)
 
+    def test_unmentioned_bounds_and_missed_questions_are_visible_to_operator(self):
+        dm = self.dm
+        dm.source("配点", "本数の2倍。積載可能な本数は責任者に確認してください。")
+        arg = draft()
+        arg["model"]["inputs"][0]["max"] = 9999999999
+        dm.propose_model(**arg)
+        review = review_text(dm.review(), dm.inspect())
+        self.assertIn("入力の上限　本数　9999999999", review)
+        self.assertIn("資料に確認の指示", review)
+        self.assertIn("積載可能な本数は責任者", review)
+
     def test_self_consistent_but_wrong_cannot_be_adopted(self):
         dm = self.dm
         dm.source("規定", "得点は本数の2倍")

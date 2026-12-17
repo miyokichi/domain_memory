@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.discovery.demo import install, response, story
 from scripts.discovery.domain import Domain
 from scripts.discovery.example_form import ExampleForm
+from scripts.discovery.common import encode
 from scripts.discovery.host import Host
 from scripts.discovery.window import window
 
@@ -75,6 +76,15 @@ def check(tmp):
             with patch("tkinter.filedialog.askopenfilenames", return_value=[ROOT / "examples/discovery/folio-1.md"]):
                 chat.add_button.invoke()
             assert "s1" in chat.transcript.get("1.0", "end")
+            before = host.domain.history()["head"]
+            chat.input.insert("1.0", "未送信の下書き")
+            panel = chat.preview()
+            assert "未送信の下書き" in panel.get("1.0", "end")
+            assert "example.invalid" in panel.get("1.0", "end")
+            assert before == host.domain.history()["head"]
+            next(buttons(root, "入力欄に戻る")).invoke()
+            assert chat.input.get("1.0", "end-1c") == "未送信の下書き"
+            chat.input.delete("1.0", "end")
             chat.controls[0].invoke()
         elif stage == 1:
             assert "確認したい点" in transcript, transcript
@@ -180,6 +190,32 @@ def check(tmp):
         elif stage == 9:
             assert chat.name == "別の合成業務" and "表の試算" not in transcript
             assert not host.domain.inspect()["sources"] and not chat.context.session.last_review
+            host.domain.source("受領", "受付個数の3倍の点数。受付個数を担当者に確認してください。")
+            host.provider.queue.append(encode(dict(purpose="得点", result="integer", table="job",
+                                                   fields=[dict(label="申込数", type="integer", min=0)])))
+            editor = chat.draft()
+            editor.note.set("申込数を使わず、受付個数を使う。")
+            editor.record()
+            assert "記録しました" in editor.status.get()
+            editor.ask()
+        elif stage == 10:
+            assert "業務の項目案" in transcript
+            editor = chat.draft()
+            assert editor.goal.get() == "得点" and editor.rows[1][0].get() == "申込数"
+            editor.rows[1][0].delete(0, "end")
+            editor.rows[1][0].insert(0, "受付個数")
+            editor.add()
+            editor.remove(2)
+            editor.compose(True)
+            next(buttons(root, "入力欄に戻る")).invoke()
+            assert chat.context.session.outline[0]["fields"][0]["label"] == "受付個数"
+            host.provider.queue.extend([encode(dict(scope="受付済み", expression="col1 * 3", claim="3倍")),
+                                        encode({"examples": [dict(input={"col1": i}, result=i*3)
+                                                              for i in (1, 2, 4)]})])
+            editor.create.invoke()
+        elif stage == 11:
+            assert "自己検査を通過" in transcript, transcript
+            assert not host.domain.inspect()["active"]
             chat.submit("/switch 合成の教室")
         else:
             assert chat.name == "合成の教室" and "採用版 p4" in transcript

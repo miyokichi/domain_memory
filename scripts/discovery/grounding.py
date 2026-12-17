@@ -65,6 +65,29 @@ def review_notes(state, model, tests):
     notes = []
     if numbers - observed:
         notes.append("計算式の数値　" + "、".join(sorted(numbers - observed))[:320])
+    for field in model["inputs"] + model.get("items", []):
+        for attr, title in (("min", "下限"), ("max", "上限")):
+            if attr not in field:
+                continue
+            value = str(field[attr])
+            if value not in observed or value.startswith("-"):
+                if not any(re.search(r"(?<![.\d])" + re.escape(value) + r"(?![.\d])", doc)
+                           for doc in documents):
+                    notes.append(f"入力の{title}　{field['meaning']}　{value}")
     if unknown:
         notes.append("検査例の出力名　" + "、".join(unknown)[:320])
     return notes
+
+
+def confirmation_requests(state):
+    """Draw the reviewer's attention to instructions, without assuming an answer is correct."""
+    cues = re.compile(r"(?:責任者|担当者|担当部署|窓口)[^。\n]{0,40}(?:確認して|要確認|聞いて|尋ねて|照会して)")
+    findings = []
+    for source in state["sources"]:
+        for sentence in re.split(r"[。！？\n]", source["text"]):
+            match = cues.search(sentence)
+            if match:
+                fragment = sentence[max(0, match.start()-120):match.end()+80]
+                findings.append(f"{source['id']}「{fragment.strip()}」")
+                break
+    return findings

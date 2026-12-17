@@ -1,10 +1,22 @@
 """Public Japanese summaries. Only this code reports the result of a model run."""
 from .common import encode
-from .grounding import review_notes
+from .grounding import confirmation_requests, review_notes
 from .impact import difference
 from .verify import cite
 
 REASONS = {
+    "invalid_draft": "項目案の形式を確認してください",
+    "no_sources": "先に手順書、業務の説明または担当者の回答を追加してください",
+    "first_draft_only": "項目からの作成は初版専用です。改訂には通常のチャットを使ってください",
+    "stale_outline": "資料または質問が変わりました。項目案を見直してください",
+    "use_full_learning": "この資料と質問には通常のチャットか /learn を使ってください",
+    "need_answer": "手元に /note で担当者の回答を追加してください。複数の質問は通常のチャットで確認してください",
+    "wrong_result_type": "結果の種類を確認してください。整数、数値、文字の指定と一致する必要があります",
+    "duplicate_field_label": "項目名が重複しています。意味が異なる場合は区別できる名前を指定してください",
+    "need_detail_example": "集計を検査するため、2行以上の明細を含む検査例が必要です",
+    "insufficient_items": "明細が必要な行数に達していません",
+    "invalid_min_items": "明細付きの業務で必要行数を0～200の整数で指定してください",
+    "unchanged_sql": "計算式が変更されていません。根拠と期待値を再確認してください",
     "no_proposal": "まだ比較する候補がありません",
     "already_asked": "同じ内容の質問が残っています",
     "indistinguishable_hypotheses": "答えが変わる具体例がありません",
@@ -82,6 +94,10 @@ def failure(report):
 
 def model_lines(model):
     lines = [model["purpose"], "適用範囲　" + model["scope"]]
+    if "result_type" in model:
+        lines.append("結果の種類　" + {"integer": "整数", "number": "数値", "text": "文字"}[model["result_type"]])
+    if model.get("min_items"):
+        lines.append(f"明細は{model['min_items']}行以上必要です。足りない場合は保留します。")
     for key, label in (("inputs", "案件"), ("items", "明細")):
         for field in model.get(key, []):
             options = [field["type"]]
@@ -153,7 +169,8 @@ def show_model(state):
 
 def _edits(changes, *, sql=False):
     groups = {"inputs": "項目", "items": "明細", "rules": "規則", "concepts": "概念",
-              "scope": "対象範囲", "purpose": "目的", "sql": "計算式"}
+              "scope": "対象範囲", "purpose": "目的", "sql": "計算式", "min_items": "必要な明細行数",
+              "result_type": "結果の種類"}
     def describe(value):
         if value is None:
             return "なし"
@@ -244,7 +261,10 @@ def summary(action, data):
     if action == "propose_model":
         checks = data["checks"]
         if not checks["passed"]:
-            return f"候補 {data['id']} は検査に失敗しました。採用版は変更していません。\n" + failure(checks)
+            message = f"候補 {data['id']} は検査に失敗しました。採用版は変更していません。\n" + failure(checks)
+            if checks.get("failures"):
+                message += "\n/review で式、入力と期待値を確認してください。"
+            return message
         repair = (f"元の案 {data['repair_of']} で行の定義が全試験と不一致だったため、"
                   "列を明細に対応付けて再検査しました。\n") if data.get("repair_of") else ""
         return (repair + f"候補 {data['id']} の自己検査を通過しました。独立検査と採用はこれからです。\n"
@@ -348,6 +368,8 @@ def review_text(review, state):
                 if f["id"] in cases:
                     lines.append(f"{f['id']}　入力 {encode(cases[f['id']])}")
             lines.append("候補の計算式　" + model["sql"])
+            if review["current"]:
+                lines.append(f"期待値が正しい場合、/repair {version} で式だけの修正を依頼できます。")
             lines.append("候補の試験の期待値だけが誤っていれば、根拠を確認して /amend で訂正できます。")
             for rule in model["rules"]:
                 lines.append(f"{rule['id']}　{rule['claim']}")
@@ -381,6 +403,11 @@ def review_text(review, state):
     if notes:
         lines.append("\n引用元の本文に同じ表記がありません。換算や導出の根拠を確認してください。")
         lines.extend(notes)
+    if arg["base"] == "new" and not arg["answers"]:
+        requests = confirmation_requests(state)
+        if requests:
+            lines.append("\n資料に確認の指示があります。候補に回答の記録がないので、確定済みか確認してください。")
+            lines.extend(requests[:12])
     check = review.get("independent")
     if check:
         lines.append("\n利用者の独立検査（端末内に保存、学習者には非開示）")

@@ -210,7 +210,13 @@ def _probe_missing(model, tests):
     for name, case in probes:
         require(calculate(model, case) == {"result": None, "reason": "missing_input", "field": name},
                 "missing_input_not_held", name)
-    return [name for name, _ in probes]
+    checked = [name for name, _ in probes]
+    if model.get("min_items"):
+        below = dict(row_case, items=row_case["items"][:model["min_items"] - 1])
+        require(calculate(model, below) == {"result": None, "reason": "insufficient_items", "field": "items"},
+                "missing_input_not_held", "min_items")
+        checked.append("min_items")
+    return checked
 
 
 def validate(state, arg):

@@ -7,11 +7,14 @@ from little_agent.messages import Message
 from little_agent.session import ChatSession
 from little_agent.tools.base import ToolRegistry
 
+from . import composition
 from .common import Problem, decode, obj, require, text
 from .learner import ARG_KEYS, normalize_submission, parse_action, prompt
 from .matching import table_prompt, verify_selection
 from .mcp import SERVER
 from .present import failure, summary
+
+MAX_TASK_BYTES = 128000
 
 
 def _answer(message):
@@ -22,9 +25,11 @@ class StudyAdapter:
     def __init__(self, provider):
         self.provider = provider
 
-    def begin(self, request, progress, table=None):
+    def begin(self, request, progress, table=None, guide=None):
         self.request = request
         self.table = table
+        self.guide = guide
+        self.outline = None
         self.progress = progress or (lambda message: None)
         self.state = self.action = self.outcome = None
         self.count = 0
@@ -48,23 +53,68 @@ class StudyAdapter:
             if "error" in data:
                 return _answer(failure(data))
             self.state = data
+            if self.guide:
+                return self._guided(model)
             return self._learn(model)
         self.outcome = data
         checks = data.get("checks", {})
         rejected = data if "error" in data else checks if checks.get("passed") is False else None
-        if rejected and self.count < 2 and rejected.get("error") not in ("store_unavailable", "history_changed"):
+        if not self.guide and rejected and self.count < 2 and rejected.get("error") not in ("store_unavailable", "history_changed"):
             return self._learn(model, {"previous": self.action, "report": rejected})
         result = summary(self.action["action"], data)
         if data.get("status") == "candidate":
             result = self.action["arguments"]["model"]["purpose"] + "\n" + result
         return _answer(result)
 
+    def _guided(self, model):
+        def ask(instructions, task):
+            require(len(task.encode("utf-8")) <= MAX_TASK_BYTES, "context_too_large")
+            self.count += 1
+            result = self.provider.complete(model, [Message(role="system", content=instructions),
+                                                   Message(role="user", content=task)], ToolRegistry())
+            require(isinstance(result, dict), "invalid_draft")
+            return text(result.get("content"), "response", 180000)
+        try:
+            current = composition.stamp(self.state)
+            if self.guide["action"] == "outline":
+                self.progress("項目と処理の単位を検討しています。")
+                raw = ask(*composition.outline_prompt(self.state, self.request))
+                plan, _ = composition.parse_plan(raw)
+                self.outline = (plan, current)
+                return _answer(composition.describe(plan, self.state))
+            if self.guide["action"] == "repair":
+                review = self.guide["review"]
+                require(self.state.get("pending", {}).get("id") == review["version"] and
+                        self.guide["stamp"] == current, "stale_candidate")
+                focus = self.guide["focus"]
+                self.progress("公開試験を固定し、根拠と式を再照合しています。")
+                raw = ask(*composition.repair_query(review, focus))
+                self.action = composition.corrected(review, raw, focus)
+                if self.action["action"] == "explain":
+                    return _answer(summary("explain", self.action["arguments"]))
+                return self._tool(self.action["action"], self.action["arguments"])
+            require(self.guide["stamp"] == current, "stale_outline")
+            plan = self.guide["plan"]
+            queries, meta = composition.requests(self.state, plan)
+            self.progress("入力項目に基づいて処理を提案します。")
+            formula = composition.read_part(ask(*queries[0]), "formula")
+            cases = {}
+            if "question" not in formula:
+                self.progress("処理案を見せず、原文から検査例を作ります。")
+                cases = composition.read_part(ask(*queries[1]), "examples")
+            self.action = composition.submission(plan, meta, formula, cases)
+            return self._tool(self.action["action"], self.action["arguments"])
+        except Problem as exc:
+            return _answer("項目からの作成を保留しました。\n" + failure(exc.report()))
+        except (RuntimeError, OSError, TimeoutError, ValueError, KeyError, TypeError):
+            return _answer("回答を読み取れませんでした。資料と採用版は手元に残っています。")
+
     def _learn(self, model, retry=None):
         while self.count < 2:
             self.outcome = self.action = None
             system, task = (table_prompt(self.state, self.request, self.table, retry) if self.table
                             else prompt(self.state, self.request, retry))
-            require(len(task.encode("utf-8")) <= 128000, "context_too_large")
+            require(len(task.encode("utf-8")) <= MAX_TASK_BYTES, "context_too_large")
             self.count += 1
             if retry:
                 self.progress("検査結果を受けて一度だけ再提出します。\n" + failure(retry["report"]))
@@ -77,6 +127,7 @@ class StudyAdapter:
             except (RuntimeError, OSError, TimeoutError, ValueError, KeyError):
                 return _answer("設定先の LLM が応答できませんでした。資料と採用版は手元に残っています。")
             try:
+                require(isinstance(response, dict), "invalid_draft")
                 raw = text(response.get("content"), "response", 180000)
                 original = parse_action(raw)
                 action = normalize_submission(original)
@@ -111,11 +162,12 @@ class StudySession(ChatSession):
         self.last_review = None
         self.last_mapping = None
         self.can_adopt = False
+        self.outline = None
 
     def send(self, text, on_progress=None):
         return self.study(text, on_progress=on_progress, save=True)
 
-    def study(self, request, on_progress=None, *, save=False, table=None):
+    def study(self, request, on_progress=None, *, save=False, table=None, guide=None):
         if self.agent.llm.provider is None:
             return "オフラインのため送信・保存しません。/model、/mapping、/reuse など手元の操作を使えます。"
         try:
@@ -123,7 +175,10 @@ class StudySession(ChatSession):
             self.can_adopt = False
             if save:
                 self.domain.source("対話", request, "user")
-            self.agent.llm.begin(request, on_progress, table)
-            return super().send(request, on_progress=on_progress)
+            self.agent.llm.begin(request, on_progress, table, guide)
+            result = super().send(request, on_progress=on_progress)
+            if guide and guide["action"] == "outline":
+                self.outline = self.agent.llm.outline
+            return result
         except Problem as exc:
             return "処理を保留しました。\n" + failure(exc.report())

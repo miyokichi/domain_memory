@@ -31,6 +31,9 @@ FIELD = record({"name": STR, "type": {"type": "string", "enum": ["integer", "num
                 "meaning": STR, "unit": STR, "choices": array({}), "min": {"type": "number"},
                 "max": {"type": "number"}, "optional": {"type": "boolean"}}, ["name", "type", "meaning"])
 MODEL = record({"purpose": STR, "scope": STR, "inputs": array(FIELD), "items": array(FIELD),
+                "result_type": {"type": "string", "enum": ["integer", "number", "text"]},
+                "min_items": {"type": "integer", "minimum": 0, "maximum": 200,
+                              "description": "明細がこの行数に満たなければ保留。明細付きだけで指定可能。"},
                 "concepts": array(record({"field": STR, "relation": STR, "aliases": array(STR),
                                           "distinct": array(STR), "citations": array(record(REF))},
                                          ["field", "relation", "citations"])),

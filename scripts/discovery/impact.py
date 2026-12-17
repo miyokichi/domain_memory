@@ -61,7 +61,10 @@ def difference(old, new):
         for name in sorted(set(prior) | set(after)):
             if prior.get(name) != after.get(name):
                 changes.append({"group": group, "name": name, "before": prior.get(name), "after": after.get(name)})
-    for name in ("purpose", "scope", "sql"):
-        if old[name] != new[name]:
-            changes.append({"group": name, "name": "", "before": old[name], "after": new[name]})
+    for name in ("purpose", "scope", "sql", "result_type"):
+        if old.get(name) != new.get(name):
+            changes.append({"group": name, "name": "", "before": old.get(name), "after": new.get(name)})
+    if old.get("min_items", 0) != new.get("min_items", 0):
+        changes.append({"group": "min_items", "name": "", "before": old.get("min_items", 0),
+                        "after": new.get("min_items", 0)})
     return changes

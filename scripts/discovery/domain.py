@@ -137,15 +137,28 @@ class Domain:
     def __init__(self, db_path):
         self.journal = Journal(db_path)
 
-    def source(self, title, body, kind="document"):
+    @staticmethod
+    def _source_data(state, title, body, kind):
         require(kind in ("document", "user", "relay"), "invalid_source_kind")
         data = {"kind": kind, "title": text(title, "title", 200), "text": text(body, "text", 64000)}
+        risk = suspect(state, data)
+        if risk:
+            data["review_reason"] = risk
+        return data
+
+    def source(self, title, body, kind="document"):
         with self.journal.open() as stream:
-            risk = suspect(stream.state(), data)
-            if risk:
-                data["review_reason"] = risk
+            data = self._source_data(stream.state(), title, body, kind)
             return {"id": stream.append("source", data), "sha256": digest(data), "kind": kind,
-                    **({"pending_revision": risk} if risk else {})}
+                    **({"pending_revision": data["review_reason"]} if "review_reason" in data else {})}
+
+    def preview_message(self, body):
+        """Assemble a prospective chat turn in memory only. Never append this message."""
+        with self.journal.open() as stream:
+            data = self._source_data(stream.state(), "対話", body, "user")
+            key = f"s{len(stream.events)+1}"
+            stream.events[key] = {"id": key, "type": "source", "data": data}
+            return stream.state(for_learner=True)
 
     def scope_revision(self, source, reason, scope):
         with self.journal.open() as stream:

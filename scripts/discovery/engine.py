@@ -63,11 +63,17 @@ def fields(specs, label):
 
 def check_shape(model):
     """The task's concepts and attributes come from the learner, not this program."""
-    obj(model, ("purpose", "scope", "inputs", "rules", "sql"), ("items", "concepts"), "model")
+    obj(model, ("purpose", "scope", "inputs", "rules", "sql"),
+        ("items", "concepts", "min_items", "result_type"), "model")
+    if "result_type" in model:
+        require(model["result_type"] in ("integer", "number", "text"), "wrong_result_type")
     for key in ("purpose", "scope"):
         text(model[key], key, 1200)
     inputs = fields(model["inputs"], "inputs")
     items = fields(model.get("items", []), "items")
+    if "min_items" in model:
+        require(items and type(model["min_items"]) is int and 0 <= model["min_items"] <= 200,
+                "invalid_min_items")
     require(inputs or items, "no_inputs")
     check_concepts(model)
     seen = set()
@@ -115,6 +121,8 @@ def input_problem(model, case):
             return "missing_input", "items"
         if not isinstance(rows, list) or len(rows) > 200:
             return "invalid_items", "items"
+        if len(rows) < model.get("min_items", 0):
+            return "insufficient_items", "items"
         for i, row in enumerate(rows):
             failure = _check_record(model["items"], row, f"items[{i}].")
             if failure:
@@ -206,6 +214,8 @@ def _select(model, case, reverse):
     if out["result"] is None:
         text(out.get("reason"), "reason for hold")
     else:
+        if "result_type" in model:
+            require(_typed(out["result"], model["result_type"]), "wrong_result_type", model["result_type"])
         require(out.get("reason") is None, "reason_only_for_hold")
         out.pop("reason", None)
     return out

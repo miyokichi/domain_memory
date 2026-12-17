@@ -1,8 +1,10 @@
 """Run inside Little Agent's interpreter. Import only its configured model, never its other workspaces."""
+import json
 from pathlib import Path
 import sqlite3
 import sys
 import tempfile
+from urllib.parse import urlsplit
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -15,19 +17,88 @@ from little_agent.factory import build_agent
 from little_agent.mcp.manager import McpManager
 
 from scripts import business
-from scripts.discovery.bridge import StudyAdapter, StudySession
+from scripts.discovery import composition
+from scripts.discovery.bridge import MAX_TASK_BYTES, StudyAdapter, StudySession
 from scripts.discovery.catalog import catalog, catalog_text
 from scripts.discovery.common import Problem, decode, encode, require
 from scripts.discovery.domain import Domain
+from scripts.discovery.learner import prompt
+from scripts.discovery.matching import table_prompt
 from scripts.discovery.materials import receive
 from scripts.discovery.mcp import SERVER, SCHEMAS
 from scripts.discovery.present import changes_text, failure, mapping_text, review_text, show_model, show_state, summary
 
-NOTICE = ("資料と発言は選んだ業務に保存します。通常の送信と /learn で、その業務の資料・対話・モデルを "
-          "little_agent の設定先へ送信します。/match は見出しと採用版（引用・試験含む）を送ります。1送信につき最大2回です。"
-          "送信できる内容だけを登録してください。")
+NOTICE = ("業務内の資料・発言を保存します。通常の送信、学習、項目案、候補作成、式の修正では資料等を設定先に送ります。"
+          "/match は見出しと採用版（引用・試験含む）を送ります。1操作で最大2回。送信前に「送信内容」で確認できます。")
 INTENT = "この資料から、次の案件で使えるように業務を学習してください。不確かな点があれば質問してください。"
+MATCH_INTENT = "この表の列と業務の項目を対応付けてください。"
 LOCAL_NOTICE = "オフライン　外部送信なし。手元の資料登録・モデル確認・表の試算を利用できます。"
+
+
+def preview_request(domain, draft):
+    """Show the first inference request as of now. No provider, message or other side effect."""
+    body = draft.strip() or "/learn"
+    action, _, argument = body.partition(" ")
+    if action == "/match":
+        selection = business.table_selection(argument.split())
+        return table_prompt(domain.inspect(table=selection[0]), MATCH_INTENT, selection)
+    if action == "/learn":
+        return prompt(domain.inspect(for_learner=True), argument.strip() or INTENT)
+    require(not action.startswith("/"), "usage", "通常の発言、/learn または /match の内容を確認できます")
+    return prompt(domain.preview_message(body), body)
+
+
+def compose_args(session, argument):
+    if argument:
+        plan, _ = composition.parse_plan(argument)
+        return plan, composition.stamp(session.domain.inspect(for_learner=True))
+    require(session.outline, "usage", "先に /outline で項目を確認してください")
+    return session.outline
+
+
+def destination(session):
+    if session.agent.llm.provider is None:
+        return "オフライン。現在は送信できません。"
+    config = session.agent.config
+    try:
+        hostname = urlsplit(config.openai_base_url or "").hostname
+    except ValueError:
+        hostname = None
+    return f"設定先　{hostname or 'little_agent の設定を確認'}　モデル　{config.model}"
+
+
+def outgoing(session, draft):
+    command, _, argument = draft.strip().partition(" ")
+    special = command in ("/outline", "/compose")
+    if command == "/repair":
+        version, _, focus = argument.strip().partition(" ")
+        require(version, "usage", "/repair p番号 [引用にある見直し箇所]")
+        instructions, task = composition.repair_query(session.domain.review(version), focus)
+    elif command == "/outline":
+        state = session.domain.inspect(for_learner=True)
+        instructions, task = composition.outline_prompt(state, argument.strip() or INTENT)
+    elif command == "/compose":
+        state = session.domain.inspect(for_learner=True)
+        plan, key = compose_args(session, argument.strip())
+        require(key == composition.stamp(state), "stale_outline")
+        requests, _ = composition.requests(state, plan)
+        instructions = "\n\n".join(t[0] for t in requests)
+        task = requests[0][1]
+    else:
+        instructions, task = preview_request(session.domain, draft)
+    size = len(task.encode("utf-8"))
+    header = ["送信前の確認　まだ送信・保存していません。", destination(session),
+              f"最初の依頼データ　{size:,} バイト（上限 {MAX_TASK_BYTES:,}）"]
+    if size > MAX_TASK_BYTES:
+        header.append("上限を超えています。資料を絞ってください。")
+    budget = ("項目案は1回。候補作成では同じ入力で式と検査例を別々に依頼し、最大2回送ります。" if special else
+              "検査失敗時は候補とエラーを付けて1回まで再提出します。/match の再提出はエラー名のみ追加します。")
+    if command == "/repair":
+        budget = "式の修正には不一致の候補の式、引用、試験と検査結果を1回だけ送ります。"
+    header += ["空の入力欄では /learn の内容を表示します。資料の追加・変更後は再確認してください。", budget,
+               "送信対象の依頼データ", json.dumps(decode(task), ensure_ascii=False, indent=2),
+               "処理の指示", instructions]
+    return "\n\n".join(header)
 
 
 def commands(workspace):
@@ -76,6 +147,29 @@ def commands(workspace):
         session.can_adopt = False
         return summary("propose_model", result)
 
+    def note(session, arg):
+        record = session.domain.source("担当者の回答", arg, "user")
+        session.last_review = None
+        session.can_adopt = False
+        return f"担当者の回答を {record['id']} に登録しました。まだ送信していません。"
+
+    def outline(session, arg):
+        return session.study(arg or INTENT, guide={"action": "outline"})
+
+    def compose(session, arg):
+        plan, key = compose_args(session, arg)
+        return session.study("確認した項目から候補を作ってください。",
+                             guide={"action": "compose", "plan": plan, "stamp": key})
+
+    def repair(session, arg):
+        version, _, focus = arg.partition(" ")
+        require(version, "usage", "/repair p番号 [引用にある見直し箇所]")
+        review = session.domain.review(version)
+        composition.repair_query(review, focus)
+        key = composition.stamp(session.domain.inspect(for_learner=True))
+        return session.study("検査に失敗した計算式を修正してください。",
+                             guide={"action": "repair", "review": review, "focus": focus, "stamp": key})
+
     def mapping(session, arg):
         session.last_mapping = None
         info = session.domain.review_mapping(arg)
@@ -83,8 +177,7 @@ def commands(workspace):
         return mapping_text(info)
 
     def match(session, arg):
-        return session.study("この表の列と業務の項目を対応付けてください。",
-                             table=business.table_selection(arg.split()))
+        return session.study(MATCH_INTENT, table=business.table_selection(arg.split()))
 
     def suggest(session, arg):
         session.last_mapping = None
@@ -152,6 +245,11 @@ def commands(workspace):
             version=active["id"], source=parts[0], reuse=parts[1]))
 
     local("source", "資料を追加　/source ファイルパス", source)
+    local("preview", "送信内容を確認　/preview [発言、/learn、/match、/outline、/compose]", outgoing)
+    local("note", "担当者の回答を手元に追加　/note 回答内容", note)
+    local("outline", "初版の入力項目の提案を依頼　/outline [目的]", outline)
+    local("compose", "確認した項目から初版の式と検査例を別々に作成　/compose [項目案JSON]", compose)
+    local("repair", "検査失敗時に式だけの見直しを依頼　/repair p番号 [引用にある見直し箇所]", repair)
     local("learn", "登録済み資料で学習を依頼　/learn [目的]", lambda s, a: s.study(a or INTENT))
     local("state", "登録資料、質問、採用版を表示", lambda s, a: show_state(s.domain.inspect()))
     local("model", "採用済みの業務モデルと根拠を表示", lambda s, a: show_model(s.domain.inspect()))

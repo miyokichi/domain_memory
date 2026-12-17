@@ -24,7 +24,7 @@ class Recorded:
         assert [m.role for m in messages] == ["system", "user"]
         assert "未知の業務" in messages[0].content
         task = decode(messages[1].content)
-        assert "state" in task and "request" in task
+        assert ("request" in task and ("state" in task or "sources" in task)) or "failures" in task
         self.prompts.append(task)
         return {"content": self.queue.pop(0), "tool_calls": []}
 
@@ -112,6 +112,24 @@ class HostTest(unittest.TestCase):
         self.assertFalse(self.ctx.registry.custom)
         self.assertNotIn("add_directory", self.ctx.registry.builtins)
 
+    def test_preview_is_read_only_and_matches_provider_first_request(self):
+        from scripts.discovery.host import preview_request
+        dm = self.host.domain
+        dm.source("合成", "得点は本数の2倍")
+        body = "この手順を覚えてください"
+        before = dm.history()["head"]
+        preview = self.local("/preview " + body)
+        self.assertIn("example.invalid", preview)
+        self.assertIn("得点は本数の2倍", preview)
+        self.assertIn(body, preview)
+        self.assertNotIn("openai_api_key", preview)
+        request = decode(preview_request(dm, body)[1])
+        self.assertEqual(before, dm.history()["head"])
+        self.assertFalse(self.provider.prompts)
+        self.provider.queue = ['{"action":"explain","arguments":{"message":"計画中"}}']
+        self.ctx.session.send(body)
+        self.assertEqual(self.provider.prompts, [request])
+
     def test_correct_failed_public_expectation_in_host(self):
         dm = self.host.domain
         note = "得点は本数の2倍"
@@ -142,6 +160,10 @@ class HostTest(unittest.TestCase):
         args = dict(version="p11", source=key, key="番号",
                     columns={"attendance": "当日", "tags": "札", "shelf": "棚"})
         self.provider.queue = [encode({"action": "run_table", "arguments": args})] * 2
+        preview = self.local("/preview /match " + key)
+        self.assertIn("当日", preview)
+        self.assertNotIn("private-01", preview)
+        self.assertFalse(self.provider.prompts)
         self.assertIn("duplicate_table_key", self.local("/match " + key))
         for data in self.provider.prompts:
             self.assertEqual(data["state"]["table"]["headers"], ["番号", "当日", "棚", "札"])
@@ -222,6 +244,76 @@ class HostTest(unittest.TestCase):
         self.assertIn("形式", result)
         self.assertEqual(len(self.provider.prompts), 2)
         self.assertNotIn("pending", self.host.domain.inspect())
+
+    def test_guided_setup_keeps_formula_private_from_case_writer_and_uses_mcp(self):
+        dm = self.host.domain
+        dm.source("合成", "配点は1本あたり2点。係数の訂正は責任者に確認してください。")
+        plan = dict(purpose="旗の得点", result="integer", table="job",
+                    fields=[dict(label="本数", type="integer", min=0)])
+        formula = dict(expression="col1 * 3", scope="旗", claim="回答で1本3点に更新")
+        cases = dict(examples=[dict(input=dict(col1=n), calculation=f"{n}本を3倍", result=n*3) for n in (2, 4, 5)])
+        self.provider.queue = [encode(plan)]
+        self.assertIn("業務の項目案", self.local("/outline 旗の得点を求めたい"))
+        self.assertIn("/note", self.local("/compose"))
+        self.assertEqual(len(self.provider.prompts), 1)
+        self.assertIn("まだ送信していません", self.local("/note 最新の配点は1本3点です。"))
+        self.assertIn("資料または質問が変わりました", self.local("/compose"))
+        self.provider.queue = [encode(plan), encode(formula), encode(cases)]
+        self.assertIn("業務の項目案", self.local("/outline"))
+        self.assertIn("最大2回", self.local("/preview /compose"))
+        self.assertIn("自己検査を通過", self.local("/compose"))
+        self.assertEqual(len(self.provider.prompts), 4)
+        self.assertFalse(self.provider.queue)
+        self.assertEqual(self.provider.prompts[-1], self.provider.prompts[-2])
+        self.assertNotIn("col1 * 3", encode(self.provider.prompts[-1]))
+        self.assertEqual(len(dm.review()["arguments"]["model"]["rules"][0]["citations"]), 2)
+        self.assertIsNone(dm.inspect()["active"])
+        self.assertFalse(dm.review()["independent"]["ready"])
+        self.local("/review")
+        result = self.local('/test {"input":{"col1":7},"expected":21}')
+        self.assertIn("手元の試算に採用しました", self.local(result.splitlines()[-1]))
+        self.assertIn("初版専用", self.local("/outline"))
+
+    def test_guided_missing_definition_goes_back_to_the_operator(self):
+        dm = self.host.domain
+        dm.source("合成", "点数は確定した本数から計算する。")
+        plan = encode(dict(purpose="点数", result="integer", table="job",
+                           fields=[dict(label="本数", type="integer")]))
+        self.provider.queue = [encode({"question": "1本の配点はいくつですか"})]
+        self.assertIn("確認したい点", self.local("/compose " + plan))
+        self.assertIsNone(dm.inspect().get("pending"))
+        self.assertIn("/note", self.local("/compose " + plan))
+        self.assertEqual(len(self.provider.prompts), 1)
+        self.local("/note 1本あたり3点です")
+        self.provider.queue = [encode(dict(expression="col1 * 3", scope="全員", claim="3倍")),
+                               encode(dict(examples=[dict(input={"col1": i}, result=3*i) for i in (1, 2, 3)]))]
+        self.assertIn("自己検査を通過", self.local("/compose " + plan))
+        self.assertEqual(dm.review()["arguments"]["answers"][0]["question"], "q2")
+        self.assertEqual(len(self.provider.prompts), 3)
+
+    def test_correct_formula_keeps_expected_values_and_uses_only_cited_feedback(self):
+        dm = self.host.domain
+        dm.source("合成", "個数の3倍。最後に1点を加える。")
+        plan = encode(dict(purpose="総得点", result="integer", table="job", fields=[dict(label="個数", type="integer")]))
+        self.provider.queue = [encode(dict(expression="col1*3", claim="3倍の後1点を加算", scope="全体")),
+                               encode({"examples": [dict(input={"col1": i}, result=i*3+1) for i in (1, 2)]})]
+        self.assertIn("検査に失敗", self.local("/compose " + plan))
+        initial = dm.review()
+        self.assertIn("/repair p2", self.local("/review"))
+        self.assertIn("引用", self.local("/repair p2 最後に2点を加える"))
+        query = "/repair p2 最後に1点を加える。"
+        self.assertIn("失敗", self.local("/preview " + query))
+        self.assertEqual(len(self.provider.prompts), 2)
+        self.provider.queue = [encode({"sql": "SELECT col1*3+1 AS result, 'r' AS basis FROM job"})]
+        self.assertIn("自己検査を通過", self.local(query))
+        self.assertEqual(len(self.provider.prompts), 3)
+        fixed = dm.review()
+        self.assertEqual(fixed["arguments"]["tests"], initial["arguments"]["tests"])
+        self.assertNotEqual(fixed["version"], initial["version"])
+        self.assertNotIn("independent", self.provider.prompts[-1])
+        self.assertFalse(dm.inspect()["active"])
+        self.assertIn("状況が変わりました", self.local(query))
+        self.assertEqual(len(self.provider.prompts), 3)
 
     def test_history_collection(self):
         example = story("proof")

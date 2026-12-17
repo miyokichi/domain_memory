@@ -97,7 +97,7 @@ def choose_project(directory, parent=None):
 
 def window(root, worker, name):
     from little_agent.gui import ChatWindow
-    from .host import LOCAL_NOTICE, NOTICE
+    from .host import LOCAL_NOTICE, NOTICE, outgoing
 
     class BusinessWindow(ChatWindow):
         def __init__(self):
@@ -112,7 +112,8 @@ def window(root, worker, name):
             extra = ttk.Frame(self.agent_box.master)
             extra.grid(row=0, column=1, columnspan=2, sticky="e")
             for label, handler in (("業務を選ぶ", self.switch), ("変更の影響", lambda: self.submit("/impact")),
-                                   ("列の確認", self.mapping), ("表から試算", self.table)):
+                                   ("列の確認", self.mapping), ("表から試算", self.table),
+                                   ("項目から作る", self.draft), ("送信内容", self.preview)):
                 button = ttk.Button(extra, text=label, command=handler, state="disabled")
                 button.pack(side="left", padx=(8, 0))
                 self.shortcuts[label] = button
@@ -193,6 +194,43 @@ def window(root, worker, name):
             ttk.Button(actions, text="戻って修正", command=adjust).pack(side="left", padx=8)
             ttk.Button(actions, text="対応を確認して試算", command=accept).pack(side="right")
             win.bind("<Escape>", lambda _: win.destroy())
+
+        def draft(self):
+            from .outline_form import OutlineForm
+            try:
+                return OutlineForm(root, self.context.session, self.submit, self.preview)
+            except Problem as exc:
+                self.append("error", failure(exc.report()))
+            except (OSError, sqlite3.Error) as exc:
+                self.append("error", str(exc))
+
+        def preview(self, command=None, parent=None):
+            from tkinter.scrolledtext import ScrolledText
+            try:
+                draft = command if command else self.input.get("1.0", "end-1c")
+                content = outgoing(self.context.session, draft)
+            except Problem as exc:
+                self.append("error", failure(exc.report()))
+                return
+            except (OSError, sqlite3.Error) as exc:
+                self.append("error", str(exc))
+                return
+            win = tk.Toplevel(parent or root)
+            win.title("送信内容 — " + self.name)
+            win.transient(parent or root)
+            panel = ScrolledText(win, width=84, height=28, padx=16, pady=12, wrap="word", font="TkTextFont")
+            panel.insert("1.0", content)
+            panel.configure(state="disabled")
+            panel.pack(fill="both", expand=True)
+            def back():
+                win.destroy()
+                if parent and parent.winfo_exists():
+                    parent.grab_set()
+            ttk.Button(win, text="入力欄に戻る", command=back).pack(pady=10)
+            win.bind("<Escape>", lambda _: back())
+            win.protocol("WM_DELETE_WINDOW", back)
+            win.grab_set()
+            return panel
 
         def table(self, previous=None):
             from .table_form import TableForm

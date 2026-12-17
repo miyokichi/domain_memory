@@ -30,6 +30,8 @@ source は資料id、quote はその本文からそのまま連続した文字�
 "tests":[{"id":"識別名","input":{"列名":値},"expect":{"result":正解,"basis":"r1"}}]}
 ・列名、規則id、試験idは英小文字で始まる英小文字・数字・_ のみ。列名は意味のある名前を自分で決める。
 ・inputs は1件分の job 表の列定義。複数明細があるときだけ model.items に同形式の列定義を置き、items 表を集計する。その場合 input.items は明細の配列。items だけなら inputs は []。
+・必要な明細行数を model.min_items に指定できる。明細0行での扱いが不明なら1として、0行で結果を出さない。0行を計算するならその根拠と試験も示す。
+・主結果の型が決まっている場合は model.result_type に integer、number、text を指定できる。改訂でも型と必要な明細行数を維持する。
 ・type は integer, number, text, date(YYYY-MM-DD), boolean(入力は真偽値、SQLは1/0)。name,type,meaning 必須。unit,choices(許される値リスト),min,max,optional は任意。欠損・型違い・未知の列・範囲外は自動保留。条件次第で不要な項目のみ optional:true とし、NULL の意味を SQL で処理する。推測した既定値は使わない。
 ・SQLite の SELECT または WITH ... SELECT 1文のみ。読み取り専用。プレースホルダー、DML、二重引用符は禁止。文字列は単一引用符。列名は必要なら [列名]。使える関数は abs avg ceil ceiling coalesce count floor ifnull iif instr length lower ltrim max min mod nullif replace round rtrim sign substr substring sum total trim typeof upper row_number rank dense_rank lag lead。整数同士の除算は整数。曖昧な順序に依存しない。
 ・採用版の一箇所だけの改訂は、ほかの分岐を維持するため model.sql に {"before":"現行SQL中で1回だけ現れる連続した文字列","after":"置換後の文字列"} を推奨。ほかの欄、根拠、試験は省略できない。サーバーが全文に展開して再検査する。
