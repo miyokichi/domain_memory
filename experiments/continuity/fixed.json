@@ -1,0 +1,41 @@
+{
+  "tasks": {
+    "d": {
+      "paper": "0f3d8d7388ae5c447bdf60a2a85428c6adcb3ddee79f438e95d7c9622dc44014",
+      "forecasts": "b12276763fe9ee49fe93fd541ca435515267b8285e58dae230ae8f5a57316cae",
+      "lesson": "707988325d8935d4402ee61ca6b4a577c78d3b4803ceee73d1e8f908f60ce5da",
+      "transfer": "f6f7a9b00ce402ce93ed521dd0f21931740bae1f64c211ee202ea8ccf4f5e5f4",
+      "predictions": "1bf9256de19f7e4f3d9198888a7e4e980fe685f9ae3771281ba644bbaeb203de"
+    },
+    "e": {
+      "paper": "462331d5749f437888f872ed10e7f50e6eb4726f8503262b95bc8027b9cb6534",
+      "forecasts": "01f1f71bce51494f4bac17cd2f8e0d19e80d5d2ad2affcc84275d4a8dff4eaa9",
+      "lesson": "d18da029a3ed816fc6c605affab59a1e5bed328e4e5715f8d18cac3c1fe3c211",
+      "transfer": "35bd7444a6ef74547ea464f9e5f380dc438df62ccc3a67762b365d92aee58b55",
+      "predictions": "61291b0bc6a5e8e9a362ef4cc7ef248baacec61afa5b00d59db86670a9a1c8fd"
+    },
+    "f": {
+      "paper": "884a69c1e7371367653f43390afa633b900fd3e3a687c25a267c675066cb1aa4",
+      "forecasts": "564e188030e319e16628e630646ce349d04ef6284607e241e08c1427b5f0417d",
+      "lesson": "d99dbb2048cee288c2b164f5c82cc0b08f947b4e70e8ee75516fa71b6319ce87",
+      "transfer": "9a8f193c62a2c52066a7071e78acabb12abe67d724d167f11307b63849c79bdd",
+      "predictions": "fdd29f4ee3c1c20b3af8c23f48af3c4691edb380cba11bacfc6d7d746d5d11b6"
+    },
+    "i": {
+      "paper": "26671857c4cdef0b82f38429977519c9862c979b933a875fbfcb7af68c6a774d",
+      "forecasts": "8b1e6b287a9d8fc85461dc13c5ed83aae83a05bcfacbcc0083ee24cadfa66cd3",
+      "lesson": "90f0cc06b892910340ceec5ab19feee6aa0f6ac949202d10cf3de69646e6a9f2",
+      "transfer": "d30401cb8e03834726d4325cdf36a728229754e137f4bb3d83c1ca4fc1a880cb",
+      "predictions": "3aa0e8d9fb7ccd13068b974063f272bf8f98c80ac6589dfc02c09e12e3e6fd66"
+    },
+    "j": {
+      "paper": "d880d8f4680c79097c065b5693d6fcfb17e29e7a830f572dd3df898186e4a3e8",
+      "forecasts": "45cdfe53c88de4d25282bb05dda1dbb229de7c9b3be52686ba3fffc60f63d0be",
+      "lesson": "b336630908ffe9d910cde4a8097727d391a06899a74dc31b76b41c671a660acb",
+      "transfer": "0c547b9d8c8e316d1ddf719d478f32e695ce3266fcd12c45ac5531309cf6b45f",
+      "predictions": "b76ead70c3f93846e4755c6a6a0ac073e25d0918d45b4618c90e557155feb43c"
+    }
+  },
+  "formation": "b5f17f14459e5353ee7c329ed230605bd761d4f1b2920e5d51672d4b20e26390",
+  "unresolved": "dfbd102ce6c9cdf8ea9ca46083390bb4f7afd016a71becedf161b09dcf5e37c2"
+}

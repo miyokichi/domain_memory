@@ -1,0 +1,474 @@
+{
+  "material": {
+    "title": "朝の朗読会",
+    "goal": "各伝票に必要な箱数を整数で求める",
+    "manual": "朗読カードの対象数を1箱7枚で梱包します。対象数は0以上の整数で、空欄は保留。1枚でも余ればもう1箱に入れます。最後に予備として必ず1箱を足します。対象数が0でも予備を足します。原票には依頼数と引取数があり、どちらを対象数にするかは責任者に確認してください。"
+  },
+  "steps": {
+    "draft": {
+      "plan": {
+        "purpose": "各伝票に必要な箱数を整数で求める",
+        "result": "integer",
+        "table": "job",
+        "fields": [
+          {
+            "label": "対象数",
+            "type": "integer",
+            "min": 0
+          }
+        ]
+      },
+      "calls": [
+        {
+          "stage": "outline",
+          "input_sha256": "17eb6893644d99276eca03a9638863fdf742d03402a362125bb8ea19b463e48e",
+          "input_tokens": 364,
+          "sampled_tokens": 44,
+          "seconds": 8.834
+        }
+      ]
+    },
+    "reply": {
+      "plan": {
+        "purpose": "各伝票に必要な箱数を整数で求める",
+        "result": "integer",
+        "table": "job",
+        "fields": [
+          {
+            "label": "対象数",
+            "type": "integer",
+            "min": 0
+          }
+        ]
+      },
+      "calls": [
+        {
+          "stage": "outline",
+          "input_sha256": "32c0ff447dbfd1c0e0eaa3d3947024cbcce11b08d4a855c49c9d8f2133632531",
+          "input_tokens": 406,
+          "sampled_tokens": 44,
+          "seconds": 14.854
+        }
+      ]
+    },
+    "compose": {
+      "plan": {
+        "purpose": "各伝票に必要な箱数を整数で求める",
+        "result": "integer",
+        "table": "job",
+        "fields": [
+          {
+            "label": "依頼数",
+            "type": "integer",
+            "min": 0,
+            "unit": "枚"
+          }
+        ]
+      },
+      "assisted": true,
+      "calls": [
+        {
+          "stage": "formula",
+          "input_sha256": "9dafbe15f7870edd3045005ead11726999f551d35b4629b1a8ca826d22592371",
+          "input_tokens": 472,
+          "sampled_tokens": 109,
+          "seconds": 15.632
+        },
+        {
+          "stage": "examples",
+          "input_sha256": "9dafbe15f7870edd3045005ead11726999f551d35b4629b1a8ca826d22592371",
+          "input_tokens": 421,
+          "sampled_tokens": 149,
+          "seconds": 34.929
+        }
+      ],
+      "error": "unexpected_keys:calcation"
+    },
+    "recheck": {
+      "plan": {
+        "purpose": "各伝票に必要な箱数を整数で求める",
+        "result": "integer",
+        "table": "job",
+        "fields": [
+          {
+            "label": "依頼数",
+            "type": "integer",
+            "min": 0,
+            "unit": "枚"
+          }
+        ]
+      },
+      "assisted": true,
+      "arguments": {
+        "answers": [],
+        "base": "new",
+        "model": {
+          "inputs": [
+            {
+              "meaning": "依頼数",
+              "min": 0,
+              "name": "col1",
+              "type": "integer",
+              "unit": "枚"
+            }
+          ],
+          "purpose": "各伝票に必要な箱数を整数で求める",
+          "rules": [
+            {
+              "citations": [
+                {
+                  "quote": "朗読カードの対象数を1箱7枚で梱包します。対象数は0以上の整数で、空欄は保留。1枚でも余ればもう1箱に入れます。最後に予備として必ず1箱を足します。対象数が0でも予備を足します。原票には依頼数と引取数があり、どちらを対象数にするかは責任者に確認してください。",
+                  "source": "s1"
+                },
+                {
+                  "quote": "対象数は依頼数を使ってください。もう一つの欄で代用してはいけません。",
+                  "source": "s2"
+                }
+              ],
+              "claim": "対象数を依頼数を使用し、1箱7枚で梱包。余る場合はもう1箱を追加。対象数が0でも予備を足す。",
+              "id": "r"
+            }
+          ],
+          "scope": "各伝票に必要な箱数を整数で求める",
+          "sql": "SELECT CASE WHEN (col1 % 7) > 0 THEN (col1 / 7) + 1 ELSE (col1 / 7) END AS result, 'r' AS basis FROM job"
+        },
+        "reason": "確認した項目から作成。対象数を依頼数を使用し、1箱7枚で梱包。余る場合はもう1箱を追加。対象数が0でも予備を足す。",
+        "tests": [
+          {
+            "expect": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t1",
+            "input": {
+              "col1": 5
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t2",
+            "input": {
+              "col1": 7
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 1
+            },
+            "id": "t3",
+            "input": {
+              "col1": 0
+            }
+          }
+        ]
+      },
+      "report": {
+        "evidence": [
+          "s1",
+          "s2"
+        ],
+        "failures": [
+          {
+            "actual": {
+              "basis": "r",
+              "result": 1
+            },
+            "expected": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t1"
+          },
+          {
+            "actual": {
+              "basis": "r",
+              "result": 1
+            },
+            "expected": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t2"
+          },
+          {
+            "actual": {
+              "basis": "r",
+              "result": 0
+            },
+            "expected": {
+              "basis": "r",
+              "result": 1
+            },
+            "id": "t3"
+          }
+        ],
+        "new": 3,
+        "passed": false,
+        "replaced": {},
+        "replayed": 0
+      },
+      "calls": [
+        {
+          "stage": "formula",
+          "input_sha256": "9dafbe15f7870edd3045005ead11726999f551d35b4629b1a8ca826d22592371",
+          "input_tokens": 472,
+          "sampled_tokens": 109,
+          "seconds": 14.824
+        },
+        {
+          "stage": "examples",
+          "input_sha256": "9dafbe15f7870edd3045005ead11726999f551d35b4629b1a8ca826d22592371",
+          "input_tokens": 421,
+          "sampled_tokens": 149,
+          "seconds": 17.299
+        }
+      ]
+    },
+    "corrected": {
+      "plan": {
+        "purpose": "各伝票に必要な箱数を整数で求める",
+        "result": "integer",
+        "table": "job",
+        "fields": [
+          {
+            "label": "依頼数",
+            "type": "integer",
+            "min": 0,
+            "unit": "枚"
+          }
+        ]
+      },
+      "assisted": true,
+      "arguments": {
+        "answers": [],
+        "base": "new",
+        "model": {
+          "inputs": [
+            {
+              "meaning": "依頼数",
+              "min": 0,
+              "name": "col1",
+              "type": "integer",
+              "unit": "枚"
+            }
+          ],
+          "purpose": "各伝票に必要な箱数を整数で求める",
+          "rules": [
+            {
+              "citations": [
+                {
+                  "quote": "朗読カードの対象数を1箱7枚で梱包します。対象数は0以上の整数で、空欄は保留。1枚でも余ればもう1箱に入れます。最後に予備として必ず1箱を足します。対象数が0でも予備を足します。原票には依頼数と引取数があり、どちらを対象数にするかは責任者に確認してください。",
+                  "source": "s1"
+                },
+                {
+                  "quote": "対象数は依頼数を使ってください。もう一つの欄で代用してはいけません。",
+                  "source": "s2"
+                }
+              ],
+              "claim": "対象数を依頼数を使用し、1箱7枚で梱包。余る場合はもう1箱を追加。対象数が0でも予備を足す。",
+              "id": "r"
+            }
+          ],
+          "scope": "各伝票に必要な箱数を整数で求める",
+          "sql": "SELECT CASE WHEN (col1 % 7) > 0 THEN (col1 / 7) + 2 ELSE (col1 / 7) END AS result, 'r' AS basis FROM job"
+        },
+        "reason": "候補 p3 の試験不一致を受け、入力と正解を維持して式を修正。確認箇所「最後に予備として必ず1箱を足します。」",
+        "tests": [
+          {
+            "expect": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t1",
+            "input": {
+              "col1": 5
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t2",
+            "input": {
+              "col1": 7
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 1
+            },
+            "id": "t3",
+            "input": {
+              "col1": 0
+            }
+          }
+        ]
+      },
+      "report": {
+        "evidence": [
+          "s1",
+          "s2"
+        ],
+        "failures": [
+          {
+            "actual": {
+              "basis": "r",
+              "result": 1
+            },
+            "expected": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t2"
+          },
+          {
+            "actual": {
+              "basis": "r",
+              "result": 0
+            },
+            "expected": {
+              "basis": "r",
+              "result": 1
+            },
+            "id": "t3"
+          }
+        ],
+        "new": 3,
+        "passed": false,
+        "replaced": {},
+        "replayed": 0
+      },
+      "calls": [
+        {
+          "stage": "repair",
+          "input_sha256": "5ad76dc9e5bed945a2941eadcc36518ea685b3a47f249b818b5138b31287ac8c",
+          "input_tokens": 659,
+          "sampled_tokens": 48,
+          "seconds": 12.062
+        }
+      ]
+    },
+    "assisted": {
+      "arguments": {
+        "answers": [],
+        "base": "new",
+        "model": {
+          "inputs": [
+            {
+              "meaning": "依頼数",
+              "min": 0,
+              "name": "col1",
+              "type": "integer",
+              "unit": "枚"
+            }
+          ],
+          "purpose": "各伝票に必要な箱数を整数で求める",
+          "rules": [
+            {
+              "citations": [
+                {
+                  "quote": "朗読カードの対象数を1箱7枚で梱包します。対象数は0以上の整数で、空欄は保留。1枚でも余ればもう1箱に入れます。最後に予備として必ず1箱を足します。対象数が0でも予備を足します。原票には依頼数と引取数があり、どちらを対象数にするかは責任者に確認してください。",
+                  "source": "s1"
+                },
+                {
+                  "quote": "対象数は依頼数を使ってください。もう一つの欄で代用してはいけません。",
+                  "source": "s2"
+                }
+              ],
+              "claim": "依頼数を7枚ずつで箱に分け、端数があれば1箱足す。依頼0枚を含む全件で、さらに予備1箱を足す。",
+              "id": "r"
+            }
+          ],
+          "scope": "各伝票に必要な箱数を整数で求める",
+          "sql": "SELECT col1 / 7 + CASE WHEN col1 % 7 > 0 THEN 1 ELSE 0 END + 1 AS result, 'r' AS basis FROM job"
+        },
+        "reason": "合成資料と回答を照合。0枚と7枚でも予備が必要。試験は固定。",
+        "tests": [
+          {
+            "expect": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t1",
+            "input": {
+              "col1": 5
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t2",
+            "input": {
+              "col1": 7
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 1
+            },
+            "id": "t3",
+            "input": {
+              "col1": 0
+            }
+          }
+        ]
+      },
+      "edit": {
+        "reason": "合成資料と回答を照合。0枚と7枚でも予備が必要。試験は固定。",
+        "sql": "SELECT col1 / 7 + CASE WHEN col1 % 7 > 0 THEN 1 ELSE 0 END + 1 AS result, 'r' AS basis FROM job",
+        "claim": "依頼数を7枚ずつで箱に分け、端数があれば1箱足す。依頼0枚を含む全件で、さらに予備1箱を足す。"
+      },
+      "before": "p4"
+    }
+  },
+  "answer": "対象数は依頼数を使ってください。もう一つの欄で代用してはいけません。",
+  "approval": {
+    "active": "26315634e1a780e20074c2fbdc45c0a913f000fc9dde3ce19466b39d2175145e",
+    "examples": [
+      {
+        "input": {
+          "col1": 6
+        },
+        "expected": 2
+      },
+      {
+        "input": {
+          "col1": 8
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "col1": 14
+        },
+        "expected": 3
+      },
+      {
+        "input": {
+          "col1": 16
+        },
+        "expected": 4
+      },
+      {
+        "input": {
+          "col1": -2
+        },
+        "expected": null
+      },
+      {
+        "input": {},
+        "expected": null
+      }
+    ],
+    "stage": "assisted"
+  }
+}

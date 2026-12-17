@@ -1,0 +1,254 @@
+{
+  "a": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": 38
+        },
+        {
+          "key": "T02",
+          "result": 20
+        },
+        {
+          "key": "T03",
+          "result": 47
+        },
+        {
+          "key": "T04",
+          "result": 39
+        },
+        {
+          "key": "T05",
+          "result": 8
+        },
+        {
+          "key": "T06",
+          "result": 26
+        },
+        {
+          "key": "T07",
+          "result": 2
+        },
+        {
+          "key": "T08",
+          "result": 49
+        },
+        {
+          "key": "T09",
+          "result": 6
+        },
+        {
+          "key": "T10",
+          "result": 41
+        },
+        {
+          "key": "T11",
+          "result": 47
+        },
+        {
+          "key": "T12",
+          "result": 44
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 293,
+        "sampled_tokens": 134,
+        "seconds": 23.333
+      }
+    ]
+  },
+  "b": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": 5
+        },
+        {
+          "key": "T02",
+          "result": 8
+        },
+        {
+          "key": "T03",
+          "result": 11
+        },
+        {
+          "key": "T04",
+          "result": 14
+        },
+        {
+          "key": "T05",
+          "result": 20
+        },
+        {
+          "key": "T06",
+          "result": 31
+        },
+        {
+          "key": "T07",
+          "result": 44
+        },
+        {
+          "key": "T08",
+          "result": 68
+        },
+        {
+          "key": "T09",
+          "result": 185
+        },
+        {
+          "key": "T10",
+          "result": null
+        },
+        {
+          "key": "T11",
+          "result": null
+        },
+        {
+          "key": "T12",
+          "result": null
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 495,
+        "sampled_tokens": 133,
+        "seconds": 24.982
+      }
+    ]
+  },
+  "m": {
+    "result": {
+      "error": "invalid_text",
+      "predictions": [
+        {
+          "key": "T01",
+          "result": 5,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            2
+          ]
+        },
+        {
+          "key": "T02",
+          "result": 8,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            3
+          ]
+        },
+        {
+          "key": "T03",
+          "result": 11,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            4
+          ]
+        },
+        {
+          "key": "T04",
+          "result": 14,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            5
+          ]
+        },
+        {
+          "key": "T05",
+          "result": 20,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            6
+          ]
+        },
+        {
+          "key": "T06",
+          "result": 29,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            7
+          ]
+        },
+        {
+          "key": "T07",
+          "result": 44,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            8
+          ]
+        },
+        {
+          "key": "T08",
+          "result": 68,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            9
+          ]
+        },
+        {
+          "key": "T09",
+          "result": 185,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            10
+          ]
+        },
+        {
+          "key": "T10",
+          "result": null,
+          "status": "held",
+          "reason": "missing_input",
+          "rows": [
+            11
+          ]
+        },
+        {
+          "key": "T11",
+          "result": null,
+          "status": "held",
+          "reason": "out_of_scope",
+          "rows": [
+            12
+          ]
+        },
+        {
+          "key": "T12",
+          "result": null,
+          "status": "held",
+          "reason": "out_of_scope",
+          "rows": [
+            13
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 966,
+        "sampled_tokens": 52,
+        "seconds": 24.636,
+        "action": "run_table",
+        "error": "invalid_text"
+      },
+      {
+        "input_tokens": 977,
+        "sampled_tokens": 52,
+        "seconds": 25.564,
+        "action": "run_table"
+      }
+    ]
+  }
+}

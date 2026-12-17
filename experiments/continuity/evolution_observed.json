@@ -1,0 +1,32 @@
+[
+  [
+    {
+      "task_sha256": "64c189473b1161cba9c4c0fc87c45399284b933cc4b87db451644dafab543525",
+      "response": {
+        "claim": "変更前後の名称を明記。特典付き入場で過去の世界の場合、『月の回廊』に変更。",
+        "before": "'時の迷宫（特典付き）'",
+        "after": "'月の回廊（特典付き）'",
+        "expected": "月の回廊"
+      },
+      "usage": {
+        "input_tokens": 724,
+        "sampled_tokens": 77,
+        "seconds": 14.943
+      }
+    },
+    {
+      "task_sha256": "c330422425a02ff3c3126492929230072eae4681b88204e37940984d40708e89",
+      "response": {
+        "claim": "変更前後の名称を明記。特典付き入場で過去の世界の場合、『月の回廊』に変更。",
+        "before": "'時の迷宫（特典付き）'",
+        "after": "'月の回廊（特典付き）'",
+        "expected": "月の回廊"
+      },
+      "usage": {
+        "input_tokens": 864,
+        "sampled_tokens": 77,
+        "seconds": 16.405
+      }
+    }
+  ]
+]

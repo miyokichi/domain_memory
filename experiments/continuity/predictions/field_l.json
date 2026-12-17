@@ -1,0 +1,75 @@
+{
+  "binding": {
+    "columns": {
+      "col1": "品物",
+      "col2": "用途"
+    },
+    "header_row": 1,
+    "key": "伝票番号",
+    "source": "s4",
+    "version": "p2"
+  },
+  "assisted": false,
+  "rows": [
+    {
+      "key": "L01",
+      "result": "三日月舎",
+      "status": "calculated"
+    },
+    {
+      "key": "L02",
+      "result": "白雪室",
+      "status": "calculated"
+    },
+    {
+      "key": "L03",
+      "result": "白雪室",
+      "status": "calculated"
+    },
+    {
+      "key": "L04",
+      "result": "三日月舎",
+      "status": "calculated"
+    },
+    {
+      "key": "L05",
+      "result": "三日月舎",
+      "status": "calculated"
+    },
+    {
+      "key": "L06",
+      "result": null,
+      "status": "held"
+    },
+    {
+      "key": "L07",
+      "result": null,
+      "status": "held"
+    },
+    {
+      "key": "L08",
+      "result": "三日月舎",
+      "status": "calculated"
+    },
+    {
+      "key": "L09",
+      "result": "三日月舎",
+      "status": "calculated"
+    },
+    {
+      "key": "L10",
+      "result": null,
+      "status": "held"
+    },
+    {
+      "key": "L11",
+      "result": "夕焼け棟",
+      "status": "calculated"
+    },
+    {
+      "key": "L12",
+      "result": "三日月舎",
+      "status": "calculated"
+    }
+  ]
+}

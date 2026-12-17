@@ -1,0 +1,24 @@
+{
+  "k": {
+    "paper": "93853d2bf4ff1e6bafed9fdb8142c3872ef64cd8fd8079c28c611e84daf8bce0",
+    "transfer": "2e259334455efe28de1e9dc859b46718314078aa79db830b58ac44601bafe72f",
+    "predictions": "777c3133de4fb814da629709b0587c1441ea326f27e68e3346573966aaeb800f",
+    "lesson": "899b443a2763a2a30e02199230daa7ff3af31bb38a6f73205664c6306f9e3e4b"
+  },
+  "l": {
+    "paper": "e0b4c416079596742b21428abe404f1eb3d634abd064f8e064db62d3eb0b85ee",
+    "transfer": "76e2e4c88f128d9c3bc7dcce94ec8dff36168ddb464a1a9be6cc402d93d6326f",
+    "predictions": "fc1941d2d731530865d93149402f23da3eace856ccc5e518b08e8555f14741c1",
+    "lesson": "8d0a7c10ebc56a325c127076c8d3f953407d080da19f2d9d88aaa94e5fdc031c"
+  },
+  "m": {
+    "paper": "fd352cb9c76be3609eb8923eec721b4ca9d6073b8311656b9e6ee024673a9f3e",
+    "transfer": "f5d960680e68d83e0a287743fd0dbb96bc722ff4bc0f543c6a18697b68c50295",
+    "predictions": "a3d7ab10186e78ca816764fe7aceff22263f952bb273bc6408a48c28910bc9c4",
+    "lesson": "ce46d6df6c6a71d33a4af22a97df3f7a7558195384e25a30fd5966a007cde11a"
+  },
+  "n": {
+    "paper": "90a7c00043b28d1b4e0ffb95f155db868230cbcb6877c0bb034d3701f3cc5629",
+    "lesson": "b17bb5ec65964cc5969fd42f1bf3c4caa271a7ca4532dbae114a7f673b51670d"
+  }
+}

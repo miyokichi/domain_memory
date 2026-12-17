@@ -1,0 +1,32 @@
+[
+  [
+    {
+      "task_sha256": "a1b94ad1e3dda61bc3a8605593b2582fafaa6e81c9c43dc778b604c9717dafbe",
+      "response": {
+        "claim": "current_rule と sql を最新の latest_notice に合わせて改訂する。",
+        "before": "'時の迷宫'",
+        "after": "'月の回廊'",
+        "expected": "月の回廊"
+      },
+      "usage": {
+        "input_tokens": 655,
+        "sampled_tokens": 45,
+        "seconds": 11.911
+      }
+    },
+    {
+      "task_sha256": "6b835ac3e162d5b4bf2b225be5d78bd07eb5b22870f49b99120080987a54c19d",
+      "response": {
+        "claim": "current_rule と sql を最新の latest_notice に合わせて改訂する。",
+        "before": "'時の迷宫'",
+        "after": "'月の回廊'",
+        "expected": "月の回廊"
+      },
+      "usage": {
+        "input_tokens": 802,
+        "sampled_tokens": 45,
+        "seconds": 13.74
+      }
+    }
+  ]
+]

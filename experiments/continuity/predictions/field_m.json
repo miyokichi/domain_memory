@@ -1,0 +1,76 @@
+{
+  "binding": {
+    "columns": {},
+    "header_row": 1,
+    "item_columns": {
+      "col1": "処理",
+      "col2": "数（本）"
+    },
+    "key": "伝票番号",
+    "source": "s7",
+    "version": "p5"
+  },
+  "assisted": false,
+  "rows": [
+    {
+      "key": "M05",
+      "result": 35,
+      "status": "calculated"
+    },
+    {
+      "key": "M07",
+      "result": null,
+      "status": "held"
+    },
+    {
+      "key": "M03",
+      "result": 17,
+      "status": "calculated"
+    },
+    {
+      "key": "M10",
+      "result": 13,
+      "status": "calculated"
+    },
+    {
+      "key": "M04",
+      "result": 20,
+      "status": "calculated"
+    },
+    {
+      "key": "M01",
+      "result": 5,
+      "status": "calculated"
+    },
+    {
+      "key": "M08",
+      "result": 21,
+      "status": "calculated"
+    },
+    {
+      "key": "M12",
+      "result": 73,
+      "status": "calculated"
+    },
+    {
+      "key": "M02",
+      "result": -15,
+      "status": "calculated"
+    },
+    {
+      "key": "M06",
+      "result": null,
+      "status": "held"
+    },
+    {
+      "key": "M11",
+      "result": 0,
+      "status": "calculated"
+    },
+    {
+      "key": "M09",
+      "result": 36,
+      "status": "calculated"
+    }
+  ]
+}

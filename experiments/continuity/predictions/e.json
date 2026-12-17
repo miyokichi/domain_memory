@@ -1,0 +1,247 @@
+{
+  "a": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": "赤"
+        },
+        {
+          "key": "T02",
+          "result": null
+        },
+        {
+          "key": "T03",
+          "result": "青"
+        },
+        {
+          "key": "T04",
+          "result": "赤"
+        },
+        {
+          "key": "T05",
+          "result": null
+        },
+        {
+          "key": "T06",
+          "result": null
+        },
+        {
+          "key": "T07",
+          "result": "赤"
+        },
+        {
+          "key": "T08",
+          "result": "赤"
+        },
+        {
+          "key": "T09",
+          "result": "青"
+        },
+        {
+          "key": "T10",
+          "result": null
+        },
+        {
+          "key": "T11",
+          "result": "赤"
+        },
+        {
+          "key": "T12",
+          "result": null
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 304,
+        "sampled_tokens": 125,
+        "seconds": 25.203
+      }
+    ]
+  },
+  "b": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": "受付"
+        },
+        {
+          "key": "T02",
+          "result": "受付"
+        },
+        {
+          "key": "T03",
+          "result": "受付"
+        },
+        {
+          "key": "T04",
+          "result": null
+        },
+        {
+          "key": "T05",
+          "result": "控室"
+        },
+        {
+          "key": "T06",
+          "result": "控室"
+        },
+        {
+          "key": "T07",
+          "result": "点検台"
+        },
+        {
+          "key": "T08",
+          "result": null
+        },
+        {
+          "key": "T09",
+          "result": "点検台"
+        },
+        {
+          "key": "T10",
+          "result": "控室"
+        },
+        {
+          "key": "T11",
+          "result": "受付"
+        },
+        {
+          "key": "T12",
+          "result": "点検台"
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 421,
+        "sampled_tokens": 141,
+        "seconds": 24.928
+      }
+    ]
+  },
+  "m": {
+    "result": {
+      "error": "mapping_not_received",
+      "predictions": [
+        {
+          "key": "T01",
+          "result": "点検台",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            2
+          ]
+        },
+        {
+          "key": "T02",
+          "result": null,
+          "status": "held",
+          "reason": "missing_input",
+          "rows": [
+            3
+          ]
+        },
+        {
+          "key": "T03",
+          "result": "受付",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            4
+          ]
+        },
+        {
+          "key": "T04",
+          "result": "控室",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            5
+          ]
+        },
+        {
+          "key": "T05",
+          "result": "控室",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            6
+          ]
+        },
+        {
+          "key": "T06",
+          "result": "受付",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            7
+          ]
+        },
+        {
+          "key": "T07",
+          "result": null,
+          "status": "held",
+          "reason": "missing_input",
+          "rows": [
+            8
+          ]
+        },
+        {
+          "key": "T08",
+          "result": "控室",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            9
+          ]
+        },
+        {
+          "key": "T09",
+          "result": "受付",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            10
+          ]
+        },
+        {
+          "key": "T10",
+          "result": "点検台",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            11
+          ]
+        },
+        {
+          "key": "T11",
+          "result": "控室",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            12
+          ]
+        },
+        {
+          "key": "T12",
+          "result": null,
+          "status": "held",
+          "reason": "out_of_scope",
+          "rows": [
+            13
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 759,
+        "sampled_tokens": 44,
+        "seconds": 20.978,
+        "action": "explain"
+      }
+    ]
+  }
+}

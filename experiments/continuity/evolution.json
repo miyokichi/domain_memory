@@ -1,0 +1,45 @@
+[
+  [
+    {
+      "task_sha256": "85d1d3f37db7521134a19a3287bad82b023facff8d932de2b00ab2c73ec5edd5",
+      "response": {
+        "claim": "特典付き入場で過去の世界の場合、場所名を『月の回廊』に変更。",
+        "expression": "CASE WHEN col1 = '一般入場' THEN CASE WHEN col2 = '過去の世界' THEN '時の迷宫' WHEN col2 = '未来的世界' THEN '未来の街' ELSE col2 END ELSE CASE WHEN col2 = '過去の世界' THEN '月の回廊' WHEN col2 = '未来的世界' THEN '未来の街（特典付き）' ELSE col2 END END",
+        "expected": "月の回廊"
+      },
+      "usage": {
+        "input_tokens": 565,
+        "sampled_tokens": 127,
+        "seconds": 17.275
+      }
+    }
+  ],
+  [
+    {
+      "task_sha256": "d824cd076d6ee1d99ad2dd6ba673269b2c94c45d3b468f3932ed8e29780c3f9c",
+      "response": {
+        "claim": "特典付き入場で過去の世界の場合、案内先を『時の迷宫（特典付き）』に戻す。",
+        "expression": "CASE WHEN col1 = '特典付き入場' THEN CASE WHEN col2 = '過去の世界' THEN '時の迷宫（特典付き）' WHEN col2 = '未来的世界' THEN '未来の街' ELSE col2 END ELSE CASE WHEN col2 = '過去の世界' THEN '月の回廊' WHEN col2 = '未来的世界' THEN '未来の街（特典付き）' ELSE col2 END END",
+        "expected": "時の迷宫（特典付き）"
+      },
+      "usage": {
+        "input_tokens": 432,
+        "sampled_tokens": 141,
+        "seconds": 16.784
+      }
+    },
+    {
+      "task_sha256": "524be6f71e8a57bf4574c03abdd82ce4bd33a07fed8ae374cd956fb2d902ffbc",
+      "response": {
+        "claim": "特典付き入場で過去の世界の場合、案内先を『時の迷宫（特典付き）』に戻す。",
+        "expression": "CASE WHEN col1 = '特典付き入場' THEN CASE WHEN col2 = '過去の世界' THEN '時の迷宫（特典付き）' WHEN col2 = '未来的世界' THEN '未来の街' ELSE col2 END ELSE CASE WHEN col2 = '過去の世界' THEN '月の回廊' WHEN col2 = '未来的世界' THEN '未来の街（特典付き）' ELSE col2 END END",
+        "expected": "時の迷宫（特典付き）"
+      },
+      "usage": {
+        "input_tokens": 750,
+        "sampled_tokens": 141,
+        "seconds": 20.136
+      }
+    }
+  ]
+]

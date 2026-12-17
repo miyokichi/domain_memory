@@ -1,0 +1,210 @@
+{
+  "material": {
+    "title": "月見の手芸室",
+    "goal": "受付番号ごとに合算後の交換点を求める",
+    "manual": "同じ受付番号は1件です。各明細の種類別に、絹糸は1巻8点、綿糸は1巻2点で、数量を掛けた点を受付番号ごとに合計して整数で返します。点数に上限があるかは担当者に聞いてください。数量は0以上の整数。全行で種類と数量は必須。空欄、未知の種類や負の数が1行でもあれば受付番号全体を保留。"
+  },
+  "proposal": {
+    "answers": [
+      {
+        "question": "q2",
+        "quote": "1件の上限は34点です。全行の合計が34点を超えたら34点とし、明細ごとの上限はありません。",
+        "source": "s3"
+      }
+    ],
+    "base": "new",
+    "model": {
+      "inputs": [],
+      "items": [
+        {
+          "choices": [
+            "絹糸",
+            "綿糸"
+          ],
+          "meaning": "糸の種類",
+          "name": "kind",
+          "type": "text"
+        },
+        {
+          "meaning": "数量",
+          "min": 0,
+          "name": "qty",
+          "type": "integer",
+          "unit": "巻"
+        }
+      ],
+      "purpose": "受付番号ごとに交換点を整数で求める",
+      "rules": [
+        {
+          "citations": [
+            {
+              "quote": "同じ受付番号は1件です。各明細の種類別に、絹糸は1巻8点、綿糸は1巻2点で、数量を掛けた点を受付番号ごとに合計して整数で返します。",
+              "source": "s1"
+            },
+            {
+              "quote": "全行で種類と数量は必須。空欄、未知の種類や負の数が1行でもあれば受付番号全体を保留。",
+              "source": "s1"
+            }
+          ],
+          "claim": "絹糸は1巻8点、綿糸は1巻2点で受付番号単位に合計",
+          "id": "total"
+        },
+        {
+          "citations": [
+            {
+              "quote": "1件の上限は34点です。全行の合計が34点を超えたら34点とし、明細ごとの上限はありません。",
+              "source": "s3"
+            }
+          ],
+          "claim": "合計が34点を超えたら34点とする",
+          "id": "cap"
+        }
+      ],
+      "scope": "同じ受付番号の糸を集計する。種類と数量がすべての行にあり、数量は0以上の整数。",
+      "sql": "WITH sums AS (SELECT SUM(qty * CASE WHEN kind='絹糸' THEN 8 ELSE 2 END) AS n FROM items) SELECT min(n,34) AS result, iif(n>34,'total,cap','total') AS basis, iif(n IS NULL,'明細の有無を確認',NULL) AS reason FROM sums"
+    },
+    "reason": "受付番号の全明細を種類別の点数で合算してから上限を適用する。",
+    "tests": [
+      {
+        "expect": {
+          "basis": "total",
+          "result": 12
+        },
+        "id": "t1",
+        "input": {
+          "items": [
+            {
+              "kind": "絹糸",
+              "qty": 1
+            },
+            {
+              "kind": "綿糸",
+              "qty": 2
+            }
+          ]
+        }
+      },
+      {
+        "expect": {
+          "basis": "total",
+          "result": 34
+        },
+        "id": "t2",
+        "input": {
+          "items": [
+            {
+              "kind": "絹糸",
+              "qty": 4
+            },
+            {
+              "kind": "綿糸",
+              "qty": 1
+            }
+          ]
+        }
+      },
+      {
+        "expect": {
+          "basis": "total,cap",
+          "result": 34
+        },
+        "id": "t3",
+        "input": {
+          "items": [
+            {
+              "kind": "絹糸",
+              "qty": 3
+            },
+            {
+              "kind": "綿糸",
+              "qty": 8
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "input": {
+        "items": [
+          {
+            "kind": "綿糸",
+            "qty": 2
+          },
+          {
+            "kind": "絹糸",
+            "qty": 1
+          },
+          {
+            "kind": "絹糸",
+            "qty": 1
+          }
+        ]
+      },
+      "expected": 20
+    },
+    {
+      "input": {
+        "items": [
+          {
+            "kind": "綿糸",
+            "qty": 9
+          },
+          {
+            "kind": "絹糸",
+            "qty": 5
+          }
+        ]
+      },
+      "expected": 34
+    },
+    {
+      "input": {
+        "items": [
+          {
+            "kind": "絹糸",
+            "qty": -1
+          },
+          {
+            "kind": "綿糸",
+            "qty": 6
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "items": [
+          {
+            "kind": "絹糸",
+            "qty": 5
+          },
+          {
+            "kind": "綿糸",
+            "qty": null
+          }
+        ]
+      },
+      "expected": null
+    }
+  ],
+  "active_sha256": "9513cd58f9d4d14cd4d806a7f554dae1ac45d13ee2fe7f249d825325d12f332f",
+  "question": {
+    "concepts": [
+      "同じ受付番号の全明細を合計する",
+      "1巻の点数は種類によって異なる"
+    ],
+    "missing": "上限の有無、点数と適用する単位",
+    "observations": [
+      {
+        "quote": "点数に上限があるかは担当者に聞いてください。",
+        "source": "s1"
+      }
+    ],
+    "purpose": "受付番号ごとの交換点を求める",
+    "question": "交換点に上限はありますか。ある場合、何点で、明細ごとと受付番号ごとのどちらに適用しますか？"
+  },
+  "answer": "1件の上限は34点です。全行の合計が34点を超えたら34点とし、明細ごとの上限はありません。"
+}

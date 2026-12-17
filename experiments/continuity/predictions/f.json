@@ -1,0 +1,259 @@
+{
+  "a": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": 0
+        },
+        {
+          "key": "T02",
+          "result": 1
+        },
+        {
+          "key": "T03",
+          "result": 2
+        },
+        {
+          "key": "T04",
+          "result": 3
+        },
+        {
+          "key": "T05",
+          "result": 19
+        },
+        {
+          "key": "T06",
+          "result": 1
+        },
+        {
+          "key": "T07",
+          "result": 3
+        },
+        {
+          "key": "T08",
+          "result": 5
+        },
+        {
+          "key": "T09",
+          "result": 6
+        },
+        {
+          "key": "T10",
+          "result": 5
+        },
+        {
+          "key": "T11",
+          "result": 2
+        },
+        {
+          "key": "T12",
+          "result": 6
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 442,
+        "sampled_tokens": 126,
+        "seconds": 21.755
+      }
+    ]
+  },
+  "b": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": 10
+        },
+        {
+          "key": "T02",
+          "result": 25
+        },
+        {
+          "key": "T03",
+          "result": 16
+        },
+        {
+          "key": "T04",
+          "result": 14
+        },
+        {
+          "key": "T05",
+          "result": 43
+        },
+        {
+          "key": "T06",
+          "result": 19
+        },
+        {
+          "key": "T07",
+          "result": 13
+        },
+        {
+          "key": "T08",
+          "result": 34
+        },
+        {
+          "key": "T09",
+          "result": 10
+        },
+        {
+          "key": "T10",
+          "result": 17
+        },
+        {
+          "key": "T11",
+          "result": 16
+        },
+        {
+          "key": "T12",
+          "result": 12
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 636,
+        "sampled_tokens": 137,
+        "seconds": 26.185
+      }
+    ]
+  },
+  "m": {
+    "result": {
+      "error": "mapping_not_received",
+      "predictions": [
+        {
+          "key": "T11",
+          "result": 16,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            2,
+            25
+          ]
+        },
+        {
+          "key": "T03",
+          "result": 24,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            3,
+            10
+          ]
+        },
+        {
+          "key": "T04",
+          "result": 28,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            4,
+            16
+          ]
+        },
+        {
+          "key": "T12",
+          "result": 34,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            5,
+            21
+          ]
+        },
+        {
+          "key": "T01",
+          "result": 0,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            6,
+            18
+          ]
+        },
+        {
+          "key": "T02",
+          "result": 10,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            7,
+            13
+          ]
+        },
+        {
+          "key": "T08",
+          "result": null,
+          "status": "held",
+          "reason": "out_of_scope",
+          "rows": [
+            8,
+            12
+          ]
+        },
+        {
+          "key": "T07",
+          "result": null,
+          "status": "held",
+          "reason": "missing_input",
+          "rows": [
+            9,
+            23
+          ]
+        },
+        {
+          "key": "T05",
+          "result": 34,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            11,
+            14
+          ]
+        },
+        {
+          "key": "T06",
+          "result": 34,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            15,
+            19
+          ]
+        },
+        {
+          "key": "T10",
+          "result": 34,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            17,
+            20
+          ]
+        },
+        {
+          "key": "T09",
+          "result": 34,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            22,
+            24
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 862,
+        "sampled_tokens": 40,
+        "seconds": 23.935,
+        "action": "explain"
+      }
+    ]
+  }
+}

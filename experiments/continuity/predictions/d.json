@@ -1,0 +1,256 @@
+{
+  "a": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": 28
+        },
+        {
+          "key": "T02",
+          "result": null
+        },
+        {
+          "key": "T03",
+          "result": 14
+        },
+        {
+          "key": "T04",
+          "result": -14
+        },
+        {
+          "key": "T05",
+          "result": -12
+        },
+        {
+          "key": "T06",
+          "result": 39
+        },
+        {
+          "key": "T07",
+          "result": null
+        },
+        {
+          "key": "T08",
+          "result": null
+        },
+        {
+          "key": "T09",
+          "result": 19
+        },
+        {
+          "key": "T10",
+          "result": 3
+        },
+        {
+          "key": "T11",
+          "result": 42
+        },
+        {
+          "key": "T12",
+          "result": 4
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 289,
+        "sampled_tokens": 133,
+        "seconds": 33.814
+      }
+    ]
+  },
+  "b": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": 168
+        },
+        {
+          "key": "T02",
+          "result": null
+        },
+        {
+          "key": "T03",
+          "result": 180
+        },
+        {
+          "key": "T04",
+          "result": 114
+        },
+        {
+          "key": "T05",
+          "result": 48
+        },
+        {
+          "key": "T06",
+          "result": 270
+        },
+        {
+          "key": "T07",
+          "result": null
+        },
+        {
+          "key": "T08",
+          "result": 252
+        },
+        {
+          "key": "T09",
+          "result": 44
+        },
+        {
+          "key": "T10",
+          "result": 102
+        },
+        {
+          "key": "T11",
+          "result": null
+        },
+        {
+          "key": "T12",
+          "result": 132
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 456,
+        "sampled_tokens": 141,
+        "seconds": 30.334
+      }
+    ]
+  },
+  "m": {
+    "result": {
+      "binding": {
+        "columns": {
+          "received": "当日受領数（枚）"
+        },
+        "header_row": 1,
+        "key": "伝票番号",
+        "source": "s6",
+        "version": "p4"
+      },
+      "id": "m7",
+      "predictions": [
+        {
+          "key": "T01",
+          "result": 0,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            2
+          ]
+        },
+        {
+          "key": "T02",
+          "result": 12,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            3
+          ]
+        },
+        {
+          "key": "T03",
+          "result": 108,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            4
+          ]
+        },
+        {
+          "key": "T04",
+          "result": 124,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            5
+          ]
+        },
+        {
+          "key": "T05",
+          "result": 130,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            6
+          ]
+        },
+        {
+          "key": "T06",
+          "result": 280,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            7
+          ]
+        },
+        {
+          "key": "T07",
+          "result": 42,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            8
+          ]
+        },
+        {
+          "key": "T08",
+          "result": null,
+          "status": "held",
+          "reason": "missing_input",
+          "rows": [
+            9
+          ]
+        },
+        {
+          "key": "T09",
+          "result": 18,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            10
+          ]
+        },
+        {
+          "key": "T10",
+          "result": 196,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            11
+          ]
+        },
+        {
+          "key": "T11",
+          "result": null,
+          "status": "held",
+          "reason": "out_of_scope",
+          "rows": [
+            12
+          ]
+        },
+        {
+          "key": "T12",
+          "result": 142,
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            13
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 741,
+        "sampled_tokens": 44,
+        "seconds": 18.7,
+        "action": "run_table"
+      }
+    ]
+  }
+}

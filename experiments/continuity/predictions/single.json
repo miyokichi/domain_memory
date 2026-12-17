@@ -1,0 +1,432 @@
+{
+  "d": [
+    {
+      "key": "T01",
+      "input_tokens": 352,
+      "sampled_tokens": 22,
+      "seconds": 7.327,
+      "result": "{\"伝票番号\":\"T01\",\"協力点\":36}}"
+    },
+    {
+      "key": "T02",
+      "input_tokens": 351,
+      "sampled_tokens": 22,
+      "seconds": 7.324,
+      "result": "{\"伝票番号\":\"T02\",\"協力点\":6}}"
+    },
+    {
+      "key": "T03",
+      "input_tokens": 353,
+      "sampled_tokens": 23,
+      "seconds": 7.419,
+      "result": "{\"伝票番号\":\"T03\",\"協力点\":36}}"
+    },
+    {
+      "key": "T04",
+      "input_tokens": 352,
+      "sampled_tokens": 8,
+      "seconds": 6.158,
+      "result": 216
+    },
+    {
+      "key": "T05",
+      "input_tokens": 352,
+      "sampled_tokens": 22,
+      "seconds": 7.269,
+      "result": "{\"伝票番号\":\"T05\",\"協力点\":36}}"
+    },
+    {
+      "key": "T06",
+      "input_tokens": 352,
+      "sampled_tokens": 22,
+      "seconds": 7.314,
+      "result": "{\"伝票番号\":\"T06\",\"協力点\":36}}"
+    },
+    {
+      "key": "T07",
+      "input_tokens": 349,
+      "sampled_tokens": 6,
+      "seconds": 6.389,
+      "result": 6
+    },
+    {
+      "key": "T08",
+      "input_tokens": 351,
+      "sampled_tokens": 24,
+      "seconds": 7.36,
+      "result": "{\"伝票番号\": \"T08\", \"協力点\": 6}"
+    },
+    {
+      "key": "T09",
+      "input_tokens": 352,
+      "sampled_tokens": 26,
+      "seconds": 7.654,
+      "result": "{\"伝票番号\":\"T09\",\"協力点\":6*3+10}"
+    },
+    {
+      "key": "T10",
+      "input_tokens": 353,
+      "sampled_tokens": 27,
+      "seconds": 7.638,
+      "result": "{\"伝票番号\":\"T10\",\"協力点\":6*31+10}"
+    },
+    {
+      "key": "T11",
+      "input_tokens": 352,
+      "sampled_tokens": 23,
+      "seconds": 7.444,
+      "result": "{\"伝票番号\":\"T11\",\"協力点\":306}}"
+    },
+    {
+      "key": "T12",
+      "input_tokens": 353,
+      "sampled_tokens": 26,
+      "seconds": 7.535,
+      "result": "{\"伝票番号\": \"T12\", \"協力点\": 136}"
+    }
+  ],
+  "e": [
+    {
+      "key": "T01",
+      "input_tokens": 305,
+      "sampled_tokens": 8,
+      "seconds": 5.846,
+      "result": "受付"
+    },
+    {
+      "key": "T02",
+      "input_tokens": 303,
+      "sampled_tokens": 8,
+      "seconds": 5.864,
+      "result": "受付"
+    },
+    {
+      "key": "T03",
+      "input_tokens": 305,
+      "sampled_tokens": 8,
+      "seconds": 5.853,
+      "result": "受付"
+    },
+    {
+      "key": "T04",
+      "input_tokens": 305,
+      "sampled_tokens": 8,
+      "seconds": 5.895,
+      "result": "受付"
+    },
+    {
+      "key": "T05",
+      "input_tokens": 305,
+      "sampled_tokens": 8,
+      "seconds": 5.796,
+      "result": "受付"
+    },
+    {
+      "key": "T06",
+      "input_tokens": 305,
+      "sampled_tokens": 8,
+      "seconds": 5.688,
+      "result": "受付"
+    },
+    {
+      "key": "T07",
+      "input_tokens": 303,
+      "sampled_tokens": 8,
+      "seconds": 5.787,
+      "result": "受付"
+    },
+    {
+      "key": "T08",
+      "input_tokens": 305,
+      "sampled_tokens": 8,
+      "seconds": 5.837,
+      "result": "受付"
+    },
+    {
+      "key": "T09",
+      "input_tokens": 305,
+      "sampled_tokens": 8,
+      "seconds": 5.782,
+      "result": "受付"
+    },
+    {
+      "key": "T10",
+      "input_tokens": 305,
+      "sampled_tokens": 8,
+      "seconds": 5.896,
+      "result": "受付"
+    },
+    {
+      "key": "T11",
+      "input_tokens": 305,
+      "sampled_tokens": 8,
+      "seconds": 5.714,
+      "result": "受付"
+    },
+    {
+      "key": "T12",
+      "input_tokens": 308,
+      "sampled_tokens": 8,
+      "seconds": 5.941,
+      "result": "受付"
+    }
+  ],
+  "f": [
+    {
+      "key": "T11",
+      "input_tokens": 386,
+      "sampled_tokens": 7,
+      "seconds": 6.588,
+      "result": 34
+    },
+    {
+      "key": "T03",
+      "input_tokens": 386,
+      "sampled_tokens": 8,
+      "seconds": 6.646,
+      "result": 34
+    },
+    {
+      "key": "T04",
+      "input_tokens": 386,
+      "sampled_tokens": 8,
+      "seconds": 6.556,
+      "result": 34
+    },
+    {
+      "key": "T12",
+      "input_tokens": 386,
+      "sampled_tokens": 7,
+      "seconds": 6.591,
+      "result": 34
+    },
+    {
+      "key": "T01",
+      "input_tokens": 386,
+      "sampled_tokens": 8,
+      "seconds": 6.742,
+      "result": "34"
+    },
+    {
+      "key": "T02",
+      "input_tokens": 386,
+      "sampled_tokens": 8,
+      "seconds": 6.684,
+      "result": "34"
+    },
+    {
+      "key": "T08",
+      "input_tokens": 386,
+      "sampled_tokens": 11,
+      "seconds": 6.917,
+      "result": "34"
+    },
+    {
+      "key": "T07",
+      "input_tokens": 384,
+      "sampled_tokens": 8,
+      "seconds": 6.597,
+      "result": "34"
+    },
+    {
+      "key": "T05",
+      "input_tokens": 388,
+      "sampled_tokens": 8,
+      "seconds": 6.485,
+      "result": "34"
+    },
+    {
+      "key": "T06",
+      "input_tokens": 387,
+      "sampled_tokens": 8,
+      "seconds": 6.585,
+      "result": "34"
+    },
+    {
+      "key": "T10",
+      "input_tokens": 386,
+      "sampled_tokens": 7,
+      "seconds": 6.428,
+      "result": 34
+    },
+    {
+      "key": "T09",
+      "input_tokens": 386,
+      "sampled_tokens": 11,
+      "seconds": 6.942,
+      "result": 34
+    }
+  ],
+  "i": [
+    {
+      "key": "T01",
+      "input_tokens": 390,
+      "sampled_tokens": 7,
+      "seconds": 6.562,
+      "result": 5
+    },
+    {
+      "key": "T02",
+      "input_tokens": 390,
+      "sampled_tokens": 7,
+      "seconds": 6.425,
+      "result": 28
+    },
+    {
+      "key": "T03",
+      "input_tokens": 390,
+      "sampled_tokens": 7,
+      "seconds": 6.569,
+      "result": 41
+    },
+    {
+      "key": "T04",
+      "input_tokens": 390,
+      "sampled_tokens": 6,
+      "seconds": 6.419,
+      "result": 3
+    },
+    {
+      "key": "T05",
+      "input_tokens": 389,
+      "sampled_tokens": 7,
+      "seconds": 6.52,
+      "result": 40
+    },
+    {
+      "key": "T06",
+      "input_tokens": 390,
+      "sampled_tokens": 6,
+      "seconds": 6.581,
+      "result": 8
+    },
+    {
+      "key": "T07",
+      "input_tokens": 390,
+      "sampled_tokens": 8,
+      "seconds": 6.716,
+      "result": 44
+    },
+    {
+      "key": "T08",
+      "input_tokens": 391,
+      "sampled_tokens": 8,
+      "seconds": 6.761,
+      "result": 68
+    },
+    {
+      "key": "T09",
+      "input_tokens": 390,
+      "sampled_tokens": 7,
+      "seconds": 6.513,
+      "result": 60
+    },
+    {
+      "key": "T10",
+      "input_tokens": 388,
+      "sampled_tokens": 7,
+      "seconds": 6.473,
+      "result": 41
+    },
+    {
+      "key": "T11",
+      "input_tokens": 391,
+      "sampled_tokens": 9,
+      "seconds": 6.66,
+      "result": 230
+    },
+    {
+      "key": "T12",
+      "input_tokens": 390,
+      "sampled_tokens": 7,
+      "seconds": 6.537,
+      "result": 35
+    }
+  ],
+  "j": [
+    {
+      "key": "T01",
+      "input_tokens": 440,
+      "sampled_tokens": 8,
+      "seconds": 6.911,
+      "result": "未来の街"
+    },
+    {
+      "key": "T02",
+      "input_tokens": 438,
+      "sampled_tokens": 8,
+      "seconds": 7.024,
+      "result": "未来の街"
+    },
+    {
+      "key": "T03",
+      "input_tokens": 438,
+      "sampled_tokens": 8,
+      "seconds": 7.055,
+      "result": "未来の街"
+    },
+    {
+      "key": "T04",
+      "input_tokens": 439,
+      "sampled_tokens": 8,
+      "seconds": 7.077,
+      "result": "未来の街"
+    },
+    {
+      "key": "T05",
+      "input_tokens": 442,
+      "sampled_tokens": 13,
+      "seconds": 7.345,
+      "result": "時の迷宫（特典付き）"
+    },
+    {
+      "key": "T06",
+      "input_tokens": 435,
+      "sampled_tokens": 13,
+      "seconds": 7.393,
+      "result": "未来の街（特典付き）"
+    },
+    {
+      "key": "T07",
+      "input_tokens": 439,
+      "sampled_tokens": 8,
+      "seconds": 7.113,
+      "result": "時の迷宫"
+    },
+    {
+      "key": "T08",
+      "input_tokens": 440,
+      "sampled_tokens": 13,
+      "seconds": 7.509,
+      "result": "未来の街（特典付き）"
+    },
+    {
+      "key": "T09",
+      "input_tokens": 441,
+      "sampled_tokens": 13,
+      "seconds": 7.423,
+      "result": "未来の街（特典付き）"
+    },
+    {
+      "key": "T10",
+      "input_tokens": 441,
+      "sampled_tokens": 13,
+      "seconds": 7.352,
+      "result": "時の迷宫（特典付き）"
+    },
+    {
+      "key": "T11",
+      "input_tokens": 437,
+      "sampled_tokens": 13,
+      "seconds": 7.453,
+      "result": "未来の街（特典付き）"
+    },
+    {
+      "key": "T12",
+      "input_tokens": 439,
+      "sampled_tokens": 8,
+      "seconds": 7.003,
+      "result": "時の迷宫"
+    }
+  ]
+}

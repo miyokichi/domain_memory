@@ -1,0 +1,191 @@
+{
+  "material": {
+    "title": "絵本の資料室",
+    "goal": "伝票ごとの行先の名称を一つ決める",
+    "manual": "品物は原画・印刷物・下絵のどれか、用途は寄贈・貸出・返却のどれか。両方必須で、空欄や記載のないものは保留する。品物が原画かつ用途が貸出なら「夕焼け棟」へ。それ以外で用途が貸出なら「白雪室」へ。それ以外は全て「三日月舎」へ。括弧は名称に含めない。"
+  },
+  "steps": {
+    "draft": {
+      "calls": [
+        {
+          "stage": "outline",
+          "input_sha256": "32945f866f7e102102ec9a2b361d103760a7ed72f4e5acfe23ae0e30595a0956",
+          "input_tokens": 368,
+          "sampled_tokens": 37,
+          "seconds": 8.486
+        }
+      ],
+      "error": "invalid_bound"
+    },
+    "compose": {
+      "plan": {
+        "purpose": "伝票ごとの行先の名称を一つ決める",
+        "result": "text",
+        "table": "job",
+        "fields": [
+          {
+            "label": "品物",
+            "type": "text",
+            "choices": [
+              "原画",
+              "印刷物",
+              "下絵"
+            ]
+          },
+          {
+            "label": "用途",
+            "type": "text",
+            "choices": [
+              "寄贈",
+              "貸出",
+              "返却"
+            ]
+          }
+        ]
+      },
+      "assisted": true,
+      "arguments": {
+        "answers": [],
+        "base": "new",
+        "model": {
+          "inputs": [
+            {
+              "choices": [
+                "原画",
+                "印刷物",
+                "下絵"
+              ],
+              "meaning": "品物",
+              "name": "col1",
+              "type": "text"
+            },
+            {
+              "choices": [
+                "寄贈",
+                "貸出",
+                "返却"
+              ],
+              "meaning": "用途",
+              "name": "col2",
+              "type": "text"
+            }
+          ],
+          "purpose": "伝票ごとの行先の名称を一つ決める",
+          "rules": [
+            {
+              "citations": [
+                {
+                  "quote": "品物は原画・印刷物・下絵のどれか、用途は寄贈・貸出・返却のどれか。両方必須で、空欄や記載のないものは保留する。品物が原画かつ用途が貸出なら「夕焼け棟」へ。それ以外で用途が貸出なら「白雪室」へ。それ以外は全て「三日月舎」へ。括弧は名称に含めない。",
+                  "source": "s1"
+                }
+              ],
+              "claim": "品物と用途に基づき、指定されたルールに従って行先の名称を決定する。",
+              "id": "r"
+            }
+          ],
+          "scope": "job 表の各行に対して、col1（品物）と col2（用途）の値をもとに行先の名称を決定する。",
+          "sql": "SELECT CASE WHEN col1 = '原画' AND col2 = '貸出' THEN '夕焼け棟' WHEN col2 = '貸出' THEN '白雪室' ELSE '三日月舎' END AS result, 'r' AS basis FROM job"
+        },
+        "reason": "確認した項目から作成。品物と用途に基づき、指定されたルールに従って行先の名称を決定する。",
+        "tests": [
+          {
+            "expect": {
+              "basis": "r",
+              "result": "夕焼け棟"
+            },
+            "id": "t1",
+            "input": {
+              "col1": "原画",
+              "col2": "貸出"
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": "三日月舎"
+            },
+            "id": "t2",
+            "input": {
+              "col1": "印刷物",
+              "col2": "寄贈"
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": "三日月舎"
+            },
+            "id": "t3",
+            "input": {
+              "col1": "下絵",
+              "col2": "返却"
+            }
+          }
+        ]
+      },
+      "report": {
+        "evidence": [
+          "s1"
+        ],
+        "failures": [],
+        "missing_checked": [
+          "col1",
+          "col2"
+        ],
+        "new": 3,
+        "passed": true,
+        "replaced": {},
+        "replayed": 0
+      },
+      "calls": [
+        {
+          "stage": "formula",
+          "input_sha256": "dee647cc162401d4dcd3d71e70217a61afeed23a79c482e49df899b9b5933810",
+          "input_tokens": 460,
+          "sampled_tokens": 124,
+          "seconds": 29.557
+        },
+        {
+          "stage": "examples",
+          "input_sha256": "dee647cc162401d4dcd3d71e70217a61afeed23a79c482e49df899b9b5933810",
+          "input_tokens": 409,
+          "sampled_tokens": 145,
+          "seconds": 27.773
+        }
+      ]
+    }
+  },
+  "approval": {
+    "active": "e0ba9891f68cb35b93da1b0077ef7b5a2456066696db8b1b71ca69edffe007f5",
+    "examples": [
+      {
+        "input": {
+          "col1": "印刷物",
+          "col2": "貸出"
+        },
+        "expected": "白雪室"
+      },
+      {
+        "input": {
+          "col1": "原画",
+          "col2": "返却"
+        },
+        "expected": "三日月舎"
+      },
+      {
+        "input": {
+          "col1": "原画",
+          "col2": "不明"
+        },
+        "expected": null
+      },
+      {
+        "input": {
+          "col2": "貸出"
+        },
+        "expected": null
+      }
+    ],
+    "stage": "compose"
+  }
+}

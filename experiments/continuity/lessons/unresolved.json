@@ -1,0 +1,54 @@
+{
+  "a": {
+    "material": {
+      "title": "数値判定",
+      "goal": "2つの整数に基づき特定の処理を決定し、結果を出力する",
+      "manual": "以下の表に示される8つの案件それぞれに対して、対応する2つの整数をもとに処理を決定します。各案件の処理は、対応する2つの整数のうち一方に似た意味の別の欄を参照します。処理の結果は、担当者が質問に応じて答えることになります。"
+    },
+    "questions": [
+      "2つの整数が処理にどのように影響し、処理の結果を決定する具体的な手順はどのようなものですか？"
+    ],
+    "answer": "担当者は、質問に応じて、対応する2つの整数のうち一方に似た意味の別の欄を参照し、処理を決定します。処理の結果は、担当者が質問に応じて答えることになります。"
+  },
+  "b": {
+    "material": {
+      "title": "区分送付",
+      "goal": "送り先を3種類に振り分ける業務",
+      "manual": "送り先を3種類に振り分ける業務において、優先順が設けられた規則で処理を行います。資料に記載された条件をもとに、送り先を正しく振り分けることを目的としています。"
+    },
+    "questions": [
+      "優先順が設けられた規則の詳細な条件はどのようなものですか？"
+    ]
+  },
+  "c": {
+    "material": {
+      "title": "交換会受付番号の整合性確認",
+      "goal": "受付番号に複数の明細行がある場合、明細の種類と整数から1つの整数を求める業務",
+      "manual": "受付番号に複数の明細行がある場合、明細の種類と整数から1つの整数を求める。集約単位または上限の扱いは資料で未確定で、担当者の回答で確定する。明細式なら1案件2〜3行。列の表示を資料と少し変える。必須データの空欄は少なくとも1件、境界も含める。"
+    },
+    "questions": [
+      "集約単位または上限の扱いはどのように扱うのか？"
+    ],
+    "answer": "受付番号に複数の明細行がある場合、明細の種類と整数から1つの整数を求める。集約単位または上限の扱いは資料で未確定で、担当者の回答で確定する。明細式なら1案件2〜3行。列の表示を資料と少し変える。必須データの空欄は少なくとも1件、境界も含める。"
+  },
+  "g": {
+    "material": {
+      "title": "漆芸工房 あきみ",
+      "goal": "Each order must include exactly 100 sets of 5cm hand-painted lacquerware cups.",
+      "manual": "Each order must be processed by a worker who has at least 5 years of experience in lacquerware production. For every 100 sets ordered, the worker must set aside 20 sets as backup inventory. If an order is for less than 100 sets, the worker must set aside 10 sets as backup. All supplies must be measured in centimeters, and the worker must use only 5cm lacquerware cups. Any order that does not meet these specifications will be rejected and the entire order will be held in abeyance."
+    },
+    "questions": [
+      "漆芸工房あきみの業務において、バックアップインベントリの管理方法はどのように行われますか？"
+    ]
+  },
+  "h": {
+    "material": {
+      "title": "花の夜市 (Hanakotamachi)",
+      "goal": "Ensure all entries are correctly processed through the designated stations and that all flags are properly managed during the festival.",
+      "manual": "All entries must be processed through the designated station based on their type and flag. Each station has specific responsibilities and must not process entries outside their designated category. The following stations handle the specified entries and flags: 1. クリエイターの廊下 (Creator's Corridor) handles entries with the 'artist' flag. 2. 電子の門 (Electronic Gate) handles entries with the 'tech' flag. 3. フードの広場 (Food Square) handles entries with the 'food' flag. 4. 花の市場 (Flower Market) handles entries with the 'flower' flag. 5. メディアの広場 (Media Square) handles entries with the 'media' flag. 6. パーティーの広場 (Party Square) handles entries with the 'party' flag. All entries must be checked against the flag and entry type to determine the correct station. If an entry does not match any flag or entry type, it must be held until clarification is provided. All flags and entry types must be explicitly defined and cannot be assumed. Any missing or invalid fields in the entry will result in the entire order being on hold."
+    },
+    "questions": [
+      "Please clarify the definitions of 'flag' and 'entry_type', confirm if there are any other stations or flags not mentioned, explain how 'unknown' or invalid fields are handled, and describe the process for clarifying missing or invalid information."
+    ]
+  }
+}

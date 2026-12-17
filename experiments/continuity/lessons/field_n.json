@@ -1,0 +1,49 @@
+{
+  "material": {
+    "title": "記念日の催し",
+    "goal": "配る枚数を求める",
+    "manual": "原票の完成数に所定の係数を掛けて求める。係数の値は担当者に確認してください。"
+  },
+  "steps": {
+    "draft": {
+      "plan": {
+        "purpose": "案件ごとに出すもの",
+        "result": "integer",
+        "table": "job",
+        "fields": [
+          {
+            "label": "配る枚数",
+            "type": "number",
+            "min": 0
+          }
+        ]
+      },
+      "calls": [
+        {
+          "stage": "outline",
+          "input_sha256": "855c54eff8dd8bf44ecad168b811e0b8b24982ba5bdf3aba310ba0b4535f5349",
+          "input_tokens": 288,
+          "sampled_tokens": 37,
+          "seconds": 7.614
+        }
+      ]
+    },
+    "compose": {
+      "plan": {
+        "purpose": "案件ごとに出すもの",
+        "result": "integer",
+        "table": "job",
+        "fields": [
+          {
+            "label": "配る枚数",
+            "type": "number",
+            "min": 0
+          }
+        ]
+      },
+      "assisted": false,
+      "calls": [],
+      "error": "need_answer"
+    }
+  }
+}

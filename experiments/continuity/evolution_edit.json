@@ -1,0 +1,48 @@
+[
+  [
+    {
+      "task_sha256": "85d1d3f37db7521134a19a3287bad82b023facff8d932de2b00ab2c73ec5edd5",
+      "response": {
+        "claim": "特典付き入場で過去の世界の場合、案内先を『月の回廊』に変更。",
+        "before": "時の迷宫（特典付き）",
+        "after": "月の回廊",
+        "expected": "月の回廊"
+      },
+      "usage": {
+        "input_tokens": 565,
+        "sampled_tokens": 55,
+        "seconds": 12.006
+      }
+    }
+  ],
+  [
+    {
+      "task_sha256": "55c2bc088529129c0ba5e243999cb8013564872d8312ecc676e0bc12677c8870",
+      "response": {
+        "claim": "current_ruleとsqlをlatest_noticeに合わせて改訂。",
+        "before": "特典付き入場で過去の世界の場合、案内先を『月の回廊』に変更。",
+        "after": "特典付き入場で過去の世界の場合だけ、案内先を『時の迷宫（特典付き）』に戻す。",
+        "expected": "時の迷宫（特典付き）"
+      },
+      "usage": {
+        "input_tokens": 432,
+        "sampled_tokens": 89,
+        "seconds": 12.803
+      }
+    },
+    {
+      "task_sha256": "cfbf10233e966b80cb8ea2a4122d50016194b9d5d3101b9a9a65ea4e5de758ca",
+      "response": {
+        "claim": "current_ruleとsqlをlatest_noticeに合わせて改訂。",
+        "before": "特典付き入場で過去の世界の場合、案内先を『月の回廊』に変更。",
+        "after": "特典付き入場で過去の世界の場合だけ、案内先を『時の迷宫（特典付き）』に戻す。",
+        "expected": "時の迷宫（特典付き）"
+      },
+      "usage": {
+        "input_tokens": 538,
+        "sampled_tokens": 89,
+        "seconds": 14.099
+      }
+    }
+  ]
+]

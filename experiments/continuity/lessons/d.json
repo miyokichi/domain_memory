@@ -1,0 +1,154 @@
+{
+  "material": {
+    "title": "朝霧の版画工房",
+    "goal": "伝票ごとに版画の協力点を整数で求める",
+    "manual": "協力点は対象数1枚につき6点です。対象数が19枚以上なら合計に一度だけ10点を加算します。帳票には受領数と搬入数があります。対象数がどちらかは責任者に確認してください。対象数は0以上の整数。対象数の空欄は保留。他方の数は計算に使いません。"
+  },
+  "proposal": {
+    "answers": [
+      {
+        "question": "q2",
+        "quote": "対象数は必ず受領数です。搬入数は使いません。受領数が空欄なら保留です。",
+        "source": "s3"
+      }
+    ],
+    "base": "new",
+    "model": {
+      "concepts": [
+        {
+          "aliases": [
+            "対象数",
+            "受領数"
+          ],
+          "citations": [
+            {
+              "quote": "対象数は必ず受領数です。搬入数は使いません。受領数が空欄なら保留です。",
+              "source": "s3"
+            }
+          ],
+          "distinct": [
+            "搬入数"
+          ],
+          "field": "received",
+          "relation": "受領数を対象数とし、搬入数は使わない。"
+        }
+      ],
+      "inputs": [
+        {
+          "meaning": "受領数",
+          "min": 0,
+          "name": "received",
+          "type": "integer",
+          "unit": "枚"
+        }
+      ],
+      "purpose": "伝票ごとに版画の協力点を整数で求める",
+      "rules": [
+        {
+          "citations": [
+            {
+              "quote": "協力点は対象数1枚につき6点です。",
+              "source": "s1"
+            },
+            {
+              "quote": "対象数は必ず受領数です。搬入数は使いません。受領数が空欄なら保留です。",
+              "source": "s3"
+            }
+          ],
+          "claim": "受領1枚につき6点",
+          "id": "base"
+        },
+        {
+          "citations": [
+            {
+              "quote": "対象数が19枚以上なら合計に一度だけ10点を加算します。",
+              "source": "s1"
+            }
+          ],
+          "claim": "19枚以上でさらに10点を一度だけ加算",
+          "id": "bonus"
+        }
+      ],
+      "scope": "0枚以上の整数の受領数が必要。搬入数での代用はしない。",
+      "sql": "SELECT received * 6 + iif(received >= 19, 10, 0) AS result, iif(received >= 19, 'base,bonus', 'base') AS basis FROM job"
+    },
+    "reason": "担当者の回答により対象欄を確定し、19枚の境界で加点する。",
+    "tests": [
+      {
+        "expect": {
+          "basis": "base",
+          "result": 108
+        },
+        "id": "t1",
+        "input": {
+          "received": 18
+        }
+      },
+      {
+        "expect": {
+          "basis": "base,bonus",
+          "result": 124
+        },
+        "id": "t2",
+        "input": {
+          "received": 19
+        }
+      },
+      {
+        "expect": {
+          "basis": "base,bonus",
+          "result": 262
+        },
+        "id": "t3",
+        "input": {
+          "received": 42
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "input": {
+        "received": 11
+      },
+      "expected": 66
+    },
+    {
+      "input": {
+        "received": 24
+      },
+      "expected": 154
+    },
+    {
+      "input": {
+        "received": -4
+      },
+      "expected": null
+    },
+    {
+      "input": {},
+      "expected": null
+    }
+  ],
+  "active_sha256": "8739ef99cc6b4d9f9c4151062caeab51bf02182c16a452c040b54fecfd438095",
+  "question": {
+    "concepts": [
+      "受領数と搬入数は異なる項目",
+      "対象数に応じて加点される"
+    ],
+    "hypotheses": [
+      "受領数を対象数にする",
+      "搬入数を対象数にする"
+    ],
+    "observations": [
+      {
+        "quote": "帳票には受領数と搬入数があります。対象数がどちらかは責任者に確認してください。",
+        "source": "s1"
+      }
+    ],
+    "purpose": "伝票ごとに版画の協力点を求める",
+    "question": "協力点に使うのは受領数と搬入数のどちらですか？",
+    "witness": "同じ伝票で受領数が18枚、搬入数が19枚なら、受領数では108点、搬入数では124点になります。"
+  },
+  "answer": "対象数は必ず受領数です。搬入数は使いません。受領数が空欄なら保留です。"
+}

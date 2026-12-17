@@ -1,0 +1,1068 @@
+{
+  "initial": {
+    "a": {
+      "steps": [
+        {
+          "action": "run_table",
+          "status": "submitted",
+          "error": "no_adopted_model",
+          "calls": [
+            {
+              "input_tokens": 3140,
+              "sampled_tokens": 371,
+              "seconds": 80.839
+            },
+            {
+              "input_tokens": 3553,
+              "sampled_tokens": 48,
+              "seconds": 49.414
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "b": {
+      "steps": [
+        {
+          "action": "run_case",
+          "status": "submitted",
+          "error": "no_adopted_model",
+          "calls": [
+            {
+              "input_tokens": 3103,
+              "sampled_tokens": 552,
+              "seconds": 103.118
+            },
+            {
+              "input_tokens": 3697,
+              "sampled_tokens": 84,
+              "seconds": 55.903
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "c": {
+      "steps": [
+        {
+          "action": "run_case",
+          "status": "submitted",
+          "error": "no_adopted_model",
+          "calls": [
+            {
+              "input_tokens": 3169,
+              "sampled_tokens": 426,
+              "seconds": 88.28
+            },
+            {
+              "input_tokens": 3637,
+              "sampled_tokens": 124,
+              "seconds": 60.961
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "d": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "submitted",
+          "error": "invalid_proposal_shape",
+          "calls": [
+            {
+              "input_tokens": 3153,
+              "sampled_tokens": 409,
+              "seconds": 86.519
+            },
+            {
+              "input_tokens": 3603,
+              "sampled_tokens": 2600,
+              "seconds": 418.102
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "e": {
+      "steps": [
+        {
+          "action": "invalid",
+          "status": "no_record",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 3149,
+              "sampled_tokens": 2600,
+              "seconds": 380.632
+            },
+            {
+              "input_tokens": 3162,
+              "sampled_tokens": 2600,
+              "seconds": 480.132
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "f": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "submitted",
+          "error": "missing_keys",
+          "calls": [
+            {
+              "input_tokens": 3173,
+              "sampled_tokens": 2600,
+              "seconds": 421.474
+            },
+            {
+              "input_tokens": 3186,
+              "sampled_tokens": 551,
+              "seconds": 120.994
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    }
+  },
+  "revised": {
+    "a": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "no_business_input_read",
+          "calls": [
+            {
+              "input_tokens": 1012,
+              "sampled_tokens": 376,
+              "seconds": 68.189,
+              "action": "ask_user",
+              "error": "expected_object"
+            },
+            {
+              "input_tokens": 1474,
+              "sampled_tokens": 312,
+              "seconds": 70.817,
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "b": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "candidate",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 1090,
+              "sampled_tokens": 411,
+              "seconds": 48.393,
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": true
+    },
+    "c": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 1156,
+              "sampled_tokens": 1400,
+              "seconds": 255.831,
+              "action": "invalid",
+              "error": "invalid_json"
+            },
+            {
+              "input_tokens": 1245,
+              "sampled_tokens": 163,
+              "seconds": 46.468,
+              "action": "ask_user"
+            }
+          ]
+        },
+        {
+          "action": "invalid",
+          "status": "no_record",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 1563,
+              "sampled_tokens": 163,
+              "seconds": 56.58,
+              "action": "ask_user",
+              "error": "already_asked"
+            },
+            {
+              "input_tokens": 1817,
+              "sampled_tokens": 412,
+              "seconds": 103.124,
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": false
+    },
+    "d": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 1140,
+              "sampled_tokens": 333,
+              "seconds": 80.651,
+              "action": "propose_model",
+              "error": "test_failure"
+            },
+            {
+              "input_tokens": 1644,
+              "sampled_tokens": 176,
+              "seconds": 60.983,
+              "action": "ask_user"
+            }
+          ]
+        },
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "unresolved_questions",
+          "calls": [
+            {
+              "input_tokens": 1486,
+              "sampled_tokens": 1400,
+              "seconds": 270.81,
+              "action": "invalid",
+              "error": "invalid_json"
+            },
+            {
+              "input_tokens": 1575,
+              "sampled_tokens": 313,
+              "seconds": 94.465,
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": false
+    },
+    "e": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "invalid_bound",
+          "calls": [
+            {
+              "input_tokens": 1136,
+              "sampled_tokens": 344,
+              "seconds": 88.996,
+              "action": "propose_model",
+              "error": "invalid_bound"
+            },
+            {
+              "input_tokens": 1576,
+              "sampled_tokens": 365,
+              "seconds": 114.377,
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "f": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "invalid_bound",
+          "calls": [
+            {
+              "input_tokens": 1160,
+              "sampled_tokens": 1400,
+              "seconds": 288.922,
+              "action": "invalid",
+              "error": "invalid_json"
+            },
+            {
+              "input_tokens": 1249,
+              "sampled_tokens": 459,
+              "seconds": 87.738,
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    }
+  },
+  "followup": {
+    "a": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": "invalid_list",
+          "calls": [
+            {
+              "input_tokens": 1127,
+              "sampled_tokens": 225,
+              "seconds": 53.233,
+              "action": "ask_user",
+              "error": "invalid_list"
+            },
+            {
+              "input_tokens": 1451,
+              "sampled_tokens": 135,
+              "seconds": 48.588,
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    }
+  },
+  "strict": {
+    "a": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 557,
+              "sampled_tokens": 240,
+              "seconds": 45.172,
+              "action": "ask_user"
+            }
+          ]
+        },
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": "already_asked",
+          "calls": [
+            {
+              "input_tokens": 864,
+              "sampled_tokens": 320,
+              "seconds": 63.996,
+              "action": "ask_user",
+              "error": "already_asked"
+            },
+            {
+              "input_tokens": 1168,
+              "sampled_tokens": 320,
+              "seconds": 70.693,
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": false
+    },
+    "b": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 520,
+              "sampled_tokens": 174,
+              "seconds": 52.243,
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": false
+    },
+    "c": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 586,
+              "sampled_tokens": 235,
+              "seconds": 40.332,
+              "action": "ask_user"
+            }
+          ]
+        },
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": "already_asked",
+          "calls": [
+            {
+              "input_tokens": 936,
+              "sampled_tokens": 147,
+              "seconds": 34.214,
+              "action": "ask_user",
+              "error": "quote_not_found"
+            },
+            {
+              "input_tokens": 1107,
+              "sampled_tokens": 244,
+              "seconds": 69.028,
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": false
+    },
+    "d": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 570,
+              "sampled_tokens": 236,
+              "seconds": 49.365,
+              "action": "ask_user"
+            }
+          ]
+        },
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": "already_asked",
+          "calls": [
+            {
+              "input_tokens": 806,
+              "sampled_tokens": 245,
+              "seconds": 51.547,
+              "action": "ask_user",
+              "error": "already_asked"
+            },
+            {
+              "input_tokens": 1033,
+              "sampled_tokens": 245,
+              "seconds": 46.874,
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": false
+    },
+    "e": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "no_inputs",
+          "calls": [
+            {
+              "input_tokens": 566,
+              "sampled_tokens": 580,
+              "seconds": 78.017,
+              "action": "propose_model",
+              "error": "no_inputs"
+            },
+            {
+              "input_tokens": 1008,
+              "sampled_tokens": 566,
+              "seconds": 93.101,
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "f": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "duplicate_or_reserved_field",
+          "calls": [
+            {
+              "input_tokens": 590,
+              "sampled_tokens": 689,
+              "seconds": 100.499,
+              "action": "propose_model",
+              "error": "duplicate_or_reserved_field"
+            },
+            {
+              "input_tokens": 1125,
+              "sampled_tokens": 688,
+              "seconds": 111.336,
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "g": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 596,
+              "sampled_tokens": 145,
+              "seconds": 41.889,
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": false
+    },
+    "h": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 737,
+              "sampled_tokens": 901,
+              "seconds": 168.525,
+              "action": "propose_model",
+              "error": "no_inputs"
+            },
+            {
+              "input_tokens": 1509,
+              "sampled_tokens": 399,
+              "seconds": 130.752,
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": false
+    }
+  },
+  "staged": {
+    "b": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "query_rejected",
+          "calls": [
+            {
+              "input_tokens": 248,
+              "sampled_tokens": 116,
+              "seconds": 22.672,
+              "stage": "fields"
+            },
+            {
+              "input_tokens": 268,
+              "sampled_tokens": 51,
+              "seconds": 14.598,
+              "stage": "sql"
+            },
+            {
+              "input_tokens": 220,
+              "sampled_tokens": 162,
+              "seconds": 40.894,
+              "stage": "examples",
+              "action": "propose_model",
+              "error": "expected_one_row"
+            },
+            {
+              "input_tokens": 352,
+              "sampled_tokens": 62,
+              "seconds": 23.988,
+              "stage": "retry_sql",
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "d": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 293,
+              "sampled_tokens": 188,
+              "seconds": 44.679,
+              "stage": "fields"
+            },
+            {
+              "input_tokens": 293,
+              "sampled_tokens": 28,
+              "seconds": 16.399,
+              "stage": "sql"
+            },
+            {
+              "input_tokens": 257,
+              "sampled_tokens": 85,
+              "seconds": 19.056,
+              "stage": "examples",
+              "action": "propose_model",
+              "error": "test_failure"
+            },
+            {
+              "input_tokens": 446,
+              "sampled_tokens": 37,
+              "seconds": 22.408,
+              "stage": "retry_sql",
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "e": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "query_rejected",
+          "calls": [
+            {
+              "input_tokens": 291,
+              "sampled_tokens": 136,
+              "seconds": 40.941,
+              "stage": "fields"
+            },
+            {
+              "input_tokens": 313,
+              "sampled_tokens": 42,
+              "seconds": 21.128,
+              "stage": "sql"
+            },
+            {
+              "input_tokens": 265,
+              "sampled_tokens": 166,
+              "seconds": 36.052,
+              "stage": "examples",
+              "action": "propose_model",
+              "error": "expected_one_row"
+            },
+            {
+              "input_tokens": 388,
+              "sampled_tokens": 53,
+              "seconds": 19.464,
+              "stage": "retry_sql",
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "f": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "query_rejected",
+          "calls": [
+            {
+              "input_tokens": 315,
+              "sampled_tokens": 163,
+              "seconds": 44.275,
+              "stage": "fields"
+            },
+            {
+              "input_tokens": 332,
+              "sampled_tokens": 39,
+              "seconds": 21.069,
+              "stage": "sql"
+            },
+            {
+              "input_tokens": 284,
+              "sampled_tokens": 132,
+              "seconds": 38.669,
+              "stage": "examples",
+              "action": "propose_model",
+              "error": "query_rejected"
+            },
+            {
+              "input_tokens": 405,
+              "sampled_tokens": 53,
+              "seconds": 18.703,
+              "stage": "retry_sql",
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "g": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "ungrounded_choice",
+          "calls": [
+            {
+              "input_tokens": 320,
+              "sampled_tokens": 199,
+              "seconds": 47.876,
+              "stage": "fields"
+            },
+            {
+              "input_tokens": 389,
+              "sampled_tokens": 45,
+              "seconds": 18.997,
+              "stage": "sql"
+            },
+            {
+              "input_tokens": 354,
+              "sampled_tokens": 122,
+              "seconds": 20.52,
+              "stage": "examples",
+              "action": "propose_model",
+              "error": "ungrounded_choice"
+            },
+            {
+              "input_tokens": 468,
+              "sampled_tokens": 74,
+              "seconds": 16.458,
+              "stage": "retry_sql",
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "h": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "invalid_bound",
+          "calls": [
+            {
+              "input_tokens": 458,
+              "sampled_tokens": 191,
+              "seconds": 38.8,
+              "stage": "fields"
+            },
+            {
+              "input_tokens": 489,
+              "sampled_tokens": 78,
+              "seconds": 22.071,
+              "stage": "sql"
+            },
+            {
+              "input_tokens": 442,
+              "sampled_tokens": 198,
+              "seconds": 40.178,
+              "stage": "examples",
+              "action": "propose_model",
+              "error": "invalid_bound"
+            },
+            {
+              "input_tokens": 591,
+              "sampled_tokens": 85,
+              "seconds": 30.887,
+              "stage": "retry_sql",
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    }
+  },
+  "refined": {
+    "d": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 272,
+              "sampled_tokens": 121,
+              "seconds": 22.93,
+              "stage": "question",
+              "action": "ask_user"
+            }
+          ]
+        },
+        {
+          "action": "propose_model",
+          "status": "failed",
+          "error": "expected_one_row",
+          "calls": [
+            {
+              "input_tokens": 303,
+              "sampled_tokens": 20,
+              "seconds": 15.448,
+              "stage": "question"
+            },
+            {
+              "input_tokens": 299,
+              "sampled_tokens": 136,
+              "seconds": 31.69,
+              "stage": "output"
+            },
+            {
+              "input_tokens": 322,
+              "sampled_tokens": 43,
+              "seconds": 13.28,
+              "stage": "fields"
+            },
+            {
+              "input_tokens": 338,
+              "sampled_tokens": 41,
+              "seconds": 10.9,
+              "stage": "sql"
+            },
+            {
+              "input_tokens": 317,
+              "sampled_tokens": 226,
+              "seconds": 33.748,
+              "stage": "examples",
+              "action": "propose_model",
+              "error": "expected_one_row"
+            },
+            {
+              "input_tokens": 404,
+              "sampled_tokens": 44,
+              "seconds": 15.208,
+              "stage": "retry_sql",
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": false
+    },
+    "e": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": "invalid_text",
+          "calls": [
+            {
+              "input_tokens": 270,
+              "sampled_tokens": 60,
+              "seconds": 12.941,
+              "stage": "question",
+              "action": "ask_user",
+              "error": "invalid_text"
+            },
+            {
+              "input_tokens": 270,
+              "sampled_tokens": 60,
+              "seconds": 14.641,
+              "stage": "question",
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "f": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": "invalid_text",
+          "calls": [
+            {
+              "input_tokens": 294,
+              "sampled_tokens": 32,
+              "seconds": 9.793,
+              "stage": "question",
+              "action": "ask_user",
+              "error": "invalid_text"
+            },
+            {
+              "input_tokens": 294,
+              "sampled_tokens": 32,
+              "seconds": 12.703,
+              "stage": "question",
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": false
+    },
+    "i": {
+      "steps": [
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 298,
+              "sampled_tokens": 68,
+              "seconds": 10.341,
+              "stage": "question",
+              "action": "ask_user"
+            }
+          ]
+        },
+        {
+          "action": "ask_user",
+          "status": "submitted",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 339,
+              "sampled_tokens": 91,
+              "seconds": 12.186,
+              "stage": "question",
+              "action": "ask_user"
+            }
+          ]
+        }
+      ],
+      "questions": 2,
+      "self_checked": false
+    },
+    "j": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "candidate",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 403,
+              "sampled_tokens": 20,
+              "seconds": 7.635,
+              "stage": "question"
+            },
+            {
+              "input_tokens": 399,
+              "sampled_tokens": 222,
+              "seconds": 22.472,
+              "stage": "output"
+            },
+            {
+              "input_tokens": 431,
+              "sampled_tokens": 62,
+              "seconds": 10.95,
+              "stage": "fields"
+            },
+            {
+              "input_tokens": 439,
+              "sampled_tokens": 100,
+              "seconds": 13.892,
+              "stage": "sql"
+            },
+            {
+              "input_tokens": 430,
+              "sampled_tokens": 172,
+              "seconds": 22.785,
+              "stage": "examples",
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 0,
+      "self_checked": true
+    }
+  },
+  "guided": {
+    "i": {
+      "steps": [
+        {
+          "action": "propose_model",
+          "status": "candidate",
+          "error": null,
+          "calls": [
+            {
+              "input_tokens": 336,
+              "sampled_tokens": 27,
+              "seconds": 13.745,
+              "stage": "sql"
+            },
+            {
+              "input_tokens": 327,
+              "sampled_tokens": 119,
+              "seconds": 24.865,
+              "stage": "examples",
+              "action": "propose_model"
+            }
+          ]
+        }
+      ],
+      "questions": 1,
+      "self_checked": true
+    }
+  }
+}

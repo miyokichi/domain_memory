@@ -1,0 +1,15 @@
+{
+  "incoming": {
+    "request": "番号ごとの求めた数を整数で出すようにお願いします。",
+    "table": "番号,仮の対象個数数,最終の対象個数数\nT01,0,38\nT02,1,20\nT03,2,47\nT04,3,39\nT05,5,8\nT06,8,26\nT07,13,2\nT08,21,49\nT09,60,6\nT10,,41\nT11,75,47\nT12,-2,44"
+  },
+  "binding": {
+    "columns": {
+      "tentative": "仮の対象個数数"
+    },
+    "key": "番号",
+    "source": "s6",
+    "version": "p4"
+  },
+  "operator_correction": true
+}

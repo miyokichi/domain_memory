@@ -1,0 +1,69 @@
+[
+  [
+    {
+      "task_sha256": "9ed1c66aeda450c533e5d6b74189252d22f65bc515d0ea38c28b22167268ad54",
+      "response": {
+        "expected": "月の回廊",
+        "before": "'時の迷宫（特典付き）'",
+        "after": "'月の回廊'",
+        "claim": "特典付き入場で過去の世界の場合、案内先を月の回廊に変更。"
+      },
+      "usage": [
+        {
+          "input_tokens": 117,
+          "sampled_tokens": 12,
+          "seconds": 4.415
+        },
+        {
+          "input_tokens": 292,
+          "sampled_tokens": 56,
+          "seconds": 9.136
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "task_sha256": "c416f88c03845a400a5464f5308e57b32748c6c24c54bfdce84838f32e1e123b",
+      "response": {
+        "expected": "特典付き入場",
+        "before": "'月の回廊'",
+        "after": "'時の迷宫（特典付き）'",
+        "claim": "特典付き入場で過去の世界の場合、案内先を「時の迷宫（特典付き）」に戻す。"
+      },
+      "usage": [
+        {
+          "input_tokens": 131,
+          "sampled_tokens": 12,
+          "seconds": 4.601
+        },
+        {
+          "input_tokens": 298,
+          "sampled_tokens": 61,
+          "seconds": 9.637
+        }
+      ]
+    },
+    {
+      "task_sha256": "f91f58fba16e6b3a7f299db0e88f2c53fd21f939235be33414c5b3913748d257",
+      "response": {
+        "expected": "特典付き入場",
+        "before": "'月の回廊'",
+        "after": "'時の迷宫（特典付き）'",
+        "claim": "特典付き入場で過去の世界の場合、案内先を「時の迷宫（特典付き）」に戻す。"
+      },
+      "usage": [
+        {
+          "input_tokens": 131,
+          "sampled_tokens": 12,
+          "seconds": 4.709
+        },
+        {
+          "input_tokens": 328,
+          "sampled_tokens": 51,
+          "seconds": 9.117
+        }
+      ]
+    }
+  ]
+]

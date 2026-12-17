@@ -1,0 +1,834 @@
+{
+  "sha256": "3d770762ded187d58c00dc7b1c1af4a167106ec789c094999a195e8638281f02",
+  "records": {
+    "d": {
+      "outline": {
+        "attempts": [
+          {
+            "purpose": "協力点の計算",
+            "result": "integer",
+            "table": "job",
+            "fields": [
+              {
+                "label": "対象数",
+                "type": "integer",
+                "min": 0,
+                "max": 9999999999
+              },
+              {
+                "label": "受領数",
+                "type": "integer",
+                "min": 0,
+                "max": 9999999999
+              },
+              {
+                "label": "搬入数",
+                "type": "integer",
+                "min": 0,
+                "max": 9999999999
+              }
+            ],
+            "claim": "協力点 = 6 * 対象数 + (対象数 >= 19 ? 10 : 0)"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 383,
+            "sampled_tokens": 166,
+            "seconds": 18.084
+          }
+        ]
+      },
+      "question": {
+        "questions": [
+          {
+            "quote": "対象数がどちらかは責任者に確認してください。",
+            "question": "対象数がどちらかは誰に確認すべきですか？"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 266,
+            "sampled_tokens": 44,
+            "seconds": 8.125
+          }
+        ]
+      },
+      "compose": {
+        "material": {
+          "goal": "伝票ごとに版画の協力点を整数で求める",
+          "manual": "協力点は対象数1枚につき6点です。対象数が19枚以上なら合計に一度だけ10点を加算します。帳票には受領数と搬入数があります。対象数がどちらかは責任者に確認してください。対象数は0以上の整数。対象数の空欄は保留。他方の数は計算に使いません。",
+          "answer": "対象数は必ず受領数です。搬入数は使いません。受領数が空欄なら保留です。"
+        },
+        "fields": [
+          {
+            "meaning": "受領数",
+            "min": 0,
+            "name": "received",
+            "type": "integer",
+            "unit": "枚"
+          }
+        ],
+        "table": "job",
+        "kind": "integer",
+        "sql": "SELECT CASE WHEN received IS NULL THEN 0 ELSE (received * 6) + CASE WHEN received >= 19 THEN 10 ELSE 0 END END AS result, 'r' AS basis FROM job",
+        "tests": [
+          {
+            "id": "t1",
+            "input": {
+              "received": 15
+            },
+            "expect": {
+              "result": 90,
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t2",
+            "input": {
+              "received": 20
+            },
+            "expect": {
+              "result": 130,
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t3",
+            "input": {
+              "received": 0
+            },
+            "expect": {
+              "result": 0,
+              "basis": "r"
+            }
+          }
+        ],
+        "checks": {
+          "passed": true,
+          "new": 3,
+          "replayed": 0,
+          "replaced": {},
+          "failures": [],
+          "evidence": [
+            "s1",
+            "s2"
+          ],
+          "missing_checked": [
+            "received"
+          ]
+        },
+        "usage": [
+          {
+            "input_tokens": 294,
+            "sampled_tokens": 41,
+            "seconds": 8.057,
+            "stage": "sql"
+          },
+          {
+            "input_tokens": 285,
+            "sampled_tokens": 124,
+            "seconds": 14.105,
+            "stage": "examples"
+          }
+        ]
+      }
+    },
+    "e": {
+      "outline": {
+        "attempts": [
+          {
+            "purpose": "引渡先の決定",
+            "result": "text",
+            "table": "job",
+            "fields": [
+              {
+                "label": "備品",
+                "type": "text",
+                "choices": [
+                  "椅子",
+                  "旗",
+                  "照明"
+                ]
+              },
+              {
+                "label": "識別札",
+                "type": "text",
+                "choices": [
+                  "白",
+                  "青",
+                  "赤"
+                ]
+              }
+            ],
+            "claim": "もし識別札が「青」なら「受付」に、識別札が「白」または「赤」で備品が「照明」なら「点検台」、それ以外は「控室」"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 381,
+            "sampled_tokens": 110,
+            "seconds": 13.81
+          }
+        ]
+      },
+      "question": {
+        "questions": [
+          {
+            "quote": "備品は椅子・旗・照明、識別札は白・青・赤のいずれか。両欄とも必須です。空欄やリスト以外の値は必ず保留です。まず札が青なら備品に関係なく「受付」へ。残りは備品が照明なら「点検台」、それ以外は「控室」へ。出力は括弧を除いた名称のみ。",
+            "question": "識別札が青の場合、引渡先は「受付」になりますか？"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 264,
+            "sampled_tokens": 127,
+            "seconds": 13.878
+          }
+        ]
+      },
+      "compose": {
+        "material": {
+          "goal": "受付番号ごとの引渡先を一つの名称で答える",
+          "manual": "備品は椅子・旗・照明、識別札は白・青・赤のいずれか。両欄とも必須です。空欄やリスト以外の値は必ず保留です。まず札が青なら備品に関係なく「受付」へ。残りは備品が照明なら「点検台」、それ以外は「控室」へ。出力は括弧を除いた名称のみ。"
+        },
+        "fields": [
+          {
+            "type": "text",
+            "choices": [
+              "椅子",
+              "旗",
+              "照明"
+            ],
+            "name": "col1",
+            "meaning": "備品"
+          },
+          {
+            "type": "text",
+            "choices": [
+              "白",
+              "青",
+              "赤"
+            ],
+            "name": "col2",
+            "meaning": "識別札"
+          }
+        ],
+        "table": "job",
+        "kind": "string",
+        "sql": "SELECT CASE WHEN col2 = '青' THEN '受付' WHEN col1 = '照明' THEN '点検台' ELSE '控室' END AS result, 'r' AS basis FROM job",
+        "tests": [
+          {
+            "id": "t1",
+            "input": {
+              "col1": "椅子",
+              "col2": "青"
+            },
+            "expect": {
+              "result": "受付",
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t2",
+            "input": {
+              "col1": "照明",
+              "col2": "赤"
+            },
+            "expect": {
+              "result": "点検台",
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t3",
+            "input": {
+              "col1": "旗",
+              "col2": "白"
+            },
+            "expect": {
+              "result": "控室",
+              "basis": "r"
+            }
+          }
+        ],
+        "checks": {
+          "passed": true,
+          "new": 3,
+          "replayed": 0,
+          "replaced": {},
+          "failures": [],
+          "evidence": [
+            "s1"
+          ],
+          "missing_checked": [
+            "col1",
+            "col2"
+          ]
+        },
+        "usage": [
+          {
+            "input_tokens": 284,
+            "sampled_tokens": 42,
+            "seconds": 8.092,
+            "stage": "sql"
+          },
+          {
+            "input_tokens": 275,
+            "sampled_tokens": 147,
+            "seconds": 15.48,
+            "stage": "examples"
+          }
+        ]
+      }
+    },
+    "f": {
+      "outline": {
+        "attempts": [
+          {
+            "purpose": "受付番号ごとに合算後の交換点を求める",
+            "result": "integer",
+            "table": "job",
+            "fields": [
+              {
+                "label": "種類",
+                "type": "text",
+                "choices": [
+                  "絹糸",
+                  "綿糸"
+                ]
+              },
+              {
+                "label": "数量",
+                "type": "integer",
+                "min": 0
+              }
+            ],
+            "claim": "同受付番号内の各明細の種類別に、絹糸は1巻8点、綿糸は1巻2点で、数量を掛けた点を受付番号ごとに合計して整数で返す。点数に上限があるかは担当者に聞いてください。"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 405,
+            "sampled_tokens": 160,
+            "seconds": 17.927
+          }
+        ]
+      },
+      "question": {
+        "questions": [
+          {
+            "quote": "点数に上限があるかは担当者に聞いてください。",
+            "question": "点数に上限があるかどうかを担当者に確認してください。"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 288,
+            "sampled_tokens": 43,
+            "seconds": 8.448
+          }
+        ]
+      },
+      "answer": {
+        "draft": {
+          "purpose": "受付番号ごとに合算後の交換点を求める",
+          "result": "integer",
+          "table": "job",
+          "fields": [
+            {
+              "label": "受付番号",
+              "type": "text",
+              "choices": [
+                "受付番号"
+              ]
+            },
+            {
+              "label": "種類",
+              "type": "text",
+              "choices": [
+                "絹糸",
+                "綿糸"
+              ]
+            },
+            {
+              "label": "数量",
+              "type": "integer",
+              "min": 0
+            }
+          ],
+          "claim": "受付番号ごとに合算後の交換点を求める。各明細の種類別に、絹糸は1巻8点、綿糸は1巻2点で、数量を掛けた点を受付番号ごとに合計して整数で返す。点数に上限があるかは担当者に聞いてください。数量は0以上の整数。全行で種類と数量は必須。空欄、未知の種類や負の数が1行でもあれば受付番号全体を保留。"
+        },
+        "usage": {
+          "input_tokens": 458,
+          "sampled_tokens": 266,
+          "seconds": 26.19
+        }
+      },
+      "compose": {
+        "material": {
+          "goal": "受付番号ごとに合算後の交換点を求める",
+          "manual": "同じ受付番号は1件です。各明細の種類別に、絹糸は1巻8点、綿糸は1巻2点で、数量を掛けた点を受付番号ごとに合計して整数で返します。点数に上限があるかは担当者に聞いてください。数量は0以上の整数。全行で種類と数量は必須。空欄、未知の種類や負の数が1行でもあれば受付番号全体を保留。",
+          "answer": "1件の上限は34点です。全行の合計が34点を超えたら34点とし、明細ごとの上限はありません。"
+        },
+        "fields": [
+          {
+            "choices": [
+              "絹糸",
+              "綿糸"
+            ],
+            "meaning": "糸の種類",
+            "name": "kind",
+            "type": "text"
+          },
+          {
+            "meaning": "数量",
+            "min": 0,
+            "name": "qty",
+            "type": "integer",
+            "unit": "巻"
+          }
+        ],
+        "table": "items",
+        "kind": "integer",
+        "sql": "SELECT SUM(CASE WHEN kind = '絹糸' THEN qty * 8 ELSE qty * 2 END) AS result, 'r' AS basis FROM items",
+        "tests": [
+          {
+            "id": "t1",
+            "input": {
+              "items": [
+                {
+                  "kind": "絹糸",
+                  "qty": 2
+                },
+                {
+                  "kind": "綿糸",
+                  "qty": 3
+                }
+              ]
+            },
+            "expect": {
+              "result": 22,
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t2",
+            "input": {
+              "items": [
+                {
+                  "kind": "絹糸",
+                  "qty": 5
+                },
+                {
+                  "kind": "綿糸",
+                  "qty": 10
+                }
+              ]
+            },
+            "expect": {
+              "result": 34,
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t3",
+            "input": {
+              "items": [
+                {
+                  "kind": "綿糸",
+                  "qty": 17
+                },
+                {
+                  "kind": "絹糸",
+                  "qty": 4
+                }
+              ]
+            },
+            "expect": {
+              "result": 34,
+              "basis": "r"
+            }
+          }
+        ],
+        "checks": {
+          "passed": false,
+          "new": 3,
+          "replayed": 0,
+          "replaced": {},
+          "failures": [
+            {
+              "id": "t2",
+              "expected": {
+                "result": 34,
+                "basis": "r"
+              },
+              "actual": {
+                "result": 60,
+                "basis": "r"
+              }
+            },
+            {
+              "id": "t3",
+              "expected": {
+                "result": 34,
+                "basis": "r"
+              },
+              "actual": {
+                "result": 66,
+                "basis": "r"
+              }
+            }
+          ],
+          "evidence": [
+            "s1",
+            "s2"
+          ]
+        },
+        "usage": [
+          {
+            "input_tokens": 361,
+            "sampled_tokens": 30,
+            "seconds": 7.926,
+            "stage": "sql"
+          },
+          {
+            "input_tokens": 340,
+            "sampled_tokens": 288,
+            "seconds": 26.815,
+            "stage": "examples"
+          }
+        ]
+      },
+      "retry": {
+        "sql": "SELECT SUM(CASE WHEN kind = '絹糸' THEN qty * 8 ELSE qty * 2 END) AS result, 'r' AS basis FROM items",
+        "checks": {
+          "passed": false,
+          "new": 3,
+          "replayed": 0,
+          "replaced": {},
+          "failures": [
+            {
+              "id": "t2",
+              "expected": {
+                "result": 34,
+                "basis": "r"
+              },
+              "actual": {
+                "result": 60,
+                "basis": "r"
+              }
+            },
+            {
+              "id": "t3",
+              "expected": {
+                "result": 34,
+                "basis": "r"
+              },
+              "actual": {
+                "result": 66,
+                "basis": "r"
+              }
+            }
+          ],
+          "evidence": [
+            "s1",
+            "s2"
+          ]
+        },
+        "usage": {
+          "input_tokens": 479,
+          "sampled_tokens": 32,
+          "seconds": 9.123,
+          "stage": "retry_sql"
+        }
+      }
+    },
+    "i": {
+      "outline": {
+        "attempts": [
+          {
+            "purpose": "対象個数に基づいて求めた数を整数で出力する",
+            "result": "integer",
+            "table": "job",
+            "fields": [
+              {
+                "label": "対象個数",
+                "type": "integer",
+                "min": 0,
+                "max": 60
+              }
+            ],
+            "claim": "対象個数が0から60の整数であるとき、求めた数は対象個数 × 3 + 5 です。"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 409,
+            "sampled_tokens": 106,
+            "seconds": 13.779
+          }
+        ]
+      },
+      "question": {
+        "questions": [
+          {
+            "quote": "仮の対象個数数、最終の対象個数数のどちらを対象個数にするかは担当者に確認してください。",
+            "question": "対象個数は仮の対象個数数還是最終の対象個数数を指すのか、担当者に確認してください。"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 292,
+            "sampled_tokens": 86,
+            "seconds": 11.3
+          }
+        ]
+      },
+      "answer": {
+        "draft": {
+          "purpose": "対象個数に基づいた求めた数の計算",
+          "result": "integer",
+          "table": "job",
+          "fields": [
+            {
+              "label": "対象個数",
+              "type": "integer",
+              "min": 0,
+              "max": 60
+            }
+          ],
+          "claim": "対象個数が0から60までの整数であるとき、求めた数は対象個数 × 3 + 5 です。"
+        },
+        "usage": {
+          "input_tokens": 489,
+          "sampled_tokens": 101,
+          "seconds": 14.279
+        }
+      },
+      "compose": {
+        "material": {
+          "goal": "番号ごとの求めた数を整数で出す",
+          "manual": "この仕事は対象個数の対象個数と求めた数を扱います。対象個数が0から60までの整数であるとき、求めた数は対象個数 × 3 + 5 です。 対象個数は0から60までの整数です。仮の対象個数数、最終の対象個数数のどちらを対象個数にするかは担当者に確認してください。対象個数が欠けるか範囲外なら保留します。",
+          "answer": "今回は必ず「仮の対象個数数」を対象個数として使います。「最終の対象個数数」は計算に使いません。"
+        },
+        "fields": [
+          {
+            "max": 60,
+            "meaning": "仮の対象個数数",
+            "min": 0,
+            "name": "tentative",
+            "type": "integer"
+          }
+        ],
+        "table": "job",
+        "kind": "integer",
+        "sql": "SELECT CASE WHEN tentative BETWEEN 0 AND 60 THEN tentative * 3 + 5 ELSE NULL END AS result, 'r' AS basis FROM job",
+        "tests": [
+          {
+            "id": "t1",
+            "input": {
+              "tentative": 10
+            },
+            "expect": {
+              "result": 35,
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t2",
+            "input": {
+              "tentative": 0
+            },
+            "expect": {
+              "result": 5,
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t3",
+            "input": {
+              "tentative": 60
+            },
+            "expect": {
+              "result": 185,
+              "basis": "r"
+            }
+          }
+        ],
+        "checks": {
+          "passed": true,
+          "new": 3,
+          "replayed": 0,
+          "replaced": {},
+          "failures": [],
+          "evidence": [
+            "s1",
+            "s2"
+          ],
+          "missing_checked": [
+            "tentative"
+          ]
+        },
+        "usage": [
+          {
+            "input_tokens": 338,
+            "sampled_tokens": 27,
+            "seconds": 7.517,
+            "stage": "sql"
+          },
+          {
+            "input_tokens": 329,
+            "sampled_tokens": 119,
+            "seconds": 14.03,
+            "stage": "examples"
+          }
+        ]
+      }
+    },
+    "j": {
+      "outline": {
+        "attempts": [
+          {
+            "purpose": "入場種別と展示エリアに応じて、案内する場所の名前を決定する。",
+            "result": "text",
+            "table": "job",
+            "fields": [
+              {
+                "label": "入場種別",
+                "type": "text",
+                "choices": [
+                  "一般入場",
+                  "特典付き入場"
+                ]
+              },
+              {
+                "label": "展示エリア",
+                "type": "text",
+                "choices": [
+                  "過去の世界",
+                  "未来的世界"
+                ]
+              }
+            ],
+            "claim": "入場種別と展示エリアの組み合わせに応じて、対応する場所の名前を返す。"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 514,
+            "sampled_tokens": 139,
+            "seconds": 17.654
+          }
+        ]
+      },
+      "question": {
+        "questions": [
+          {
+            "quote": "入場種別は「一般入場」「特典付き入場」、展示エリアは「過去の世界」「未来的世界」のどちらかです。どちらも必須です。",
+            "question": "入場種別と展示エリアの定義はどのようにして確認しますか？"
+          }
+        ],
+        "usage": [
+          {
+            "input_tokens": 397,
+            "sampled_tokens": 71,
+            "seconds": 11.233
+          }
+        ]
+      },
+      "compose": {
+        "material": {
+          "goal": "番号ごとに案内する場所の名前だけを一つ返す",
+          "manual": "入場種別は「一般入場」「特典付き入場」、展示エリアは「過去の世界」「未来的世界」のどちらかです。どちらも必須です。空欄や記載のない区分は保留してください。1. 申請者に「幻想の旅」の入場券を発行する。\n2. 入場種別（一般入場または特典付き入場）と展示エリア（過去の世界または未来的世界）を確認する。\n3. 以下の4通りの組み合わせに応じて、対応する場所へ案内する。\n   - 一般入場 + 過去の世界：『時の迷宫』\n   - 一般入場 + 未来的世界：『未来の街』\n   - 特典付き入場 + 過去の世界：『時の迷宫（特典付き）』\n   - 特典付き入場 + 未来的世界：『未来の街（特典付き）』"
+        },
+        "fields": [
+          {
+            "type": "text",
+            "choices": [
+              "一般入場",
+              "特典付き入場"
+            ],
+            "name": "col1",
+            "meaning": "入場種別"
+          },
+          {
+            "type": "text",
+            "choices": [
+              "過去の世界",
+              "未来的世界"
+            ],
+            "name": "col2",
+            "meaning": "展示エリア"
+          }
+        ],
+        "table": "job",
+        "kind": "string",
+        "sql": "SELECT CASE WHEN col1 = '一般入場' THEN CASE WHEN col2 = '過去の世界' THEN '時の迷宫' WHEN col2 = '未来的世界' THEN '未来の街' ELSE col2 END WHEN col1 = '特典付き入場' THEN CASE WHEN col2 = '過去の世界' THEN '時の迷宫（特典付き）' WHEN col2 = '未来的世界' THEN '未来の街（特典付き）' ELSE col2 END END AS result, 'r' AS basis FROM job",
+        "tests": [
+          {
+            "id": "t1",
+            "input": {
+              "col1": "一般入場",
+              "col2": "過去の世界"
+            },
+            "expect": {
+              "result": "時の迷宫",
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t2",
+            "input": {
+              "col1": "特典付き入場",
+              "col2": "未来的世界"
+            },
+            "expect": {
+              "result": "未来の街（特典付き）",
+              "basis": "r"
+            }
+          },
+          {
+            "id": "t3",
+            "input": {
+              "col1": "一般入場",
+              "col2": "未来的世界"
+            },
+            "expect": {
+              "result": "未来の街",
+              "basis": "r"
+            }
+          }
+        ],
+        "checks": {
+          "passed": true,
+          "new": 3,
+          "replayed": 0,
+          "replaced": {},
+          "failures": [],
+          "evidence": [
+            "s1"
+          ],
+          "missing_checked": [
+            "col1",
+            "col2"
+          ]
+        },
+        "usage": [
+          {
+            "input_tokens": 423,
+            "sampled_tokens": 111,
+            "seconds": 14.406,
+            "stage": "sql"
+          },
+          {
+            "input_tokens": 414,
+            "sampled_tokens": 172,
+            "seconds": 19.558,
+            "stage": "examples"
+          }
+        ]
+      }
+    }
+  }
+}

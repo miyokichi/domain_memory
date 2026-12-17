@@ -1,0 +1,147 @@
+{
+  "material": {
+    "title": "空色の広場",
+    "goal": "受付番号ごとの引渡先を一つの名称で答える",
+    "manual": "備品は椅子・旗・照明、識別札は白・青・赤のいずれか。両欄とも必須です。空欄やリスト以外の値は必ず保留です。まず札が青なら備品に関係なく「受付」へ。残りは備品が照明なら「点検台」、それ以外は「控室」へ。出力は括弧を除いた名称のみ。"
+  },
+  "proposal": {
+    "answers": [],
+    "base": "new",
+    "model": {
+      "inputs": [
+        {
+          "choices": [
+            "椅子",
+            "旗",
+            "照明"
+          ],
+          "meaning": "備品",
+          "name": "object",
+          "type": "text"
+        },
+        {
+          "choices": [
+            "白",
+            "青",
+            "赤"
+          ],
+          "meaning": "識別札の色",
+          "name": "tag",
+          "type": "text"
+        }
+      ],
+      "purpose": "受付番号ごとの備品の引渡先を判定する",
+      "rules": [
+        {
+          "citations": [
+            {
+              "quote": "備品は椅子・旗・照明、識別札は白・青・赤のいずれか。両欄とも必須です。空欄やリスト以外の値は必ず保留です。",
+              "source": "s1"
+            },
+            {
+              "quote": "まず札が青なら備品に関係なく「受付」へ。",
+              "source": "s1"
+            }
+          ],
+          "claim": "青の識別札はすべて受付",
+          "id": "blue"
+        },
+        {
+          "citations": [
+            {
+              "quote": "残りは備品が照明なら「点検台」、それ以外は「控室」へ。",
+              "source": "s1"
+            }
+          ],
+          "claim": "青以外で照明なら点検台",
+          "id": "light"
+        },
+        {
+          "citations": [
+            {
+              "quote": "残りは備品が照明なら「点検台」、それ以外は「控室」へ。",
+              "source": "s1"
+            }
+          ],
+          "claim": "ほかは控室",
+          "id": "other"
+        }
+      ],
+      "scope": "備品と識別札の両方が規定の区分に該当する場合に限る。",
+      "sql": "SELECT CASE WHEN tag='青' THEN '受付' WHEN object='照明' THEN '点検台' ELSE '控室' END AS result, CASE WHEN tag='青' THEN 'blue' WHEN object='照明' THEN 'light' ELSE 'other' END AS basis FROM job"
+    },
+    "reason": "札による優先処理を先に確認し、残る備品で引渡先を決める。",
+    "tests": [
+      {
+        "expect": {
+          "basis": "blue",
+          "result": "受付"
+        },
+        "id": "t1",
+        "input": {
+          "object": "照明",
+          "tag": "青"
+        }
+      },
+      {
+        "expect": {
+          "basis": "light",
+          "result": "点検台"
+        },
+        "id": "t2",
+        "input": {
+          "object": "照明",
+          "tag": "赤"
+        }
+      },
+      {
+        "expect": {
+          "basis": "other",
+          "result": "控室"
+        },
+        "id": "t3",
+        "input": {
+          "object": "椅子",
+          "tag": "白"
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "input": {
+        "object": "旗",
+        "tag": "青"
+      },
+      "expected": "受付"
+    },
+    {
+      "input": {
+        "object": "照明",
+        "tag": "白"
+      },
+      "expected": "点検台"
+    },
+    {
+      "input": {
+        "object": "旗",
+        "tag": "赤"
+      },
+      "expected": "控室"
+    },
+    {
+      "input": {
+        "object": "テント",
+        "tag": "白"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "object": "旗"
+      },
+      "expected": null
+    }
+  ],
+  "active_sha256": "c10f6006d65d2c495b41903201d1412a93c01ad5c15989b5029944021c332928"
+}

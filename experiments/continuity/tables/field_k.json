@@ -1,0 +1,15 @@
+{
+  "incoming": "伝票番号,依頼数,引取数\nK01,0,51\nK02,1,42\nK03,6,4\nK04,7,26\nK05,8,18\nK06,14,25\nK07,43,46\nK08,97,6\nK09,,13\nK10,-4,29\nK11,102,17\nK12,37,30",
+  "selection": {
+    "status": "awaiting_mapping",
+    "binding": {
+      "version": "p5",
+      "source": "s7",
+      "header_row": 1,
+      "columns": {
+        "col1": "依頼数"
+      },
+      "key": "伝票番号"
+    }
+  }
+}

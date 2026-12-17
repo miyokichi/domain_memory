@@ -1,0 +1,16 @@
+{
+  "incoming": {
+    "request": "伝票番号ごとに協力点を出してください。",
+    "table": "伝票番号,当日搬入数（枚）,当日受領数（枚）\nT01,28,0\nT02,0,2\nT03,32,18\nT04,5,19\nT05,8,20\nT06,6,45\nT07,,7\nT08,42,\nT09,22,3\nT10,34,31\nT11,42,-1\nT12,26,22"
+  },
+  "binding": {
+    "columns": {
+      "received": "当日受領数（枚）"
+    },
+    "header_row": 1,
+    "key": "伝票番号",
+    "source": "s6",
+    "version": "p4"
+  },
+  "operator_correction": false
+}

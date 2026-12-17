@@ -1,0 +1,773 @@
+{
+  "material": {
+    "title": "山小屋の備品",
+    "goal": "一つの伝票ごとに点数の増減の合計を求める",
+    "manual": "伝票番号が同じ行はすべて一つの案件の明細です。各行の処理は補充または配布。数は0以上の整数。処理と数は各行で必須。未知の処理・空欄・負数があれば伝票全体を保留します。補充の行は数1本につき5点増え、配布の行は数1本につき1点減ります。増減を全行分足し合わせて整数で返します。答えの負数も有効です。"
+  },
+  "steps": {
+    "draft": {
+      "plan": {
+        "purpose": "一つの伝票ごとに点数の増減の合計を求める",
+        "result": "integer",
+        "table": "job",
+        "fields": [
+          {
+            "label": "伝票番号",
+            "type": "text"
+          },
+          {
+            "label": "処理",
+            "type": "text"
+          },
+          {
+            "label": "数",
+            "type": "number",
+            "min": 0
+          }
+        ]
+      },
+      "calls": [
+        {
+          "stage": "outline",
+          "input_sha256": "46129a6eeec6ec8263144bc1f3e454de8cb34b5900c6f40d588e187b9fc01a93",
+          "input_tokens": 390,
+          "sampled_tokens": 66,
+          "seconds": 17.085
+        }
+      ]
+    },
+    "compose": {
+      "plan": {
+        "purpose": "一つの伝票ごとに点数の増減の合計を求める",
+        "result": "integer",
+        "table": "items",
+        "fields": [
+          {
+            "label": "処理",
+            "type": "text",
+            "choices": [
+              "補充",
+              "配布"
+            ]
+          },
+          {
+            "label": "数",
+            "type": "integer",
+            "min": 0,
+            "unit": "本"
+          }
+        ]
+      },
+      "assisted": true,
+      "calls": [
+        {
+          "stage": "formula",
+          "input_sha256": "d4da1fe10ee976aaa9fc7b359c8eb618f233308c54b08a60c58604f75a6a50f5",
+          "input_tokens": 476,
+          "sampled_tokens": 124,
+          "seconds": 32.856
+        },
+        {
+          "stage": "examples",
+          "input_sha256": "d4da1fe10ee976aaa9fc7b359c8eb618f233308c54b08a60c58604f75a6a50f5",
+          "input_tokens": 425,
+          "sampled_tokens": 153,
+          "seconds": 23.948
+        }
+      ],
+      "error": "unexpected_keys:calcation"
+    },
+    "recheck": {
+      "plan": {
+        "purpose": "一つの伝票ごとに点数の増減の合計を求める",
+        "result": "integer",
+        "table": "items",
+        "fields": [
+          {
+            "label": "処理",
+            "type": "text",
+            "choices": [
+              "補充",
+              "配布"
+            ]
+          },
+          {
+            "label": "数",
+            "type": "integer",
+            "min": 0,
+            "unit": "本"
+          }
+        ]
+      },
+      "assisted": true,
+      "arguments": {
+        "answers": [],
+        "base": "new",
+        "model": {
+          "inputs": [],
+          "items": [
+            {
+              "choices": [
+                "補充",
+                "配布"
+              ],
+              "meaning": "処理",
+              "name": "col1",
+              "type": "text"
+            },
+            {
+              "meaning": "数",
+              "min": 0,
+              "name": "col2",
+              "type": "integer",
+              "unit": "本"
+            }
+          ],
+          "purpose": "一つの伝票ごとに点数の増減の合計を求める",
+          "rules": [
+            {
+              "citations": [
+                {
+                  "quote": "伝票番号が同じ行はすべて一つの案件の明細です。各行の処理は補充または配布。数は0以上の整数。処理と数は各行で必須。未知の処理・空欄・負数があれば伝票全体を保留します。補充の行は数1本につき5点増え、配布の行は数1本につき1点減ります。増減を全行分足し合わせて整数で返します。答えの負数も有効です。",
+                  "source": "s1"
+                }
+              ],
+              "claim": "処理が「補充」なら数1本につき5点増え、処理が「配布」なら数1本につき1点減ります。増減を全行分足し合わせて整数で返します。",
+              "id": "r"
+            }
+          ],
+          "scope": "伝票番号が同じ行は一つの案件の明細です。処理と数は各行で必須です。",
+          "sql": "SELECT SUM(CASE WHEN col1 = '補充' THEN col2 * 5 ELSE col2 * (-1) END) AS result, 'r' AS basis FROM items"
+        },
+        "reason": "確認した項目から作成。処理が「補充」なら数1本につき5点増え、処理が「配布」なら数1本につき1点減ります。増減を全行分足し合わせて整数で返します。",
+        "tests": [
+          {
+            "expect": {
+              "basis": "r",
+              "result": 25
+            },
+            "id": "t1",
+            "input": {
+              "col1": "補充",
+              "col2": 5
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": -3
+            },
+            "id": "t2",
+            "input": {
+              "col1": "配布",
+              "col2": 3
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 0
+            },
+            "id": "t3",
+            "input": {
+              "col1": "補充",
+              "col2": 0
+            }
+          }
+        ]
+      },
+      "report": {
+        "evidence": [
+          "s1"
+        ],
+        "failures": [
+          {
+            "actual": {
+              "field": "items",
+              "reason": "missing_input",
+              "result": null
+            },
+            "expected": {
+              "basis": "r",
+              "result": 25
+            },
+            "id": "t1"
+          },
+          {
+            "actual": {
+              "field": "items",
+              "reason": "missing_input",
+              "result": null
+            },
+            "expected": {
+              "basis": "r",
+              "result": -3
+            },
+            "id": "t2"
+          },
+          {
+            "actual": {
+              "field": "items",
+              "reason": "missing_input",
+              "result": null
+            },
+            "expected": {
+              "basis": "r",
+              "result": 0
+            },
+            "id": "t3"
+          }
+        ],
+        "new": 3,
+        "passed": false,
+        "replaced": {},
+        "replayed": 0
+      },
+      "calls": [
+        {
+          "stage": "formula",
+          "input_sha256": "d4da1fe10ee976aaa9fc7b359c8eb618f233308c54b08a60c58604f75a6a50f5",
+          "input_tokens": 476,
+          "sampled_tokens": 124,
+          "seconds": 15.919
+        },
+        {
+          "stage": "examples",
+          "input_sha256": "d4da1fe10ee976aaa9fc7b359c8eb618f233308c54b08a60c58604f75a6a50f5",
+          "input_tokens": 425,
+          "sampled_tokens": 153,
+          "seconds": 17.435
+        }
+      ]
+    },
+    "corrected": {
+      "plan": {
+        "purpose": "一つの伝票ごとに点数の増減の合計を求める",
+        "result": "integer",
+        "table": "items",
+        "fields": [
+          {
+            "label": "処理",
+            "type": "text",
+            "choices": [
+              "補充",
+              "配布"
+            ]
+          },
+          {
+            "label": "数",
+            "type": "integer",
+            "min": 0,
+            "unit": "本"
+          }
+        ]
+      },
+      "assisted": true,
+      "arguments": {
+        "answers": [],
+        "base": "new",
+        "model": {
+          "inputs": [],
+          "items": [
+            {
+              "choices": [
+                "補充",
+                "配布"
+              ],
+              "meaning": "処理",
+              "name": "col1",
+              "type": "text"
+            },
+            {
+              "meaning": "数",
+              "min": 0,
+              "name": "col2",
+              "type": "integer",
+              "unit": "本"
+            }
+          ],
+          "purpose": "一つの伝票ごとに点数の増減の合計を求める",
+          "rules": [
+            {
+              "citations": [
+                {
+                  "quote": "伝票番号が同じ行はすべて一つの案件の明細です。各行の処理は補充または配布。数は0以上の整数。処理と数は各行で必須。未知の処理・空欄・負数があれば伝票全体を保留します。補充の行は数1本につき5点増え、配布の行は数1本につき1点減ります。増減を全行分足し合わせて整数で返します。答えの負数も有効です。",
+                  "source": "s1"
+                }
+              ],
+              "claim": "処理が「補充」なら数1本につき5点増え、処理が「配布」なら数1本につき1点減ります。増減を全行分足し合わせて整数で返します。",
+              "id": "r"
+            }
+          ],
+          "scope": "伝票番号が同じ行は一つの案件の明細です。処理と数は各行で必須です。",
+          "sql": "SELECT SUM(CASE WHEN col1 = '補充' THEN col2 * 5 ELSE col2 * (-1) END) AS result, 'r' AS basis FROM items"
+        },
+        "reason": "確認した項目から作成。処理が「補充」なら数1本につき5点増え、処理が「配布」なら数1本につき1点減ります。増減を全行分足し合わせて整数で返します。",
+        "tests": [
+          {
+            "expect": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t1",
+            "input": {
+              "items": [
+                {
+                  "col1": "補充",
+                  "col2": "5"
+                },
+                {
+                  "col1": "配布",
+                  "col2": "3"
+                }
+              ]
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": -2
+            },
+            "id": "t2",
+            "input": {
+              "items": [
+                {
+                  "col1": "補充",
+                  "col2": "0"
+                },
+                {
+                  "col1": "配布",
+                  "col2": "2"
+                }
+              ]
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 16
+            },
+            "id": "t3",
+            "input": {
+              "items": [
+                {
+                  "col1": "補充",
+                  "col2": "4"
+                },
+                {
+                  "col1": "配布",
+                  "col2": "4"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "evidence": [
+          "s1"
+        ],
+        "failures": [
+          {
+            "actual": {
+              "field": "items[0].col2",
+              "reason": "invalid_integer",
+              "result": null
+            },
+            "expected": {
+              "basis": "r",
+              "result": 2
+            },
+            "id": "t1"
+          },
+          {
+            "actual": {
+              "field": "items[0].col2",
+              "reason": "invalid_integer",
+              "result": null
+            },
+            "expected": {
+              "basis": "r",
+              "result": -2
+            },
+            "id": "t2"
+          },
+          {
+            "actual": {
+              "field": "items[0].col2",
+              "reason": "invalid_integer",
+              "result": null
+            },
+            "expected": {
+              "basis": "r",
+              "result": 16
+            },
+            "id": "t3"
+          }
+        ],
+        "new": 3,
+        "passed": false,
+        "replaced": {},
+        "replayed": 0
+      },
+      "calls": [
+        {
+          "stage": "formula",
+          "input_sha256": "d4da1fe10ee976aaa9fc7b359c8eb618f233308c54b08a60c58604f75a6a50f5",
+          "input_tokens": 476,
+          "sampled_tokens": 124,
+          "seconds": 16.284
+        },
+        {
+          "stage": "examples",
+          "input_sha256": "d4da1fe10ee976aaa9fc7b359c8eb618f233308c54b08a60c58604f75a6a50f5",
+          "input_tokens": 456,
+          "sampled_tokens": 330,
+          "seconds": 30.984
+        }
+      ]
+    },
+    "typed": {
+      "plan": {
+        "purpose": "一つの伝票ごとに点数の増減の合計を求める",
+        "result": "integer",
+        "table": "items",
+        "fields": [
+          {
+            "label": "処理",
+            "type": "text",
+            "choices": [
+              "補充",
+              "配布"
+            ]
+          },
+          {
+            "label": "数",
+            "type": "integer",
+            "min": 0,
+            "unit": "本"
+          }
+        ]
+      },
+      "assisted": true,
+      "arguments": {
+        "answers": [],
+        "base": "new",
+        "model": {
+          "inputs": [],
+          "items": [
+            {
+              "choices": [
+                "補充",
+                "配布"
+              ],
+              "meaning": "処理",
+              "name": "col1",
+              "type": "text"
+            },
+            {
+              "meaning": "数",
+              "min": 0,
+              "name": "col2",
+              "type": "integer",
+              "unit": "本"
+            }
+          ],
+          "purpose": "一つの伝票ごとに点数の増減の合計を求める",
+          "rules": [
+            {
+              "citations": [
+                {
+                  "quote": "伝票番号が同じ行はすべて一つの案件の明細です。各行の処理は補充または配布。数は0以上の整数。処理と数は各行で必須。未知の処理・空欄・負数があれば伝票全体を保留します。補充の行は数1本につき5点増え、配布の行は数1本につき1点減ります。増減を全行分足し合わせて整数で返します。答えの負数も有効です。",
+                  "source": "s1"
+                }
+              ],
+              "claim": "処理が「補充」なら数1本につき5点増え、処理が「配布」なら数1本につき1点減ります。増減を全行分足し合わせて整数で返します。",
+              "id": "r"
+            }
+          ],
+          "scope": "伝票番号が同じ行は一つの案件の明細です。処理と数は各行で必須です。",
+          "sql": "SELECT SUM(CASE WHEN col1 = '補充' THEN col2 * 5 ELSE col2 * (-1) END) AS result, 'r' AS basis FROM items"
+        },
+        "reason": "確認した項目から作成。処理が「補充」なら数1本につき5点増え、処理が「配布」なら数1本につき1点減ります。増減を全行分足し合わせて整数で返します。",
+        "tests": [
+          {
+            "expect": {
+              "basis": "r",
+              "result": 13
+            },
+            "id": "t1",
+            "input": {
+              "items": [
+                {
+                  "col1": "補充",
+                  "col2": 3
+                },
+                {
+                  "col1": "配布",
+                  "col2": 2
+                }
+              ]
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": -4
+            },
+            "id": "t2",
+            "input": {
+              "items": [
+                {
+                  "col1": "補充",
+                  "col2": 0
+                },
+                {
+                  "col1": "配布",
+                  "col2": 4
+                }
+              ]
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 20
+            },
+            "id": "t3",
+            "input": {
+              "items": [
+                {
+                  "col1": "補充",
+                  "col2": 5
+                },
+                {
+                  "col1": "配布",
+                  "col2": 5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "report": {
+        "evidence": [
+          "s1"
+        ],
+        "failures": [],
+        "missing_checked": [
+          "items",
+          "items[0].col1",
+          "items[0].col2"
+        ],
+        "new": 3,
+        "passed": true,
+        "replaced": {},
+        "replayed": 0
+      },
+      "calls": [
+        {
+          "stage": "formula",
+          "input_sha256": "d4da1fe10ee976aaa9fc7b359c8eb618f233308c54b08a60c58604f75a6a50f5",
+          "input_tokens": 476,
+          "sampled_tokens": 124,
+          "seconds": 15.899
+        },
+        {
+          "stage": "examples",
+          "input_sha256": "d4da1fe10ee976aaa9fc7b359c8eb618f233308c54b08a60c58604f75a6a50f5",
+          "input_tokens": 456,
+          "sampled_tokens": 393,
+          "seconds": 35.959
+        }
+      ]
+    },
+    "assisted": {
+      "arguments": {
+        "answers": [],
+        "base": "new",
+        "model": {
+          "inputs": [],
+          "items": [
+            {
+              "choices": [
+                "補充",
+                "配布"
+              ],
+              "meaning": "処理",
+              "name": "col1",
+              "type": "text"
+            },
+            {
+              "meaning": "数",
+              "min": 0,
+              "name": "col2",
+              "type": "integer",
+              "unit": "本"
+            }
+          ],
+          "purpose": "一つの伝票ごとに点数の増減の合計を求める",
+          "rules": [
+            {
+              "citations": [
+                {
+                  "quote": "伝票番号が同じ行はすべて一つの案件の明細です。各行の処理は補充または配布。数は0以上の整数。処理と数は各行で必須。未知の処理・空欄・負数があれば伝票全体を保留します。補充の行は数1本につき5点増え、配布の行は数1本につき1点減ります。増減を全行分足し合わせて整数で返します。答えの負数も有効です。",
+                  "source": "s1"
+                }
+              ],
+              "claim": "処理が「補充」なら数1本につき5点増え、処理が「配布」なら数1本につき1点減ります。増減を全行分足し合わせて整数で返します。",
+              "id": "r"
+            }
+          ],
+          "scope": "伝票番号が同じ行は一つの案件の明細です。処理と数は各行で必須です。",
+          "sql": "SELECT SUM(CASE WHEN col1 = '補充' THEN col2 * 5 ELSE col2 * (-1) END) AS result, 'r' AS basis FROM items",
+          "min_items": 1
+        },
+        "reason": "明細が0件の場合の規定は資料になく、元の式では合計が空になった。1行以上を対象に限定。生成された式と検査例は維持。",
+        "tests": [
+          {
+            "expect": {
+              "basis": "r",
+              "result": 13
+            },
+            "id": "t1",
+            "input": {
+              "items": [
+                {
+                  "col1": "補充",
+                  "col2": 3
+                },
+                {
+                  "col1": "配布",
+                  "col2": 2
+                }
+              ]
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": -4
+            },
+            "id": "t2",
+            "input": {
+              "items": [
+                {
+                  "col1": "補充",
+                  "col2": 0
+                },
+                {
+                  "col1": "配布",
+                  "col2": 4
+                }
+              ]
+            }
+          },
+          {
+            "expect": {
+              "basis": "r",
+              "result": 20
+            },
+            "id": "t3",
+            "input": {
+              "items": [
+                {
+                  "col1": "補充",
+                  "col2": 5
+                },
+                {
+                  "col1": "配布",
+                  "col2": 5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "edit": {
+        "reason": "明細が0件の場合の規定は資料になく、元の式では合計が空になった。1行以上を対象に限定。生成された式と検査例は維持。",
+        "min_items": 1
+      },
+      "before": "p4"
+    }
+  },
+  "approval": {
+    "active": "b8115597cb12d9daa3596d5844ae02cf5d221014886e0443fdb4f7d4fa6e796b",
+    "examples": [
+      {
+        "input": {
+          "items": [
+            {
+              "col1": "補充",
+              "col2": 2
+            },
+            {
+              "col1": "配布",
+              "col2": 8
+            },
+            {
+              "col1": "補充",
+              "col2": 1
+            }
+          ]
+        },
+        "expected": 7
+      },
+      {
+        "input": {
+          "items": [
+            {
+              "col1": "配布",
+              "col2": 11
+            }
+          ]
+        },
+        "expected": -11
+      },
+      {
+        "input": {
+          "items": [
+            {
+              "col1": "補充",
+              "col2": 1
+            },
+            {
+              "col1": "配布",
+              "col2": 5
+            }
+          ]
+        },
+        "expected": 0
+      },
+      {
+        "input": {
+          "items": []
+        },
+        "expected": null
+      },
+      {
+        "input": {
+          "items": [
+            {
+              "col1": "配布",
+              "col2": -3
+            }
+          ]
+        },
+        "expected": null
+      },
+      {
+        "input": {
+          "items": [
+            {
+              "col1": "未登録",
+              "col2": 4
+            }
+          ]
+        },
+        "expected": null
+      }
+    ],
+    "stage": "assisted"
+  }
+}

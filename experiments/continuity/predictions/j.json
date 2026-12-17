@@ -1,0 +1,257 @@
+{
+  "a": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": "未来的世界"
+        },
+        {
+          "key": "T02",
+          "result": "未来的世界"
+        },
+        {
+          "key": "T03",
+          "result": "未来的世界"
+        },
+        {
+          "key": "T04",
+          "result": "未来的世界"
+        },
+        {
+          "key": "T05",
+          "result": "過去の世界"
+        },
+        {
+          "key": "T06",
+          "result": null
+        },
+        {
+          "key": "T07",
+          "result": "未来的世界"
+        },
+        {
+          "key": "T08",
+          "result": "未来的世界"
+        },
+        {
+          "key": "T09",
+          "result": "過去の世界"
+        },
+        {
+          "key": "T10",
+          "result": "未来的世界"
+        },
+        {
+          "key": "T11",
+          "result": null
+        },
+        {
+          "key": "T12",
+          "result": "未来的世界"
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 366,
+        "sampled_tokens": 137,
+        "seconds": 20.142
+      }
+    ]
+  },
+  "b": {
+    "result": {
+      "predictions": [
+        {
+          "key": "T01",
+          "result": "未来の街"
+        },
+        {
+          "key": "T02",
+          "result": "未来の街"
+        },
+        {
+          "key": "T03",
+          "result": "未来の街"
+        },
+        {
+          "key": "T04",
+          "result": "未来の街"
+        },
+        {
+          "key": "T05",
+          "result": "時の迷宫"
+        },
+        {
+          "key": "T06",
+          "result": "未来の街"
+        },
+        {
+          "key": "T07",
+          "result": "未来の街"
+        },
+        {
+          "key": "T08",
+          "result": "未来の街"
+        },
+        {
+          "key": "T09",
+          "result": "時の迷宫"
+        },
+        {
+          "key": "T10",
+          "result": "時の迷宫"
+        },
+        {
+          "key": "T11",
+          "result": null
+        },
+        {
+          "key": "T12",
+          "result": "未来の街"
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 612,
+        "sampled_tokens": 147,
+        "seconds": 29.597
+      }
+    ]
+  },
+  "m": {
+    "result": {
+      "binding": {
+        "columns": {
+          "col1": "入場種別",
+          "col2": "展示エリア"
+        },
+        "header_row": 1,
+        "key": "番号",
+        "source": "s4",
+        "version": "p2"
+      },
+      "id": "m5",
+      "predictions": [
+        {
+          "key": "T01",
+          "result": null,
+          "status": "held",
+          "reason": "out_of_scope",
+          "rows": [
+            2
+          ]
+        },
+        {
+          "key": "T02",
+          "result": "未来の街",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            3
+          ]
+        },
+        {
+          "key": "T03",
+          "result": "未来の街",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            4
+          ]
+        },
+        {
+          "key": "T04",
+          "result": null,
+          "status": "held",
+          "reason": "out_of_scope",
+          "rows": [
+            5
+          ]
+        },
+        {
+          "key": "T05",
+          "result": "時の迷宫（特典付き）",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            6
+          ]
+        },
+        {
+          "key": "T06",
+          "result": null,
+          "status": "held",
+          "reason": "missing_input",
+          "rows": [
+            7
+          ]
+        },
+        {
+          "key": "T07",
+          "result": "時の迷宫",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            8
+          ]
+        },
+        {
+          "key": "T08",
+          "result": "未来の街（特典付き）",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            9
+          ]
+        },
+        {
+          "key": "T09",
+          "result": "未来の街（特典付き）",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            10
+          ]
+        },
+        {
+          "key": "T10",
+          "result": "時の迷宫（特典付き）",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            11
+          ]
+        },
+        {
+          "key": "T11",
+          "result": null,
+          "status": "held",
+          "reason": "missing_input",
+          "rows": [
+            12
+          ]
+        },
+        {
+          "key": "T12",
+          "result": "時の迷宫",
+          "status": "calculated",
+          "reason": null,
+          "rows": [
+            13
+          ]
+        }
+      ]
+    },
+    "calls": [
+      {
+        "input_tokens": 1262,
+        "sampled_tokens": 49,
+        "seconds": 32.517,
+        "action": "run_table"
+      }
+    ]
+  }
+}
