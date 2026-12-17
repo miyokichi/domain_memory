@@ -1,0 +1,82 @@
+from copy import deepcopy
+import unittest
+
+from scripts.discovery.common import Problem
+from scripts.discovery.verify import cite, question, validate
+
+
+def doc(key, body="合成：得点は本数の2倍"):
+    return dict(id=key, text=body, title="資料", kind="document")
+
+
+def draft():
+    return {
+        "base": "new", "reason": "資料による", "answers": [],
+        "model": {"purpose": "得点", "scope": "合成", "inputs": [
+            dict(name="n", type="integer", meaning="本数", min=0)],
+            "rules": [dict(id="r", claim="2倍", citations=[dict(source="s1", quote="本数の2倍")])],
+            "sql": "SELECT n * 2 AS result, 'r' AS basis FROM job"},
+        "tests": [dict(id=f"t{i}", input={"n": i}, expect=dict(result=i*2, basis="r")) for i in (1, 2)]}
+
+
+def ask():
+    return dict(purpose="得点", concepts=["本数と得点"], observations=[dict(source="s1", quote="本数")],
+                hypotheses=["全員", "一部のみ"], witness="1本でも2点か対象外か", question="例外はありますか")
+
+
+class ValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.state = dict(sources=[doc("s1")], questions=[], issues=[], active=None)
+        self.arg = draft()
+
+    def test_evidence_and_test_coverage(self):
+        validated = validate(self.state, self.arg)
+        self.assertEqual(validated["missing_checked"], ["n"])
+        self.assertTrue(validated["passed"])
+        rule = self.arg["model"]["rules"][0]
+        rule["citations"][0]["quote"] = "仮説"
+        with self.assertRaisesRegex(Problem, "quote_not_found"):
+            validate(self.state, self.arg)
+        rule["citations"][0]["quote"] = "本数"
+        self.arg["model"]["rules"].append(dict(rule, id="r2"))
+        with self.assertRaisesRegex(Problem, "unexercised_rules"):
+            validate(self.state, self.arg)
+
+    def test_linking_answers_to_evidence(self):
+        self.state["questions"] = [dict(id="q2", **question(self.state, ask()))]
+        with self.assertRaisesRegex(Problem, "unresolved_questions"):
+            validate(self.state, self.arg)
+        self.arg["answers"] = [dict(question="q2", source="s1", quote="本数")]
+        with self.assertRaisesRegex(Problem, "new_evidence_required"):
+            validate(self.state, self.arg)
+        ref = {"source": "s3", "quote": "例外なし"}
+        self.state["sources"].append(doc("s3", "回答\n例外なし"))
+        self.arg["answers"] = [dict(ref, question="q2")]
+        self.assertEqual(cite(self.state, ref)["line"], 2)
+        with self.assertRaisesRegex(Problem, "missing_rule_evidence"):
+            validate(self.state, self.arg)
+        self.arg["model"]["rules"][0]["citations"].append(ref)
+        self.assertTrue(validate(self.state, self.arg)["passed"])
+
+    def test_change_requires_new_evidence_and_explicit_regression_migration(self):
+        self.state["active"] = dict(id="p2", **deepcopy(self.arg))
+        self.arg["base"] = "p2"
+        self.arg["model"]["sql"] = "SELECT CASE n WHEN 1 THEN 0 ELSE n*2 END AS result, 'r' AS basis FROM job"
+        self.arg["tests"] = [dict(id=f"t{i}", input={"n": i}, expect=dict(result=i*2, basis="r"))
+                             for i in (0, 3)]
+        report = validate(self.state, self.arg)
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["failures"][0]["id"], "t1")
+        self.arg["changes"] = [dict(id="t1", why="例外", expect=dict(result=0, basis="r"),
+                                    source="s1", quote="本数")]
+        with self.assertRaisesRegex(Problem, "new_evidence_required"):
+            validate(self.state, self.arg)
+        self.state["sources"].append(doc("s4", "1本なら0点"))
+        ref = {"source": "s4", "quote": "1本なら0点"}
+        self.arg["changes"][0].update(ref)
+        self.arg["model"]["rules"][0]["citations"].append(ref)
+        report = validate(self.state, self.arg)
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["replayed"], 2)
+        self.assertEqual(report["replaced"]["t1"]["expect"]["result"], 2)
+        self.assertEqual(self.state["active"]["tests"][0]["expect"]["result"], 2)
