@@ -4,6 +4,8 @@ import re
 
 from .common import digest, encode, identifier, many, number, obj, require, text
 from .engine import calculate, check_shape
+from .hypotheses import compare
+from .independent import signature
 
 
 def bind_detail_rows(arg, report):
@@ -57,28 +59,46 @@ def cite(state, ref, *, after=None):
 
 
 def question(state, arg):
-    obj(arg, ("purpose", "concepts", "observations", "hypotheses", "witness", "question"))
-    for name in ("purpose", "witness", "question"):
+    obj(arg, ("purpose", "concepts", "observations", "hypotheses", "question"), ("witness", "probe"))
+    for name in ("purpose", "question"):
         text(arg[name], name, 1500)
     for name in ("concepts", "hypotheses"):
         values = [text(v, name, 1200) for v in many(arg[name], name, 2 if name == "hypotheses" else 1)]
         require(len(set(values)) == len(values), "duplicates", name)
     for ref in many(arg["observations"], "observations"):
         cite(state, obj(ref, ("source", "quote")))
-    require(all(q["question"] != arg["question"] for q in state["questions"]), "already_asked")
-    return arg
+    require(all(q["question"].strip() != arg["question"].strip() for q in state["questions"]), "already_asked")
+    if "probe" not in arg:
+        text(arg.get("witness"), "witness", 1500)
+        return arg
+    require(isinstance(arg["probe"], dict) and len(encode(arg)) <= 96000, "invalid_probe")
+    known = many(arg["probe"].get("observed", []), "observed", 0, 8)
+    for case in known:
+        obj(case, ("input", "result", "source", "quote"))
+        cite(state, case)
+        v = case["result"]
+        require(v is None or type(v) is str or number(v), "invalid_expected_value")
+    result = compare(arg, known)
+    require(all(q.get("comparison", {}).get("signature") != result["comparison"]["signature"]
+                for q in state["questions"]), "already_asked")
+    return {**arg, **result}
 
 
 def _match_pending(state, entries, kind, key, citations):
     pending = {v["id"]: v for v in state[kind]}
     for ref in many(entries, kind, 0, 64):
-        obj(ref, (key, "source", "quote"), ("test",) if key == "issue" else ())
+        obj(ref, (key, "source", "quote"), ("test", "cause") if key == "issue" else ("test",))
         name = identifier(ref[key], key)
         require(name in pending, "unknown_or_duplicate_" + key, name)
         # A discrepancy alone is an observation. Correcting a rule requires
         # follow-up evidence recorded after this question or dispute was opened.
         cite(state, ref, after=name)
         require(ref["source"] in citations, "missing_rule_evidence", ref["source"])
+        if key == "issue":
+            if "cause" in ref:
+                require(ref["cause"] in ("exception", "revision", "interpretation"), "invalid_resolution")
+            if pending[name].get("category") == "input":
+                require("cause" in ref, "use_input_correction")
         del pending[name]
     require(not pending, "unresolved_" + kind, ", ".join(pending))
 
@@ -98,6 +118,20 @@ def _extends(original, proposed):
 
 def _check_counterexamples(state, arg, tests):
     linked = {t["id"]: t["input"] for t in tests}
+    answers = {a["question"]: a for a in arg["answers"]}
+    for q in state["questions"]:
+        if "comparison" not in q:
+            continue
+        witness = q["comparison"]["input"]
+        answer = answers[q["id"]]
+        selected = answer.get("test")
+        if selected is not None:
+            identifier(selected, "test")
+            require(selected in linked and _extends(witness, linked[selected]),
+                    "witness_input_changed", selected)
+        else:
+            require(any(signature(witness) == signature(case) for case in linked.values()),
+                    "witness_test_required", q["id"])
     resolutions = {r["issue"]: r for r in arg.get("resolutions", [])}
     for issue in state["issues"]:
         ref = resolutions[issue["id"]]
@@ -178,10 +212,17 @@ def validate(state, arg):
     model = arg["model"]
     check_shape(model)
     sources = set()
-    for rule in model["rules"]:
+    for rule in model["rules"] + model.get("concepts", []):
         for ref in rule["citations"]:
             cite(state, obj(ref, ("source", "quote")))
             sources.add(ref["source"])
+    if active:
+        previous = {c["field"]: c for c in active["model"].get("concepts", [])}
+        current = {c["field"]: c for c in model.get("concepts", [])}
+        for name, old in previous.items():
+            if name not in current or digest(current[name]) != digest(old):
+                require(any(int(s[1:]) > int(active["id"][1:]) for s in sources),
+                        "concept_change_requires_evidence", name)
     for revision in state.get("revisions", []):
         require(revision["source"] in sources, "unaddressed_revision", revision["source"])
     _match_pending(state, arg["answers"], "questions", "question", sources)

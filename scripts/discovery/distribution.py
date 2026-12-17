@@ -7,7 +7,7 @@ from .common import require
 from .materials import ROOT
 
 MODULES = (
-    "independent", "revisions",
+    "independent", "revisions", "concepts", "hypotheses",
     "__init__", "common", "engine", "verify", "journal", "domain", "learner", "mcp", "materials",
     "present", "tables", "demo", "bridge", "host", "window", "distribution", "impact", "example_form",
 )

@@ -8,6 +8,7 @@ import re
 import unicodedata
 
 from .common import Problem, decode, digest, encode, many, obj, require, text
+from .concepts import check_header, concept_for
 
 
 def _rows(source, header_row):
@@ -94,6 +95,9 @@ def extract(model, source, arg):
             "duplicate_or_invalid_header")
     job = _binding(model["inputs"], arg["columns"], headings)
     details = _binding(model.get("items", []), arg.get("item_columns", {}), headings)
+    for group, fields, key_name in (("inputs", job, "columns"), ("items", details, "item_columns")):
+        for name, (spec, _) in fields.items():
+            check_header(model, group, spec, arg[key_name][name])
     require(job or details, "empty_mapping")
     if model.get("items"):
         require(details, "item_columns_required")
@@ -151,7 +155,9 @@ def preview(model, source, binding, headers, cases):
     fields = []
     for group, key in (("inputs", "columns"), ("items", "item_columns")):
         for field in model.get(group, []):
+            concept = concept_for(model, group, field["name"])
             fields.append({"group": group, "field": field["name"], "meaning": field["meaning"],
+                           "relation": concept["relation"] if concept else None,
                            "unit": field.get("unit"), "optional": field.get("optional", False),
                            "header": binding.get(key, {}).get(field["name"])})
     selected = {f["header"] for f in fields}

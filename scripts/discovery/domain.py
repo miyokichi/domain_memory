@@ -372,7 +372,9 @@ class Domain:
         return {"id": key, **info, "rules": model["rules"], "scope": model["scope"]}
 
     def report_error(self, **arg):
-        obj(arg, ("run", "source", "quote", "question"))
+        obj(arg, ("run", "source", "quote", "question"), ("category",))
+        require(arg.get("category", "unknown") in ("input", "exception", "revision", "interpretation", "unknown"),
+                "invalid_issue_category")
         with self.journal.open() as stream:
             state = stream.state()
             run = stream.get(arg["run"], "run")

@@ -3,6 +3,13 @@ from .common import encode
 from .verify import cite
 
 REASONS = {
+    "already_asked": "同じ内容の質問が残っています",
+    "indistinguishable_hypotheses": "答えが変わる具体例がありません",
+    "contradicts_observation": "既知の例と合わない仮説を見直してください",
+    "witness_test_required": "質問で示した入力を回答後のテストに追加してください",
+    "excluded_concept": "別の意味と確認済みの列です",
+    "wrong_concept": "ほかの項目の見出しです",
+    "concept_change_requires_evidence": "概念の変更には新たな根拠が必要です",
     "missing_input": "値が足りません",
     "unknown_input": "未定義の項目があります",
     "out_of_scope": "適用範囲外の値です",
@@ -71,6 +78,13 @@ def model_lines(model):
                 if attr in field:
                     options.append(attr + "=" + encode(field[attr]))
             lines.append(f"・{label} {field['name']}　{field['meaning']}（{'、'.join(options)}）")
+    for concept in model.get("concepts", []):
+        refs = "、".join(r["source"] for r in concept["citations"])
+        lines.append(f"・{concept['field']}　{concept['relation']}　根拠 {refs}")
+        if concept.get("aliases"):
+            lines.append("　同じ意味　" + "、".join(concept["aliases"]))
+        if concept.get("distinct"):
+            lines.append("　区別する項目　" + "、".join(concept["distinct"]))
     for rule in model["rules"]:
         lines.append(rule["id"] + "　" + rule["claim"])
     return lines
@@ -108,6 +122,8 @@ def mapping_text(data):
         unit = f"（{f['unit']}）" if f["unit"] else ""
         title = "明細" if f["group"] == "items" else "案件"
         lines.append(f"・{title} {f['meaning']}{unit} ← {f['header'] or '対応なし'}")
+        if f.get("relation"):
+            lines.append("　" + f["relation"])
     if data["unmapped"]:
         lines.append("使わない列　" + "、".join(data["unmapped"]))
     lines.append("原表の先頭の例")
@@ -127,12 +143,23 @@ def summary(action, data):
     if "error" in data:
         return "処理を保留しました。\n" + failure(data)
     if action == "ask_user":
+        score = data.get("comparison")
+        details = ([f"試算した候補 {score['tested']}件のうち、結果が分かれたのは {score['informative']}件。"
+                    f"この例で仮説の組の {score['different_pairs']}/{score['pairs']} を区別できます。"]
+                   if score else [])
         return "\n".join([f"確認したい点　{data['id']}", data["question"], "",
-                          "判断が分かれる例", data["witness"], "",
+                          "判断が分かれる例", data["witness"], *details, "",
                           "読み取った内容", *["・" + s for s in data["concepts"]],
                           *[f"仮説 {n}　{h}" for n, h in enumerate(data["hypotheses"], 1)]])
     if action == "report_error":
-        return f"指摘 {data['id']} を {data['run']} に記録しました。対象を保留します。\n{data['question']}"
+        next_step = {
+            "input": "同一案件の番号と訂正後の原文を照合します。",
+            "exception": "対象と対象外の違いが分かる例を確認します。",
+            "revision": "変更の根拠、発効日、旧規則の終了日を確認します。",
+            "interpretation": "元の規定と今回の入力の意味を照合します。",
+            "unknown": "まず案件番号と転記を照合し、次に例外や規則の改訂を調べます。",
+        }[data.get("category", "unknown")]
+        return f"指摘 {data['id']} を {data['run']} に記録しました。対象を保留します。\n{next_step}\n{data['question']}"
     if action == "propose_model":
         checks = data["checks"]
         if not checks["passed"]:
@@ -211,7 +238,7 @@ def review_text(review, state):
     if not report["passed"]:
         return "\n".join([*lines, "検査失敗", failure(report)])
     lines.extend([arg["reason"], *model_lines(arg["model"]), "", "規則ごとの根拠"])
-    for rule in arg["model"]["rules"]:
+    for rule in arg["model"]["rules"] + arg["model"].get("concepts", []):
         for ref in rule["citations"]:
             doc = next((d for d in state["sources"] if d["id"] == ref["source"]), None)
             place = "撤回済み"
@@ -220,7 +247,7 @@ def review_text(review, state):
                 place = f"{doc['title']} {position['line']}行" + ("" if position["unique"] else "（同文複数）")
                 if doc["kind"] == "relay":
                     place += "（中継、原本の確認が必要）"
-            lines.append(f"{rule['id']}　{ref['source']} {place}「{ref['quote']}」")
+            lines.append(f"{rule.get('id', rule.get('field'))}　{ref['source']} {place}「{ref['quote']}」")
     lines.append("\n期待値と一致した例")
     for test in report["tests"]:
         lines.append(f"{test['id']}　{encode(test['input'])} → {encode(test['expect'])}")

@@ -9,6 +9,7 @@ import sqlite3
 from time import monotonic
 
 from .common import Problem, encode, identifier, many, number, obj, require, text
+from .concepts import check_concepts
 
 
 FUNCTIONS = frozenset("""
@@ -62,12 +63,13 @@ def fields(specs, label):
 
 def check_shape(model):
     """The task's concepts and attributes come from the learner, not this program."""
-    obj(model, ("purpose", "scope", "inputs", "rules", "sql"), ("items",), "model")
+    obj(model, ("purpose", "scope", "inputs", "rules", "sql"), ("items", "concepts"), "model")
     for key in ("purpose", "scope"):
         text(model[key], key, 1200)
     inputs = fields(model["inputs"], "inputs")
     items = fields(model.get("items", []), "items")
     require(inputs or items, "no_inputs")
+    check_concepts(model)
     seen = set()
     for rule in many(model["rules"], "rules"):
         obj(rule, ("id", "claim", "citations"), field="rule")

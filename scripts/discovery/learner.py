@@ -74,8 +74,21 @@ EVOLUTION = """
 未採用の候補 pending は更新案の検討だけに使う。採用版がなければ base は new のまま。
 表の個別案件を指摘されたら last_batch.cases の key と run を照合する。違う値を含む長い引用で項目をまとめない。"""
 
+CONTINUITY = """
+
+追加の確認手順
+・複数の解釈を計算できるときは ask_user の witness の代わりに次の probe を使う。
+"probe":{"inputs":[列定義],"items":[明細の列定義],"sql":["仮説1のSELECT","仮説2のSELECT"],"cases":[入力1,入力2],"observed":[{"input":入力,"result":既知の結果,"source":"s番号","quote":"原文"}]}
+同じ入力定義と既知の例を共有する2〜5仮説。各SQLは result と 'h' AS basis を返す。保留に reason も必要。items と observed は任意。observed には引用した観測だけを入れる。cases は比較する具体例を1〜12件。既知の例や同じ結論の例を除き、実行側が差の大きい一例を選ぶ。question は具体例を固定せず、規則の違いを解消する一問にする。計算に必要な項目自体が不明な場合だけ文章の witness を使う。
+・質問に comparison があればその input を回帰試験に含め、回答後の正解を検査する。情報を追加した場合は answers の該当箇所に test で試験idを指定する。既知例に反する推測を採用しない。
+・同義語や混同しやすい項目を資料で確認できたら model.concepts に [{"field":"列名またはitems.列名","relation":"役割と別概念との関係","aliases":["同義の見出し"],"distinct":["別の意味の見出し"],"citations":[{"source":"s番号","quote":"原文"}]}] を追加。未確認の別名は書かない。過去の区別を維持する。
+・state.revisions は改廃・矛盾を要確認。対象範囲、発効日、旧規則の有効範囲と例外を調べ、未確定なら質問する。確認した根拠を引用し、境界と対象外を検査する。変更不要なら利用者に /dismiss の手順を伝える。保留を自己判断で解除しない。
+・run_table で提示した新しい列の対応は利用者が手元で確認するまで試算しない。明示された案件番号がある場合は key を使う。単票の run_case では元の番号を case_id へ。番号を推測しない。
+・report_error の category は input(転記)、exception(例外)、revision(改訂)、interpretation(解釈)、unknown(未確認) の仮説。案件の識別と原文、適用日、例外範囲を先に確認する。入力訂正の場合は同じ case_id と correction_for に指摘i番号を入れ、訂正後の原文で run_case し、利用者に /correct を案内する。規則を直す場合は resolutions に根拠と cause (exception, revision, interpretation) を付ける。
+・自己試験に通過しても利用者が別の例を手元で確認する。確認や承認を代行しない。未確認事項は確定扱いにしない。"""
+
 ARG_KEYS = {
-    "ask_user": {"purpose", "concepts", "observations", "hypotheses", "witness", "question"},
+    "ask_user": {"purpose", "concepts", "observations", "hypotheses", "question"},
     "propose_model": {"base", "reason", "model", "answers", "tests"},
     "run_case": {"version", "inputs", "source", "origins"},
     "run_table": {"version", "source", "columns"},
@@ -88,7 +101,7 @@ def prompt(context, request, retry=None):
     task = {"request": request, "state": context}
     if retry:
         task["correction"] = retry
-    return INSTRUCTIONS + FORMAT + REFERENCES + TABLES + EVOLUTION, encode(task)
+    return INSTRUCTIONS + FORMAT + REFERENCES + TABLES + EVOLUTION + CONTINUITY, encode(task)
 
 
 def parse_action(raw):
