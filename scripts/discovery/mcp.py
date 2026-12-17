@@ -54,7 +54,7 @@ TOOLS = [
          {"base": STR, "reason": STR, "model": MODEL,
           "answers": array(record({"question": STR, **REF})), "tests": array(record(TEST)),
           "changes": array(record({**TEST, "why": STR, **REF}, ["id", "expect", "why", *REF])),
-          "resolutions": array(record({"issue": STR, **REF}))}),
+          "resolutions": array(record({"issue": STR, **REF, "test": STR}, ["issue", *REF]))}),
     tool("run_case", "採用版で計算。案件原文の source と項目ごとの origins を渡す。省略は手入力試算。",
          {"version": STR, "inputs": OBJ, "source": STR, "origins": array(record({"field": STR, "quote": STR}))},
          ["version", "inputs"]),
@@ -97,7 +97,7 @@ def invoke(domain, name, args):
     schema = SCHEMAS[name]
     obj(args, schema["required"], schema["properties"], name)
     if name == "inspect_domain":
-        return domain.inspect()
+        return domain.inspect(for_learner=True)
     if name == "learning_guide":
         return {"instructions": GUIDE, "format": prompt({}, "")[0]}
     if name == "provide_material":

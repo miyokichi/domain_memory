@@ -8,7 +8,7 @@ from .materials import ROOT
 
 MODULES = (
     "__init__", "common", "engine", "verify", "journal", "domain", "learner", "mcp", "materials",
-    "present", "tables", "demo", "bridge", "host", "window", "distribution", "impact",
+    "present", "tables", "demo", "bridge", "host", "window", "distribution", "impact", "example_form",
 )
 FILES = (
     "DomainMemory.cmd", "scripts/business.py", "scripts/table_xlsx.py",

@@ -5,6 +5,7 @@ apply a business rule or select which rows to score.
 """
 import csv
 import re
+import unicodedata
 
 from .common import Problem, decode, encode, many, obj, require, text
 
@@ -62,6 +63,16 @@ def _binding(specs, mapping, headings):
     require(mapping.keys() <= fields.keys(), "unknown_model_column")
     for name, header in mapping.items():
         require(text(header, name) in headings, "unknown_header", header)
+        # Explicit unit suffixes must agree. A missing suffix still requires
+        # the learner or operator to check the column meaning in its source.
+        expected = fields[name].get("unit")
+        if expected:
+            suffix = re.search(r"(?:\(([^()]+)\)|\[([^\[\]]+)\])\s*$",
+                               unicodedata.normalize("NFKC", header))
+            if suffix:
+                declared = (suffix[1] or suffix[2]).strip()
+                require(declared == unicodedata.normalize("NFKC", expected).strip(),
+                        "confirm_header_unit", f"{header} / {expected}")
     require(len(set(mapping.values())) == len(mapping), "ambiguous_column")
     return {name: (fields[name], headings[header]) for name, header in mapping.items()}
 

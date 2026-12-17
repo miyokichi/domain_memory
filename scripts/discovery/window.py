@@ -49,7 +49,7 @@ def window(root, worker, name):
             self.controls = []
             super().__init__(root, worker, [name])
             root.title("Domain Memory — " + name)
-            root.minsize(820, 600)
+            root.minsize(900, 600)
             self.read_only_box.pack_forget()
             self.agent_box.grid_remove()
             self.add_button.configure(text="資料を追加", command=self.pick)
@@ -57,6 +57,7 @@ def window(root, worker, name):
             for label, handler in (("学習を依頼", lambda: self.submit("/learn")),
                                    ("現在の業務", lambda: self.submit("/state")),
                                    ("候補を確認", lambda: self.submit("/review")),
+                                   ("別の例で検査", self.probe),
                                    ("確認した版を採用", self.adopt)):
                 button = ttk.Button(self.add_button.master, text=label, command=handler, state="disabled")
                 button.pack(side="left", padx=(6, 0))
@@ -67,7 +68,8 @@ def window(root, worker, name):
             for button in self.controls:
                 button.configure(state="disabled" if busy or self.closing or self.finished else "normal")
             if self.controls and not busy and not (self.context and self.context.session.last_review):
-                self.controls[-1].configure(state="disabled")
+                for button in self.controls[-2:]:
+                    button.configure(state="disabled")
 
         def _update_details(self, ctx):
             self.context = ctx
@@ -101,6 +103,17 @@ def window(root, worker, name):
                 self.append("error", failure(exc.report()))
             except (OSError, sqlite3.Error) as exc:
                 self.append("error", str(exc))
+
+        def probe(self):
+            if self.busy or self.closing or not self.context:
+                return
+            from .example_form import ExampleForm
+            session = self.context.session
+            if session.last_review:
+                try:
+                    return ExampleForm(root, session.domain, *session.last_review)
+                except Problem as exc:
+                    self.append("error", failure(exc.report()))
 
         def adopt(self):
             if self.busy or self.closing or not self.context:

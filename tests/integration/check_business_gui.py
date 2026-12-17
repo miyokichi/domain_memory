@@ -10,7 +10,9 @@ from little_agent.gui import ChatWorker
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from scripts.discovery.demo import response, story
+from scripts.discovery.demo import install, response, story
+from scripts.discovery.domain import Domain
+from scripts.discovery.example_form import ExampleForm
 from scripts.discovery.host import Host
 from scripts.discovery.window import window
 
@@ -56,6 +58,37 @@ def check(tmp):
             chat.controls[2].invoke()
         elif stage == 3:
             assert "実行する SQL" in transcript
+            prior = host.domain.history()["head"]
+            form = chat.probe()
+            for field, value in dict(attendance="3", shelf="6", tags="1").items():
+                form.job[field][0].insert(0, value)
+            form.expected.insert(0, "0")
+            form.check()
+            assert form.message.get().startswith("不一致")
+            form.expected.delete(0, "end")
+            form.expected.insert(0, "1")
+            form.check()
+            assert form.message.get().startswith("一致")
+            form.window.destroy()
+            assert host.domain.history()["head"] == prior
+            other = Domain(Path(tmp) / "extra.sqlite3")
+            install(other, story("proof"))
+            turn = story("proof")["turns"][0]
+            other.source("対話", turn["request"], "user")
+            other.propose_model(**turn["replies"][0]["action"]["arguments"])
+            form = ExampleForm(root, other, "p4", other.review()["token"])
+            form.check()
+            assert "保留" in form.message.get()
+            form.empty.set(True)
+            form.check()
+            assert "原稿待ち" in form.message.get()
+            for seq, action in [("4", "確認"), ("2", "差替")]:
+                form.detail["seq_no"][0].insert(0, seq)
+                form.detail["record"][0].set(action)
+                form.add()
+            form.check()
+            assert "印刷へ" in form.message.get()
+            form.window.destroy()
             with patch("tkinter.messagebox.askyesno", return_value=False):
                 chat.controls[-1].invoke()
             assert not host.domain.inspect()["active"]
@@ -79,7 +112,7 @@ def check(tmp):
     if errors:
         raise errors[0]
     assert done and not worker.thread.is_alive()
-    print("GUI OK　資料追加 → 質問 → 回答 → 確認 → キャンセル → 採用 → 終了（合成再生）")
+    print("GUI OK　資料追加 → 質問 → 回答 → 確認 → 別例・明細検査 → キャンセル → 採用 → 終了（合成再生）")
 
 
 if __name__ == "__main__":

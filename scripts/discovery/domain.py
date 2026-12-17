@@ -11,14 +11,16 @@ from .verify import bind_detail_rows, cite, question, validate
 
 
 def _supported(value, quote, spec=None):
-    if value is None or isinstance(value, bool):
-        # The meaning of a categorical mapping (including yes/no) needs human review.
+    if value is None:
         return True
     if isinstance(value, dict):
         return all(_supported(v, quote) for v in value.values())
     if isinstance(value, list):
         return all(_supported(v, quote) for v in value)
     normalized = unicodedata.normalize("NFKC", quote).replace("−", "-")
+    if isinstance(value, bool):
+        markers = set(re.findall(r"(?<![a-z])(?:true|false)(?![a-z])", normalized.lower()))
+        return markers == {str(value).lower()}
     if isinstance(value, str):
         target = unicodedata.normalize("NFKC", value)
         if target not in normalized:
@@ -32,6 +34,11 @@ def _supported(value, quote, spec=None):
             return found == {target}
         return True
     normalized = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", normalized)
+    if spec and spec.get("unit"):
+        unit = unicodedata.normalize("NFKC", spec["unit"]).strip()
+        marks = re.findall(r"\d\s*([a-zA-ZμΩ°%]+(?:/[a-zA-ZμΩ°%]+)?)", normalized)
+        if any(mark != unit for mark in marks):
+            return False
     quantities = re.findall(r"[-+]?[0-9]+(?:\.[0-9]+)?", normalized)
     if spec and len(set(quantities)) > 1:
         return False
@@ -79,9 +86,9 @@ class Domain:
         with self.journal.open() as stream:
             return {"id": stream.append("source", data), "sha256": digest(data), "kind": kind}
 
-    def inspect(self):
+    def inspect(self, *, for_learner=False):
         with self.journal.open() as stream:
-            return stream.state()
+            return stream.state(for_learner=for_learner)
 
     def history(self, event=None, limit=30):
         with self.journal.open() as stream:
@@ -134,6 +141,15 @@ class Domain:
     def review(self, version=None):
         with self.journal.open() as stream:
             return _review(stream, version or stream.last("proposal") or "none")
+
+    def check_example(self, version, token, inputs):
+        """Operator-only, ephemeral validation of an independently chosen example."""
+        with self.journal.open() as stream:
+            candidate = _review(stream, version)
+            require(candidate["current"], "stale_candidate")
+            require(candidate["token"] == token, "review_token_mismatch")
+            require(candidate["report"]["passed"], "failed_checks")
+            return calculate(candidate["arguments"]["model"], inputs)
 
     def adopt(self, version, token):
         """The human operator is responsible for checking authority, meaning and scope."""
@@ -234,7 +250,9 @@ class Domain:
             state = stream.state()
             run = stream.get(arg["run"], "run")
             require(run["version"] == state["active"]["id"], "stale_version")
-            require(run["status"] == "calculated", "no_result_to_dispute")
+            require(run["status"] == "calculated" or
+                    (run["status"] == "held" and ("basis" in run["output"] or "field" in run["output"])),
+                    "no_result_to_dispute")
             require(not any(i["run"] == arg["run"] for i in state["issues"]), "already_reported")
             cite(state, arg, after=arg["run"])
             text(arg["question"], "question", 1500)

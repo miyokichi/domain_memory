@@ -62,9 +62,10 @@ class Stream:
         return next((event["id"] for event in reversed(self.events.values())
                      if event["type"] in kinds), None)
 
-    def state(self):
+    def state(self, *, for_learner=False):
         state = {"sources": [], "active": None, "questions": [], "issues": []}
         withdrawn = set()
+        processed = set()
         for key, event in self.events.items():
             kind, data = event["type"], event["data"]
             if kind == "source":
@@ -76,10 +77,11 @@ class Stream:
                 # never resolved by run_case or treated as evidence.
                 arg, report = data["arguments"], data["report"]
                 state["pending"] = {
-                    "id": key, "base": arg.get("base"), "model": arg.get("model"),
-                    "tests": arg.get("tests"), "reason": arg.get("reason"),
+                    "id": key,
                     "checked": report["passed"], "error": report.get("error"),
                     "note": "未採用。利用者が修正を求めたら採用版を base に改めて全体を提出する。"}
+                if report["passed"]:
+                    state["pending"].update({k: arg[k] for k in ("base", "model", "tests", "reason")})
             elif kind == "adoption":
                 version = data["version"]
                 proposal = self.get(version, "proposal")
@@ -89,6 +91,8 @@ class Stream:
                 state["issues"].clear()
                 state.pop("pending", None)
             elif kind == "run":
+                if data.get("source"):
+                    processed.add(data["source"])
                 state["last_run"] = {"id": key, "version": data["version"], "input": data["inputs"],
                                      "output": data["output"], "source": data.get("source")}
             elif kind == "batch":
@@ -108,4 +112,31 @@ class Stream:
                 lost = withdrawn.intersection(self.get(active["id"])["report"]["evidence"])
                 if lost:
                     active["withdrawn"] = sorted(lost)
+        if for_learner:
+            self._select_sources(state, processed, withdrawn)
         return state
+
+    def _select_sources(self, state, processed, withdrawn):
+        """Avoid resending old case payloads. Keep evidence and work still under review."""
+        keep = set()
+        for key in ("active", "pending"):
+            proposal = state.get(key)
+            if proposal and "model" in proposal:
+                keep.update(self.get(proposal["id"])["report"]["evidence"])
+        for question in state["questions"]:
+            keep.update(o["source"] for o in question["observations"])
+        for issue in state["issues"]:
+            keep.add(issue["source"])
+            keep.add(self.get(issue["run"]).get("source"))
+        for key in ("last_run", "last_batch"):
+            if key in state:
+                record = state[key]
+                source = record.get("binding", record).get("source")
+                if source in withdrawn:
+                    del state[key]
+                else:
+                    keep.add(source)
+        archive = processed - keep - withdrawn
+        if archive:
+            state["sources"] = [s for s in state["sources"] if s["id"] not in archive]
+            state["earlier_cases"] = {"count": len(archive), "note": "過去案件の原文は必要に応じて履歴で確認する。"}

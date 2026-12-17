@@ -137,3 +137,34 @@ class ModelLifecycle(unittest.TestCase):
         self.dm.run_case(version=version, inputs={"n": 68})
         with self.assertRaisesRegex(Problem, "stale_candidate"):
             self.dm.adopt(review["version"], review["token"])
+
+    def test_old_cases_stay_local_unless_they_are_relevant(self):
+        version = self.adopt()
+        def sourced_case(value):
+            doc = self.dm.source("案件", f"再読テスト {value}本", "user")["id"]
+            run = self.dm.run_case(version=version, inputs={"n": value}, source=doc,
+                                   origins=[dict(field="n", quote=f"{value}本")])
+            return doc, run["id"]
+        first, run = sourced_case(71)
+        second, _ = sourced_case(72)
+        last, _ = sourced_case(73)
+        complaint = self.dm.source("指摘", "冒頭の案件を再確認", "user")["id"]
+        self.dm.report_error(run=run, source=complaint, quote="冒頭の案件を再確認", question="何が不足？")
+        raw = encode(self.dm.inspect(for_learner=True))
+        self.assertIn("再読テスト 71本", raw)
+        self.assertNotIn("再読テスト 72本", raw)
+        self.assertIn("再読テスト 73本", raw)
+        self.assertIn("得点は本数の2倍", raw)
+        self.assertIn("再読テスト 72本", self.dm.history(second)["data"]["text"])
+        self.dm.withdraw(last, "取り下げ")
+        self.assertNotIn("last_run", self.dm.inspect(for_learner=True))
+
+    def test_operator_example_is_ephemeral(self):
+        version = self.dm.propose_model(**draft())["id"]
+        token = self.dm.review()["token"]
+        head = self.dm.history()["head"]
+        self.assertEqual(self.dm.check_example(version, token, {"n": 4})["result"], 8)
+        self.assertEqual(self.dm.history()["head"], head)
+        with self.assertRaisesRegex(Problem, "review_token_mismatch"):
+            self.dm.check_example(version, "x", {"n": 2})
+        self.assertIsNone(self.dm.inspect()["active"])

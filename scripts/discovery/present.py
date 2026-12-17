@@ -10,6 +10,7 @@ REASONS = {
     "open_question": "利用者への確認が残っています",
     "disputed_case": "同じ入力について指摘を確認中です",
     "unconfirmed_mapping": "入力値を引用内で確認できません",
+    "confirm_header_unit": "見出しの単位と入力単位の対応を確認してください",
     "model_error": "モデルを実行できませんでした",
     "stale_version": "採用版が異なります",
     "stale_base": "更新元の版が異なります",
@@ -174,6 +175,8 @@ def review_text(review, state):
                      f"{change['source']}「{change['quote']}」")
     for ref in arg["answers"] + arg.get("resolutions", []):
         lines.append(f"解決 {ref.get('question', ref.get('issue'))}　{ref['source']}「{ref['quote']}」")
+        if "test" in ref:
+            lines.append(f"　入力を補足した確認例　{ref['test']}")
     lines.append("\n実行する SQL\n" + arg["model"]["sql"])
     if review["current"]:
         lines.extend(["\n引用が規則を裏付けるか、意味・単位・適用範囲・例外・権限を確認してください。",

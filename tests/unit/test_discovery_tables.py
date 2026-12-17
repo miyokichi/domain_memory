@@ -86,3 +86,10 @@ class TableTests(unittest.TestCase):
         self.assertEqual(dm.run_case(**case)["output"]["result"], "権利係")
         fields["publication"] = "公開"
         self.assertEqual(dm.run_case(**case)["output"]["reason"], "unconfirmed_mapping")
+
+    def test_conflicting_explicit_units_reject_binding(self):
+        dm = self.model("folio")
+        src = dm.source("別様式.csv", "実数（人）,総量［袋］,札（枚）\n3,6,1")["id"]
+        with self.assertRaisesRegex(Problem, "confirm_header_unit"):
+            dm.run_table(version="p11", source=src,
+                         columns={"attendance": "実数（人）", "shelf": "総量［袋］", "tags": "札（枚）"})

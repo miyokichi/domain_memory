@@ -72,7 +72,7 @@ def question(state, arg):
 def _match_pending(state, entries, kind, key, citations):
     pending = {v["id"]: v for v in state[kind]}
     for ref in many(entries, kind, 0, 64):
-        obj(ref, (key, "source", "quote"))
+        obj(ref, (key, "source", "quote"), ("test",) if key == "issue" else ())
         name = identifier(ref[key], key)
         require(name in pending, "unknown_or_duplicate_" + key, name)
         # A discrepancy alone is an observation. Correcting a rule requires
@@ -81,6 +81,33 @@ def _match_pending(state, entries, kind, key, citations):
         require(ref["source"] in citations, "missing_rule_evidence", ref["source"])
         del pending[name]
     require(not pending, "unresolved_" + kind, ", ".join(pending))
+
+
+def _extends(original, proposed):
+    """A new fact may fill a gap. It must never replace an observed input."""
+    if original is None or (isinstance(original, str) and not original.strip()):
+        return True
+    if isinstance(original, dict):
+        return isinstance(proposed, dict) and all(
+            name in proposed and _extends(value, proposed[name]) for name, value in original.items())
+    if isinstance(original, list):
+        return (isinstance(proposed, list) and len(original) == len(proposed) and
+                all(_extends(a, b) for a, b in zip(original, proposed)))
+    return encode(original) == encode(proposed)
+
+
+def _check_counterexamples(state, arg, tests):
+    linked = {t["id"]: t["input"] for t in tests}
+    resolutions = {r["issue"]: r for r in arg.get("resolutions", [])}
+    for issue in state["issues"]:
+        ref = resolutions[issue["id"]]
+        if "test" in ref:
+            test = identifier(ref["test"], "test")
+            require(test in linked and _extends(issue["input"], linked[test]),
+                    "counterexample_input_changed", test)
+        else:
+            require(any(digest(case) == digest(issue["input"]) for case in linked.values()),
+                    "counterexample_test_required", issue["id"])
 
 
 def _merge_tests(state, arg, citations):
@@ -106,7 +133,10 @@ def _merge_tests(state, arg, citations):
         require(name not in tests, "duplicate_test", name)
         tests[name] = test
     require(len(tests) <= 256, "too_many_tests")
-    require(len({digest(t["input"]) for t in additions}) >= 2, "need_distinct_cases")
+    new_inputs = {digest(t["input"]) for t in additions}
+    require(len(new_inputs) == len(additions), "need_distinct_cases")
+    replayed = list(tests.values())[:-len(additions)]
+    require(not any(digest(t["input"]) in new_inputs for t in replayed), "repeated_old_case")
     return list(tests.values()), changed
 
 
@@ -172,7 +202,6 @@ def validate(state, arg):
     require(any(v is not None for v in outcomes.values()), "no_decisive_case")
     missing = {rule["id"] for rule in model["rules"]} - covered
     require(not missing, "unexercised_rules", ", ".join(sorted(missing)))
-    for issue in state["issues"]:
-        require(digest(issue["input"]) in outcomes, "counterexample_test_required", issue["id"])
+    _check_counterexamples(state, arg, tests)
     report.update(passed=True, tests=tests, missing_checked=_probe_missing(model, tests))
     return report
