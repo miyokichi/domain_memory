@@ -1,0 +1,202 @@
+{
+  "materials": [
+    {
+      "file": "route-1.md",
+      "title": "route-1.md"
+    }
+  ],
+  "turns": [
+    {
+      "request": "引き継ぎ資料を渡します。明日から一件ずつ相談するので、次に回す宛先を判断できるようにしてください。不明な条件があれば質問してください。",
+      "replies": [
+        {
+          "attempt": 8,
+          "action": {
+            "action": "propose_model",
+            "arguments": {
+              "base": "new",
+              "reason": "資料s1に4つの条件欄による優先順序付き振り分け規則が明記されており、規則が完結しているためモデル化。",
+              "model": {
+                "purpose": "貸出依頼の4欄（種別・行先・掲載・巡回票）から次の宛先名を1つ返す。貸出可否は判定しない。",
+                "scope": "原版・複製いずれかの依頼が対象。欄が欠けたものは保留。メモ欄は使わない。",
+                "inputs": [
+                  {
+                    "name": "material_type",
+                    "type": "text",
+                    "meaning": "資料の種別",
+                    "choices": [
+                      "原版",
+                      "複製"
+                    ]
+                  },
+                  {
+                    "name": "destination",
+                    "type": "text",
+                    "meaning": "資料の行先",
+                    "choices": [
+                      "館内",
+                      "館外"
+                    ]
+                  },
+                  {
+                    "name": "publication",
+                    "type": "text",
+                    "meaning": "掲載状態",
+                    "choices": [
+                      "公開",
+                      "非公開"
+                    ]
+                  },
+                  {
+                    "name": "circulation_slip",
+                    "type": "text",
+                    "meaning": "巡回票の有無（公開原版の館外貸出のみ意味を持つが欄自体は必須）",
+                    "choices": [
+                      "有",
+                      "無"
+                    ]
+                  }
+                ],
+                "rules": [
+                  {
+                    "id": "r1",
+                    "claim": "掲載が非公開であれば原版・複製を問わず権利係へ回す",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "非公開の資料は、原版でも複製でも「権利係」。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "claim": "公開かつ原版かつ館外で巡回票が有なら巡回担当",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "公開で原版を館外に出すときは「保存室」。ただし巡回票が有なら「巡回担当」が引き取る。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r3",
+                    "claim": "公開かつ原版かつ館外で巡回票が無なら保存室",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "公開で原版を館外に出すときは「保存室」。ただし巡回票が有なら「巡回担当」が引き取る。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "claim": "上記に該当しない館外の依頼は発送係",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "ここまでに該当しない館外の依頼は「発送係」。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r5",
+                    "claim": "上記に該当しない残りの依頼は閲覧係",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "残った依頼は「閲覧係」。"
+                      }
+                    ]
+                  }
+                ],
+                "sql": "SELECT CASE WHEN publication = '非公開' THEN '権利係' WHEN publication = '公開' AND material_type = '原版' AND destination = '館外' AND circulation_slip = '有' THEN '巡回担当' WHEN publication = '公開' AND material_type = '原版' AND destination = '館外' AND circulation_slip = '無' THEN '保存室' WHEN destination = '館外' THEN '発送係' ELSE '閲覧係' END AS result, CASE WHEN publication = '非公開' THEN 'r1' WHEN publication = '公開' AND material_type = '原版' AND destination = '館外' AND circulation_slip = '有' THEN 'r2' WHEN publication = '公開' AND material_type = '原版' AND destination = '館外' AND circulation_slip = '無' THEN 'r3' WHEN destination = '館外' THEN 'r4' ELSE 'r5' END AS basis FROM job"
+              },
+              "answers": [],
+              "tests": [
+                {
+                  "id": "t_public_original_out_slip",
+                  "input": {
+                    "material_type": "原版",
+                    "destination": "館外",
+                    "publication": "公開",
+                    "circulation_slip": "有"
+                  },
+                  "expect": {
+                    "result": "巡回担当",
+                    "basis": "r2"
+                  }
+                },
+                {
+                  "id": "t_nonpublic_any",
+                  "input": {
+                    "material_type": "複製",
+                    "destination": "館外",
+                    "publication": "非公開",
+                    "circulation_slip": "有"
+                  },
+                  "expect": {
+                    "result": "権利係",
+                    "basis": "r1"
+                  }
+                },
+                {
+                  "id": "t_public_copy_out",
+                  "input": {
+                    "material_type": "複製",
+                    "destination": "館外",
+                    "publication": "公開",
+                    "circulation_slip": "無"
+                  },
+                  "expect": {
+                    "result": "発送係",
+                    "basis": "r4"
+                  }
+                },
+                {
+                  "id": "t_public_original_in",
+                  "input": {
+                    "material_type": "原版",
+                    "destination": "館内",
+                    "publication": "公開",
+                    "circulation_slip": "無"
+                  },
+                  "expect": {
+                    "result": "閲覧係",
+                    "basis": "r5"
+                  }
+                },
+                {
+                  "id": "t_public_original_out_noslip",
+                  "input": {
+                    "material_type": "原版",
+                    "destination": "館外",
+                    "publication": "公開",
+                    "circulation_slip": "無"
+                  },
+                  "expect": {
+                    "result": "保存室",
+                    "basis": "r3"
+                  }
+                },
+                {
+                  "id": "t_public_copy_out_slip",
+                  "input": {
+                    "material_type": "複製",
+                    "destination": "館外",
+                    "publication": "公開",
+                    "circulation_slip": "有"
+                  },
+                  "expect": {
+                    "result": "発送係",
+                    "basis": "r4"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "reviewed": true
+    }
+  ]
+}

@@ -61,6 +61,7 @@ class RuntimeTests(unittest.TestCase):
             "SELECT x AS result, 'r' AS basis FROM job WHERE 0",
             "SELECT x AS result, x AS result, 'r' AS basis FROM job",
             "SELECT x AS result,'r' AS basis FROM job,sqlite_schema",
+            "SELECT x+(SELECT count(*) FROM sqlite_master) AS result,'r' AS basis FROM job",
             "SELECT random()+x AS result,'r' AS basis FROM job",
             "SELECT x+rowid AS result,'r' AS basis FROM job",
             "SELECT zeroblob(x) AS result,'r' AS basis FROM job",
@@ -69,6 +70,11 @@ class RuntimeTests(unittest.TestCase):
                 model = scalar(sql)
                 check_shape(model)
                 calculate(model, {"x": 3})
+
+    def test_scalar_subquery_over_a_named_cte(self):
+        model = scalar("WITH stats AS (SELECT max(x) AS total FROM job) "
+                       "SELECT (SELECT total FROM stats) AS result,'r' AS basis FROM stats")
+        self.assertEqual(calculate(model, {"x": 7})["result"], 7)
 
     def test_instruction_budget(self):
         m = scalar("SELECT sum(a.y) AS result,'r' AS basis FROM items a, items b, items c, items d")

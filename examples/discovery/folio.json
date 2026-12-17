@@ -1,0 +1,383 @@
+{
+  "materials": [
+    {
+      "file": "folio-1.md",
+      "title": "青葉工房 第1版"
+    }
+  ],
+  "turns": [
+    {
+      "request": "これからこの仕事を引き継ぎます。この資料から、次の教室の追加袋数を決められるようにしてください。不確かな点だけ、私に聞いてください。",
+      "replies": [
+        {
+          "attempt": 2,
+          "action": {
+            "purpose": "追加袋数の計算において、棚から利用可能とする枚数の定義を確認する",
+            "concepts": [
+              "棚は棚上の台紙総枚数",
+              "札は棚の中で別教室名が付いた枚数（棚の部分集合）",
+              "追加袋数＝（必要枚数－利用可能枚数）を8枚袋で切り上げた値"
+            ],
+            "observations": [
+              {
+                "source": "s1",
+                "quote": "「棚」は棚の台紙の総枚数。「札」はその中で別教室の名前を付けた枚数。記録上、札は棚を超えない。"
+              },
+              {
+                "source": "s1",
+                "quote": "出席者1人に台紙を2枚配る。倉庫からの受け取りは8枚入りの袋単位。必要量を満たす最小の袋数を頼む。"
+              }
+            ],
+            "hypotheses": [
+              "利用可能枚数は棚そのもの（札の有無に関わらず棚全体が今回の教室で使える）",
+              "利用可能枚数は棚から札を引いた値（札付きは別教室用に取っておく）"
+            ],
+            "witness": "出席者数=10, 棚=6, 札=1 の場合: 仮説Aなら必要追加=20-6=14→ceil(14/8)=2袋、仮説Bなら必要追加=20-5=15→ceil(15/8)=2袋。結果は同じだが、出席者数=10, 棚=6, 札=0 なら仮説A=ceil(14/8)=2袋、仮説B=ceil(14/8)=2袋（同じ）。区別には出席者=10,棚=6,札=1で棚-札=5と棚=6の結果が分かれる例が必要。より小さい例: 出席者=3,棚=6,札=1 → 仮説A: 6-6=0→0袋、仮説B: 6-5=1→ceil(1/8)=1袋",
+            "question": "棚に乗っている台紙のうち、別教室名が付いた「札」の枚数は今回の教室の配付に使えるでしょうか、それとも使わずに棚から差し引いて考えるでしょうか。"
+          }
+        }
+      ]
+    },
+    {
+      "request": "札の付いた台紙は別の教室の分なので今回の配付には使えません。棚から札を引いた枚数が使えます。在庫で足りる場合の追加は0袋です。枚数や人数は0以上の整数で、札が棚を超えていたら記録の誤りとして保留します。",
+      "replies": [
+        {
+          "attempt": 3,
+          "action": {
+            "action": "propose_model",
+            "arguments": {
+              "base": "new",
+              "reason": "q2に回答があり、札は棚から差し引いて利用可能枚数とする規則が確認できた。履歴データ2件で検証済みのためモデルを提案する。",
+              "model": {
+                "purpose": "巡回教室の出席者に1人2枚の台紙を配る際、棚（利用可能＝棚−札）で不足する分を8枚入りの袋単位で倉庫に追加注文する最少袋数を求める。",
+                "scope": "当日の出席者数を用いる。札が棚を超える場合は記録の誤りとして保留（NULL）する。",
+                "inputs": [
+                  {
+                    "name": "attendance",
+                    "type": "integer",
+                    "meaning": "出席者数",
+                    "unit": "人",
+                    "min": 0
+                  },
+                  {
+                    "name": "shelf",
+                    "type": "integer",
+                    "meaning": "棚の台紙総枚数",
+                    "unit": "枚",
+                    "min": 0
+                  },
+                  {
+                    "name": "tags",
+                    "type": "integer",
+                    "meaning": "棚の中で別教室名が付いた枚数（棚の部分集合）",
+                    "unit": "枚",
+                    "min": 0
+                  }
+                ],
+                "rules": [
+                  {
+                    "id": "r1",
+                    "claim": "利用可能枚数＝棚−札、必要枚数＝出席者×2。必要枚数≤利用可能枚数なら追加0袋。超える場合は(必要枚数−利用可能枚数)を8で割った商を切り上げた値を袋数とする。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "出席者1人に台紙を2枚配る。倉庫からの受け取りは8枚入りの袋単位。必要量を満たす最小の袋数を頼む。"
+                      },
+                      {
+                        "source": "s3",
+                        "quote": "棚から札を引いた枚数が使えます。在庫で足りる場合の追加は0袋です。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "claim": "札が棚を超えている場合は記録の誤りとして保留（result=NULL）。",
+                    "citations": [
+                      {
+                        "source": "s3",
+                        "quote": "札が棚を超えていたら記録の誤りとして保留します。"
+                      }
+                    ]
+                  }
+                ],
+                "sql": "SELECT CASE WHEN [tags] > [shelf] THEN NULL ELSE CASE WHEN [attendance] * 2 <= [shelf] - [tags] THEN 0 ELSE ([attendance] * 2 - ([shelf] - [tags]) + 7) / 8 END END AS result, iif([tags] > [shelf], 'r2', 'r1') AS basis, iif([tags] > [shelf], '札が棚を超えており記録の誤りの可能性があります', NULL) AS reason FROM job"
+              },
+              "answers": [
+                {
+                  "question": "q2",
+                  "source": "s3",
+                  "quote": "棚から札を引いた枚数が使えます。"
+                }
+              ],
+              "tests": [
+                {
+                  "id": "t_hist_row1",
+                  "input": {
+                    "attendance": 10,
+                    "shelf": 6,
+                    "tags": 1
+                  },
+                  "expect": {
+                    "result": 2,
+                    "basis": "r1"
+                  }
+                },
+                {
+                  "id": "t_hist_row2",
+                  "input": {
+                    "attendance": 14,
+                    "shelf": 12,
+                    "tags": 0
+                  },
+                  "expect": {
+                    "result": 2,
+                    "basis": "r1"
+                  }
+                },
+                {
+                  "id": "t_witness_diff",
+                  "input": {
+                    "attendance": 3,
+                    "shelf": 6,
+                    "tags": 1
+                  },
+                  "expect": {
+                    "result": 1,
+                    "basis": "r1"
+                  }
+                },
+                {
+                  "id": "t_surplus",
+                  "input": {
+                    "attendance": 2,
+                    "shelf": 5,
+                    "tags": 1
+                  },
+                  "expect": {
+                    "result": 0,
+                    "basis": "r1"
+                  }
+                },
+                {
+                  "id": "t_tags_exceed",
+                  "input": {
+                    "attendance": 10,
+                    "shelf": 3,
+                    "tags": 5
+                  },
+                  "expect": {
+                    "result": null,
+                    "basis": "r2",
+                    "reason": "札が棚を超えており記録の誤りの可能性があります"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "request": "次の巡回分を計算してください。事前の申込は28人、当日来たのは21人。棚にある台紙は合計14枚で、うち別教室名の付いた札が4枚です。",
+      "replies": [
+        {
+          "attempt": 4,
+          "action": {
+            "action": "run_case",
+            "arguments": {
+              "version": "p1",
+              "inputs": {
+                "attendance": 21,
+                "shelf": 14,
+                "tags": 4
+              },
+              "source": "s6",
+              "origins": [
+                {
+                  "field": "attendance",
+                  "quote": "当日来たのは21人"
+                },
+                {
+                  "field": "shelf",
+                  "quote": "棚にある台紙は合計14枚"
+                },
+                {
+                  "field": "tags",
+                  "quote": "うち別教室名の付いた札が4枚"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "attempt": 5,
+          "action": {
+            "action": "run_case",
+            "arguments": {
+              "inputs": {
+                "attendance": 21,
+                "shelf": 14,
+                "tags": 4
+              },
+              "origins": [
+                {
+                  "field": "attendance",
+                  "quote": "当日来たのは21人"
+                },
+                {
+                  "field": "shelf",
+                  "quote": "棚にある台紙は合計14枚"
+                },
+                {
+                  "field": "tags",
+                  "quote": "うち別教室名の付いた札が4枚です"
+                }
+              ],
+              "source": "s6",
+              "version": "p4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request": "さっきの巡回分、現場の出庫控えは5袋だよ。何が違うんだろう。今の時点で理由は分からない。",
+      "replies": [
+        {
+          "attempt": 6,
+          "action": {
+            "action": "report_error",
+            "arguments": {
+              "run": "u7",
+              "source": "s8",
+              "quote": "さっきの巡回分、現場の出庫控えは5袋だよ。何が違うんだろう。今の時点で理由は分からない。",
+              "question": "モデル計算では追加4袋（必要42枚−利用可能10枚=不足32枚、32÷8=4）ですが、現場では5袋だったとのこと。1袋分の差（=8枚相当）を説明する追加要因があるかどうか、出庫控えの明細や当日の追加使用（例：予備配布、破損補填など）を確認できますか。"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request": "責任者に確認した。出席者が20人以上の回だけは、配付分のほかに予備の台紙を教室あたり4枚加えてから在庫と比べます。20人未満は予備0枚。これは先ほどの回を含む巡回教室共通の決まりです。ほかは同じで、転記に誤りはありません。これからの計算にも使いたい。",
+      "replies": [
+        {
+          "attempt": 7,
+          "action": {
+            "action": "propose_model",
+            "arguments": {
+              "base": "p4",
+              "reason": "責任者確認により、出席者20人以上の回は配付分ほかに教室あたり予備4枚を在庫比較前に加える規則が追加された。i9の5袋との差（不足36枚→5袋）がこの予備4枚で説明でき、規則として採用する。",
+              "model": {
+                "purpose": "巡回教室の出席者に1人2枚の台紙を配る際、出席者20人以上の回は予備4枚を加えた必要量から棚（利用可能＝棚−札）で不足する分を8枚入りの袋単位で倉庫に追加注文する最少袋数を求める。",
+                "scope": "当日の出席者数を用いる。出席者20人以上の回は予備4枚（教室あたり1回分）、20人未満は予備なし。札が棚を超える場合は記録の誤りとして保留（NULL）する。",
+                "inputs": [
+                  {
+                    "name": "attendance",
+                    "type": "integer",
+                    "meaning": "出席者数",
+                    "unit": "人",
+                    "min": 0
+                  },
+                  {
+                    "name": "shelf",
+                    "type": "integer",
+                    "meaning": "棚の台紙総枚数",
+                    "unit": "枚",
+                    "min": 0
+                  },
+                  {
+                    "name": "tags",
+                    "type": "integer",
+                    "meaning": "棚の中で別教室名が付いた枚数（棚の部分集合）",
+                    "unit": "枚",
+                    "min": 0
+                  }
+                ],
+                "rules": [
+                  {
+                    "id": "r1",
+                    "claim": "利用可能枚数＝棚−札、必要枚数＝出席者×2＋（出席者≥20なら4枚、未満なら0枚）。必要枚数≤利用可能枚数なら追加0袋。超える場合は(必要枚数−利用可能枚数)を8で割った商を切り上げた値を袋数とする。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "出席者1人に台紙を2枚配る。倉庫からの受け取りは8枚入りの袋単位。必要量を満たす最小の袋数を頼む。"
+                      },
+                      {
+                        "source": "s3",
+                        "quote": "棚から札を引いた枚数が使えます。在庫で足りる場合の追加は0袋です。"
+                      },
+                      {
+                        "source": "s10",
+                        "quote": "出席者が20人以上の回だけは、配付分のほかに予備の台紙を教室あたり4枚加えてから在庫と比べます。20人未満は予備0枚。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "claim": "札が棚を超えている場合は記録の誤りとして保留（result=NULL）。",
+                    "citations": [
+                      {
+                        "source": "s3",
+                        "quote": "札が棚を超えていたら記録の誤りとして保留します。"
+                      }
+                    ]
+                  }
+                ],
+                "sql": "SELECT CASE WHEN [tags] > [shelf] THEN NULL ELSE CASE WHEN ([attendance] * 2 + (CASE WHEN [attendance] >= 20 THEN 4 ELSE 0 END)) <= [shelf] - [tags] THEN 0 ELSE (([attendance] * 2 + (CASE WHEN [attendance] >= 20 THEN 4 ELSE 0 END)) - ([shelf] - [tags]) + 7) / 8 END END AS result, iif([tags] > [shelf], 'r2', 'r1') AS basis, iif([tags] > [shelf], '札が棚を超えており記録の誤りの可能性があります', NULL) AS reason FROM job"
+              },
+              "answers": [],
+              "tests": [
+                {
+                  "id": "t_boundary_19",
+                  "input": {
+                    "attendance": 19,
+                    "shelf": 40,
+                    "tags": 0
+                  },
+                  "expect": {
+                    "result": 0,
+                    "basis": "r1"
+                  }
+                },
+                {
+                  "id": "t_boundary_20",
+                  "input": {
+                    "attendance": 20,
+                    "shelf": 40,
+                    "tags": 0
+                  },
+                  "expect": {
+                    "result": 1,
+                    "basis": "r1"
+                  }
+                },
+                {
+                  "id": "t_resolve_i9",
+                  "input": {
+                    "attendance": 21,
+                    "shelf": 14,
+                    "tags": 4
+                  },
+                  "expect": {
+                    "result": 5,
+                    "basis": "r1"
+                  }
+                }
+              ],
+              "resolutions": [
+                {
+                  "issue": "i9",
+                  "source": "s10",
+                  "quote": "出席者が20人以上の回だけは、配付分のほかに予備の台紙を教室あたり4枚加えてから在庫と比べます。"
+                }
+              ]
+            }
+          },
+          "fenced": true
+        }
+      ],
+      "reviewed": true
+    }
+  ]
+}

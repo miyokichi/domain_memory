@@ -1,0 +1,384 @@
+{
+  "materials": [
+    {
+      "file": "market-1.md",
+      "title": "market-1.md"
+    }
+  ],
+  "turns": [
+    {
+      "request": "この業務を新しく担当します。表の明細を渡せばその日の発行枚数を出せるようにしておいてください。",
+      "replies": [
+        {
+          "attempt": 9,
+          "action": {
+            "action": "propose_model",
+            "arguments": {
+              "base": "new",
+              "reason": "資料から店ごとの差し引き、負値確認待ち、5箱ごとに1枚、店ごと上限3枚、0行で0枚、端数の再配分禁止、といった規則を確認できたため新規モデルを提案する。",
+              "model": {
+                "purpose": "一日分の空箱回収券明細から、その日の発行券合計枚数を算出する。単位:枚。",
+                "scope": "1日分の明細表が1件届いた場合。別の日の残りは持ち込まない。明細自体が届いていない場合はこのモデルでは扱わない（保留）。",
+                "inputs": [],
+                "items": [
+                  {
+                    "name": "store_code",
+                    "type": "text",
+                    "meaning": "店の符号"
+                  },
+                  {
+                    "name": "action",
+                    "type": "text",
+                    "meaning": "動き",
+                    "choices": [
+                      "受取",
+                      "取消"
+                    ]
+                  },
+                  {
+                    "name": "box_count",
+                    "type": "integer",
+                    "meaning": "空箱数",
+                    "unit": "箱",
+                    "min": 1
+                  }
+                ],
+                "rules": [
+                  {
+                    "id": "r1",
+                    "claim": "店ごとに受け取った箱数の合計から取り消した箱数の合計を引いて差し引きを出す。同じ店の複数行は全て集計し、同じ内容の行も個別に数える。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "店ごとに、受け取った箱数の合計から取り消した箱数の合計を引く。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "claim": "一店でも差し引きが負になる日は、他の店に余りがあっても総数を出さず、明細の確認待ちとする。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "一店でも差が負になる日は、他の店に余りがあっても総数を出さず、明細の確認待ちにする。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r3",
+                    "claim": "確認待ちでない場合、各店の差し引き後の空箱5箱ごとに券を1枚発行する（端数は切り捨て）。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "確認待ちでなければ、各店につき差し引き後の空箱5箱ごとに券を1枚発行する。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "claim": "店ごとの発行枚数は1日3枚を上限とする。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "店ごとの発行は1日3枚を上限とする。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r5",
+                    "claim": "端数を別の店に回してはならない。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "端数を別の店に回してはならない。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r6",
+                    "claim": "明細が0行と確認できた日は合計0枚。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "明細が0行と確認できた日は合計0枚。"
+                      }
+                    ]
+                  }
+                ],
+                "sql": "WITH store_net AS (\n  SELECT [store_code] AS code,\n    SUM(CASE WHEN [action] = '受取' THEN [box_count] ELSE 0 END) -\n    SUM(CASE WHEN [action] = '取消' THEN [box_count] ELSE 0 END) AS net\n  FROM items\n  GROUP BY [store_code]\n),\nhas_negative AS (\n  SELECT CASE WHEN EXISTS (SELECT 1 FROM store_net WHERE net < 0) THEN 1 ELSE 0 END AS flag\n),\nstore_tickets AS (\n  SELECT code, net, MIN(net / 5, 3) AS tickets\n  FROM store_net\n  WHERE net >= 0\n)\nSELECT\n  CASE\n    WHEN (SELECT flag FROM has_negative) = 1 THEN NULL\n    ELSE COALESCE((SELECT SUM(tickets) FROM store_tickets), 0)\n  END AS result,\n  CASE\n    WHEN (SELECT flag FROM has_negative) = 1 THEN 'r2'\n    WHEN (SELECT COUNT(*) FROM items) = 0 THEN 'r6'\n    ELSE 'r1,r3,r4'\n  END AS basis,\n  CASE\n    WHEN (SELECT flag FROM has_negative) = 1 THEN '一店でも差し引きが負のため確認待ち'\n    ELSE NULL\n  END AS reason\nFROM has_negative",
+                "answers": [],
+                "tests": [
+                  {
+                    "id": "simple_positive",
+                    "input": {
+                      "items": [
+                        {
+                          "store_code": "A",
+                          "action": "受取",
+                          "box_count": 12
+                        }
+                      ]
+                    },
+                    "expect": {
+                      "result": 2,
+                      "basis": "r1,r3,r4"
+                    }
+                  },
+                  {
+                    "id": "negative_store_pending",
+                    "input": {
+                      "items": [
+                        {
+                          "store_code": "A",
+                          "action": "受取",
+                          "box_count": 10
+                        },
+                        {
+                          "store_code": "A",
+                          "action": "取消",
+                          "box_count": 12
+                        },
+                        {
+                          "store_code": "B",
+                          "action": "受取",
+                          "box_count": 5
+                        }
+                      ]
+                    },
+                    "expect": {
+                      "result": null,
+                      "basis": "r2",
+                      "reason": "一店でも差し引きが負のため確認待ち"
+                    }
+                  },
+                  {
+                    "id": "cap_at_three",
+                    "input": {
+                      "items": [
+                        {
+                          "store_code": "A",
+                          "action": "受取",
+                          "box_count": 20
+                        }
+                      ]
+                    },
+                    "expect": {
+                      "result": 3,
+                      "basis": "r1,r3,r4"
+                    }
+                  },
+                  {
+                    "id": "zero_rows",
+                    "input": {
+                      "items": []
+                    },
+                    "expect": {
+                      "result": 0,
+                      "basis": "r6"
+                    }
+                  }
+                ]
+              },
+              "questions": []
+            }
+          }
+        },
+        {
+          "attempt": 10,
+          "action": {
+            "action": "propose_model",
+            "arguments": {
+              "base": "new",
+              "reason": "前回提案で answers と tests の位置が誤っていたため修正。また r5（端数の再配分禁止）を SQL と試験で明示的に検証するよう basis を更新する。",
+              "model": {
+                "purpose": "一日分の空箱回収券明細から、その日の発行券合計枚数を算出する。単位:枚。",
+                "scope": "1日分の明細表が1件届いた場合。別の日の残りは持ち込まない。明細自体が届いていない場合はこのモデルでは扱わない（保留）。",
+                "inputs": [],
+                "items": [
+                  {
+                    "name": "store_code",
+                    "type": "text",
+                    "meaning": "店の符号"
+                  },
+                  {
+                    "name": "action",
+                    "type": "text",
+                    "choices": [
+                      "受取",
+                      "取消"
+                    ],
+                    "meaning": "動き"
+                  },
+                  {
+                    "name": "box_count",
+                    "type": "integer",
+                    "min": 1,
+                    "unit": "箱",
+                    "meaning": "空箱数"
+                  }
+                ],
+                "rules": [
+                  {
+                    "id": "r1",
+                    "claim": "店ごとに受け取った箱数の合計から取り消した箱数の合計を引いて差し引きを出す。同じ店の複数行は全て集計し、同じ内容の行も個別に数える。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "店ごとに、受け取った箱数の合計から取り消した箱数の合計を引く。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "claim": "一店でも差し引きが負になる日は、他の店に余りがあっても総数を出さず、明細の確認待ちとする。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "一店でも差が負になる日は、他の店に余りがあっても総数を出さず、明細の確認待ちにする。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r3",
+                    "claim": "確認待ちでない場合、各店の差し引き後の空箱5箱ごとに券を1枚発行する（端数は切り捨て）。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "確認待ちでなければ、各店につき差し引き後の空箱5箱ごとに券を1枚発行する。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "claim": "店ごとの発行枚数は1日3枚を上限とする。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "店ごとの発行は1日3枚を上限とする。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r5",
+                    "claim": "端数を別の店に回してはならない。各店ごとに独立して5で割った商のみを数える。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "端数を別の店に回してはならない。"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "r6",
+                    "claim": "明細が0行と確認できた日は合計0枚。",
+                    "citations": [
+                      {
+                        "source": "s1",
+                        "quote": "明細が0行と確認できた日は合計0枚。"
+                      }
+                    ]
+                  }
+                ],
+                "sql": "WITH store_net AS (\n  SELECT [store_code] AS code,\n    SUM(CASE WHEN [action] = '受取' THEN [box_count] ELSE 0 END) -\n    SUM(CASE WHEN [action] = '取消' THEN [box_count] ELSE 0 END) AS net\n  FROM items\n  GROUP BY [store_code]\n),\nhas_negative AS (\n  SELECT CASE WHEN EXISTS (SELECT 1 FROM store_net WHERE net < 0) THEN 1 ELSE 0 END AS flag\n),\nstore_tickets AS (\n  SELECT code, net, MIN(net / 5, 3) AS tickets\n  FROM store_net\n  WHERE net >= 0\n)\nSELECT\n  CASE\n    WHEN (SELECT flag FROM has_negative) = 1 THEN NULL\n    ELSE COALESCE((SELECT SUM(tickets) FROM store_tickets), 0)\n  END AS result,\n  CASE\n    WHEN (SELECT flag FROM has_negative) = 1 THEN 'r2'\n    WHEN (SELECT COUNT(*) FROM items) = 0 THEN 'r6'\n    ELSE 'r1,r3,r4,r5'\n  END AS basis,\n  CASE\n    WHEN (SELECT flag FROM has_negative) = 1 THEN '一店でも差し引きが負のため確認待ち'\n    ELSE NULL\n  END AS reason\nFROM has_negative"
+              },
+              "answers": [],
+              "tests": [
+                {
+                  "id": "simple_positive",
+                  "input": {
+                    "items": [
+                      {
+                        "action": "受取",
+                        "box_count": 12,
+                        "store_code": "A"
+                      }
+                    ]
+                  },
+                  "expect": {
+                    "result": 2,
+                    "basis": "r1,r3,r4,r5"
+                  }
+                },
+                {
+                  "id": "negative_store_pending",
+                  "input": {
+                    "items": [
+                      {
+                        "action": "受取",
+                        "box_count": 10,
+                        "store_code": "A"
+                      },
+                      {
+                        "action": "取消",
+                        "box_count": 12,
+                        "store_code": "A"
+                      },
+                      {
+                        "action": "受取",
+                        "box_count": 5,
+                        "store_code": "B"
+                      }
+                    ]
+                  },
+                  "expect": {
+                    "result": null,
+                    "basis": "r2",
+                    "reason": "一店でも差し引きが負のため確認待ち"
+                  }
+                },
+                {
+                  "id": "cap_at_three",
+                  "input": {
+                    "items": [
+                      {
+                        "action": "受取",
+                        "box_count": 20,
+                        "store_code": "A"
+                      }
+                    ]
+                  },
+                  "expect": {
+                    "result": 3,
+                    "basis": "r1,r3,r4,r5"
+                  }
+                },
+                {
+                  "id": "zero_rows",
+                  "input": {
+                    "items": []
+                  },
+                  "expect": {
+                    "result": 0,
+                    "basis": "r6"
+                  }
+                },
+                {
+                  "id": "r5_remainder_not_pooled",
+                  "input": {
+                    "items": [
+                      {
+                        "action": "受取",
+                        "box_count": 7,
+                        "store_code": "A"
+                      },
+                      {
+                        "action": "受取",
+                        "box_count": 8,
+                        "store_code": "B"
+                      }
+                    ]
+                  },
+                  "expect": {
+                    "result": 2,
+                    "basis": "r1,r3,r4,r5"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "reviewed": true
+    }
+  ]
+}

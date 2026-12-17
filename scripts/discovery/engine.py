@@ -140,6 +140,12 @@ def _restrict(db, reads):
             if detail or target == "items":
                 reads.add((target, detail))
             return sqlite3.SQLITE_OK
+        # An outer FROM over a CTE whose columns are referenced only from scalar
+        # subqueries produces a zero-column read with no database. It is not an
+        # additional business input. Real backing tables are authorized separately.
+        if (op == sqlite3.SQLITE_READ and namespace is None and detail == "" and target
+                and not target.lower().startswith(("sqlite_", "pragma_"))):
+            return sqlite3.SQLITE_OK
         if op == sqlite3.SQLITE_FUNCTION and detail.lower() in FUNCTIONS:
             return sqlite3.SQLITE_OK
         return sqlite3.SQLITE_DENY
