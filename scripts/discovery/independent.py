@@ -10,8 +10,8 @@ from .common import Problem, decode, digest, encode, number, require, text
 from .engine import calculate, input_problem
 
 
-def covered_table(model, tests):
-    """Return every declared valid input only if the public tests already cover all of them."""
+def finite_cases(model):
+    """Enumerate a small closed set without looking at any expected result."""
     if model.get("items") or not model["inputs"]:
         return []
     choices, size = {}, 1
@@ -33,7 +33,12 @@ def covered_table(model, tests):
             return []
         choices[field["name"]] = values
     cases = [dict(zip(choices, row, strict=True)) for row in product(*choices.values())]
-    valid = [case for case in cases if not input_problem(model, case)]
+    return [case for case in cases if not input_problem(model, case)]
+
+
+def covered_table(model, tests):
+    """Return every declared valid input only if the public tests already cover all of them."""
+    valid = finite_cases(model)
     known = {digest(t["input"]) for t in tests}
     return valid if all(digest(c) in known for c in valid) else []
 

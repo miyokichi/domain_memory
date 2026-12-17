@@ -426,6 +426,13 @@ def review_text(review, state):
             table = check["closed"]
             lines.append(f"全組合せの照合　{table['total']}通り。残り {len(table['remaining'])}通り")
             lines.extend("　" + encode(case) for case in table["remaining"])
+        if check.get("suggestions"):
+            lines.append("未検査の入力例　適用できるかを確かめ、正解は資料から独立に求めてください。")
+            for option in check["suggestions"][:4]:
+                value = encode(option["input"])
+                if len(value) > 600:
+                    value = "「別の例で検査」で開けます"
+                lines.append(f"・{option['reason']}　{value}")
     if review["current"] and check and check["ready"]:
         lines.extend(["\n引用が規則を裏付けるか、意味・単位・適用範囲・例外・権限を確認してください。",
                       "有限例の検査です。この業務の手元の試算にのみ採用します。",

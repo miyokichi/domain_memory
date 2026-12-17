@@ -99,6 +99,15 @@ def check(tmp):
             assert chat.controls[-1].instate(["disabled"])
             prior = host.domain.history()["head"]
             form = chat.probe()
+            next(buttons(form.window, "未検査の入力例を使う")).invoke()
+            assert "正解を入力" in form.message.get() and form.expected.get() == ""
+            shown = form.user_input()
+            form.expected.insert(0, "12")
+            form.suggest()
+            assert form.expected.get() == "12" and form.user_input() == shown
+            assert not host.domain.review()["independent"]["results"]
+            form.window.destroy()
+            form = chat.probe()
             for field, value in dict(attendance="5", shelf="4", tags="1").items():
                 form.job[field][0].insert(0, value)
             form.expected.insert(0, "0")

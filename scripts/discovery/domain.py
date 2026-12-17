@@ -257,8 +257,14 @@ class Domain:
         return report
 
     def review(self, version=None):
+        from .challenges import suggest
         with self.journal.open() as stream:
-            return _review(stream, version or stream.last("proposal") or "none")
+            review = _review(stream, version or stream.last("proposal") or "none")
+        check = review["independent"]
+        if review["current"] and check and "closed" not in check:
+            check["suggestions"] = suggest(review["arguments"]["model"], review["report"]["tests"],
+                                           check["results"])
+        return review
 
     def amend_test(self, version, test, expected, source, quote, reason):
         """Correct one public test after consulting its source. Keep the rejected proposal."""

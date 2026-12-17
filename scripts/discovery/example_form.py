@@ -17,6 +17,10 @@ class ExampleForm:
         require(draft["current"] and draft["token"] == token, "stale_candidate")
         require(draft["report"]["passed"], "failed_checks")
         model = draft["arguments"]["model"]
+        self.result_type = model.get("result_type")
+        self.suggestions = draft["independent"].get("suggestions", [])
+        self.position = 0
+        self.filled = None
         closed = draft["independent"].get("closed")
         self.rows = []
         win = self.window = tk.Toplevel(parent)
@@ -66,6 +70,8 @@ class ExampleForm:
         ttk.Label(footer, textvariable=self.message, wraplength=600,
                   padding=(0, 10)).grid(row=1, column=0, columnspan=3, sticky="w")
         ttk.Button(footer, text="保存して検査", command=self.check).grid(row=2, column=0, sticky="w")
+        if self.suggestions:
+            ttk.Button(footer, text="未検査の入力例を使う", command=self.suggest).grid(row=2, column=1)
         ttk.Button(footer, text="閉じる", command=win.destroy).grid(row=2, column=2, sticky="e")
         win.bind("<Escape>", lambda _: win.destroy())
         win.grab_set()
@@ -75,17 +81,48 @@ class ExampleForm:
     def next_case(self, table):
         if not table["remaining"]:
             return
-        case = table["remaining"][0]
+        self.fill(table["remaining"][0])
+
+    def fill(self, case):
         for key, (entry, _) in self.job.items():
-            value = str(case[key]).lower() if type(case[key]) is bool else str(case[key])
+            raw = case.get(key)
+            value = "" if raw is None else str(raw).lower() if type(raw) is bool else str(raw)
             if isinstance(entry, ttk.Combobox):
                 entry.set(value)
             else:
                 entry.delete(0, "end")
                 entry.insert(0, value)
+        if self.detail:
+            self.entries.delete(0, "end")
+            self.rows = list(case.get("items", []))
+            self.empty.set("items" in case and not self.rows)
+            for row in self.rows:
+                self.entries.insert("end", encode(row))
         self.expected.delete(0, "end")
         self.hold.set(False)
         self.expected.focus_set()
+
+    def user_input(self):
+        return encode([self.values(self.job), self.rows, self.detail and self.empty.get()])
+
+    def suggest(self):
+        if not self.suggestions:
+            self.message.set("現在の提案例を検査しました。ご自身の入力でも確認できます。")
+            return
+        if self.expected.get().strip() or self.hold.get() or any(e.get() for e, _ in self.detail.values()):
+            self.message.set("編集中の正解や明細を確認してください。入力は変更していません。")
+            return
+        filled = any(e.get() for e, _ in self.job.values()) or self.rows or (self.detail and self.empty.get())
+        if filled and self.user_input() != self.filled:
+            self.message.set("入力中の値があります。提案例を使うには先に欄を空にしてください。")
+            return
+        index = self.position % len(self.suggestions)
+        example = self.suggestions[index]
+        self.fill(example["input"])
+        self.filled = self.user_input()
+        self.position += 1
+        self.message.set(f"例 {index + 1}/{len(self.suggestions)}　{example['reason']}\n"
+                         "適用できるかを確認し、資料から求めた正解を入力してください。もう一度押すと次の例です。")
 
     @staticmethod
     def fields(form, specs):
@@ -158,11 +195,14 @@ class ExampleForm:
         try:
             if self.hold.get():
                 expected = None
-            elif expected.startswith('"') or re.fullmatch(r"-?(?:0|[1-9]\d*)(?:\.\d+)?", expected):
+            elif self.result_type != "text" and (expected.startswith('"') or
+                    re.fullmatch(r"-?(?:0|[1-9]\d*)(?:\.\d+)?", expected)):
                 expected = decode(expected)
             record = self.domain.verify_example(self.version, self.token, inputs, expected)
             review = self.domain.review(self.version)
             self.token = review["token"]
+            self.suggestions = review["independent"].get("suggestions", [])
+            self.position = 0
             if self.on_record:
                 self.on_record(review)
         except Problem as exc:
