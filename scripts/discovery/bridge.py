@@ -1,0 +1,111 @@
+"""A constrained Little Agent LLM adapter. Only one business action per user turn.
+
+The host still executes the tools over stdio. Only the learner prompt goes to the
+provider. Messages from other sessions, tools, directories and host logs are excluded.
+"""
+from little_agent.messages import Message
+from little_agent.session import ChatSession
+from little_agent.tools.base import ToolRegistry
+
+from .common import Problem, decode, obj, require, text
+from .learner import ARG_KEYS, parse_action, prompt
+from .mcp import SERVER
+from .present import failure, summary
+
+
+def _answer(message):
+    return {"content": message, "tool_calls": []}
+
+
+class StudyAdapter:
+    def __init__(self, provider):
+        self.provider = provider
+
+    def begin(self, request, progress):
+        self.request = request
+        self.progress = progress or (lambda message: None)
+        self.state = self.action = self.outcome = None
+        self.count = 0
+
+    def _tool(self, name, arguments):
+        return {"content": "", "tool_calls": [
+            {"id": f"study_{self.count}", "name": f"mcp__{SERVER}__{name}", "arguments": arguments}
+        ]}
+
+    def complete(self, model, messages, tools):
+        if not tools.names():
+            return _answer('{"skills":[]}')
+        if messages[-1].role == "user":
+            return self._tool("inspect_domain", {})
+        require(messages[-1].role == "tool", "unexpected_host_message")
+        _, _, line = messages[-1].content.partition("\n")
+        if not line.startswith(("OK: ", "ERROR: ")):
+            return _answer("MCP の応答を受信できません。処理を中断しました。")
+        data = decode(line.partition(": ")[2])
+        if self.state is None:
+            if "error" in data:
+                return _answer(failure(data))
+            self.state = data
+            return self._learn(model)
+        self.outcome = data
+        checks = data.get("checks", {})
+        rejected = data if "error" in data else checks if checks.get("passed") is False else None
+        if rejected and self.count < 2 and rejected.get("error") not in ("store_unavailable", "history_changed"):
+            return self._learn(model, {"previous": self.action, "report": rejected})
+        result = summary(self.action["action"], data)
+        if data.get("status") == "candidate":
+            result = self.action["arguments"]["model"]["purpose"] + "\n" + result
+        return _answer(result)
+
+    def _learn(self, model, retry=None):
+        while self.count < 2:
+            system, task = prompt(self.state, self.request, retry)
+            require(len(task.encode("utf-8")) <= 128000, "context_too_large")
+            self.count += 1
+            if retry:
+                self.progress("検査結果を受けて一度だけ再提出します。\n" + failure(retry["report"]))
+            else:
+                self.progress("資料と採用版を照合しています。")
+            try:
+                response = self.provider.complete(model, [
+                    Message(role="system", content=system), Message(role="user", content=task)
+                ], ToolRegistry())
+            except (RuntimeError, OSError, TimeoutError, ValueError, KeyError):
+                return _answer("設定先の LLM が応答できませんでした。資料と採用版は手元に残っています。")
+            try:
+                raw = text(response.get("content"), "response", 180000)
+                action = parse_action(raw)
+                name, args = action["action"], action["arguments"]
+                if name == "explain":
+                    obj(args, ("message",))
+                    text(args["message"], "message", 2400)
+                    return _answer(summary(name, args))
+                # Unlike the standalone MCP manual calculator, chat always needs a source.
+                if name == "run_case":
+                    require(ARG_KEYS[name] <= args.keys(), "missing_action_fields",
+                            ", ".join(sorted(ARG_KEYS[name] - args.keys())))
+                self.action = action
+                return self._tool(name, args)
+            except Problem as exc:
+                retry = {"report": exc.report()}
+        return _answer("応答の形式を確認できませんでした。採用版は変更していません。")
+
+
+class StudySession(ChatSession):
+    """Direct user statements are distinct from documents relayed through an MCP client."""
+    def __init__(self, agent, domain):
+        super().__init__(agent)
+        self.domain = domain
+        self.last_review = None
+
+    def send(self, text, on_progress=None):
+        return self.study(text, on_progress=on_progress, save=True)
+
+    def study(self, request, on_progress=None, *, save=False):
+        try:
+            if save:
+                self.domain.source("対話", request, "user")
+            self.agent.llm.begin(request, on_progress)
+            return super().send(request, on_progress=on_progress)
+        except Problem as exc:
+            return "処理を保留しました。\n" + failure(exc.report())

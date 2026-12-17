@@ -103,7 +103,8 @@ def export_runtime(target):
     target.mkdir(parents=True, exist_ok=False)
     for folder in ("model", "hypotheses", "scripts"):
         (target / folder).mkdir()
-    for relative in ("DomainMemory.cmd", "docs/runtime.md", "docs/inspection-format.md", "docs/little-agent.md",
+    shutil.copyfile(ROOT / "Inspection.cmd", target / "DomainMemory.cmd")
+    for relative in ("docs/runtime.md", "docs/inspection-format.md", "docs/little-agent.md",
                      "examples/inspection/inspection-A.xlsx", "examples/inspection/inspection-B.xlsx",
                      "tests/integration/check_little_agent.py"):
         (target / relative).parent.mkdir(parents=True, exist_ok=True)

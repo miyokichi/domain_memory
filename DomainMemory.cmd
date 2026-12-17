@@ -2,8 +2,8 @@
 setlocal
 cd /d "%~dp0"
 if exist ".venv\Scripts\python.exe" (
-  ".venv\Scripts\python.exe" -B -X utf8 scripts\little_agent_chat.py --gui --pick
+  ".venv\Scripts\python.exe" -I -B -X utf8 scripts\business.py --gui
 ) else (
-  py -3 -B -X utf8 scripts\little_agent_chat.py --gui --pick
+  py -3 -I -B -X utf8 scripts\business.py --gui
 )
 if errorlevel 1 pause

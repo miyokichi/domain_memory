@@ -119,37 +119,78 @@ class Domain:
             key = stream.append("withdrawal", {"source": source, "reason": text(reason, "reason")})
             return {"id": key, "source": source, "status": "withdrawn"}
 
+    @staticmethod
+    def _run(stream, state, arg, origins, unsupported, mapping):
+        active = state["active"]
+        inputs, model = arg["inputs"], active["model"]
+        disputed = [i["id"] for i in state["issues"] if digest(i["input"]) == digest(inputs)]
+        if active.get("withdrawn"):
+            outcome = {"result": None, "reason": "withdrawn_evidence", "sources": active["withdrawn"]}
+        elif state["questions"]:
+            outcome = {"result": None, "reason": "open_question",
+                       "questions": [q["id"] for q in state["questions"]]}
+        elif disputed:
+            outcome = {"result": None, "reason": "disputed_case", "issues": disputed}
+        elif unsupported:
+            outcome = {"result": None, "reason": "unconfirmed_mapping", "fields": unsupported}
+        else:
+            try:
+                outcome = calculate(model, inputs)
+            except Problem as problem:
+                outcome = {"result": None, "reason": "model_error", **problem.report()}
+        rules = [dict(r, citations=[cite(state, c) for c in r["citations"]])
+                 for r in model["rules"] if r["id"] in outcome.get("basis", "").split(",")]
+        data = {**arg, "hash": digest(model), "purpose": model["purpose"], "output": outcome, "scope": model["scope"],
+                "rules": rules, "origins": origins, "mapping": mapping,
+                "status": "error" if "error" in outcome else
+                          ("held" if outcome["result"] is None else "calculated")}
+        return {"id": stream.append("run", data), **data}
+
+    @staticmethod
+    def _current(state, version):
+        active = state["active"]
+        require(active, "no_adopted_model")
+        require(active["id"] == version, "stale_version", active["id"])
+        return active["model"]
+
     def run_case(self, **arg):
         obj(arg, ("version", "inputs"), ("source", "origins"))
         with self.journal.open() as stream:
             state = stream.state()
-            active = state["active"]
-            require(active, "no_adopted_model")
-            require(active["id"] == arg["version"], "stale_version", active["id"])
+            self._current(state, arg["version"])
             origins, unsupported = _origins(state, arg)
-            inputs, model = arg["inputs"], active["model"]
-            disputed = [i["id"] for i in state["issues"] if digest(i["input"]) == digest(inputs)]
-            if active.get("withdrawn"):
-                outcome = {"result": None, "reason": "withdrawn_evidence", "sources": active["withdrawn"]}
-            elif state["questions"]:
-                outcome = {"result": None, "reason": "open_question",
-                           "questions": [q["id"] for q in state["questions"]]}
-            elif disputed:
-                outcome = {"result": None, "reason": "disputed_case", "issues": disputed}
-            elif unsupported:
-                outcome = {"result": None, "reason": "unconfirmed_mapping", "fields": unsupported}
-            else:
-                try:
-                    outcome = calculate(model, inputs)
-                except Problem as problem:
-                    outcome = {"result": None, "reason": "model_error", **problem.report()}
-            rules = [dict(r, citations=[cite(state, c) for c in r["citations"]])
-                     for r in model["rules"] if r["id"] in outcome.get("basis", "").split(",")]
-            data = {**arg, "hash": digest(model), "output": outcome, "scope": model["scope"],
-                    "rules": rules, "origins": origins, "mapping": "quoted" if "source" in arg else "manual",
-                    "status": "error" if "error" in outcome else
-                              ("held" if outcome["result"] is None else "calculated")}
-            return {"id": stream.append("run", data), **data}
+            return self._run(stream, state, arg, origins, unsupported, "quoted" if "source" in arg else "manual")
+
+    def run_table(self, **arg):
+        """Apply one binding atomically; preserve the exact row numbers and raw source for each result."""
+        from .tables import extract
+        obj(arg, ("version", "source"), ("columns", "item_columns", "key", "header_row", "reuse"))
+        with self.journal.open() as stream:
+            state = stream.state()
+            model = self._current(state, arg["version"])
+            documents = {s["id"]: s for s in state["sources"]}
+            source = text(arg["source"], "source", 32)
+            require(source in documents, "unknown_or_withdrawn_source", source)
+            old = None
+            if "reuse" in arg:
+                obj(arg, ("version", "source", "reuse"))
+                old = stream.get(arg["reuse"], "batch")
+                require(old["binding"]["version"] == arg["version"] and
+                        old["binding"]["source"] in documents, "obsolete_binding")
+                arg = dict(old["binding"], source=source)
+            headers, cases = extract(model, documents[source], arg)
+            require(not old or old["headers"] == headers, "changed_headers")
+            runs = []
+            for case in cases:
+                inputs = {"version": arg["version"], "inputs": case["inputs"], "source": source}
+                origin = {"source": source, "lines": case["lines"], "rows": case["rows"],
+                          "columns": arg["columns"], "item_columns": arg.get("item_columns", {})}
+                run = self._run(stream, state, inputs, [origin], [], "table")
+                runs.append({"key": case["key"], "rows": case["rows"], "id": run["id"],
+                             "output": run["output"], "status": run["status"]})
+            info = {"binding": arg, "headers": headers, "runs": runs}
+            key = stream.append("batch", info)
+            return {"id": key, **info, "rules": model["rules"], "scope": model["scope"]}
 
     def report_error(self, **arg):
         obj(arg, ("run", "source", "quote", "question"))

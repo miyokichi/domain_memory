@@ -7,7 +7,7 @@ import sqlite3
 from .common import decode, digest, encode, require, text
 
 PREFIX = {"source": "s", "question": "q", "proposal": "p", "adoption": "a", "run": "u",
-          "issue": "i", "withdrawal": "w", "input_correction": "c"}
+          "issue": "i", "withdrawal": "w", "input_correction": "c", "batch": "b"}
 
 
 class Journal:
